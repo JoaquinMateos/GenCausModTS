@@ -345,7 +345,18 @@ class CaDRe(BaseCausalRepresentationLearner):
         eye = torch.eye(self.observed_dim, device=full.device, dtype=full.dtype)
         # Corollary 2: J_g = I - diag(J_m) J_m^{-1}.  Self-loops are masked,
         # as in the paper's observed-graph construction.
-        observed = (eye - diagonal @ torch.linalg.inv(mixing)) * (1.0 - eye)
+        # CUDA 13 / PyTorch 2.14 does not expose the batched inverse kernel for
+        # the larger grid matrices (D=24/32) on the RTX 2080 Ti: linalg.inv and
+        # linalg.solve raise cudaErrorNoKernelImageForDevice.  The SVD-based
+        # pseudoinverse is available on that device and coincides with the
+        # inverse for the full-rank mixing maps used here; retain inv for the
+        # smaller shared suites so their numerical path is unchanged.
+        inverse_mixing = (
+            torch.linalg.pinv(mixing)
+            if mixing.shape[-1] >= 20
+            else torch.linalg.inv(mixing)
+        )
+        observed = (eye - diagonal @ inverse_mixing) * (1.0 - eye)
         sensitivity = full[:, :, :d].abs().mean(dim=0)
         return instant, lagged, observed.mean(dim=0), sensitivity
 
