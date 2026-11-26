@@ -8,7 +8,7 @@
 set -u
 cd "$(dirname "$0")/.."
 LOG=${LOG:-logs/cadre_grid_diag.log}
-OUT=${OUT:-outputs_cadre_grid_diag}
+OUT=${OUT:-outputs_cadre_grid_diag_v2}
 CORES=${CORES:-0-1}
 SEEDS=${SEEDS:-1}
 mkdir -p "$OUT" "$(dirname "$LOG")"
@@ -17,7 +17,7 @@ for variant in kl_z_001 kl_z_003 kl_z_010; do
   echo "START CaDRe diagnostic $variant $(date)" >> "$LOG"
   taskset -c "$CORES" env OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
     NUMEXPR_NUM_THREADS=2 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
-    CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/run_crl_shared.py --grid \
+    CUDA_VISIBLE_DEVICES=1 .venv/bin/python scripts/run_cadre_grid_diag.py --grid \
     --seeds "$SEEDS" --epochs-scale 0.01 --batch-size 32 --device cuda \
     --hpo-config "configs/cadre_grid_diag/${variant}.json" \
     --early-stopping-patience 50 --restore-best-weights --no-baselines \
