@@ -20,7 +20,7 @@ from gcmts.benchmark.runner import TaskResult, run_task
 from gcmts.benchmark.suites import SUITES
 
 
-def _failed_row(task: dict, error: Exception) -> dict:
+def _failed_row(task: dict, error: Exception, status: str = "failed") -> dict:
     return {
         "cell_id": task.get("cell", ""),
         "subblock": task.get("subblock", task.get("cell", "")),
@@ -29,7 +29,7 @@ def _failed_row(task: dict, error: Exception) -> dict:
         "method": task.get("method", ""),
         "family": "",
         "seed": int(task.get("seed", -1)),
-        "status": "failed",
+        "status": status,
         "notes": str(error),
         "metrics": "{}",
         "budget": "{}",
@@ -94,7 +94,11 @@ def main() -> int:
                     hpo_trials=args.hpo_trials,
                 )
                 if result is None:
-                    row = _failed_row(task, RuntimeError("task skipped by runner"))
+                    row = _failed_row(
+                        task,
+                        RuntimeError("method is not declared for this suite"),
+                        status="skipped",
+                    )
                 else:
                     row = result.to_row()
             except Exception as error:  # keep the shard alive; parent reports it

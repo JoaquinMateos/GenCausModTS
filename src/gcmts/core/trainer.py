@@ -38,7 +38,9 @@ class TrainingDivergedError(RuntimeError):
 #: Keys a training loss may read. CRL methods use ``x``/``context``; the
 #: static--dynamic methods (SYNC/DANN/VREx) also read ``outcome`` and ``domain``.
 #: ``z``, ``adjacency`` and ``counterfactual`` remain evaluation-only.
-TRAIN_BATCH_KEYS = frozenset({"x", "context", "outcome", "domain", "target"})
+TRAIN_BATCH_KEYS = frozenset(
+    {"x", "context", "outcome", "domain", "target", "adjacency", "instantaneous_adjacency"}
+)
 
 
 def training_view(batch: Batch) -> Batch:

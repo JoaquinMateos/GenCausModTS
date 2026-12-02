@@ -65,6 +65,7 @@ def _summarise(rows: list[dict[str, Any]], wall_seconds: float, jobs: int) -> di
                 "tasks": 0,
                 "complete": 0,
                 "failed": 0,
+                "skipped": 0,
                 "serial_seconds": 0.0,
                 "build_seconds": 0.0,
                 "train_seconds": 0.0,
@@ -78,6 +79,7 @@ def _summarise(rows: list[dict[str, Any]], wall_seconds: float, jobs: int) -> di
         bucket["tasks"] += 1
         bucket["complete"] += int(row.get("status") == "complete")
         bucket["failed"] += int(row.get("status") == "failed")
+        bucket["skipped"] += int(row.get("status") == "skipped")
         bucket["serial_seconds"] += _row_value(row, "seconds")
         bucket["build_seconds"] += _row_value(row, "build_seconds")
         bucket["train_seconds"] += _row_value(row, "train_seconds")
@@ -95,6 +97,7 @@ def _summarise(rows: list[dict[str, Any]], wall_seconds: float, jobs: int) -> di
         "tasks": len(rows),
         "complete": sum(row.get("status") == "complete" for row in rows),
         "failed": sum(row.get("status") == "failed" for row in rows),
+        "skipped": sum(row.get("status") == "skipped" for row in rows),
         "jobs": jobs,
         "wall_seconds": wall_seconds,
         "serial_seconds": serial,
