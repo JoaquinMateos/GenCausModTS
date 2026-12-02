@@ -152,6 +152,7 @@ def main() -> int:
             "OPENBLAS_NUM_THREADS": "1",
             "GCMTS_PREFETCH": "0",
             "GCMTS_LIGHT_BATCH": "1",
+            "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
         }
     )
     processes: list[tuple[subprocess.Popen, Any, Path, Path]] = []
