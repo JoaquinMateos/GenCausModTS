@@ -1,0 +1,72 @@
+version: 1
+purpose: >
+  Hardware allocation for the final protocol execution.  A cell is executed on
+  one device class; do not pool MPS, CPU and CUDA rows inside a paired cell.
+  The GPU 1 allocation is the primary path; local M4 and CPU-only workers are
+  used for cheap cells, HPO shards and re-scoring.
+devices:
+  gpu_212_gpu1:
+    host: kdislab-g2080-2
+    device: cuda
+    visible_devices: "1"
+    workers: 4
+    visual_workers: 1
+    cells: [C1-obs, C1-hid, C3, C4, C5, C6, C7-obs, C7-graph, C8]
+    notes: >
+      Primary worker.  Visual cells C5/C6 must use one worker per 11 GB GPU;
+      four workers OOM in the image adapters.  The legacy TDRL validation
+      process on GPU 1 must be stopped or allowed to finish first.
+  local_m4:
+    host: local Apple M4
+    device: mps
+    workers: 2
+    cells: [C2, C8]
+    notes: >
+      Verified for C2, C7-obs and C8 smoke runs.  Prefer local for C2/C8 and
+      AB6 rescoring; avoid long C1/C3/C4/C5/C6 runs because MPS is slower and
+      some methods use CUDA-oriented Jacobian paths.
+  cpu_workers:
+    host: CPU-only machines
+    device: cpu
+    workers: 2
+    cells: [C2, C8]
+    hpo_cells: [C2, C7-obs]
+    notes: >
+      Best for data generation, HPO shards of small CRL/CTEE methods, AB6
+      re-scoring and Stage 1/2 calibration.  Do not use for image cells or
+      TDRL/LEAP full training.
+
+hpo:
+  pairs_sharded_not_seeds: true
+  trials: 20
+  tuning_seeds: [1000, 1001, 1002]
+  updates_per_trial: 500
+  one_se_cells: [C5]
+  cache_root: outputs/protocol/hpo
+  command: >
+    CUDA_VISIBLE_DEVICES=1 PYTHONPATH=src python scripts/precompute_hpo.py
+    --cells ... --device cuda --out-dir outputs/protocol
+    --shard-index i --shards 4
+
+final_run:
+  gpu_command: >
+    CUDA_VISIBLE_DEVICES=1 PYTHONPATH=src python scripts/run_protocol_parallel.py
+    --cells CELL --jobs 4 --device cuda --hpo full --out-dir outputs/protocol
+  visual_command: >
+    CUDA_VISIBLE_DEVICES=1 PYTHONPATH=src python scripts/run_protocol_parallel.py
+    --cells C5 --jobs 1 --device cuda --hpo full --out-dir outputs/protocol
+  local_command: >
+    PYTHONPATH=src python scripts/run_protocol_parallel.py
+    --cells C2 --jobs 2 --device mps --hpo full --out-dir outputs/protocol_local
+  cpu_command: >
+    PYTHONPATH=src python scripts/run_protocol_parallel.py
+    --cells C2 C8 --jobs 2 --device cpu --hpo full --out-dir outputs/protocol_cpu
+
+budget_estimates:
+  source: analysis/preliminary_2026-12/v2/timing_estimate.json
+  workers: 4
+  efficiency: 0.66
+  visual_workers: 1
+  visual_efficiency: 0.97
+  total_with_hpo_days: 12.69
+  total_training_only_days: 7.89
