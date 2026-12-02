@@ -157,7 +157,10 @@ def _metrics_for_cell(
         return evaluate_ctee(model, eval_batch, spec)
     if plan.cell_id in {"C3", "C4"}:
         metrics = evaluate_structure(model, eval_batch, spec)
-        if plan.cell_id == "C4" and not metrics:
+        if not metrics:
+            # MOSAIC's native object is an observation-by-latent support; when
+            # that diagnostic is unavailable, retain the latent-recovery
+            # metrics rather than emitting an empty row.
             metrics = evaluate_crl(model, eval_batch, spec)
         return metrics
     return evaluate_crl(model, eval_batch, spec)

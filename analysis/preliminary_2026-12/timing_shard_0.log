@@ -1,0 +1,71 @@
+2026-12-02 18:20:02,461 INFO [1/17] C1-obs/C1-obs LEAP npvar seed=0
+2026-12-02 18:20:06,854 INFO Training LEAPOfficial on TemporalNonlinearGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+/home/joaquinmateos/gcmts/.venv/lib/python3.14/site-packages/torch/nn/functional.py:4318: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  reduction = _Reduction.legacy_get_string(size_average, reduce)
+2026-12-02 18:20:46,100 INFO RESULT C1-obs LEAP npvar seed=0 | dci=0.06264 mcc=0.4321 mcc_spearman=0.4296 r2_diag=0.2105 r2_linear=0.2563 r2_sep=0.2108
+2026-12-02 18:20:46,100 INFO [2/17] C1-obs/C1-obs LEAP lorenz seed=0
+2026-12-02 18:20:48,851 INFO Training LEAPOfficial on LorenzGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+/home/joaquinmateos/gcmts/.venv/lib/python3.14/site-packages/torch/nn/functional.py:4318: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  reduction = _Reduction.legacy_get_string(size_average, reduce)
+2026-12-02 18:21:20,741 INFO RESULT C1-obs LEAP lorenz seed=0 | dci=0.0959 mcc=0.2234 mcc_spearman=0.3209 r2_diag=0.348 r2_linear=0.05644 r2_sep=0.3123
+2026-12-02 18:21:20,742 INFO [3/17] C1-hid/C1-hid CtrlNS npvar seed=0
+2026-12-02 18:21:20,943 INFO Training CtrlNS on TemporalNonlinearGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:21:26,293 INFO RESULT C1-hid CtrlNS npvar seed=0 | dci=0.003837 mcc=0.02826 mcc_spearman=0.03123 r2_diag=-0.01059 r2_linear=0.001407 r2_sep=-0.01848
+2026-12-02 18:21:26,293 INFO [4/17] C1-hid/C1-hid DAG-VAE npvar seed=0
+2026-12-02 18:21:26,382 INFO Training DAGVAE on TemporalNonlinearGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:21:32,546 INFO RESULT C1-hid DAG-VAE npvar seed=0 | dci=0.001911 mcc=0.03575 mcc_spearman=0.03644 r2_diag=-0.0148 r2_linear=0.003126 r2_sep=-0.01647
+2026-12-02 18:21:32,547 INFO [5/17] C2/C2 DCL dcl_slds seed=0
+2026-12-02 18:21:32,630 INFO Training DCL on SwitchingLinearDSGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:21:41,042 INFO RESULT C2 DCL dcl_slds seed=0 | dci=0.009981 mcc=0.02758 mcc_spearman=0.02976 r2_diag=-0.03197 r2_linear=0.001265 r2_sep=-0.02585
+2026-12-02 18:21:41,042 INFO [6/17] C2/C2 SNICA caring_rank_deficient seed=0
+2026-12-02 18:21:41,042 INFO Method SNICA is not declared for suite caring_rank_deficient
+2026-12-02 18:21:41,042 INFO [7/17] C3/C3 MOSAIC npvar seed=0
+/home/joaquinmateos/gcmts_protocol/src/gcmts/vendor/mosaic/mosaic/components/beta.py:26: FutureWarning: `nn.init.kaiming_normal` is now deprecated in favor of `nn.init.kaiming_normal_`.
+  init.kaiming_normal(m.weight)
+2026-12-02 18:21:41,098 INFO Training MOSAICOfficial on TemporalNonlinearGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+/home/joaquinmateos/gcmts/.venv/lib/python3.14/site-packages/torch/nn/functional.py:4318: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  reduction = _Reduction.legacy_get_string(size_average, reduce)
+/home/joaquinmateos/gcmts/.venv/lib/python3.14/site-packages/torch/nn/functional.py:4318: UserWarning: size_average and reduce args will be deprecated, please use reduction='sum' instead.
+  reduction = _Reduction.legacy_get_string(size_average, reduce)
+2026-12-02 18:21:48,791 INFO RESULT C3 MOSAIC npvar seed=0 | support_at_k=1.333 support_density=0.2222
+2026-12-02 18:21:48,792 INFO [8/17] C3/C3 CaDRe causal3d seed=0
+2026-12-02 18:21:49,092 INFO Training CaDRe on Causal3DIdentGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:21:55,581 INFO RESULT C3 CaDRe causal3d seed=0 | auprc=0.6407 coefficient_error=1.327 shd=8
+2026-12-02 18:21:55,581 INFO [9/17] C4/C4-obs CEGEN linear_gaussian_sde_suite seed=0
+2026-12-02 18:21:55,620 INFO Training CEGEN on LinearSDEGenerator for 2 epochs (100 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=0)
+2026-12-02 18:22:19,859 INFO RESULT C4 CEGEN linear_gaussian_sde_suite seed=0 | dci=0.9997 mcc=0.9998 mcc_spearman=1 r2_diag=0.9995 r2_linear=1 r2_sep=0.1018
+2026-12-02 18:22:19,859 INFO [10/17] C5/C5 CITRIS Causal3DIdent_video seed=0
+2026-12-02 18:22:20,350 INFO Training CITRISImage on SyntheticVisualReleaseGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:22:33,433 INFO RESULT C5 CITRIS Causal3DIdent_video seed=0 | dci=0.1497 isolation=0.02428 mcc=0.4664 mcc_spearman=0.4535 r2_diag=0.1518 r2_linear=0.8326 r2_sep=0.1589
+2026-12-02 18:22:33,438 INFO [11/17] C6/C6 iVAE Causal3DIdent_video seed=0
+2026-12-02 18:22:33,668 INFO Training IVAEOfficial on SyntheticVisualReleaseGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:22:43,795 INFO RESULT C6 iVAE Causal3DIdent_video seed=0 | dci=0.1425 isolation=0.0372 mcc=0.4612 mcc_spearman=0.4702 r2_diag=0.1954 r2_linear=0.5279 r2_sep=0.1372
+2026-12-02 18:22:43,796 INFO [12/17] C6/C6 SlowVAE Interventional_Pong seed=0
+2026-12-02 18:22:43,842 INFO Training SlowVAE on SyntheticVisualReleaseGenerator for 4 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=1)
+2026-12-02 18:22:56,359 INFO RESULT C6 SlowVAE Interventional_Pong seed=0 | dci=0.01313 isolation=0.01329 mcc=0.04564 mcc_spearman=0.04416 r2_diag=-0.06605 r2_linear=-0.009999 r2_sep=-0.04113
+2026-12-02 18:22:56,360 INFO [13/17] C7-obs/C7-obs Causal Transformer harmonic seed=0
+/home/joaquinmateos/gcmts_protocol/src/gcmts/effect_estimation/methods/causal_transformer.py:67: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+2026-12-02 18:22:56,463 INFO Training CausalTransformer on HarmonicOscillatorGenerator for 2 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=0)
+2026-12-02 18:22:57,898 INFO RESULT C7-obs Causal Transformer harmonic seed=0 | cf_mae_long=1.315 cf_mae_short=0.03526 cf_mbe_abs_long=0.128 cf_mbe_abs_short=0.001823 cf_mbe_long=-0.128 cf_mbe_short=0.001823 eate=0.09175 effectiveness=0.09175 effectiveness_ok=0.5977 epsilon_ate=0.09175 mmd2_long=0.06994 mmd2_short=0.0002235 nrmse=0.9792 pehe=0.9018 reconstruction_fidelity=1.367 reversibility=1.367 skill=-0.2752
+2026-12-02 18:22:57,899 INFO [14/17] C7-obs/C7-obs CTVN harmonic seed=0
+2026-12-02 18:22:57,998 INFO Training CTVN on HarmonicOscillatorGenerator for 2 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=0)
+2026-12-02 18:22:59,037 INFO RESULT C7-obs CTVN harmonic seed=0 | cf_mae_long=1.497 cf_mae_short=1.85 cf_mbe_abs_long=0.1187 cf_mbe_abs_short=0.1375 cf_mbe_long=0.1187 cf_mbe_short=0.1375 eate=0.1701 effectiveness=-0.1701 effectiveness_ok=0.4258 epsilon_ate=0.1701 mmd2_long=0.4633 mmd2_short=0.4975 nrmse=1.013 pehe=0.73 reconstruction_fidelity=1.578 reversibility=1.58 skill=-0.03229
+2026-12-02 18:22:59,038 INFO [15/17] C7-obs/C7-obs CEPAE tumour_growth seed=0
+2026-12-02 18:22:59,103 INFO Training CEPAE on TumourGrowthSimulator for 2 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=0)
+2026-12-02 18:23:00,069 INFO RESULT C7-obs CEPAE tumour_growth seed=0 | cf_mae_long=1.082 cf_mae_short=1.007 cf_mbe_abs_long=0.4658 cf_mbe_abs_short=0.205 cf_mbe_long=-0.4658 cf_mbe_short=-0.205 eate=2.807 effectiveness=-2.807 effectiveness_ok=0.01562 epsilon_ate=2.807 mmd2_long=0.2229 mmd2_short=0.19 nrmse=0.989 pehe=6.606 reconstruction_fidelity=0.2255 reversibility=0.3117 skill=-0.1046
+2026-12-02 18:23:00,069 INFO [16/17] C7-graph/C7-graph CaTSG (graph-conditioned) pfst_dscm_spatiotemporal seed=0
+2026-12-02 18:23:00,084 INFO Training CaTSGGraph on PFSTDSCMGenerator for 2 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=0)
+2026-12-02 18:23:00,744 INFO RESULT C7-graph CaTSG (graph-conditioned) pfst_dscm_spatiotemporal seed=0 | cf_mae_long=4.758 cf_mae_short=0.3671 cf_mbe_abs_long=2.675 cf_mbe_abs_short=0.3046 cf_mbe_long=2.675 cf_mbe_short=0.3046 eate=35.51 effectiveness=35.51 effectiveness_ok=0.1016 epsilon_ate=35.51 mmd2_long=0.225 mmd2_short=0.1 nrmse=1.238 pehe=39.69 reconstruction_fidelity=0.3114 reversibility=0.6387 skill=-1.239
+2026-12-02 18:23:00,745 INFO [17/17] C7-graph/C7-graph CTVN (graph-conditioned) eeg_semi_synthetic_multidose seed=0
+2026-12-02 18:23:00,764 INFO Training CTVN on EEGMultidoseGenerator for 2 epochs (20 steps/epoch, batch=64, scheduler=cosine, val=True, device=cuda, prefetch=False, light_batch=True, amp=False, ema=None, kl_warmup=0)
+2026-12-02 18:23:01,774 INFO RESULT C7-graph CTVN (graph-conditioned) eeg_semi_synthetic_multidose seed=0 | cf_mae_long=0.2975 cf_mae_short=0.5546 cf_mbe_abs_long=0.01343 cf_mbe_abs_short=0.005922 cf_mbe_long=-0.01343 cf_mbe_short=-0.005922 eate=0.9173 effectiveness=-0.9173 effectiveness_ok=0.5078 epsilon_ate=0.9173 mmd2_long=0.5738 mmd2_short=0.4763 nrmse=1.232 pehe=1.021 reconstruction_fidelity=0.3515 reversibility=0.352 skill=-1.69
+[Epoch 3] Unfreezing encoder + transition prior
+[INFO - ActNorm] New mean: -0.00
+[INFO - ActNorm] New variance 1.00
+[INFO - ActNorm] New mean: 0.00
+[INFO - ActNorm] New variance 1.00
+[INFO - ActNorm] New mean: -0.00
+[INFO - ActNorm] New variance 1.00
+[INFO - ActNorm] New mean: 0.00
+[INFO - ActNorm] New variance 1.00

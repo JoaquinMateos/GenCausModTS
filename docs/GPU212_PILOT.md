@@ -65,6 +65,22 @@ smoke/pilot record: 74 tasks, 0 failures, 1.10 device-minutes, 1,184 updates,
 69/74 convergence certificates (the five failures are 16-update CRN/CEPAE
 smoke rows).
 
+## Preliminary timing and source-fidelity pass (2 Dec 2026)
+
+The pre-final diagnostic is archived in `analysis/preliminary_2026-12/`:
+
+- 67-task timing scan at 2% budget with 4 workers: 62 complete, 0 failed,
+  5 legal C2 method–suite skips; 8.7 min wall, 20.5 min serial, 0.59 parallel
+  efficiency.
+- 23-task fidelity pass at 10% budget: 23/23 complete.
+- 13-task medium fidelity pass at 25% budget: 13/13 complete.
+
+The resulting per-cell full-run estimates, source-metric comparison and the
+TDRL/HPO bottleneck analysis are in
+`analysis/preliminary_2026-12/README.md`. The full protocol is estimated at
+~42 days with HPO on four GPU-1 workers; C1-obs/C1-hid dominate. The final
+factorial run remains unlaunched.
+
 ## Pre-final run (not launched)
 
 ```bash

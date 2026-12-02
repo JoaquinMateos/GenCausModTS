@@ -1,0 +1,113 @@
+{
+  "tasks": 13,
+  "complete": 13,
+  "failed": 0,
+  "skipped": 0,
+  "jobs": 4,
+  "wall_seconds": 2018.885956729995,
+  "serial_seconds": 2943.593672621064,
+  "parallel_efficiency": 0.36450717570357777,
+  "by_cell": {
+    "C1-hid": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 149.6348317649681,
+      "build_seconds": 0.014895113883540034,
+      "train_seconds": 146.4348383701872,
+      "eval_seconds": 3.185098280897364,
+      "updates": 1000,
+      "device_minutes": 2.4939138627494684,
+      "methods": [
+        "NCTRL"
+      ],
+      "suites": [
+        "npvar"
+      ],
+      "estimated_wall_seconds": 37.40870794124203
+    },
+    "C1-obs": {
+      "tasks": 3,
+      "complete": 3,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 2401.9366830051877,
+      "build_seconds": 4.474726940272376,
+      "train_seconds": 2354.731396018993,
+      "eval_seconds": 42.730560045922175,
+      "updates": 3000,
+      "device_minutes": 40.032278050086454,
+      "methods": [
+        "LEAP",
+        "TDRL",
+        "iVAE"
+      ],
+      "suites": [
+        "npvar"
+      ],
+      "estimated_wall_seconds": 600.4841707512969
+    },
+    "C3": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 57.43636773014441,
+      "build_seconds": 0.0023436150513589382,
+      "train_seconds": 57.37022341112606,
+      "eval_seconds": 0.06380070396699011,
+      "updates": 1000,
+      "device_minutes": 0.9572727955024068,
+      "methods": [
+        "MOSAIC"
+      ],
+      "suites": [
+        "npvar"
+      ],
+      "estimated_wall_seconds": 14.359091932536103
+    },
+    "C5": {
+      "tasks": 2,
+      "complete": 2,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 195.61214215285145,
+      "build_seconds": 0.02508623991161585,
+      "train_seconds": 180.220922522014,
+      "eval_seconds": 15.366133390925825,
+      "updates": 2000,
+      "device_minutes": 3.2602023692141913,
+      "methods": [
+        "CITRIS",
+        "iCITRIS"
+      ],
+      "suites": [
+        "Causal3DIdent_video"
+      ],
+      "estimated_wall_seconds": 48.90303553821286
+    },
+    "C7-obs": {
+      "tasks": 6,
+      "complete": 6,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 138.97364796791226,
+      "build_seconds": 0.011985996039584279,
+      "train_seconds": 136.94541461090557,
+      "eval_seconds": 2.0162473609670997,
+      "updates": 3000,
+      "device_minutes": 2.316227466131871,
+      "methods": [
+        "CRN",
+        "Causal Transformer",
+        "EDTS"
+      ],
+      "suites": [
+        "MIMIC_III_IV_semi_synthetic",
+        "tumour_growth"
+      ],
+      "estimated_wall_seconds": 34.743411991978064
+    }
+  }
+}

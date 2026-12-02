@@ -1,0 +1,252 @@
+{
+  "tasks": 67,
+  "complete": 62,
+  "failed": 0,
+  "skipped": 5,
+  "jobs": 4,
+  "wall_seconds": 520.2996799850371,
+  "serial_seconds": 1230.9878796956036,
+  "parallel_efficiency": 0.5914802214230676,
+  "by_cell": {
+    "C1-hid": {
+      "tasks": 8,
+      "complete": 8,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 274.74339577322826,
+      "build_seconds": 0.7636351750697941,
+      "train_seconds": 215.91452638199553,
+      "eval_seconds": 58.065234216162935,
+      "updates": 640,
+      "device_minutes": 4.579056596220471,
+      "methods": [
+        "CtrlNS",
+        "DAG-VAE",
+        "GCIM",
+        "LEAP",
+        "NCTRL",
+        "Regime-SSM",
+        "TDRL",
+        "UDA"
+      ],
+      "suites": [
+        "npvar"
+      ],
+      "estimated_wall_seconds": 68.68584894330706
+    },
+    "C1-obs": {
+      "tasks": 7,
+      "complete": 7,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 508.4278846702073,
+      "build_seconds": 6.787943918956444,
+      "train_seconds": 411.43528785696253,
+      "eval_seconds": 90.2046528942883,
+      "updates": 560,
+      "device_minutes": 8.473798077836786,
+      "methods": [
+        "CDHM",
+        "LEAP",
+        "TDRL",
+        "iVAE"
+      ],
+      "suites": [
+        "lorenz",
+        "npvar"
+      ],
+      "estimated_wall_seconds": 127.10697116755182
+    },
+    "C2": {
+      "tasks": 9,
+      "complete": 4,
+      "failed": 0,
+      "skipped": 5,
+      "serial_seconds": 43.25366803328507,
+      "build_seconds": 0.002589596901088953,
+      "train_seconds": 7.831315108342096,
+      "eval_seconds": 35.41976332804188,
+      "updates": 320,
+      "device_minutes": 0.7208944672214177,
+      "methods": [
+        "CaRiNG",
+        "DCL",
+        "SNICA"
+      ],
+      "suites": [
+        "caring_rank_deficient",
+        "dcl_slds",
+        "nonlinear_mixing_suite"
+      ],
+      "estimated_wall_seconds": 10.813417008321267
+    },
+    "C3": {
+      "tasks": 6,
+      "complete": 6,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 24.592102420981973,
+      "build_seconds": 0.007302891230210662,
+      "train_seconds": 24.04190551978536,
+      "eval_seconds": 0.5428940099664032,
+      "updates": 480,
+      "device_minutes": 0.40986837368303286,
+      "methods": [
+        "CaDRe",
+        "Diff. causal discovery",
+        "IDOL",
+        "MOSAIC"
+      ],
+      "suites": [
+        "causal3d",
+        "npvar"
+      ],
+      "estimated_wall_seconds": 6.148025605245493
+    },
+    "C4": {
+      "tasks": 6,
+      "complete": 6,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 55.98438931023702,
+      "build_seconds": 0.003271192079409957,
+      "train_seconds": 46.85576916090213,
+      "eval_seconds": 9.125348957255483,
+      "updates": 1200,
+      "device_minutes": 0.9330731551706172,
+      "methods": [
+        "APPEX",
+        "CEGEN",
+        "Gradient-flow SDE",
+        "Hasan SDE",
+        "Latent SDE (Wang)"
+      ],
+      "suites": [
+        "gradient_flow_transient",
+        "hasan_latent_sde",
+        "linear_gaussian_sde_suite"
+      ],
+      "estimated_wall_seconds": 13.996097327559255
+    },
+    "C5": {
+      "tasks": 4,
+      "complete": 4,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 57.45815084804781,
+      "build_seconds": 0.03417359199374914,
+      "train_seconds": 22.270589998923242,
+      "eval_seconds": 35.15338725713082,
+      "updates": 320,
+      "device_minutes": 0.9576358474674634,
+      "methods": [
+        "CITRIS",
+        "CITRIS-NF",
+        "iCITRIS",
+        "iSSM"
+      ],
+      "suites": [
+        "Causal3DIdent_video",
+        "Interventional_Pong"
+      ],
+      "estimated_wall_seconds": 14.364537712011952
+    },
+    "C6": {
+      "tasks": 5,
+      "complete": 5,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 235.3609032239765,
+      "build_seconds": 0.8113272713962942,
+      "train_seconds": 164.04677989287302,
+      "eval_seconds": 70.50279605970718,
+      "updates": 400,
+      "device_minutes": 3.9226817203996083,
+      "methods": [
+        "LEAP",
+        "NCTRL",
+        "SlowVAE",
+        "TDRL",
+        "iVAE"
+      ],
+      "suites": [
+        "Causal3DIdent_video",
+        "Interventional_Pong"
+      ],
+      "estimated_wall_seconds": 58.84022580599412
+    },
+    "C7-graph": {
+      "tasks": 6,
+      "complete": 6,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 5.164426202187315,
+      "build_seconds": 0.007318223128095269,
+      "train_seconds": 4.569248023210093,
+      "eval_seconds": 0.587859955849126,
+      "updates": 240,
+      "device_minutes": 0.08607377003645525,
+      "methods": [
+        "CTVN (graph-conditioned)",
+        "CaTSG (graph-conditioned)",
+        "PFD-BDCM",
+        "VGAN-CHG"
+      ],
+      "suites": [
+        "eeg_semi_synthetic_multidose",
+        "pfst_dscm_spatiotemporal"
+      ],
+      "estimated_wall_seconds": 1.2911065505468287
+    },
+    "C7-obs": {
+      "tasks": 14,
+      "complete": 14,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 18.721560202306136,
+      "build_seconds": 0.01713458984158933,
+      "train_seconds": 16.24676740099676,
+      "eval_seconds": 2.4576582114677876,
+      "updates": 560,
+      "device_minutes": 0.31202600337176895,
+      "methods": [
+        "CEPAE",
+        "CITE-VAE",
+        "CRN",
+        "CTVN",
+        "CaTSG",
+        "Causal Transformer",
+        "EDTS",
+        "Fed-CausalDiff",
+        "GANITE",
+        "PatchTST",
+        "Wu-IPTW"
+      ],
+      "suites": [
+        "harmonic",
+        "tumour_growth"
+      ],
+      "estimated_wall_seconds": 4.680390050576534
+    },
+    "C8": {
+      "tasks": 2,
+      "complete": 2,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 7.281399011146277,
+      "build_seconds": 0.0015559690073132515,
+      "train_seconds": 7.173893093131483,
+      "eval_seconds": 0.10594994900748134,
+      "updates": 400,
+      "device_minutes": 0.12135665018577128,
+      "methods": [
+        "LCD",
+        "TNCM-VAE"
+      ],
+      "suites": [
+        "temporal_AR1_OU_SCM"
+      ],
+      "estimated_wall_seconds": 1.8203497527865693
+    }
+  }
+}
