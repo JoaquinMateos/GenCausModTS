@@ -1,7 +1,7 @@
 """Prior Network"""
 import torch
 import torch.nn as nn
-from torch.autograd.functional import jacobian
+
 from .mlp import NLayerLeakyMLP, NLayerLeakyNAC
 from .base import GroupLinearLayer
 pdb = None
@@ -80,9 +80,20 @@ class NPTransitionPrior(nn.Module):
                 inputs = torch.cat((yy*mask, xx[:,:,i]),dim=-1)
             residual = self.gs[i](inputs)
             with torch.enable_grad():
-                pdd = jacobian(self.gs[i], inputs, create_graph=True, vectorize=(__import__("os").environ.get("GCMTS_TDRL_VECTORIZE", "0") == "1"))
-            # Determinant of low-triangular mat is product of diagonal entries
-            logabsdet = torch.log(torch.abs(torch.diag(pdd[:,0,:,-1])))
+                if not inputs.requires_grad:
+                    inputs.requires_grad_(True)
+                    residual = self.gs[i](inputs)
+                # The triangular Jacobian's diagonal entry is the derivative
+                # of each row's scalar output with respect to that row's last
+                # input.  A vector-Jacobian product with ones gives exactly
+                # that entry and avoids materialising the full Jacobian.
+                grad = torch.autograd.grad(
+                    residual,
+                    inputs,
+                    grad_outputs=torch.ones_like(residual),
+                    create_graph=True,
+                )[0]
+            logabsdet = torch.log(torch.abs(grad[:, -1]))
             sum_log_abs_det_jacobian += logabsdet
             residuals.append(residual)
 
@@ -139,9 +150,20 @@ class NPChangeTransitionPrior(nn.Module):
                 inputs = torch.cat((embeddings, yy*mask, xx[:,:,i]),dim=-1)
             residual = self.gs[i](inputs)
             with torch.enable_grad():
-                pdd = jacobian(self.gs[i], inputs, create_graph=True, vectorize=(__import__("os").environ.get("GCMTS_TDRL_VECTORIZE", "0") == "1"))
-            # Determinant of low-triangular mat is product of diagonal entries
-            logabsdet = torch.log(torch.abs(torch.diag(pdd[:,0,:,-1])))
+                if not inputs.requires_grad:
+                    inputs.requires_grad_(True)
+                    residual = self.gs[i](inputs)
+                # The triangular Jacobian's diagonal entry is the derivative
+                # of each row's scalar output with respect to that row's last
+                # input.  A vector-Jacobian product with ones gives exactly
+                # that entry and avoids materialising the full Jacobian.
+                grad = torch.autograd.grad(
+                    residual,
+                    inputs,
+                    grad_outputs=torch.ones_like(residual),
+                    create_graph=True,
+                )[0]
+            logabsdet = torch.log(torch.abs(grad[:, -1]))
             sum_log_abs_det_jacobian += logabsdet
             residuals.append(residual)
 
@@ -160,7 +182,8 @@ class NPChangeTransitionPrior(nn.Module):
         import os
 
         batch_size = x.shape[0]
-        chunk = int(os.environ.get("GCMTS_TDRL_PRIOR_CHUNK", "2"))
+        default_chunk = "6" if x.is_cuda else "2"
+        chunk = int(os.environ.get("GCMTS_TDRL_PRIOR_CHUNK", default_chunk))
         if chunk <= 0 or batch_size <= chunk:
             return self._forward_chunk(x, embeddings, masks)
         residuals = []
