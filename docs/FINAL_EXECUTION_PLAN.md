@@ -83,7 +83,7 @@ cd gcmts
 git status --short                 # must be clean
 git rev-parse HEAD                 # record the commit hash
 ./.venv/bin/python scripts/validate_protocol.py
-./.venv/bin/python -m pytest -q   # current tree: 341 passed, 1 skipped
+./.venv/bin/python -m pytest -q   # current tree: 345 passed, 1 skipped
 ./.venv/bin/python scripts/run_validation_gate.py \
   --out outputs/validation_gate.json --stage2 --device cuda
 ```
