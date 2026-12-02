@@ -69,17 +69,21 @@ smoke rows).
 
 The pre-final diagnostic is archived in `analysis/preliminary_2026-12/`:
 
-- 67-task timing scan at 2% budget with 4 workers: 62 complete, 0 failed,
-  5 legal C2 method–suite skips; 8.7 min wall, 20.5 min serial, 0.59 parallel
-  efficiency.
+- Initial 67-task timing scan at 2% budget: 8.7 min wall, 20.5 min serial,
+  0.59 parallel efficiency.
+- Post-optimisation scan split into 58 core tasks (4 workers: 2.1 min wall) and
+  9 visual tasks (1 worker: 2.4 min wall) to avoid image-adapter OOM; 0 failures,
+  5 legal C2 skips.
 - 23-task fidelity pass at 10% budget: 23/23 complete.
 - 13-task medium fidelity pass at 25% budget: 13/13 complete.
+- TDRL optimisation: 1.88 s → 0.064 s per step, numerically exact.
 
 The resulting per-cell full-run estimates, source-metric comparison and the
 TDRL/HPO bottleneck analysis are in
-`analysis/preliminary_2026-12/README.md`. The full protocol is estimated at
-~42 days with HPO on four GPU-1 workers; C1-obs/C1-hid dominate. The final
-factorial run remains unlaunched.
+`analysis/preliminary_2026-12/README.md`. After the TDRL optimisation the full
+protocol is estimated at ~12.7 days with HPO on four GPU-1 workers (~7.9 days
+training-only), with C5/C6 using one worker each. The final factorial run
+remains unlaunched; see `docs/FINAL_EXECUTION_PLAN.md` for the allocation.
 
 ## Pre-final run (not launched)
 

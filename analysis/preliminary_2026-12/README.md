@@ -5,6 +5,15 @@ final factorial launch to answer two questions: (i) how far are the current
 adapters from the published source metrics at a small budget, and (ii) how long
 would the full protocol take per cell on GPU 1 with parallel workers.
 
+> **Update after the TDRL optimisation.** The first timing estimate (42.2 days
+> with HPO) exposed TDRL as the bottleneck. The adapter now removes a duplicate
+> encoder/decoder pass and replaces the full Jacobian with an exact
+> vector–Jacobian product; the TDRL step went from 1.88 s to 0.064 s on GPU 1
+> (~29×). The superseding estimate is **12.7 days with HPO** and **7.9 days
+> training-only** on four GPU-1 workers. The tables in §4 are the optimised
+> estimates; the earlier numbers are retained only in the discussion of the
+> bottleneck and are explicitly marked as superseded in §5.
+
 ## 1. Environment and caveat
 
 - Host: `kdislab-g2080-2`, physical **GPU 1** (RTX 2080 Ti, 11 GB), via
@@ -24,7 +33,8 @@ would the full protocol take per cell on GPU 1 with parallel workers.
 
 | Run | Tasks | Complete | Failed | Skipped | Wall | Serial | Parallel efficiency |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Timing scan, 4 workers, scale 0.02 | 67 | 62 | 0 | 5 (C2 method–suite unavailability) | 520 s (8.7 min) | 1,231 s (20.5 min) | 0.59 |
+| Timing scan, pre-optimisation, 4 workers, scale 0.02 | 67 | 62 | 0 | 5 (C2 method–suite unavailability) | 520 s (8.7 min) | 1,231 s (20.5 min) | 0.59 |
+| Timing scan, post-optimisation, core 4 workers + visual 1 worker, scale 0.02 | 58 + 9 | 53 + 9 | 0 | 5 | 128 s + 142 s | 340 s + 138 s | 0.66 / 0.97 |
 | Fidelity pass, 4 workers, scale 0.10 | 23 | 23 | 0 | 0 | 902 s (15.0 min) | 1,382 s (23.0 min) | 0.38 |
 | Fidelity pass, 4 workers, scale 0.25 | 13 | 13 | 0 | 0 | 2,019 s (33.6 min) | 2,944 s (49.1 min) | 0.36 |
 
@@ -81,85 +91,84 @@ Interpretation:
   MAE and Hasan SDE are recorded in `source_fidelity.yaml` as qualitative or
   not-comparable; no equality claim is made.
 
-## 4. Full-run time estimate
+## 4. Full-run time estimate (post-optimisation)
 
-The estimate uses the measured per-update cost, the frozen full updates per
-cell (4,000 for standard CRL, 2,000 for C7, 10,000 for C4/C8), the full seed
-schedule, and the full HPO design (20 trials × 3 tuning seeds × 500 updates per
-method–suite pair). Build and evaluation time are charged separately. Wall time
-uses the measured 4-worker efficiency (0.59).
+The estimate uses the measured per-update cost from the **v2 timing scan**
+(after the TDRL optimisation), the frozen full updates per cell (4,000 for
+standard CRL, 2,000 for C7, 10,000 for C4/C8), the full seed schedule, and the
+full HPO design (20 trials × 3 tuning seeds × 500 updates per method–suite
+pair). Build and evaluation time are charged separately. Wall time uses the
+measured 4-worker efficiency (0.66) for ordinary cells and one worker (0.97) for
+the memory-heavy visual cells C5/C6.
 
 ### 4.1 With the pre-registered HPO design
 
-| Cell | Full tasks | Serial GPU-min | Wall, 4 workers | Wall, 4 workers (days) |
+| Cell | Full tasks | Serial GPU-min | Wall | Days |
 |---|---:|---:|---:|---:|
-| C1-obs | 720 | 61,951 | 26,185 min | **18.2** |
-| C1-hid | 1,440 | 56,868 | 24,036 min | **16.7** |
-| C2 | 40 | 120 | 51 min | 0.04 |
-| C3 | 720 | 4,209 | 1,779 min | **1.24** |
-| C4 | 120 | 901 | 381 min | **0.26** |
-| C5 | 320 | 2,089 | 883 min | **0.61** |
-| C6 | 400 | 15,136 | 6,398 min | **4.44** |
-| C7-obs | 770 | 1,864 | 788 min | **0.55** |
-| C7-graph | 160 | 178 | 75 min | 0.05 |
-| C8 | 40 | 138 | 58 min | 0.04 |
-| **Total** | **4,730** | **143,453** | **60,633 min** | **42.2** |
+| C1-obs | 720 | 12,521 | 4,725 min | **3.28** |
+| C1-hid | 1,440 | 13,925 | 5,255 min | **3.65** |
+| C2 | 40 | 104 | 39 min | 0.03 |
+| C3 | 720 | 3,570 | 1,347 min | **0.94** |
+| C4 | 120 | 785 | 296 min | **0.21** |
+| C5 | 320 | 1,820 | 1,884 min | **1.31** |
+| C6 | 400 | 3,789 | 3,922 min | **2.72** |
+| C7-obs | 770 | 1,788 | 675 min | **0.47** |
+| C7-graph | 160 | 221 | 83 min | 0.06 |
+| C8 | 40 | 118 | 44 min | 0.03 |
+| **Total** | **4,730** | **38,640** | **18,271 min** | **12.69** |
 
 Scenarios for the same serial work:
 
 | Workers | Assumed efficiency | Wall with HPO | Wall training-only |
 |---:|---:|---:|---:|
-| 4 | 0.59 (measured) | 42.2 days | 24.9 days |
-| 8 | 0.45 (assumed) | 27.7 days | 16.4 days |
-| 16 | 0.30 (assumed) | 20.8 days | 12.3 days |
+| 4 | 0.66 (measured) | 12.7 days | 7.9 days |
+| 8 | 0.45 (assumed) | 10.4 days | 6.6 days |
+| 16 | 0.30 (assumed) | 8.8 days | 5.7 days |
 
 ### 4.2 Training only (no HPO)
 
-| Cell | Serial GPU-min | Wall, 4 workers | Days |
+| Cell | Serial GPU-min | Wall | Days |
 |---|---:|---:|---:|
-| C1-obs | 35,432 | 14,976 min | 10.4 |
-| C1-hid | 32,564 | 13,764 min | 9.6 |
-| C2 | 71 | 30 min | 0.02 |
-| C3 | 2,405 | 1,017 min | 0.71 |
-| C4 | 784 | 331 min | 0.23 |
-| C5 | 1,532 | 647 min | 0.45 |
-| C6 | 11,032 | 4,663 min | 3.2 |
-| C7-obs | 747 | 316 min | 0.22 |
-| C7-graph | 102 | 43 min | 0.03 |
-| C8 | 120 | 51 min | 0.04 |
-| **Total** | **84,788** | **35,927 min** | **24.9** |
+| C1-obs | 7,136 | 2,693 min | 1.87 |
+| C1-hid | 7,985 | 3,013 min | 2.09 |
+| C2 | 62 | 23 min | 0.02 |
+| C3 | 2,040 | 770 min | 0.53 |
+| C4 | 683 | 258 min | 0.18 |
+| C5 | 1,336 | 1,383 min | 0.96 |
+| C6 | 2,769 | 2,867 min | 1.99 |
+| C7-obs | 717 | 270 min | 0.19 |
+| C7-graph | 127 | 48 min | 0.03 |
+| C8 | 102 | 39 min | 0.03 |
+| **Total** | **22,956** | **11,363 min** | **7.89** |
 
-## 5. Bottlenecks
+## 5. Bottlenecks and optimisation
 
-- **TDRL dominates C1.** Measured cost is ~2.0 s/update; the shared-protocol
-  budget is 4,000 updates × 10 seeds × 18 suites. TDRL alone is roughly 20 days
-  of serial training per C1 cell, before HPO.
-- **HPO is ~41% of the total.** TDRL HPO alone is 30,000 updates per
-  method–suite pair; at ~2 s/update this is ~16.7 h per pair and ~12.5 days over
-  18 suites. LEAP is much cheaper per update (~0.3 s) but its build is ~2 s,
-  and CITRIS/iCITRIS evaluation costs ~7–10 s per task.
-- **Cheap cells** are C2, C4, C7-graph, C8 and C7-obs; together they are a few
-  days at 4 workers and can be launched first.
-- **C3 and C5** are about one day each; **C6** is ~4.4 days; **C1-obs/C1-hid**
-  are each ~2 weeks with HPO at 4 workers.
+- **Original estimate (superseded):** 42.2 days with HPO, 24.9 days
+  training-only, with TDRL at ~2.0 s/update.
+- **Current estimate:** 12.7 days with HPO, 7.9 days training-only, with TDRL
+  at ~0.064 s/update. The optimisation is exact: the loss matches the vendor
+  `training_step` to 0.0 and the VJP log-determinant matches the full Jacobian
+  to machine precision (`tests/test_tdrl_prior.py`).
+- **HPO remains the largest single block** (~4.8 days of the 12.7), followed by
+  C1-hid/C1-obs training. HPO is embarrassingly parallel across method–suite
+  pairs and can be spread over GPU 1, the local M4 and CPU-only machines.
+- **Visual cells are memory-bound, not compute-bound.** C5/C6 need one worker
+  per 11 GB GPU; four workers OOM on the image adapters.
+- **Cheap cells** C2, C4, C7-graph, C8 run in hours; C7-obs is under half a day.
 
 ## 6. Decision input for the final run
 
-The full protocol is not practical as-is on one GPU 1 with the measured
-parallel efficiency. Before launching the factorial run, one of the following
-is needed:
+The optimised protocol is now practical on GPU 1 in roughly **two weeks with
+HPO at four workers**, or about **one week training-only** if HPO is precomputed
+and spread across the CPU/M4 machines. The recommended order is:
 
-1. **Optimise TDRL** (the dominant cost): chunk the nonparametric prior and
-   Jacobian, reduce redundant validation, or compile the hot path. This is the
-   highest-leverage change.
-2. **Reduce the HPO cost** within a protocol revision: e.g. fewer trials or
-   fewer validation updates for the expensive CRL family. The current
-   pre-registered 20×3×500 design costs as much as a large fraction of final
-   training.
-3. **Add workers/GPUs.** Even 16 workers at 0.30 efficiency leaves ~21 days with
-   HPO; the ceiling is CPU/data-generation and TDRL, not GPU memory.
-4. **Stage the run.** Launch C2/C4/C5/C7/C8/C3 first (about 3 days at 4
-   workers), then C6, then C1 only after TDRL is optimised.
+1. Precompute HPO by method–suite pair (GPU 1 + local M4 + CPU workers).
+2. Run C2, C4, C7-graph, C8 and C7-obs first (these are hours).
+3. Run C3 and C5 next (about one day each).
+4. Run C6 (~2.7 days with HPO; ~2 days training) and C1-obs/C1-hid (~3.3 and
+   3.7 days with HPO) on GPU 1.
+5. Run AB1–AB6, with AB6 on CPU/local.
 
 The final factorial run remains unlaunched; no manuscript metric cell was
-changed.
+changed. The detailed allocation, commands and HPO phase are in
+`docs/FINAL_EXECUTION_PLAN.md`.

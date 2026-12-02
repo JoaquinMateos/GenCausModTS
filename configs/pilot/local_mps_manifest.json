@@ -1,0 +1,103 @@
+{
+  "description": "Local MPS/CPU smoke allocation test.",
+  "tasks": [
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "DCL",
+      "suite": "nonlinear_mixing_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "DCL",
+      "suite": "dcl_slds",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "DCL",
+      "suite": "caring_rank_deficient",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "SNICA",
+      "suite": "nonlinear_mixing_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "SNICA",
+      "suite": "dcl_slds",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "SNICA",
+      "suite": "caring_rank_deficient",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "CaRiNG",
+      "suite": "nonlinear_mixing_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "CaRiNG",
+      "suite": "dcl_slds",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "CaRiNG",
+      "suite": "caring_rank_deficient",
+      "seed": 0
+    },
+    {
+      "cell": "C8",
+      "subblock": "C8",
+      "method": "TNCM-VAE",
+      "suite": "temporal_AR1_OU_SCM",
+      "seed": 0
+    },
+    {
+      "cell": "C8",
+      "subblock": "C8",
+      "method": "LCD",
+      "suite": "temporal_AR1_OU_SCM",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "GANITE",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "EDTS",
+      "suite": "harmonic",
+      "seed": 0
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "tasks": 9,
+  "complete": 9,
+  "failed": 0,
+  "skipped": 0,
+  "jobs": 1,
+  "wall_seconds": 142.48538470617495,
+  "serial_seconds": 137.59402732504532,
+  "parallel_efficiency": 0.965671164160336,
+  "by_cell": {
+    "C5": {
+      "tasks": 4,
+      "complete": 4,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 52.81757997768,
+      "build_seconds": 0.032329159788787365,
+      "train_seconds": 19.36594828683883,
+      "eval_seconds": 33.41930253105238,
+      "updates": 320,
+      "device_minutes": 0.880292999628,
+      "methods": [
+        "CITRIS",
+        "CITRIS-NF",
+        "iCITRIS",
+        "iSSM"
+      ],
+      "suites": [
+        "Causal3DIdent_video",
+        "Interventional_Pong"
+      ],
+      "estimated_wall_seconds": 52.81757997768
+    },
+    "C6": {
+      "tasks": 5,
+      "complete": 5,
+      "failed": 0,
+      "skipped": 0,
+      "serial_seconds": 84.77644734736532,
+      "build_seconds": 0.7966478590387851,
+      "train_seconds": 40.6525238591712,
+      "eval_seconds": 43.32727562915534,
+      "updates": 400,
+      "device_minutes": 1.4129407891227554,
+      "methods": [
+        "LEAP",
+        "NCTRL",
+        "SlowVAE",
+        "TDRL",
+        "iVAE"
+      ],
+      "suites": [
+        "Causal3DIdent_video",
+        "Interventional_Pong"
+      ],
+      "estimated_wall_seconds": 84.77644734736532
+    }
+  }
+}

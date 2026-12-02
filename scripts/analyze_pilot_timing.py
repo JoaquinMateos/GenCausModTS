@@ -56,6 +56,8 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, default=Path("analysis/pilot_2026-12"))
     parser.add_argument("--jobs", type=int, default=6)
     parser.add_argument("--efficiency", type=float, default=None)
+    parser.add_argument("--visual-jobs", type=int, default=1)
+    parser.add_argument("--visual-efficiency", type=float, default=1.0)
     parser.add_argument("--include-hpo", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--hpo-trials", type=int, default=20)
     parser.add_argument("--hpo-seeds", type=int, default=3)
@@ -140,6 +142,12 @@ def main() -> int:
                 hpo_seconds += per_update * args.hpo_updates * args.hpo_trials * args.hpo_seeds
                 build_seconds += build * args.hpo_trials * args.hpo_seeds
         serial_seconds = training_seconds + hpo_seconds + build_seconds + eval_seconds
+        # Image cells are memory-heavy on the 11 GB GPU: run them with one
+        # worker unless the host has enough headroom.
+        cell_jobs = args.visual_jobs if cell_id in {"C5", "C6"} else args.jobs
+        cell_efficiency = (
+            args.visual_efficiency if cell_id in {"C5", "C6"} else efficiency
+        )
         cell_summary = {
             "full_tasks": len(all_pairs),
             "full_method_suite_pairs": len(pair_seeds),
@@ -151,7 +159,10 @@ def main() -> int:
             "build_gpu_minutes": build_seconds / 60.0,
             "eval_gpu_minutes": eval_seconds / 60.0,
             "serial_gpu_minutes": serial_seconds / 60.0,
-            "wall_minutes_jobs": serial_seconds / 60.0 / args.jobs / efficiency,
+            "wall_minutes_jobs": serial_seconds
+            / 60.0
+            / max(cell_jobs, 1)
+            / max(cell_efficiency, 1e-6),
         }
         report["cells"][cell_id] = cell_summary
         for key, value in cell_summary.items():
@@ -171,7 +182,9 @@ def main() -> int:
     lines = [
         "# Preliminary full-run cost estimate",
         "",
-        f"Parallel workers: **{args.jobs}**; measured pilot efficiency: **{efficiency:.2f}**; "
+        f"Parallel workers: **{args.jobs}** (visual cells: **{args.visual_jobs}**); "
+        f"measured pilot efficiency: **{efficiency:.2f}** "
+        f"(visual: **{args.visual_efficiency:.2f}**); "
         f"HPO included: **{args.include_hpo}** (20 trials x 3 seeds x 500 updates per method--suite pair).",
         "",
         "| Cell | Full tasks | Pilot tasks | Training (GPU-min) | HPO (GPU-min) | Build (GPU-min) | Eval (GPU-min) | Serial (GPU-min) | Wall with jobs (min) | Imputed pairs |",
