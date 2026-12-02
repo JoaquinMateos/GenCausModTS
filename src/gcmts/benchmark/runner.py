@@ -34,7 +34,7 @@ from gcmts.benchmark.metrics import (
 )
 from gcmts.benchmark.registry import MethodRecord
 from gcmts.benchmark.suites import SuiteSpec
-from gcmts.core.trainer import SimpleTrainer
+from gcmts.core.trainer import SimpleTrainer, move_batch
 
 logger = logging.getLogger("gcmts.protocol")
 
@@ -292,8 +292,8 @@ def _run_task(
     resolved = trainer.resolve_device(model)
     model.eval()
     certificate = convergence_certificate(history, updates=budget.updates)
-    evaluation_batch = evaluation_generator.sample(256)
-    ood_batch = ood_generator.sample(256)
+    evaluation_batch = move_batch(evaluation_generator.sample(256), resolved)
+    ood_batch = move_batch(ood_generator.sample(256), resolved)
     flops = count_flops(model, replace(evaluation_batch, counterfactual=None))
     metrics = _metrics_for_cell(plan, record, model, evaluation_batch, ood_batch, spec)
     logger.info(
