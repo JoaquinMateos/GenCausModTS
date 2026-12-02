@@ -270,3 +270,51 @@ class CaTSG(BaseEffectEstimator):
             "abduction--action--prediction identifies the counterfactual score, "
             "up to the diffusion discretisation and environment-posterior error."
         )
+
+
+class CaTSGGraph(CaTSG):
+    """CaTSG with the known skeleton/backdoor summary as an extra conditioner.
+
+    The parent model already conditions on the trajectory and the treatment
+    sequence.  The graph-conditioned ablation adds a permutation-invariant
+    summary of the known skeleton to the environment encoder, so the row tests
+    whether graph information helps without changing the diffusion backbone.
+    """
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        super().__init__(*args, **kwargs)
+        graph_dim = 1
+        self.environment_encoder = MLP(
+            self.dim + self.cond_dim + graph_dim,
+            self.n_environments,
+            hidden_dims=(128, 128),
+        )
+        self._graph: Tensor | None = None
+
+    def _graph_summary(self, batch: Batch) -> Tensor:
+        if batch.adjacency is None:
+            return torch.zeros(batch.x.shape[0], 1, device=batch.x.device)
+        adjacency = batch.adjacency
+        if adjacency.ndim == 3:
+            adjacency = adjacency.mean(-1)
+        summary = adjacency.abs().mean(dim=-1, keepdim=True)
+        if summary.shape[0] != batch.x.shape[0]:
+            summary = summary.mean().expand(batch.x.shape[0], 1)
+        return summary.to(batch.x.device)
+
+    def _env_weights(self, flat_x: Tensor, action: Tensor) -> Tensor:
+        graph = self._graph
+        if graph is None:
+            graph = torch.zeros(flat_x.shape[0], 1, device=flat_x.device)
+        logits = torch.as_tensor(
+            self.environment_encoder(torch.cat([flat_x, action, graph], dim=-1))
+        )
+        return torch.softmax(logits, dim=-1)
+
+    def abduction(self, batch: Batch) -> dict[str, Tensor]:
+        self._graph = self._graph_summary(batch)
+        return super().abduction(batch)
+
+    def forward(self, batch: Batch) -> dict[str, Tensor]:
+        self._graph = self._graph_summary(batch)
+        return super().forward(batch)

@@ -1,0 +1,42 @@
+{
+  "lalonde_rct": {
+    "dataset": "lalonde_rct",
+    "reference_ate": 1794.3423818501024,
+    "no_effect": {
+      "ate_error": 1794.3423818501024
+    },
+    "constant_ate": {
+      "ate_error": 0.0
+    }
+  },
+  "jobs_rct": {
+    "dataset": "jobs_rct",
+    "reference_ate": 0.07794018617548037,
+    "no_effect": {
+      "ate_error": 0.07794018617548037
+    },
+    "constant_ate": {
+      "ate_error": 0.0
+    }
+  },
+  "oregon_rct": {
+    "dataset": "oregon_rct",
+    "reference_ate": -0.011474206542288368,
+    "no_effect": {
+      "ate_error": 0.011474206542288368
+    },
+    "constant_ate": {
+      "ate_error": 0.0
+    }
+  },
+  "nhefs": {
+    "dataset": "nhefs",
+    "reference_ate": 3.5,
+    "no_effect": {
+      "ate_error": 3.5
+    },
+    "constant_ate": {
+      "ate_error": 0.0
+    }
+  }
+}

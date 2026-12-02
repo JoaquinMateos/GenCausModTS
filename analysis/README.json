@@ -1,0 +1,22 @@
+{
+  "note": "Reanalysis of existing per-seed rows; no model training or evaluation was run.",
+  "crl_rows": 540,
+  "grid_rows": 540,
+  "ctee_rows": 120,
+  "outputs": [
+    "README.json",
+    "crl_ranks.csv",
+    "crl_reanalysis.json",
+    "crl_timing.csv",
+    "ctee_reanalysis.json",
+    "ctee_skill.csv",
+    "grid_ranks.csv",
+    "grid_reanalysis.json",
+    "grid_timing.csv",
+    "real_reference_baselines.csv",
+    "real_reference_baselines.json",
+    "static_reference_baselines.csv",
+    "static_reference_baselines.json",
+    "static_timing.csv"
+  ]
+}

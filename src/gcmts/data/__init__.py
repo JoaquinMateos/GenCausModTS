@@ -16,6 +16,19 @@ from gcmts.data.multi_objective import MultiObjectiveMDPGenerator
 from gcmts.data.physics import PhysicsSCMGenerator
 from gcmts.data.pool import PooledGenerator
 from gcmts.data.propagation import PropagationGenerator
+from gcmts.data.protocol_suites import (
+    AR1OUSCMGenerator,
+    EEGMultidoseGenerator,
+    GradientFlowSDEGenerator,
+    LatentSDEGenerator,
+    MIMICIIIVSemiSyntheticGenerator,
+    NonlinearMixingGenerator,
+    NonlinearPhysiologicalGenerator,
+    PFSTDSCMGenerator,
+    RankDeficientMixingGenerator,
+    SwitchingLinearDSGenerator,
+    SyntheticVisualReleaseGenerator,
+)
 from gcmts.data.real import RealTimeSeries, RealTSGenerator
 from gcmts.data.real_formats import (
     PerturbationScreen,
@@ -65,10 +78,21 @@ from gcmts.data.voronoi import VoronoiGenerator
 
 __all__ = [
     "ACICLoader",
+    "AR1OUSCMGenerator",
     "BaseDataGenerator",
     "BinarySCMGenerator",
     "Causal3DIdentImageGenerator",
     "CompositionalImageGenerator",
+    "EEGMultidoseGenerator",
+    "GradientFlowSDEGenerator",
+    "LatentSDEGenerator",
+    "MIMICIIIVSemiSyntheticGenerator",
+    "NonlinearMixingGenerator",
+    "NonlinearPhysiologicalGenerator",
+    "PFSTDSCMGenerator",
+    "RankDeficientMixingGenerator",
+    "SwitchingLinearDSGenerator",
+    "SyntheticVisualReleaseGenerator",
     "ConceptFactorTimeSeriesGenerator",
     "CPSLoader",
     "NewsLoader",

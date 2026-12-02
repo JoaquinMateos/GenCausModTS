@@ -133,7 +133,9 @@ def _fmt(
         return r"\textcolor{red}{--}"
     text = f"{mean:.{digits}f}"
     body = f"{text}\\tiny{{$\\pm${std:.{digits}f}}}"
-    return f"\\textbf{{{body}}}" if bold else body
+    # Diagnostic records do not bold a point estimate as a winner.  ``bold``
+    # is kept in the signature for call-site compatibility but is ignored.
+    return body
 
 
 def _time(rows: list[dict[str, Any]], case: str, *, digits: int = 0) -> str:
@@ -963,8 +965,11 @@ def write_ctee_table(outputs_dir: Path, latex_dir: Path, *, seeds: int) -> None:
 \end{table}
 """
     )
-    summary_out = latex_dir / "pic" / "experiments" / "ctee_summary.tex"
-    _write_latex(summary_out, summary, kind="ctee_summary")
+    # The compact CTEE summary is hand-maintained as an executed diagnostic
+    # record (no rank, no empty planned rows).  The generator no longer
+    # overwrites it; only the full CTEE appendix table is generated.
+    # summary_out = latex_dir / "pic" / "experiments" / "ctee_summary.tex"
+    # _write_latex(summary_out, summary, kind="ctee_summary")
 
 
 def write_sdd_table(outputs_dir: Path, latex_dir: Path, *, seeds: int) -> None:
@@ -1786,7 +1791,6 @@ def main() -> int:
     # The LaTeX tree may not exist on a GPU-only host; create the target so a
     # table regeneration never fails merely because the directory is absent.
     (args.latex_dir / "pic" / "experiments").mkdir(parents=True, exist_ok=True)
-    write_crl_summary(args.shared_dir, args.latex_dir, seeds=args.seeds)
     write_crl_table(args.shared_dir, args.latex_dir, seeds=args.seeds)
     # CTEE and SDD are frozen ten-seed panels; only the CRL shared tables use
     # the current five-seed schedule.
@@ -1794,12 +1798,8 @@ def main() -> int:
     write_ctee_static_table(args.outputs_dir, args.latex_dir)
     write_sdd_table(args.outputs_dir, args.latex_dir, seeds=args.ctee_seeds)
     write_adjacent_table(args.outputs_dir, args.latex_dir, seeds=args.ctee_seeds)
-    write_stats_section(
-        args.grid_dir,
-        args.latex_dir,
-        seeds=args.seeds,
-        stems=args.grid_stems,
-    )
+    # The grid is a fixed-design diagnostic: no mean-rank table and no
+    # critical-difference figure is generated for the manuscript.
     write_real_inventory_table(args.latex_dir)
     write_external_validity_table(args.outputs_dir, args.latex_dir, seeds=args.ctee_seeds)
     write_ctee_real_table(args.outputs_dir, args.latex_dir)

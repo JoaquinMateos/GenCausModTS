@@ -32,11 +32,36 @@ import numpy as np
 
 __all__ = [
     "BootstrapCI",
+    "CellPlan",
     "Comparison",
+    "LMMResult",
+    "MCResult",
+    "MaxTResult",
+    "PowerResult",
+    "SignFlipResult",
+    "TOSTResult",
+    "bayesian_rope_probability",
     "bootstrap_ci",
     "bootstrap_case_cis",
+    "cliffs_delta",
+    "convergence_certificate",
+    "crossed_lmm",
+    "dispatch_stat_plan",
+    "hodges_lehmann",
+    "matched_pairs_rank_biserial",
+    "partial_dominance_graph",
+    "paired_bca_bootstrap",
     "load_rows",
+    "model_confidence_set",
+    "paired_sign_flip_test",
     "paired_wilcoxon_holm",
+    "performance_profile",
+    "simulate_power",
+    "stratified_bootstrap_iqm",
+    "tost_equivalence",
+    "two_stage_hierarchical_bootstrap",
+    "two_way_cluster_bootstrap",
+    "westfall_young_max_t",
     "metric_matrix",
     "friedman_test",
     "nemenyi",
@@ -432,3 +457,675 @@ def plot_cd_diagram(
     if path is not None:
         save_cd_figure(figure, path)
     return figure
+
+
+# ---------------------------------------------------------------------------
+# Tiered inferential regimes
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class SignFlipResult:
+    """Exact or Monte-Carlo paired sign-flip test."""
+
+    statistic: float
+    p_value: float
+    n: int
+    exact: bool
+    n_permutations: int
+
+
+@dataclass(frozen=True)
+class MaxTResult:
+    """Westfall--Young max-T step-down adjustment."""
+
+    statistics: tuple[float, ...]
+    adjusted_p: tuple[float, ...]
+    significant: tuple[bool, ...]
+    n: int
+    exact: bool
+
+
+@dataclass(frozen=True)
+class LMMResult:
+    """Crossed random-effects decomposition for a multi-suite cell."""
+
+    mu: float
+    se: float
+    p_value: float
+    tau2: float
+    omega2: float
+    sigma2: float
+    i2: float
+    n_obs: int
+
+
+@dataclass(frozen=True)
+class MCResult:
+    """Model confidence set at level ``1 - alpha``."""
+
+    included: tuple[bool, ...]
+    p_values: tuple[float, ...]
+    critical_value: float
+
+
+@dataclass(frozen=True)
+class TOSTResult:
+    """Two one-sided tests for equivalence against ``[-margin, margin]``."""
+
+    mean: float
+    margin: float
+    p_lower: float
+    p_upper: float
+    p_value: float
+    equivalent: bool
+
+
+@dataclass(frozen=True)
+class PowerResult:
+    """Simulated power for a pre-registered test."""
+
+    effect_size: float
+    n: int
+    power: float
+    underpowered: bool
+
+
+def paired_sign_flip_test(
+    differences: Sequence[float],
+    *,
+    alternative: str = "two-sided",
+    max_exact_n: int = 20,
+    n_permutations: int = 10_000,
+    rng_seed: int = 0,
+) -> SignFlipResult:
+    """Paired sign-flip permutation test on continuous differences.
+
+    The test is exact for ``n <= max_exact_n`` by enumerating all ``2**n``
+    sign patterns.  Larger samples use a deterministic Monte-Carlo sample.
+    """
+
+    values = np.asarray(differences, dtype=float)
+    values = values[np.isfinite(values)]
+    n = int(values.size)
+    if n == 0:
+        return SignFlipResult(float("nan"), float("nan"), 0, True, 0)
+    observed = float(values.mean())
+    if np.allclose(values, 0.0):
+        return SignFlipResult(observed, 1.0, n, True, 2**n)
+
+    exact = n <= max_exact_n
+    if exact:
+        patterns = 2**n
+        codes = np.arange(patterns, dtype=np.uint64)[:, None]
+        bits = ((codes >> np.arange(n, dtype=np.uint64)) & 1).astype(np.float64)
+        signs = 2.0 * bits - 1.0
+        permuted = signs @ values / n
+        total = patterns
+    else:
+        total = max(int(n_permutations), 1)
+        rng = np.random.default_rng(rng_seed)
+        signs = rng.choice((-1.0, 1.0), size=(total, n))
+        permuted = signs @ values / n
+
+    if alternative == "two-sided":
+        extreme = np.abs(permuted) >= abs(observed) - 1e-12
+    elif alternative == "greater":
+        extreme = permuted >= observed - 1e-12
+    elif alternative == "less":
+        extreme = permuted <= observed + 1e-12
+    else:
+        raise ValueError(f"unknown alternative: {alternative}")
+    p_value = float(np.count_nonzero(extreme) / total)
+    return SignFlipResult(observed, p_value, n, exact, total)
+
+
+def westfall_young_max_t(
+    differences: np.ndarray,
+    *,
+    alpha: float = 0.05,
+    max_exact_n: int = 20,
+    n_permutations: int = 10_000,
+    rng_seed: int = 0,
+) -> MaxTResult:
+    """Westfall--Young max-T step-down control over a contrast family.
+
+    ``differences`` has shape ``(n_observations, n_contrasts)``.  The same
+    sign-flip is applied to every contrast in a permutation, preserving their
+    dependence.
+    """
+
+    matrix = np.asarray(differences, dtype=float)
+    if matrix.ndim != 2:
+        raise ValueError("differences must be a 2-D array")
+    matrix = matrix[np.all(np.isfinite(matrix), axis=1)]
+    n, n_contrasts = matrix.shape
+    if n < 2 or n_contrasts == 0:
+        return MaxTResult(tuple(), tuple(), tuple(), n, True)
+
+    means = matrix.mean(axis=0)
+    sds = matrix.std(axis=0, ddof=1)
+    scale = np.where(sds > 1e-12, sds, 1.0)
+    stats = means / (scale / np.sqrt(n))
+
+    exact = n <= max_exact_n
+    if exact:
+        total = 2**n
+        codes = np.arange(total, dtype=np.uint64)[:, None]
+        bits = ((codes >> np.arange(n, dtype=np.uint64)) & 1).astype(np.float64)
+        signs = 2.0 * bits - 1.0
+    else:
+        total = max(int(n_permutations), 1)
+        rng = np.random.default_rng(rng_seed)
+        signs = rng.choice((-1.0, 1.0), size=(total, n))
+
+    perm_means = signs @ matrix / n
+    perm_stats = perm_means / (scale / np.sqrt(n))
+    max_stats = np.max(np.abs(perm_stats), axis=1)
+
+    observed_abs = np.abs(stats)
+    order = np.argsort(-observed_abs, kind="stable")
+    adjusted = np.empty(n_contrasts, dtype=float)
+    previous = 0.0
+    for rank, index in enumerate(order):
+        p_raw = float(np.count_nonzero(max_stats >= observed_abs[index] - 1e-12) / total)
+        previous = max(previous, min(1.0, p_raw))
+        adjusted[index] = previous
+    return MaxTResult(
+        tuple(float(value) for value in stats),
+        tuple(float(value) for value in adjusted),
+        tuple(bool(value < alpha) for value in adjusted),
+        n,
+        exact,
+    )
+
+
+def crossed_lmm(
+    deltas: Sequence[float],
+    suites: Sequence[str],
+    seeds: Sequence[int | str],
+) -> LMMResult:
+    """Crossed random-effects LMM for a multi-suite cell.
+
+    Fits ``delta ~ 1 + (1 | suite) + (1 | seed)`` and reports the pooled mean,
+    the suite variance ``tau2``, the seed variance ``omega2``, the residual
+    variance ``sigma2`` and ``I2 = tau2 / (tau2 + omega2 + sigma2)``.
+    """
+
+    import pandas as pd
+    import statsmodels.formula.api as smf
+
+    frame = pd.DataFrame({"delta": list(deltas), "suite": list(suites), "seed": list(seeds)})
+    frame = frame.dropna()
+    if frame.empty:
+        raise ValueError("crossed_lmm needs at least one finite observation")
+    try:
+        import warnings
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            model = smf.mixedlm(
+                "delta ~ 1",
+                frame,
+                groups=frame["suite"],
+                vc_formula={"seed": "0 + C(seed)"},
+            )
+            fit = model.fit(reml=True, method="lbfgs")
+        mu = float(fit.params["Intercept"])
+        se = float(fit.bse["Intercept"])
+        p_value = float(fit.pvalues["Intercept"])
+        cov_re = getattr(fit, "cov_re", None)
+        tau2 = float(np.asarray(cov_re).ravel()[0]) if cov_re is not None and np.asarray(cov_re).size else 0.0
+        vcomp = np.asarray(getattr(fit, "vcomp", ()), dtype=float).ravel()
+        omega2 = float(vcomp[0]) if vcomp.size else 0.0
+        sigma2 = float(fit.scale)
+        if not all(np.isfinite(value) for value in (mu, se, p_value, tau2, omega2, sigma2)):
+            raise ValueError("non-finite LMM fit")
+    except Exception:
+        mu, se, p_value, tau2, omega2, sigma2 = _crossed_lmm_moments(frame)
+    total = tau2 + omega2 + sigma2
+    i2 = float(tau2 / total) if total > 0 else 0.0
+    return LMMResult(mu, se, p_value, tau2, omega2, sigma2, i2, int(frame.shape[0]))
+
+
+def _crossed_lmm_moments(frame: Any) -> tuple[float, float, float, float, float, float]:
+    """Method-of-moments fallback for a crossed random-effects design."""
+
+    import pandas as pd
+    from scipy.stats import norm
+
+    data = frame[["delta", "suite", "seed"]].copy()
+    data["suite"] = data["suite"].astype(str)
+    data["seed"] = data["seed"].astype(str)
+    grand = float(data["delta"].mean())
+    suite_means = data.groupby("suite")["delta"].mean()
+    seed_means = data.groupby("seed")["delta"].mean()
+    suite_effect = suite_means - grand
+    seed_effect = seed_means - grand
+    fitted = data["suite"].map(suite_effect) + data["seed"].map(seed_effect) + grand
+    residual = data["delta"] - fitted
+    n_suite = int(suite_means.size)
+    n_seed = int(seed_means.size)
+    df_error = max((n_suite - 1) * (n_seed - 1), 1)
+    ms_error = float((residual**2).sum() / df_error)
+    ms_suite = float(n_seed * (suite_effect**2).sum() / max(n_suite - 1, 1))
+    ms_seed = float(n_suite * (seed_effect**2).sum() / max(n_seed - 1, 1))
+    tau2 = max((ms_suite - ms_error) / max(n_seed, 1), 0.0)
+    omega2 = max((ms_seed - ms_error) / max(n_suite, 1), 0.0)
+    sigma2 = max(ms_error, 0.0)
+    se = float(np.sqrt(tau2 / max(n_suite, 1) + omega2 / max(n_seed, 1) + sigma2 / max(n_suite * n_seed, 1)))
+    p_value = float(2.0 * norm.sf(abs(grand / se))) if se > 0 else 1.0
+    return grand, se, p_value, tau2, omega2, sigma2
+
+
+def two_stage_hierarchical_bootstrap(
+    deltas: Sequence[float],
+    suites: Sequence[str],
+    seeds: Sequence[int | str],
+    *,
+    n_boot: int = 2_000,
+    alpha: float = 0.05,
+    rng_seed: int = 0,
+) -> BootstrapCI:
+    """Resample suites first, then seeds within each selected suite."""
+
+    frame: dict[str, dict[object, list[float]]] = {}
+    for value, suite, seed in zip(deltas, suites, seeds, strict=False):
+        if value is None or not np.isfinite(value):
+            continue
+        frame.setdefault(str(suite), {}).setdefault(seed, []).append(float(value))
+    suites_sorted = sorted(frame)
+    if not suites_sorted:
+        return BootstrapCI(float("nan"), float("nan"), float("nan"), 0, alpha)
+    observed = float(np.mean([np.mean([np.mean(v) for v in frame[s].values()]) for s in suites_sorted]))
+    rng = np.random.default_rng(rng_seed)
+    draws: list[float] = []
+    for _ in range(max(int(n_boot), 1)):
+        chosen_suites = rng.choice(suites_sorted, size=len(suites_sorted), replace=True)
+        values: list[float] = []
+        for suite in chosen_suites:
+            seed_keys = list(frame[suite])
+            chosen_seeds = rng.choice(seed_keys, size=len(seed_keys), replace=True)
+            for seed in chosen_seeds:
+                seed_values = frame[suite][seed]
+                values.append(float(rng.choice(seed_values)))
+        draws.append(float(np.mean(values)))
+    low, high = np.percentile(draws, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return BootstrapCI(observed, float(low), float(high), len(deltas), alpha)
+
+
+def model_confidence_set(
+    losses: np.ndarray,
+    *,
+    alpha: float = 0.05,
+    n_boot: int = 2_000,
+    rng_seed: int = 0,
+    cluster_ids: Sequence[object] | None = None,
+) -> MCResult:
+    """Hansen-style model confidence set for lower-is-better losses.
+
+    ``losses`` has shape ``(n_observations, n_models)``.  The set contains the
+    models whose bootstrap loss gap to the best model is below the
+    ``1 - alpha`` quantile of the bootstrap range.
+    """
+
+    matrix = np.asarray(losses, dtype=float)
+    if matrix.ndim != 2:
+        raise ValueError("losses must be a 2-D array")
+    n, n_models = matrix.shape
+    if n == 0 or n_models == 0:
+        return MCResult(tuple(), tuple(), float("nan"))
+    rng = np.random.default_rng(rng_seed)
+    boot_means = np.empty((max(int(n_boot), 1), n_models), dtype=float)
+    if cluster_ids is None:
+        for b in range(boot_means.shape[0]):
+            idx = rng.integers(0, n, size=n)
+            boot_means[b] = matrix[idx].mean(axis=0)
+    else:
+        clusters = np.asarray(cluster_ids)
+        unique = np.unique(clusters)
+        for b in range(boot_means.shape[0]):
+            chosen = rng.choice(unique, size=len(unique), replace=True)
+            idx = np.concatenate([np.flatnonzero(clusters == c) for c in chosen])
+            boot_means[b] = matrix[idx].mean(axis=0)
+
+    # Paired bootstrap gaps to the bootstrap-best model.  A model stays in the
+    # confidence set when the lower alpha quantile of its gap is not positive.
+    boot_gaps = boot_means - boot_means.min(axis=1, keepdims=True)
+    lower = np.quantile(boot_gaps, alpha, axis=0)
+    included = tuple(bool(value <= 0.0) for value in lower)
+    p_values = tuple(float(np.mean(boot_gaps[:, j] <= 0.0)) for j in range(n_models))
+    critical = float(np.quantile(boot_gaps.max(axis=1), 1.0 - alpha))
+    return MCResult(included, p_values, critical)
+
+
+def two_way_cluster_bootstrap(
+    values: np.ndarray,
+    *,
+    n_boot: int = 2_000,
+    alpha: float = 0.05,
+    rng_seed: int = 0,
+) -> BootstrapCI:
+    """Resample rows and columns of a 2-D fixed-split matrix."""
+
+    matrix = np.asarray(values, dtype=float)
+    if matrix.ndim != 2:
+        raise ValueError("values must be a 2-D array")
+    matrix = matrix[np.all(np.isfinite(matrix), axis=1)]
+    if matrix.size == 0:
+        return BootstrapCI(float("nan"), float("nan"), float("nan"), 0, alpha)
+    n_rows, n_cols = matrix.shape
+    rng = np.random.default_rng(rng_seed)
+    draws = np.empty(max(int(n_boot), 1), dtype=float)
+    for b in range(draws.size):
+        rows = rng.integers(0, n_rows, size=n_rows)
+        cols = rng.integers(0, n_cols, size=n_cols)
+        draws[b] = float(matrix[np.ix_(rows, cols)].mean())
+    low, high = np.percentile(draws, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return BootstrapCI(float(matrix.mean()), float(low), float(high), int(matrix.size), alpha)
+
+
+def stratified_bootstrap_iqm(
+    values: Sequence[float],
+    strata: Sequence[object],
+    *,
+    n_boot: int = 2_000,
+    alpha: float = 0.05,
+    rng_seed: int = 0,
+) -> BootstrapCI:
+    """Stratified bootstrap of the interquartile mean."""
+
+    from scipy.stats import trim_mean
+
+    grouped: dict[str, list[float]] = {}
+    for value, stratum in zip(values, strata, strict=False):
+        if value is not None and np.isfinite(value):
+            grouped.setdefault(str(stratum), []).append(float(value))
+    if not grouped:
+        return BootstrapCI(float("nan"), float("nan"), float("nan"), 0, alpha)
+    all_values = [value for group in grouped.values() for value in group]
+    observed = float(trim_mean(all_values, 0.25))
+    rng = np.random.default_rng(rng_seed)
+    draws = np.empty(max(int(n_boot), 1), dtype=float)
+    keys = sorted(grouped)
+    for b in range(draws.size):
+        sample: list[float] = []
+        for key in keys:
+            group = grouped[key]
+            sample.extend(float(rng.choice(group)) for _ in range(len(group)))
+        draws[b] = float(trim_mean(sample, 0.25))
+    low, high = np.percentile(draws, [100.0 * alpha / 2.0, 100.0 * (1.0 - alpha / 2.0)])
+    return BootstrapCI(observed, float(low), float(high), len(all_values), alpha)
+
+
+def performance_profile(losses: np.ndarray, *, tau: float = 0.1) -> np.ndarray:
+    """Fraction of tasks on which each model is within ``tau`` of the best."""
+
+    matrix = np.asarray(losses, dtype=float)
+    if matrix.ndim != 2:
+        raise ValueError("losses must be a 2-D array")
+    best = np.nanmin(matrix, axis=1, keepdims=True)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        within = np.where(best > 0, matrix <= best * (1.0 + tau), matrix <= best + tau)
+    return within.mean(axis=0)
+
+
+def tost_equivalence(
+    differences: Sequence[float],
+    *,
+    margin: float,
+    alpha: float = 0.05,
+) -> TOSTResult:
+    """Two one-sided t-tests for equivalence against ``[-margin, margin]``."""
+
+    from scipy.stats import t as student_t
+
+    values = np.asarray(differences, dtype=float)
+    values = values[np.isfinite(values)]
+    n = int(values.size)
+    if n < 2:
+        return TOSTResult(float(np.mean(values)) if n else float("nan"), margin, 1.0, 1.0, 1.0, False)
+    mean = float(values.mean())
+    se = float(values.std(ddof=1) / np.sqrt(n))
+    if se == 0:
+        equivalent = abs(mean) < margin
+        p = 0.0 if equivalent else 1.0
+        return TOSTResult(mean, margin, p, p, p, equivalent)
+    df = n - 1
+    t_lower = (mean + margin) / se
+    t_upper = (mean - margin) / se
+    p_lower = float(1.0 - student_t.cdf(t_lower, df))
+    p_upper = float(student_t.cdf(t_upper, df))
+    p_value = max(p_lower, p_upper)
+    return TOSTResult(mean, margin, p_lower, p_upper, p_value, bool(p_value < alpha))
+
+
+def simulate_power(
+    effect_size: float,
+    n: int,
+    *,
+    test: str = "sign_flip",
+    margin: float | None = None,
+    alpha: float = 0.05,
+    n_sim: int = 500,
+    rng_seed: int = 0,
+) -> PowerResult:
+    """Simulate power for the assigned test; deterministic given ``rng_seed``."""
+
+    rng = np.random.default_rng(rng_seed)
+    significant = 0
+    for _ in range(max(int(n_sim), 1)):
+        sample = rng.normal(effect_size, 1.0, size=n)
+        if test == "tost":
+            if margin is None:
+                raise ValueError("TOST requires an equivalence margin")
+            p_value = tost_equivalence(sample, margin=margin, alpha=alpha).p_value
+        else:
+            p_value = paired_sign_flip_test(sample, rng_seed=int(rng.integers(0, 2**31 - 1))).p_value
+        significant += int(p_value < alpha)
+    power = significant / max(int(n_sim), 1)
+    return PowerResult(effect_size, n, power, bool(power < 0.8))
+
+
+# ---------------------------------------------------------------------------
+# Cardinality-aware protocol dispatch (R6)
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class CellPlan:
+    """Statistical plan selected from cell cardinality and structure."""
+
+    tier_type: str
+    exact_test: str
+    multiplicity: str
+    mcs: bool
+    effect_sizes: tuple[str, ...]
+    notes: str
+
+
+def dispatch_stat_plan(num_methods: int, num_suites: int) -> CellPlan:
+    """Return the unified two-tier statistical plan for a cell.
+
+    Tier A (>= 5 suites): paired Wilcoxon/sign-flip within each suite,
+    stratified bootstrap intervals and IQM, then median/IQR across suites and a
+    block-bootstrap model confidence set when at least four methods are present.
+    Tier B (<= 4 suites): exact paired sign-flip within each suite, Holm
+    correction across pairwise contrasts, BCa intervals and Hodges-Lehmann
+    differences.  Tier B never pools suites and never fits an LMM or a
+    suite-level cluster bootstrap.
+    """
+
+    if num_methods < 2:
+        raise ValueError("a cell needs at least two methods")
+    if num_suites >= 5:
+        return CellPlan(
+            tier_type="tier_a_multi_suite",
+            exact_test="paired two-sided Wilcoxon signed-rank / sign-flip (10,000 resamples) within suite",
+            multiplicity="Holm within suite; median/IQR across suites",
+            mcs=num_methods >= 4,
+            effect_sizes=("stratified bootstrap 95% CI", "IQM", "Hodges-Lehmann"),
+            notes="block-bootstrap MCS over suites only when M>=4; no LMM and no ROPE",
+        )
+    return CellPlan(
+        tier_type="tier_b_low_suite",
+        exact_test="exact paired sign-flip (2^10 or 2^20 permutations) within suite",
+        multiplicity="Holm-Bonferroni across pairwise contrasts within suite",
+        mcs=False,
+        effect_sizes=("BCa 95% CI", "Hodges-Lehmann"),
+        notes="per-suite results only; no pooling, LMM or suite-level cluster bootstrap",
+    )
+
+
+def paired_bca_bootstrap(
+    differences: Sequence[float],
+    *,
+    n_boot: int = 10_000,
+    alpha: float = 0.05,
+    rng_seed: int = 0,
+) -> BootstrapCI:
+    """Paired BCa bootstrap confidence interval for the mean difference."""
+
+    from scipy.stats import norm
+
+    values = np.asarray(differences, dtype=float)
+    values = values[np.isfinite(values)]
+    n = int(values.size)
+    if n == 0:
+        return BootstrapCI(float("nan"), float("nan"), float("nan"), 0, alpha)
+    observed = float(values.mean())
+    if n < 2:
+        return BootstrapCI(observed, observed, observed, n, alpha)
+    rng = np.random.default_rng(rng_seed)
+    indices = rng.integers(0, n, size=(max(int(n_boot), 1), n))
+    boot = values[indices].mean(axis=1)
+    prop = float(np.mean(boot < observed))
+    prop = min(max(prop, 1.0 / (boot.size + 1)), 1.0 - 1.0 / (boot.size + 1))
+    z0 = float(norm.ppf(prop))
+    jack = np.array([np.delete(values, i).mean() for i in range(n)])
+    jack_mean = jack.mean()
+    denom = 6.0 * (np.sum((jack_mean - jack) ** 2) ** 1.5)
+    accel = float(np.sum((jack_mean - jack) ** 3) / denom) if denom > 0 else 0.0
+    z_alpha = norm.ppf([alpha / 2.0, 1.0 - alpha / 2.0])
+    adjusted = norm.cdf(z0 + (z0 + z_alpha) / (1.0 - accel * (z0 + z_alpha)))
+    low, high = np.quantile(boot, adjusted)
+    return BootstrapCI(observed, float(low), float(high), n, alpha)
+
+
+def hodges_lehmann(differences: Sequence[float]) -> float:
+    """Hodges--Lehmann median of Walsh pairwise averages."""
+
+    values = np.asarray(differences, dtype=float)
+    values = values[np.isfinite(values)]
+    n = int(values.size)
+    if n == 0:
+        return float("nan")
+    if n == 1:
+        return float(values[0])
+    averages = [(values[i] + values[j]) / 2.0 for i in range(n) for j in range(i, n)]
+    return float(np.median(averages))
+
+
+def matched_pairs_rank_biserial(differences: Sequence[float]) -> float:
+    """Matched-pairs rank-biserial correlation in [-1, 1]."""
+
+    from scipy.stats import rankdata
+
+    values = np.asarray(differences, dtype=float)
+    values = values[np.isfinite(values) & (values != 0)]
+    if values.size == 0:
+        return 0.0
+    ranks = rankdata(np.abs(values))
+    positive = float(ranks[values > 0].sum())
+    negative = float(ranks[values < 0].sum())
+    total = positive + negative
+    return (positive - negative) / total if total else 0.0
+
+
+def cliffs_delta(x: Sequence[float], y: Sequence[float]) -> float:
+    """Cliff's delta for two independent or paired samples."""
+
+    a = np.asarray(x, dtype=float)
+    b = np.asarray(y, dtype=float)
+    a = a[np.isfinite(a)]
+    b = b[np.isfinite(b)]
+    if a.size == 0 or b.size == 0:
+        return 0.0
+    diff = a[:, None] - b[None, :]
+    return float((np.sum(diff > 0) - np.sum(diff < 0)) / diff.size)
+
+
+def bayesian_rope_probability(
+    differences: Sequence[float],
+    *,
+    mde: float,
+    prior_sd: float | None = None,
+) -> float:
+    """Normal-approximation posterior probability of |Delta| < MDE."""
+
+    from scipy.stats import norm
+
+    values = np.asarray(differences, dtype=float)
+    values = values[np.isfinite(values)]
+    n = int(values.size)
+    if n == 0:
+        return float("nan")
+    mean = float(values.mean())
+    sd = float(values.std(ddof=1) / np.sqrt(n)) if n > 1 else 0.0
+    if prior_sd is not None and prior_sd > 0:
+        prior_var = prior_sd**2
+        data_var = sd**2 if sd > 0 else 1e-12
+        post_var = 1.0 / (1.0 / prior_var + 1.0 / data_var)
+        post_mean = post_var * (mean / data_var)
+        sd = float(np.sqrt(post_var))
+        mean = float(post_mean)
+    if sd == 0:
+        return 1.0 if abs(mean) < mde else 0.0
+    return float(norm.cdf((mde - mean) / sd) - norm.cdf((-mde - mean) / sd))
+
+
+def partial_dominance_graph(
+    differences: np.ndarray,
+    method_names: Sequence[str],
+    *,
+    alpha: float = 0.05,
+) -> dict[str, list[str]]:
+    """Hasse-style partial dominance graph from significant paired wins.
+
+    ``differences[i, j]`` is method i minus method j on observation i; a
+    positive mean favours i for higher-is-better metrics.
+    """
+
+    matrix = np.asarray(differences, dtype=float)
+    if matrix.ndim != 2:
+        raise ValueError("differences must be a 2-D array")
+    n_methods = matrix.shape[1]
+    if len(method_names) != n_methods:
+        raise ValueError("method_names length does not match differences")
+    edges: dict[str, list[str]] = {name: [] for name in method_names}
+    for i in range(n_methods):
+        for j in range(n_methods):
+            if i == j:
+                continue
+            result = paired_sign_flip_test(matrix[:, i] - matrix[:, j])
+            if result.p_value < alpha and matrix[:, i].mean() > matrix[:, j].mean():
+                edges[method_names[i]].append(method_names[j])
+    return edges
+
+
+def convergence_certificate(
+    validation_losses: Sequence[float],
+    gradient_norms: Sequence[float],
+    *,
+    window: int = 3,
+    rel_tol: float = 1e-3,
+) -> bool:
+    """R4 convergence check: plateau plus gradient-norm stabilisation."""
+
+    losses = np.asarray(validation_losses, dtype=float)
+    grads = np.asarray(gradient_norms, dtype=float)
+    if losses.size < window + 1 or grads.size < window + 1:
+        return False
+    recent = losses[-(window + 1) :]
+    denom = max(abs(recent[0]), 1e-12)
+    loss_ok = abs(recent[-1] - recent[0]) / denom < rel_tol
+    grad_ok = np.std(grads[-window:]) / max(abs(np.mean(grads[-window:])), 1e-12) < 0.1
+    return bool(loss_ok and grad_ok)

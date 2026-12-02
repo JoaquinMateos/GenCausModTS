@@ -1,0 +1,49 @@
+version: 1
+source: BENCHMARK_PROTOCOL.yaml
+note: >
+  Diagnostic child cells only.  They are never pooled with a parent cell and
+  never enter a ranked table.  Budgets are pilot-scale by default and are
+  overridden on the command line for a final diagnostic run.
+ablations:
+  AB1:
+    parents: [C7-obs, C7-graph, C8]
+    delta_axis: O
+    factor: factual-noise abduction vs reset noise
+    levels: [full, reset]
+    methods: [GANITE, Wu-IPTW, CRN, Causal Transformer, EDTS, CEPAE, CITE-VAE, CTVN, CaTSG, Fed-CausalDiff, PFD-BDCM, VGAN-CHG, CaTSG (graph-conditioned), CTVN (graph-conditioned), TNCM-VAE, LCD]
+    metrics: [pehe, cf_mae_long, cf_mbe_long, mmd2_long, reconstruction_fidelity, reversibility]
+  AB2:
+    parents: [C7-obs]
+    delta_axis: I
+    factor: full treatment history vs last-treatment-only vs masked history
+    levels: [full, last_only, masked]
+    methods: [GANITE, Wu-IPTW, CRN, Causal Transformer, EDTS, CEPAE, CITE-VAE, CTVN, CaTSG, Fed-CausalDiff]
+    metrics: [pehe, cf_mae_short, cf_mae_long, cf_mbe_long]
+  AB3:
+    parents: [C8]
+    delta_axis: D
+    factor: given mechanism vs perturbed mechanism vs estimated mechanism
+    levels: [given, perturbed, estimated]
+    methods: [TNCM-VAE, LCD]
+    metrics: [mmd2_long, cf_mae_long, cf_mbe_long, pehe]
+  AB4:
+    parents: [C1-obs, C1-hid, C2, C4]
+    delta_axis: D
+    factor: one violated DGP assumption at a time
+    levels: [stationarity_violated, gaussian_noise_violated, injective_mixing_violated, coarse_sampling_violated]
+    methods: [DCL, SNICA, CaRiNG]
+    metrics: [mcc, r2_diag, dci, shd, coefficient_error]
+  AB5:
+    parents: [C5]
+    delta_axis: I
+    factor: true vs shuffled vs permuted vs withheld intervention targets
+    levels: [true, shuffled_time, permuted_targets, withheld]
+    methods: [CITRIS, iCITRIS, CITRIS-NF, iSSM]
+    metrics: [mcc, r2_diag, dci, isolation]
+  AB6:
+    parents: [C1-obs, C1-hid, C2, C3, C4, C5, C6, C7-obs, C7-graph, C8]
+    delta_axis: M
+    factor: alternative metric estimators on the same predictions
+    levels: [pearson_vs_spearman, nonlinear_vs_linear_r2, aligned_vs_plain_shd, mae_vs_rmse]
+    methods: [all]
+    metrics: [metric_delta, conclusion_agreement]

@@ -661,6 +661,9 @@ class LinearSDEGenerator(BaseDataGenerator):
         self.diffusion = noise_std * torch.randn(
             observed_dim, observed_dim, generator=self.rng
         )
+        # The observed process is directly parameterised, so the native
+        # coefficient graph is the support of the drift matrix.
+        self.true_adjacency = (self.drift.abs() > 0.05).float().unsqueeze(-1)
 
     def sample(self, n_samples: int, horizon: int | None = None, **kwargs: Any) -> Batch:
         horizon = horizon or self.horizon
@@ -671,7 +674,7 @@ class LinearSDEGenerator(BaseDataGenerator):
             drift = x[:, t - 1] @ self.drift.T
             diffusion = noise @ self.diffusion.T
             x[:, t] = x[:, t - 1] + drift * self.dt + diffusion
-        return Batch(x=x, z=x)
+        return Batch(x=x, z=x, adjacency=self.true_adjacency)
 
 
 class TDRLGenerator(BaseDataGenerator):

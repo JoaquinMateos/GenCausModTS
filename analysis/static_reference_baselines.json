@@ -1,0 +1,106 @@
+{
+  "ihdp": {
+    "dataset": "ihdp",
+    "n_replications": 100,
+    "mean_tau": 4.269906141547363,
+    "no_effect": {
+      "pehe": 7.95982629265633,
+      "pehe_sd": 8.158261436893639,
+      "ate_error": 4.310997245800496,
+      "ate_error_sd": 1.4417341147246912
+    },
+    "oracle_mean": {
+      "pehe": 5.639879529652826,
+      "pehe_sd": 8.807695346177153,
+      "ate_error": 0.0,
+      "policy_level": 15.921029457918802,
+      "policy_level_sd": 13.607840036337842
+    },
+    "treat_all": {
+      "policy_level": 15.900483905792235,
+      "policy_level_sd": 13.570661428120088
+    },
+    "no_treatment": {
+      "policy_level": 11.630577764244874,
+      "policy_level_sd": 13.118803011467094
+    }
+  },
+  "acic": {
+    "dataset": "acic",
+    "n_replications": 100,
+    "mean_tau": 0.010816672415820232,
+    "no_effect": {
+      "pehe": 0.19897425389454862,
+      "pehe_sd": 0.3522983712319071,
+      "ate_error": 0.17025368723845438,
+      "ate_error_sd": 0.3408739041842166
+    },
+    "oracle_mean": {
+      "pehe": 0.05288960681045813,
+      "pehe_sd": 0.12571837119238463,
+      "ate_error": 0.0,
+      "policy_level": 0.08686444335528318,
+      "policy_level_sd": 0.17380996790696418
+    },
+    "treat_all": {
+      "policy_level": 0.007145935943966144,
+      "policy_level_sd": 0.2245840669286564
+    },
+    "no_treatment": {
+      "policy_level": -0.003670736471854094,
+      "policy_level_sd": 0.17789331471180828
+    }
+  },
+  "twins": {
+    "dataset": "twins",
+    "n_replications": 100,
+    "mean_tau": -0.01650292397660819,
+    "no_effect": {
+      "pehe": 0.319419379863124,
+      "pehe_sd": 0.0069109165342641264,
+      "ate_error": 0.01650292397660819,
+      "ate_error_sd": 0.004337818317403642
+    },
+    "oracle_mean": {
+      "pehe": 0.3189641402696668,
+      "pehe_sd": 0.00688473740102266,
+      "ate_error": 0.0,
+      "policy_level": 0.17686549707602342,
+      "policy_level_sd": 0.0061764995320695475
+    },
+    "treat_all": {
+      "policy_level": 0.16036257309941523,
+      "policy_level_sd": 0.005878930301605308
+    },
+    "no_treatment": {
+      "policy_level": 0.17686549707602342,
+      "policy_level_sd": 0.0061764995320695475
+    }
+  },
+  "news": {
+    "dataset": "news",
+    "n_replications": 50,
+    "mean_tau": 2.670747422574113,
+    "no_effect": {
+      "pehe": 4.326707197218091,
+      "pehe_sd": 1.1838992443440153,
+      "ate_error": 2.670747422574113,
+      "ate_error_sd": 0.6985496347912229
+    },
+    "oracle_mean": {
+      "pehe": 3.326373976812411,
+      "pehe_sd": 1.202935378173122,
+      "ate_error": 0.0,
+      "policy_level": 5.377935413564939,
+      "policy_level_sd": 0.6956625729966442
+    },
+    "treat_all": {
+      "policy_level": 5.377935413564939,
+      "policy_level_sd": 0.6956625729966442
+    },
+    "no_treatment": {
+      "policy_level": 2.707187990990828,
+      "policy_level_sd": 0.020823257235381528
+    }
+  }
+}

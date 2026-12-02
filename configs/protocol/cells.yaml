@@ -1,0 +1,296 @@
+version: 1
+source: BENCHMARK_PROTOCOL.yaml
+cells:
+  C1-obs:
+    status: target
+    tier: tier_a_multi_suite
+    seeds: 10
+    hpo_trials: 20
+    patience: 50
+    wall_clock_cap_gpu_minutes: 240
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - LEAP
+    - TDRL
+    - iVAE
+    - CDHM
+    suites:
+    - npvar
+    - npvar_linear
+    - npvar_hard
+    - causal3d
+    - cartpole
+    - voronoi
+    - child
+    - lorenz
+    - lorenz96
+    - pcl
+    - kuramoto
+    - lotka_volterra
+    - duffing
+    - fitzhugh_nagumo
+    - chua
+    - van_der_pol
+    - pendulum
+    - mountain_car
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+  C1-hid:
+    status: target
+    tier: tier_a_multi_suite
+    seeds: 10
+    hpo_trials: 20
+    patience: 50
+    wall_clock_cap_gpu_minutes: 240
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - NCTRL
+    - CtrlNS
+    - UDA
+    - LEAP
+    - TDRL
+    - Regime-SSM
+    - GCIM
+    - DAG-VAE
+    suites:
+    - npvar
+    - npvar_linear
+    - npvar_hard
+    - causal3d
+    - cartpole
+    - voronoi
+    - child
+    - lorenz
+    - lorenz96
+    - pcl
+    - kuramoto
+    - lotka_volterra
+    - duffing
+    - fitzhugh_nagumo
+    - chua
+    - van_der_pol
+    - pendulum
+    - mountain_car
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+  C2:
+    status: diagnostic
+    tier: tier_b_low_suite
+    seeds: 10
+    hpo_trials: 20
+    patience: 50
+    wall_clock_cap_gpu_minutes: 240
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - DCL
+    - SNICA
+    - CaRiNG
+    suites:
+    - nonlinear_mixing_suite
+    - dcl_slds
+    - caring_rank_deficient
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+  C3:
+    status: target
+    tier: tier_a_multi_suite
+    seeds: 10
+    hpo_trials: 20
+    patience: 50
+    wall_clock_cap_gpu_minutes: 240
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - MOSAIC
+    - CaDRe
+    - IDOL
+    - Diff. causal discovery
+    suites:
+    - npvar
+    - npvar_linear
+    - npvar_hard
+    - causal3d
+    - cartpole
+    - voronoi
+    - child
+    - lorenz
+    - lorenz96
+    - pcl
+    - kuramoto
+    - lotka_volterra
+    - duffing
+    - fitzhugh_nagumo
+    - chua
+    - van_der_pol
+    - pendulum
+    - mountain_car
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+  C4:
+    status: target
+    tier: tier_b_low_suite
+    seeds: 20
+    hpo_trials: 20
+    patience: 1000
+    wall_clock_cap_gpu_minutes: 480
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - APPEX
+    - Gradient-flow SDE
+    - Hasan SDE
+    - CEGEN
+    - Latent SDE (Wang)
+    suites:
+    - linear_gaussian_sde_suite
+    - gradient_flow_transient
+    - hasan_latent_sde
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+    subblocks:
+      C4-obs:
+        methods:
+        - APPEX
+        - Gradient-flow SDE
+        - CEGEN
+        suites:
+        - linear_gaussian_sde_suite
+        - gradient_flow_transient
+      C4-latent:
+        methods:
+        - Hasan SDE
+        - Latent SDE (Wang)
+        - CEGEN
+        suites:
+        - hasan_latent_sde
+  C5:
+    status: target
+    tier: tier_b_low_suite
+    seeds: 20
+    hpo_trials: 20
+    patience: 50
+    wall_clock_cap_gpu_minutes: 300
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - CITRIS
+    - iCITRIS
+    - CITRIS-NF
+    - iSSM
+    suites:
+    - Causal3DIdent_video
+    - Interventional_Pong
+    - Causal_Pinball
+    - Ball_in_Boxes
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+  C6:
+    status: target
+    tier: tier_b_low_suite
+    seeds: 20
+    hpo_trials: 20
+    patience: 50
+    wall_clock_cap_gpu_minutes: 300
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - iVAE
+    - LEAP
+    - TDRL
+    - NCTRL
+    - SlowVAE
+    suites:
+    - Causal3DIdent_video
+    - Interventional_Pong
+    - Causal_Pinball
+    - Ball_in_Boxes
+    controls: []
+    equivalence_metrics: []
+    equivalence_bounds: {}
+  C7-obs:
+    status: target
+    tier: tier_a_multi_suite
+    seeds: 10
+    hpo_trials: 20
+    patience: 20
+    wall_clock_cap_gpu_minutes: 480
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - GANITE
+    - Wu-IPTW
+    - CRN
+    - Causal Transformer
+    - EDTS
+    - CEPAE
+    - CITE-VAE
+    - CTVN
+    - CaTSG
+    - Fed-CausalDiff
+    suites:
+    - harmonic
+    - linear_SEM
+    - tumour_growth
+    - MIMIC_III_IV_semi_synthetic
+    - nonlinear_coupled_physiological
+    - pfst_dscm_spatiotemporal
+    - eeg_semi_synthetic_multidose
+    controls:
+    - PatchTST
+    - Chronos (zero-shot)
+    equivalence_metrics:
+    - CF_MBE
+    - reconstruction_fidelity
+    - reversibility
+    equivalence_bounds:
+      CF_MBE: 0.05
+      reconstruction_fidelity: 0.05
+      reversibility: 0.05
+  C7-graph:
+    status: target
+    tier: tier_b_low_suite
+    seeds: 20
+    hpo_trials: 20
+    patience: 20
+    wall_clock_cap_gpu_minutes: 480
+    checkpoint_rule: one-standard-error on validation native metric
+    methods:
+    - PFD-BDCM
+    - VGAN-CHG
+    - CaTSG (graph-conditioned)
+    - CTVN (graph-conditioned)
+    suites:
+    - pfst_dscm_spatiotemporal
+    - eeg_semi_synthetic_multidose
+    controls: []
+    equivalence_metrics:
+    - CF_MBE
+    - reconstruction_fidelity
+    - reversibility
+    equivalence_bounds:
+      CF_MBE: 0.05
+      reconstruction_fidelity: 0.05
+      reversibility: 0.05
+  C8:
+    status: diagnostic
+    tier: tier_b_low_suite
+    seeds: 20
+    hpo_trials: 20
+    patience: 1000
+    wall_clock_cap_gpu_minutes: 480
+    checkpoint_rule: one-standard-error on validation MMD2
+    methods:
+    - TNCM-VAE
+    - LCD
+    suites:
+    - temporal_AR1_OU_SCM
+    controls: []
+    equivalence_metrics:
+    - CF_MBE
+    - reconstruction_fidelity
+    - reversibility
+    equivalence_bounds:
+      CF_MBE: 0.05
+      reconstruction_fidelity: 0.05
+      reversibility: 0.05

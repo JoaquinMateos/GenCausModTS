@@ -1,0 +1,208 @@
+{
+  "source": "outputs/ctee_benchmarks.json",
+  "excluded": [
+    "GANITE (flagged pre-v5)"
+  ],
+  "n_rows": 120,
+  "datasets": [
+    "harmonic",
+    "linear_sem",
+    "tumour"
+  ],
+  "per_dataset": {
+    "harmonic": {
+      "oracle_mean_pehe": 0.6483865231275558,
+      "no_effect_pehe": 1.1218912899494171,
+      "CEPAE": {
+        "mean_pehe": 0.6306156992912293,
+        "sd_pehe": 0.3682474713814652,
+        "ci_low": 0.43524025730788707,
+        "ci_high": 0.8661533098667861,
+        "skill_vs_oracle_mean": 0.02740776250346355,
+        "beats_oracle": 6,
+        "beats_zero": 10,
+        "n": 10,
+        "mean_cf_mae": 0.20660320222377776,
+        "mean_mmd2": 0.002665436267852783,
+        "mean_eff": 1.0
+      },
+      "CRN": {
+        "mean_pehe": 0.27796676754951477,
+        "sd_pehe": 0.10583088891300362,
+        "ci_low": 0.21596806179732084,
+        "ci_high": 0.34029198650270703,
+        "skill_vs_oracle_mean": 0.5712946558347406,
+        "beats_oracle": 10,
+        "beats_zero": 10,
+        "n": 10,
+        "mean_cf_mae": 0.17958450466394424,
+        "mean_mmd2": 0.0003740429878234863,
+        "mean_eff": 1.0
+      },
+      "CaTSG": {
+        "mean_pehe": 1.1123169183731079,
+        "sd_pehe": 0.6977653253666387,
+        "ci_low": 0.7406375479698182,
+        "ci_high": 1.5551715314388275,
+        "skill_vs_oracle_mean": -0.7155151729677205,
+        "beats_oracle": 0,
+        "beats_zero": 8,
+        "n": 10,
+        "mean_cf_mae": 0.45897731781005857,
+        "mean_mmd2": 0.03048056960105896,
+        "mean_eff": 0.8
+      },
+      "WuIPTW": {
+        "mean_pehe": 1.440162217617035,
+        "sd_pehe": 0.5320064539882133,
+        "ci_low": 1.1129082909226418,
+        "ci_high": 1.7408527746796607,
+        "skill_vs_oracle_mean": -1.2211476738755636,
+        "beats_oracle": 1,
+        "beats_zero": 3,
+        "n": 10,
+        "mean_cf_mae": 1.1045178115367889,
+        "mean_mmd2": 0.039786618947982785,
+        "mean_eff": 1.0
+      }
+    },
+    "linear_sem": {
+      "oracle_mean_pehe": 0.9338324069976807,
+      "no_effect_pehe": 1.3628150045871734,
+      "CEPAE": {
+        "mean_pehe": 1.348891258239746,
+        "sd_pehe": 0.23557117166279168,
+        "ci_low": 1.2071610328555107,
+        "ci_high": 1.4810453751683235,
+        "skill_vs_oracle_mean": -0.444468245192412,
+        "beats_oracle": 0,
+        "beats_zero": 7,
+        "n": 10,
+        "mean_cf_mae": 0.7752962619066238,
+        "mean_mmd2": 0.5490180134773255,
+        "mean_eff": 0.5
+      },
+      "CRN": {
+        "mean_pehe": 0.03859106861054897,
+        "sd_pehe": 0.026370737549809304,
+        "ci_low": 0.02435828065034002,
+        "ci_high": 0.05541841689962893,
+        "skill_vs_oracle_mean": 0.9586745241208524,
+        "beats_oracle": 10,
+        "beats_zero": 10,
+        "n": 10,
+        "mean_cf_mae": 0.4402272790670395,
+        "mean_mmd2": 0.33699244260787964,
+        "mean_eff": 1.0
+      },
+      "CaTSG": {
+        "mean_pehe": 0.9825816690921784,
+        "sd_pehe": 0.35177885795518976,
+        "ci_low": 0.7824923864006996,
+        "ci_high": 1.191386051774025,
+        "skill_vs_oracle_mean": -0.05220343792868465,
+        "beats_oracle": 6,
+        "beats_zero": 9,
+        "n": 10,
+        "mean_cf_mae": 0.7174000889062881,
+        "mean_mmd2": 0.4966514825820923,
+        "mean_eff": 0.9
+      },
+      "WuIPTW": {
+        "mean_pehe": 1.400848400592804,
+        "sd_pehe": 0.26068285714248607,
+        "ci_low": 1.2456122934818268,
+        "ci_high": 1.5489386451244356,
+        "skill_vs_oracle_mean": -0.5001068608194952,
+        "beats_oracle": 0,
+        "beats_zero": 0,
+        "n": 10,
+        "mean_cf_mae": 0.7944704532623291,
+        "mean_mmd2": 1.0532151520252229,
+        "mean_eff": 0.1
+      }
+    },
+    "tumour": {
+      "oracle_mean_pehe": 6.095889711380005,
+      "no_effect_pehe": 6.777556228637695,
+      "CEPAE": {
+        "mean_pehe": 6.828368854522705,
+        "sd_pehe": 0.5347763361374018,
+        "ci_low": 6.506602865457535,
+        "ci_high": 7.141326843500138,
+        "skill_vs_oracle_mean": -0.12015951367612243,
+        "beats_oracle": 0,
+        "beats_zero": 0,
+        "n": 10,
+        "mean_cf_mae": 0.9585147798061371,
+        "mean_mmd2": 0.09776909351348877,
+        "mean_eff": 0.0
+      },
+      "CRN": {
+        "mean_pehe": 6.456624126434326,
+        "sd_pehe": 0.5109725105420305,
+        "ci_low": 6.141718637943268,
+        "ci_high": 6.7535626363754275,
+        "skill_vs_oracle_mean": -0.05917666364286256,
+        "beats_oracle": 0,
+        "beats_zero": 10,
+        "n": 10,
+        "mean_cf_mae": 1.0752501964569092,
+        "mean_mmd2": 0.17441115975379945,
+        "mean_eff": 1.0
+      },
+      "CaTSG": {
+        "mean_pehe": 6.7759428977966305,
+        "sd_pehe": 0.5391768820058918,
+        "ci_low": 6.449516894817352,
+        "ci_high": 7.089429960250855,
+        "skill_vs_oracle_mean": -0.11155929956329103,
+        "beats_oracle": 0,
+        "beats_zero": 6,
+        "n": 10,
+        "mean_cf_mae": 0.8495459198951721,
+        "mean_mmd2": 0.05748036503791809,
+        "mean_eff": 0.8
+      },
+      "WuIPTW": {
+        "mean_pehe": 6.887436199188232,
+        "sd_pehe": 0.5500277472048931,
+        "ci_low": 6.568422317504883,
+        "ci_high": 7.217197997570038,
+        "skill_vs_oracle_mean": -0.12984921402540173,
+        "beats_oracle": 0,
+        "beats_zero": 0,
+        "n": 10,
+        "mean_cf_mae": 1.0376183629035949,
+        "mean_mmd2": 0.4441025733947754,
+        "mean_eff": 0.1
+      }
+    }
+  },
+  "mean_pehe_rank": {
+    "CEPAE": {
+      "mean_rank": 2.7333333333333334,
+      "ci_low": 2.533333333333333,
+      "ci_high": 2.933333333333333,
+      "n": 30
+    },
+    "CRN": {
+      "mean_rank": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "n": 30
+    },
+    "CaTSG": {
+      "mean_rank": 2.5,
+      "ci_low": 2.2666666666666666,
+      "ci_high": 2.7666666666666666,
+      "n": 30
+    },
+    "WuIPTW": {
+      "mean_rank": 3.7666666666666666,
+      "ci_low": 3.566666666666667,
+      "ci_high": 3.933333333333333,
+      "n": 30
+    }
+  }
+}

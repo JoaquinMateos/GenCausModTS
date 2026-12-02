@@ -154,6 +154,7 @@ class MOSAICOfficial(BaseCausalRepresentationLearner):
             freeze_epochs=int(freeze_epochs),
         )
         self.core.log = lambda *args, **kwargs: None  # type: ignore[method-assign]
+        self._support_cache: Tensor | None = None
 
     def _scale(self) -> Tensor:
         """Per-variable standard deviation used for the input transform."""
@@ -253,7 +254,31 @@ class MOSAICOfficial(BaseCausalRepresentationLearner):
         return z_past[:, -1]
 
     def get_latent_adjacency(self) -> Tensor | None:
-        return None
+        """Return the additive-decoder observation support ``(D, d)``.
+
+        MOSAIC's native object is the module-support matrix, not a latent
+        adjacency; the support is estimated by a finite-difference sensitivity
+        of the additive decoder and is reported as a ``support@k`` diagnostic.
+        """
+
+        if getattr(self, "_support_cache", None) is not None:
+            return self._support_cache
+        if self.training:
+            return None
+        try:
+            z = torch.randn(16, 1, self.latent_dim, device=next(self.parameters()).device)
+            base = self.decode(z)
+            support = torch.zeros(self.observed_dim, self.latent_dim, device=z.device)
+            for index in range(self.latent_dim):
+                perturbed = z.clone()
+                perturbed[..., index] += 1e-2
+                delta = (self.decode(perturbed) - base).abs().mean(dim=(0, 1))
+                support[:, index] = delta
+            threshold = support.mean().clamp_min(1e-8)
+            self._support_cache = (support > threshold).float()
+            return self._support_cache
+        except Exception:
+            return None
 
     def identifiability_statement(self) -> str:
         return (
