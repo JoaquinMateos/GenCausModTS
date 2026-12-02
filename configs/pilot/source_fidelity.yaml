@@ -1,0 +1,205 @@
+version: 1
+purpose: >
+  Source-fidelity calibration table for the preliminary runs.  Values are the
+  published numbers we can identify in the source papers; entries marked
+  "approximate" are on a related but not identical benchmark, and entries
+  marked "not_comparable" are recorded only to prevent a false equality claim.
+  This table is not a result table and never enters a ranked cell.
+tolerance_rule: >
+  Appendix G2 diagnostic band: latent MCC/R2 within 0.05 absolute; graph within
+  2 SHD or 0.05 AUPRC; CTEE PEHE no worse than 1.25x the source PEHE on the same
+  simulator.  A miss is a diagnostic, not an exclusion.
+entries:
+  - method: LEAP
+    cell: C1-obs
+    source_benchmark: synthetic NP and VAR processes (n=8, L=2)
+    source_metric: MCC
+    source_value: 0.983
+    source_alt: 0.978
+    source_note: LEAP Table 2, dense NP / VAR contributions (noise discriminator)
+    our_metric: mcc
+    our_suite: npvar
+    comparable: approximate
+    tolerance: 0.05
+    reference: Yao et al., ICLR 2022, Table 2
+  - method: TDRL
+    cell: C1-obs
+    source_benchmark: NCTRL synthetic datasets A and B
+    source_metric: MCC
+    source_value: 0.8399
+    source_alt: 0.7202
+    source_note: NCTRL Table 1 baseline row TDRL (83.99 / 72.02)
+    our_metric: mcc
+    our_suite: npvar
+    comparable: approximate
+    tolerance: 0.05
+    reference: Song et al., NeurIPS 2023, Table 1
+  - method: NCTRL
+    cell: C1-hid
+    source_benchmark: NCTRL synthetic datasets A and B
+    source_metric: MCC
+    source_value: 0.9885
+    source_alt: 0.9901
+    source_note: NCTRL Table 1 (98.85 / 99.01)
+    our_metric: mcc
+    our_suite: npvar
+    comparable: approximate
+    tolerance: 0.05
+    reference: Song et al., NeurIPS 2023, Table 1
+  - method: iVAE
+    cell: C1-obs
+    source_benchmark: NCTRL synthetic datasets A and B
+    source_metric: MCC
+    source_value: 0.8974
+    source_alt: 0.4450
+    source_note: NCTRL Table 1 baseline row i-VAE (89.74 / 44.50); large dataset-B gap is expected
+    our_metric: mcc
+    our_suite: npvar
+    comparable: approximate
+    tolerance: 0.05
+    reference: Song et al., NeurIPS 2023, Table 1
+  - method: SlowVAE
+    cell: C6
+    source_benchmark: NCTRL synthetic datasets A and B
+    source_metric: MCC
+    source_value: 0.3384
+    source_alt: 0.5392
+    source_note: NCTRL Table 1 baseline row SlowVAE (33.84 / 53.92)
+    our_metric: mcc
+    our_suite: Causal3DIdent_video
+    comparable: not_comparable
+    tolerance: 0.05
+    reference: Song et al., NeurIPS 2023, Table 1
+  - method: MOSAIC
+    cell: C3
+    source_benchmark: MOSAIC synthetic benchmark (n=6, five seeds)
+    source_metric: MCC
+    source_value: 0.912
+    source_note: MOSAIC Table 1 mean MCC; support@k is a separate native object
+    our_metric: mcc
+    our_suite: npvar
+    comparable: approximate
+    tolerance: 0.05
+    reference: Fan et al., 2026, Table 1
+  - method: CITRIS
+    cell: C5
+    source_benchmark: Instantaneous Temporal Causal3DIdent
+    source_metric: R2_diag
+    source_value: 0.90
+    source_alt: 0.23
+    source_note: CITRIS Table 1 R2(diag)/R2(sep) = 0.90/0.23
+    our_metric: r2_diag
+    our_metric_alt: r2_sep
+    our_suite: Causal3DIdent_video
+    comparable: approximate
+    tolerance: 0.05
+    reference: Lippe et al., ICLR 2023, Table 1
+  - method: iCITRIS
+    cell: C5
+    source_benchmark: Instantaneous Temporal Causal3DIdent
+    source_metric: R2_diag
+    source_value: 0.96
+    source_alt: 0.07
+    source_note: iCITRIS-ENCO R2(diag)/R2(sep) = 0.96/0.07
+    our_metric: r2_diag
+    our_metric_alt: r2_sep
+    our_suite: Causal3DIdent_video
+    comparable: approximate
+    tolerance: 0.05
+    reference: Lippe et al., ICLR 2023, Table 1
+  - method: iVAE
+    cell: C6
+    source_benchmark: Instantaneous Temporal Causal3DIdent
+    source_metric: R2_diag
+    source_value: 0.79
+    source_alt: 0.24
+    source_note: iVAE baseline R2(diag)/R2(sep) = 0.79/0.24
+    our_metric: r2_diag
+    our_metric_alt: r2_sep
+    our_suite: Causal3DIdent_video
+    comparable: approximate
+    tolerance: 0.05
+    reference: Lippe et al., ICLR 2023, Table 1
+  - method: GANITE
+    cell: C7-obs
+    source_benchmark: IHDP (static CATE) and Twins
+    source_metric: sqrt(PEHE)
+    source_value: 2.4
+    source_alt: 0.297
+    source_note: GANITE IHDP sqrt(PEHE) 2.4 +/- 0.4; Twins 0.297 +/- 0.016. C7-obs is temporal and does not share this task.
+    our_metric: pehe
+    our_suite: tumour_growth
+    comparable: not_comparable
+    tolerance: 0.10
+    reference: Yoon et al., 2018; summarized in docs/EXPERIMENT_RESULTS_2026-10.md
+  - method: CRN
+    cell: C7-obs
+    source_benchmark: tumour-growth / MIMIC-III normalized RMSE
+    source_metric: normalized RMSE at tau=1
+    source_value: 0.30
+    source_alt: 0.71
+    source_note: CRN Table 1, tau=1 and tau=6; 0.30 / 0.71 normalized RMSE
+    our_metric: nrmse
+    our_suite: tumour_growth
+    comparable: rough
+    tolerance: 0.25
+    reference: Bica et al., ICLR 2020, Table 1
+  - method: Causal Transformer
+    cell: C7-obs
+    source_benchmark: MIMIC-III normalized RMSE
+    source_metric: normalized RMSE at tau=1
+    source_value: 0.20
+    source_alt: 0.53
+    source_note: CT Table 1, tau=1 and tau=6; 0.20 / 0.53
+    our_metric: nrmse
+    our_suite: MIMIC_III_IV_semi_synthetic
+    comparable: rough
+    tolerance: 0.25
+    reference: Melnychuk et al., ICML 2022, Table 1
+  - method: EDTS
+    cell: C7-obs
+    source_benchmark: tumour-growth time-varying treatment types/dosages
+    source_metric: normalized RMSE at tau=1
+    source_value: 0.48
+    source_alt: 0.62
+    source_note: EDTS Table 1, gamma_w=0, tau=1 and tau=6; 0.48 / 0.62
+    our_metric: nrmse
+    our_suite: tumour_growth
+    comparable: rough
+    tolerance: 0.25
+    reference: Norimatsu & Imaizumi, 2025, Table 1
+  - method: CEPAE
+    cell: C7-obs
+    source_benchmark: CEPAE synthetic-1
+    source_metric: cf MAE
+    source_value: 0.068
+    source_note: CEPAE synthetic-1 cf MAE 0.068 +/- 0.009; our generator is harmonic/tumour, not synthetic-1
+    our_metric: cf_mae_long
+    our_suite: harmonic
+    comparable: not_comparable
+    tolerance: 0.05
+    reference: Garriga et al., 2026, Table 2
+  - method: CaTSG
+    cell: C7-obs
+    source_benchmark: CaTSG synthetic and real TSG
+    source_metric: KL / MMD
+    source_value: null
+    source_alt: null
+    source_note: source reports distributional KL/MMD, not PEHE; our mmd2 is the closest diagnostic
+    our_metric: mmd2_long
+    our_suite: harmonic
+    comparable: qualitative
+    tolerance: null
+    reference: Xia et al., 2025, Table 2
+  - method: APPEX
+    cell: C4
+    source_benchmark: linear-Gaussian SDE snapshots
+    source_metric: drift/diffusion MAE and SHD
+    source_value: null
+    source_alt: null
+    source_note: source reports MAE/SHD by dimension; our coefficient_error/SHD are the native analogues
+    our_metric: coefficient_error
+    our_suite: linear_gaussian_sde_suite
+    comparable: qualitative
+    tolerance: 2.0
+    reference: Guan et al., 2024, Tables 1-4

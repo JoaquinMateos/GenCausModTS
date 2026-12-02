@@ -1,0 +1,166 @@
+{
+  "description": "Source-fidelity manifest: methods with a published scalar or a directly comparable simulator family.",
+  "tasks": [
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "LEAP",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "TDRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "iVAE",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "NCTRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "MOSAIC",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "CITRIS",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "iCITRIS",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C6",
+      "subblock": "C6",
+      "method": "iVAE",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "GANITE",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Causal Transformer",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "EDTS",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CEPAE",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CaTSG",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "GANITE",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Causal Transformer",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "EDTS",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CEPAE",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CaTSG",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-obs",
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-obs",
+      "method": "Gradient-flow SDE",
+      "suite": "gradient_flow_transient",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-latent",
+      "method": "Hasan SDE",
+      "suite": "hasan_latent_sde",
+      "seed": 0
+    }
+  ]
+}

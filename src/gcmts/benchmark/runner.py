@@ -38,7 +38,7 @@ from gcmts.core.trainer import SimpleTrainer, move_batch
 
 logger = logging.getLogger("gcmts.protocol")
 
-__all__ = ["TaskResult", "run_cell", "plan_tasks", "write_rows"]
+__all__ = ["TaskResult", "run_cell", "run_task", "plan_tasks", "write_rows"]
 
 
 @dataclass(frozen=True)
@@ -80,6 +80,9 @@ class TaskResult:
     steps_per_epoch: int
     seconds: float
     device_minutes: float
+    build_seconds: float
+    train_seconds: float
+    eval_seconds: float
     flops_per_step: int | None
     convergence: dict[str, Any]
     hpo: dict[str, Any]
@@ -227,7 +230,9 @@ def _run_task(
             cache.parent.mkdir(parents=True, exist_ok=True)
             cache.write_text(json.dumps(choice.to_dict(), indent=2))
 
+    build_start = time.perf_counter()
     model = record.factory(spec, plan.cell_id)
+    build_seconds = time.perf_counter() - build_start
     params = _apply_hpo(model, choice)
     lr = float(params.get("lr", budget.lr))
     batch_size = int(params.get("batch_size", budget.batch_size))
@@ -253,10 +258,11 @@ def _run_task(
     )
     if torch.cuda.is_available():
         torch.cuda.synchronize()
-    start = time.perf_counter()
+    train_start = time.perf_counter()
     try:
         history = trainer.fit(model, train_generator, validation_generator)
     except Exception as error:  # a failed row is recorded, never imputed
+        train_seconds = time.perf_counter() - train_start
         logger.exception("Task failed: %s %s seed=%d", record.name, spec.name, seed)
         return TaskResult(
             cell_id=plan.cell_id,
@@ -278,8 +284,11 @@ def _run_task(
             updates=0,
             epochs=budget.max_epochs,
             steps_per_epoch=budget.steps_per_epoch,
-            seconds=0.0,
+            seconds=float(build_seconds + train_seconds),
             device_minutes=0.0,
+            build_seconds=float(build_seconds),
+            train_seconds=float(train_seconds),
+            eval_seconds=0.0,
             flops_per_step=None,
             convergence={"certified": False, "reasons": [str(error)]},
             hpo=choice.to_dict() if choice else {},
@@ -288,14 +297,17 @@ def _run_task(
         )
     if torch.cuda.is_available():
         torch.cuda.synchronize()
-    seconds = time.perf_counter() - start
+    train_seconds = time.perf_counter() - train_start
     resolved = trainer.resolve_device(model)
     model.eval()
     certificate = convergence_certificate(history, updates=budget.updates)
+    eval_start = time.perf_counter()
     evaluation_batch = move_batch(evaluation_generator.sample(256), resolved)
     ood_batch = move_batch(ood_generator.sample(256), resolved)
     flops = count_flops(model, replace(evaluation_batch, counterfactual=None))
     metrics = _metrics_for_cell(plan, record, model, evaluation_batch, ood_batch, spec)
+    eval_seconds = time.perf_counter() - eval_start
+    seconds = build_seconds + train_seconds + eval_seconds
     logger.info(
         "RESULT %s %s %s seed=%d | %s",
         plan.cell_id,
@@ -326,10 +338,26 @@ def _run_task(
         steps_per_epoch=budget.steps_per_epoch,
         seconds=float(seconds),
         device_minutes=device_minutes(seconds, resolved),
+        build_seconds=float(build_seconds),
+        train_seconds=float(train_seconds),
+        eval_seconds=float(eval_seconds),
         flops_per_step=flops,
         convergence=certificate.to_dict(),
         hpo=choice.to_dict() if choice else {},
     )
+
+
+def run_task(
+    plan: CellPlan,
+    subblock: str,
+    record: MethodRecord,
+    spec: SuiteSpec,
+    seed: int,
+    **kwargs: Any,
+) -> TaskResult | None:
+    """Public single-task entry point used by the parallel shard runner."""
+
+    return _run_task(plan, subblock, record, spec, seed, **kwargs)
 
 
 def plan_tasks(
