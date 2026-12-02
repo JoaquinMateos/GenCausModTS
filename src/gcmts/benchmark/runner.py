@@ -21,6 +21,7 @@ import torch
 from gcmts.benchmark.cells import CellPlan, load_cell_plans
 from gcmts.benchmark.hpo import (
     HPOChoice,
+    TrialRecord,
     convergence_certificate,
     count_flops,
     device_minutes,
@@ -218,7 +219,10 @@ def _run_task(
         cache = _hpo_cache_path(out_dir, plan.cell_id, record.name, spec.name)
         if cache.is_file():
             payload = json.loads(cache.read_text())
-            choice = HPOChoice(**{**payload, "trials": tuple(payload.get("trials", ()))})
+            trials = tuple(
+                TrialRecord(**trial) for trial in payload.get("trials", ())
+            )
+            choice = HPOChoice(**{**payload, "trials": trials})
         else:
             trials = hpo_trials if hpo_mode == "full" else min(hpo_trials, 2)
             choice = run_hpo(

@@ -214,3 +214,16 @@ def test_new_methods_forward_loss_smoke() -> None:
         losses = model.loss(model.forward(sde_batch), sde_batch)
         assert torch.isfinite(losses["loss"]), type(model).__name__
         losses["loss"].backward()
+
+
+def test_hpo_choice_json_roundtrip() -> None:
+    from gcmts.benchmark.hpo import HPOChoice, TrialRecord
+
+    record = METHODS["APPEX"]
+    spec = SUITES["linear_gaussian_sde_suite"]
+    choice = run_hpo(record, spec, "C4", trials=1, updates=100, device="cpu")
+    payload = choice.to_dict()
+    trials = tuple(TrialRecord(**trial) for trial in payload["trials"])
+    loaded = HPOChoice(**{**payload, "trials": trials})
+    assert loaded.params == choice.params
+    assert loaded.to_dict()["params"] == choice.params
