@@ -1,0 +1,96 @@
+{
+  "description": "Medium-budget source-fidelity pass (scale 0.25, one seed).",
+  "tasks": [
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "LEAP",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "TDRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "iVAE",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "NCTRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "MOSAIC",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Causal Transformer",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "EDTS",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Causal Transformer",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "EDTS",
+      "suite": "MIMIC_III_IV_semi_synthetic",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "CITRIS",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "iCITRIS",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    }
+  ]
+}
