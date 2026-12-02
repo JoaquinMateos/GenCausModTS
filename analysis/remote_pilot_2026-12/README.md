@@ -30,10 +30,16 @@ are finite. They are expected smoke artefacts, not evidence against the
 methods. The final run uses the pre-registered budgets (100 epochs for C7,
 10,000 steps for C4/C8) and must re-certify every row.
 
+A post-change C4 re-run (after the SDE Jacobian diagnostic was made
+evaluation-only) also completed 6/6 tasks with 0 failures, 0.04 device-minutes
+and 6/6 convergence certificates; those rows are in `c4_latest_rows.jsonl` and
+are not double-counted in the 74-task total.
+
 ## Files
 
 - `smoke_rows.jsonl` — one-task-per-cell smoke rows.
 - `multi_seed_rows.jsonl` — C2/C4/C7/C8 pilot rows.
+- `c4_latest_rows.jsonl` — post-change C4 re-run (6 tasks).
 - `stage1.json` — Stage 1 structural gate on the remote host (passed, 0 failures).
 - `summary.json` — machine-readable counts, device-minutes, updates, FLOPs and
   per-cell metric coverage.
