@@ -23,14 +23,20 @@ def main() -> int:
     parser.add_argument("--chg-dim", type=int, default=1)
     parser.add_argument("--obs-latent-dim", type=int, default=1)
     parser.add_argument("--n-regimes", type=int, default=4)
-    parser.add_argument("--chunk", type=int, default=2)
-    parser.add_argument("--vectorize", action="store_true")
+    parser.add_argument("--chunk", type=int, default=0, help="0 uses the adaptive default")
+    parser.add_argument("--vectorize", choices=("auto", "on", "off"), default="auto")
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--steps", type=int, default=5)
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args()
-    os.environ["GCMTS_TDRL_PRIOR_CHUNK"] = str(args.chunk)
-    os.environ["GCMTS_TDRL_VECTORIZE"] = "1" if args.vectorize else "0"
+    if args.chunk > 0:
+        os.environ["GCMTS_TDRL_PRIOR_CHUNK"] = str(args.chunk)
+    else:
+        os.environ.pop("GCMTS_TDRL_PRIOR_CHUNK", None)
+    if args.vectorize != "auto":
+        os.environ["GCMTS_TDRL_VECTORIZE"] = "1" if args.vectorize == "on" else "0"
+    else:
+        os.environ.pop("GCMTS_TDRL_VECTORIZE", None)
     generator = TDRLGenerator(
         observed_dim=args.obs_dim,
         fix_dim=args.fix_dim,
@@ -71,7 +77,7 @@ def main() -> int:
         torch.cuda.synchronize()
     seconds = (time.perf_counter() - start) / args.steps
     print(
-        f"chunk={args.chunk} vectorize={int(args.vectorize)} "
+        f"chunk={args.chunk or 'auto'} vectorize={args.vectorize} "
         f"batch={args.batch_size} horizon={args.horizon} "
         f"seconds_per_step={seconds:.4f} loss={loss.item():.4f}"
     )
