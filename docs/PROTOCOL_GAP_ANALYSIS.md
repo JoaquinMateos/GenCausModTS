@@ -54,8 +54,12 @@ defined, the structural adjacency.
 | Ablations AB1--AB6 | `gcmts/src/gcmts/benchmark/ablations.py` | diagnostic child cells |
 | Validation gate | `gcmts/src/gcmts/benchmark/calibration.py` | Appendix C.3 Stage 1 and Stage 2 |
 | CLI | `scripts/run_protocol_cells.py` | cell execution and dry-run matrix |
+| CLI | `scripts/run_protocol_parallel.py` | sharded parallel cell execution (GPU-1 pilot path) |
+| CLI | `scripts/precompute_hpo.py` | per-method-suite HPO cache, sharded by pair |
 | CLI | `scripts/run_ablations.py` | AB1--AB6 execution |
 | CLI | `scripts/run_validation_gate.py` | Stage 1/2 gate |
+| Plan | `docs/FINAL_EXECUTION_PLAN.md` | hardware allocation, HPO phase, final commands |
+| Config | `configs/protocol/hardware_plan.yaml` | machine-readable device/cell allocation |
 | Configs | `configs/protocol/cells.yaml`, `configs/protocol/ablations.yaml` | frozen cell/ablation bindings |
 
 The runner never pools cells: `cell_id` and `subblock` are part of every row,
@@ -90,6 +94,12 @@ Two classes of correction are recorded rather than hidden:
   smoke artefacts under `/tmp`, not results and not copied into the manuscript.
 - Ablation smoke: AB1--AB6 each produced rows on a representative method; no
   ablation row is pooled with a parent cell.
+- TDRL cost optimisation: removed the duplicate encoder/decoder pass inside the
+  vendor `training_step` and replaced the full per-latent Jacobian with an exact
+  vector–Jacobian product. The loss is unchanged to 0.0 and the prior
+  log-determinant matches the old Jacobian to machine precision. Measured step
+  time fell from 1.88 s to 0.064 s on GPU 1; the full-run estimate fell from
+  42.2 to 12.7 days with HPO at four workers.
 
 ## 6. Remote pilot status
 
