@@ -1,0 +1,1275 @@
+{
+  "stage1": [
+    {
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "noiseless_linear_gaussian_oracle",
+      "passed": true,
+      "value": 4.172325134277344e-07,
+      "tolerance": 1e-05,
+      "note": "least-squares oracle on a noiseless linear-Gaussian transition"
+    },
+    {
+      "method": "LEAPOfficial",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LEAPOfficial",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LEAPOfficial",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LEAPOfficial",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 4.2691826820373535e-06,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "TDRLOfficial",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "TDRLOfficial",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "TDRLOfficial",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "TDRLOfficial",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "IVAEOfficial",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "IVAEOfficial",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "IVAEOfficial",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "IVAEOfficial",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "CDHM",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CDHM",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CDHM",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CDHM",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "NCTRLOfficial",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "NCTRLOfficial",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "NCTRLOfficial",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "NCTRLOfficial",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "CtrlNS",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CtrlNS",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CtrlNS",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CtrlNS",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "UDA",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "UDA",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "UDA",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "UDA",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "RegimeSSM",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "RegimeSSM",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "RegimeSSM",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "RegimeSSM",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "GCIM",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GCIM",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GCIM",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GCIM",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "DAGVAE",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DAGVAE",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DAGVAE",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DAGVAE",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "DCL",
+      "suite": "nonlinear_mixing_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DCL",
+      "suite": "nonlinear_mixing_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DCL",
+      "suite": "nonlinear_mixing_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DCL",
+      "suite": "nonlinear_mixing_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "SNICA",
+      "suite": "nonlinear_mixing_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "SNICA",
+      "suite": "nonlinear_mixing_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "SNICA",
+      "suite": "nonlinear_mixing_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "SNICA",
+      "suite": "nonlinear_mixing_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "CaRiNG",
+      "suite": "nonlinear_mixing_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaRiNG",
+      "suite": "nonlinear_mixing_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaRiNG",
+      "suite": "nonlinear_mixing_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaRiNG",
+      "suite": "nonlinear_mixing_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "MOSAICOfficial",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "MOSAICOfficial",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "MOSAICOfficial",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "MOSAICOfficial",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "CaDRe",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaDRe",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaDRe",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaDRe",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "IDOL",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "IDOL",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "IDOL",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "IDOL",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "DiffCausalDiscovery",
+      "suite": "npvar",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DiffCausalDiscovery",
+      "suite": "npvar",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DiffCausalDiscovery",
+      "suite": "npvar",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "DiffCausalDiscovery",
+      "suite": "npvar",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "GradientFlowSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GradientFlowSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GradientFlowSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GradientFlowSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "HasanSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "HasanSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "HasanSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "HasanSDE",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "CEGEN",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CEGEN",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CEGEN",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CEGEN",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "LatentSDEWang",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LatentSDEWang",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LatentSDEWang",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LatentSDEWang",
+      "suite": "linear_gaussian_sde_suite",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "method": "GANITE",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GANITE",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "GANITE",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "WuIPTW",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "WuIPTW",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "WuIPTW",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CRN",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CRN",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CRN",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CausalTransformer",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CausalTransformer",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CausalTransformer",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "EDTS",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "EDTS",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "EDTS",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CEPAE",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CEPAE",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CEPAE",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CITEVAE",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CITEVAE",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CITEVAE",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CTVN",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CTVN",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CTVN",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CaTSG",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaTSG",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaTSG",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "FedCausalDiff",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "FedCausalDiff",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "FedCausalDiff",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "PFDBDCM",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "PFDBDCM",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "PFDBDCM",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "VGANCHG",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "VGANCHG",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "VGANCHG",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CaTSGGraph",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaTSGGraph",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CaTSGGraph",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "CTVN",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CTVN",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "CTVN",
+      "suite": "pfst_dscm_spatiotemporal",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "TNCMVAE",
+      "suite": "temporal_AR1_OU_SCM",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "TNCMVAE",
+      "suite": "temporal_AR1_OU_SCM",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "TNCMVAE",
+      "suite": "temporal_AR1_OU_SCM",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "LCD",
+      "suite": "temporal_AR1_OU_SCM",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LCD",
+      "suite": "temporal_AR1_OU_SCM",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "LCD",
+      "suite": "temporal_AR1_OU_SCM",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "PatchTST",
+      "suite": "harmonic",
+      "check": "tensor_shapes",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "PatchTST",
+      "suite": "harmonic",
+      "check": "finite_gradients",
+      "passed": true,
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "method": "PatchTST",
+      "suite": "harmonic",
+      "check": "intervention_invariance",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 1e-06,
+      "note": ""
+    },
+    {
+      "method": "PatchTST",
+      "suite": "harmonic",
+      "check": "non_anticipativity",
+      "passed": true,
+      "value": 0.0,
+      "tolerance": 0.0001,
+      "note": ""
+    }
+  ],
+  "stage1_passed": true,
+  "stage1_failures": []
+}

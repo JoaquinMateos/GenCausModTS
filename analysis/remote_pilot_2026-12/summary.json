@@ -1,0 +1,214 @@
+{
+  "rows": 74,
+  "complete": 74,
+  "failed": 0,
+  "device_minutes": 1.0986,
+  "updates": 1184,
+  "certified": 69,
+  "by_cell": {
+    "C1-hid": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "device_minutes": 0.024,
+      "updates": 16,
+      "flops": 415815303168,
+      "certified": 1,
+      "metrics": [
+        "dci",
+        "mcc",
+        "mcc_spearman",
+        "r2_diag",
+        "r2_linear",
+        "r2_sep"
+      ]
+    },
+    "C1-obs": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "device_minutes": 0.0607,
+      "updates": 16,
+      "flops": 11098750976,
+      "certified": 1,
+      "metrics": [
+        "dci",
+        "mcc",
+        "mcc_spearman",
+        "r2_diag",
+        "r2_linear",
+        "r2_sep"
+      ]
+    },
+    "C2": {
+      "tasks": 9,
+      "complete": 9,
+      "failed": 0,
+      "device_minutes": 0.0884,
+      "updates": 144,
+      "flops": 8130920448,
+      "certified": 9,
+      "metrics": [
+        "dci",
+        "mcc",
+        "mcc_spearman",
+        "r2_diag",
+        "r2_linear",
+        "r2_sep"
+      ]
+    },
+    "C3": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "device_minutes": 0.0739,
+      "updates": 16,
+      "flops": 0,
+      "certified": 1,
+      "metrics": [
+        "support_at_k",
+        "support_density"
+      ]
+    },
+    "C4": {
+      "tasks": 13,
+      "complete": 13,
+      "failed": 0,
+      "device_minutes": 0.1128,
+      "updates": 208,
+      "flops": 7027229616,
+      "certified": 13,
+      "metrics": [
+        "auprc",
+        "coefficient_error",
+        "dci",
+        "mcc",
+        "mcc_spearman",
+        "r2_diag",
+        "r2_linear",
+        "r2_sep",
+        "shd"
+      ]
+    },
+    "C5": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "device_minutes": 0.0538,
+      "updates": 16,
+      "flops": 157751759922,
+      "certified": 1,
+      "metrics": [
+        "dci",
+        "isolation",
+        "mcc",
+        "mcc_spearman",
+        "r2_diag",
+        "r2_linear",
+        "r2_sep"
+      ]
+    },
+    "C6": {
+      "tasks": 1,
+      "complete": 1,
+      "failed": 0,
+      "device_minutes": 0.038,
+      "updates": 16,
+      "flops": 42097459200,
+      "certified": 1,
+      "metrics": [
+        "dci",
+        "isolation",
+        "mcc",
+        "mcc_spearman",
+        "r2_diag",
+        "r2_linear",
+        "r2_sep"
+      ]
+    },
+    "C7-graph": {
+      "tasks": 9,
+      "complete": 9,
+      "failed": 0,
+      "device_minutes": 0.0792,
+      "updates": 144,
+      "flops": 17870749696,
+      "certified": 9,
+      "metrics": [
+        "cf_mae_long",
+        "cf_mae_short",
+        "cf_mbe_abs_long",
+        "cf_mbe_abs_short",
+        "cf_mbe_long",
+        "cf_mbe_short",
+        "eate",
+        "effectiveness",
+        "effectiveness_ok",
+        "epsilon_ate",
+        "mmd2_long",
+        "mmd2_short",
+        "nrmse",
+        "pehe",
+        "reconstruction_fidelity",
+        "reversibility",
+        "skill"
+      ]
+    },
+    "C7-obs": {
+      "tasks": 33,
+      "complete": 33,
+      "failed": 0,
+      "device_minutes": 0.4406,
+      "updates": 528,
+      "flops": 66826797056,
+      "certified": 28,
+      "metrics": [
+        "cf_mae_long",
+        "cf_mae_short",
+        "cf_mbe_abs_long",
+        "cf_mbe_abs_short",
+        "cf_mbe_long",
+        "cf_mbe_short",
+        "eate",
+        "effectiveness",
+        "effectiveness_ok",
+        "epsilon_ate",
+        "mmd2_long",
+        "mmd2_short",
+        "nrmse",
+        "pehe",
+        "reconstruction_fidelity",
+        "reversibility",
+        "skill"
+      ]
+    },
+    "C8": {
+      "tasks": 5,
+      "complete": 5,
+      "failed": 0,
+      "device_minutes": 0.1271,
+      "updates": 80,
+      "flops": 6608509440,
+      "certified": 5,
+      "metrics": [
+        "cf_mae_long",
+        "cf_mae_short",
+        "cf_mbe_abs_long",
+        "cf_mbe_abs_short",
+        "cf_mbe_long",
+        "cf_mbe_short",
+        "eate",
+        "effectiveness",
+        "effectiveness_ok",
+        "epsilon_ate",
+        "mmd2_long",
+        "mmd2_short",
+        "nrmse",
+        "pehe",
+        "reconstruction_fidelity",
+        "reversibility",
+        "skill"
+      ]
+    }
+  }
+}
