@@ -60,3 +60,32 @@ def test_np_change_prior_gradients_are_finite() -> None:
         parameter.grad is not None and torch.isfinite(parameter.grad).all()
         for parameter in prior.parameters()
     )
+
+
+def test_tdrl_adapter_loss_matches_vendor_training_step() -> None:
+    from gcmts.core.trainer import training_view
+    from gcmts.data.synthetic import TDRLGenerator
+    from gcmts.causal_representation_learning.methods.tdrl_official import TDRLOfficial
+
+    generator = TDRLGenerator(
+        observed_dim=6, fix_dim=1, chg_dim=1, obs_dim=2, horizon=12, n_regimes=3, seed=0
+    )
+    batch = training_view(generator.sample(8))
+    model = TDRLOfficial(
+        observed_dim=6,
+        latent_fix_dim=1,
+        latent_dyn_dim=1,
+        latent_obs_dim=2,
+        u_dim=3,
+        max_lag=1,
+    )
+    torch.manual_seed(0)
+    outputs = model.forward(batch)
+    adapted = model.loss(outputs, batch)["loss"]
+    torch.manual_seed(0)
+    obs = model._obs(batch.x)
+    model.core.length = int(obs.shape[1])
+    vendor = model.core.training_step(
+        {"xt": obs, "yt": obs, "ct": model._ct(batch)}, 0
+    )
+    assert torch.allclose(adapted, vendor, atol=1e-6, rtol=1e-6)
