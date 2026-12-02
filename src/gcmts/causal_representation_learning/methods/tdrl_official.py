@@ -12,6 +12,7 @@ from __future__ import annotations
 import logging
 
 import torch
+import torch.distributions as D
 from torch import Tensor
 
 from gcmts.causal_representation_learning.base import BaseCausalRepresentationLearner
@@ -134,15 +135,95 @@ class TDRLOfficial(BaseCausalRepresentationLearner):
             },
         )
 
-    def loss(self, outputs: CausalRepresentationOutput, batch: Batch) -> dict[str, Tensor]:
+    def _elbo_from_outputs(
+        self, outputs: CausalRepresentationOutput, batch: Batch
+    ) -> tuple[Tensor, Tensor]:
+        """Reproduce the official ELBO from an already-computed forward pass.
+
+        The vendor ``training_step`` recomputes the encoder/decoder internally.
+        Our trainer already calls ``forward`` before ``loss``, so reusing the
+        posterior and reconstruction here removes a full duplicate network pass
+        without changing the objective.
+        """
+
+        if outputs.x_recon is None or outputs.extras is None:
+            raise ValueError("TDRL forward output is incomplete.")
         obs = self._obs(batch.x)
-        self.core.length = int(obs.shape[1])
-        ct = self._ct(batch)
-        loss = self.core.training_step(
-            {"xt": obs, "yt": obs, "ct": ct},
-            0,
+        length = int(obs.shape[1])
+        self.core.length = length
+        c = self._ct(batch)
+        batch_size = int(obs.shape[0])
+        x_recon = outputs.x_recon
+        mus = outputs.extras["mean"]
+        logvars = outputs.extras["logvar"]
+        zs = outputs.z
+
+        dyn_embeddings = self.core.dyn_embed_func(c)
+        obs_embeddings = self.core.obs_embed_func(c)
+        obs_embeddings = obs_embeddings.reshape(
+            batch_size, 1, self.core.obs_embedding_dim
+        ).repeat(1, length, 1)
+
+        lag = int(self.core.lag)
+        recon_loss = self.core.reconstruction_loss(
+            obs[:, :lag], x_recon[:, :lag], self.core.decoder_dist
+        ) + (
+            self.core.reconstruction_loss(
+                obs[:, lag:], x_recon[:, lag:], self.core.decoder_dist
+            )
+            / max(length - lag, 1)
         )
-        return {"loss": loss, "recon": torch.zeros((), device=loss.device)}
+
+        q_dist = D.Normal(mus, torch.exp(logvars / 2))
+        log_qz = q_dist.log_prob(zs)
+
+        p_dist = D.Normal(
+            torch.zeros_like(mus[:, :lag, : self.core.dyn_dim]),
+            torch.ones_like(logvars[:, :lag, : self.core.dyn_dim]),
+        )
+        log_pz_past = torch.sum(
+            torch.sum(p_dist.log_prob(zs[:, :lag, : self.core.dyn_dim]), dim=-1), dim=-1
+        )
+        log_qz_past = torch.sum(
+            torch.sum(log_qz[:, :lag, : self.core.dyn_dim], dim=-1), dim=-1
+        )
+        past_kld_dyn = (log_qz_past - log_pz_past).mean()
+
+        log_qz_future = log_qz[:, lag:]
+        residuals, logabsdet = self.core.transition_prior(
+            zs[:, :, : self.core.dyn_dim], dyn_embeddings
+        )
+        log_pz_future = (
+            torch.sum(self.core.dyn_base_dist.log_prob(residuals), dim=1) + logabsdet
+        )
+        future_kld_dyn = (
+            torch.sum(torch.sum(log_qz_future, dim=-1), dim=-1) - log_pz_future
+        ) / max(length - lag, 1)
+        future_kld_dyn = future_kld_dyn.mean()
+
+        p_dist_obs = D.Normal(
+            obs_embeddings[:, :, 0].reshape(batch_size, length, 1),
+            torch.exp(obs_embeddings[:, :, 1].reshape(batch_size, length, 1) / 2),
+        )
+        log_pz_obs = torch.sum(
+            torch.sum(p_dist_obs.log_prob(zs[:, :, self.core.dyn_dim :]), dim=1), dim=-1
+        )
+        log_qz_obs = torch.sum(
+            torch.sum(log_qz[:, :lag, self.core.dyn_dim :], dim=-1), dim=-1
+        )
+        kld_obs = (log_qz_obs - log_pz_obs).mean()
+
+        loss = (
+            recon_loss
+            + self.core.beta * past_kld_dyn
+            + self.core.gamma * future_kld_dyn
+            + self.core.sigma * kld_obs
+        )
+        return loss, recon_loss
+
+    def loss(self, outputs: CausalRepresentationOutput, batch: Batch) -> dict[str, Tensor]:
+        loss, recon = self._elbo_from_outputs(outputs, batch)
+        return {"loss": loss, "recon": recon}
 
     def transition(self, z_past: Tensor, context: dict[str, Tensor] | None = None) -> Tensor:
         # The official code exposes a residual prior, not a one-step transition
