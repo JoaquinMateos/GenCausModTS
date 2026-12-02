@@ -167,8 +167,12 @@ class EDTS(BaseEffectEstimator):
             outputs["domain"], action_target
         )
         phi = outputs["phi"].reshape(-1, self.state_dim)
-        treated = phi[action_target.reshape(-1) > 0.5]
-        control = phi[action_target.reshape(-1) <= 0.5]
+        # For multi-dimensional treatments use the first (primary) treatment
+        # component for the treated/control balancing split; using the flattened
+        # multi-label vector would misalign the mask with the trajectory rows.
+        primary = action_target[:, 0] if action_target.shape[1] > 1 else action_target.reshape(-1)
+        treated = phi[primary > 0.5]
+        control = phi[primary <= 0.5]
         balance = self._linear_mmd(treated, control)
         decoded = torch.zeros((), device=batch.x.device)
         if outputs["decoded"] is not None:
