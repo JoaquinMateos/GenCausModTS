@@ -1,0 +1,411 @@
+{
+  "description": "Core timing scan excluding the memory-heavy visual cells.",
+  "tasks": [
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "LEAP",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "TDRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "iVAE",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "CDHM",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "LEAP",
+      "suite": "lorenz",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "TDRL",
+      "suite": "lorenz",
+      "seed": 0
+    },
+    {
+      "cell": "C1-obs",
+      "subblock": "C1-obs",
+      "method": "iVAE",
+      "suite": "lorenz",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "NCTRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "CtrlNS",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "UDA",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "Regime-SSM",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "GCIM",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "DAG-VAE",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "LEAP",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C1-hid",
+      "subblock": "C1-hid",
+      "method": "TDRL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "DCL",
+      "suite": "nonlinear_mixing_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "DCL",
+      "suite": "dcl_slds",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "DCL",
+      "suite": "caring_rank_deficient",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "SNICA",
+      "suite": "nonlinear_mixing_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "SNICA",
+      "suite": "dcl_slds",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "SNICA",
+      "suite": "caring_rank_deficient",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "CaRiNG",
+      "suite": "nonlinear_mixing_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "CaRiNG",
+      "suite": "dcl_slds",
+      "seed": 0
+    },
+    {
+      "cell": "C2",
+      "subblock": "C2",
+      "method": "CaRiNG",
+      "suite": "caring_rank_deficient",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "MOSAIC",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "CaDRe",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "IDOL",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "Diff. causal discovery",
+      "suite": "npvar",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "CaDRe",
+      "suite": "causal3d",
+      "seed": 0
+    },
+    {
+      "cell": "C3",
+      "subblock": "C3",
+      "method": "IDOL",
+      "suite": "causal3d",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-obs",
+      "method": "APPEX",
+      "suite": "linear_gaussian_sde_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-obs",
+      "method": "Gradient-flow SDE",
+      "suite": "gradient_flow_transient",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-obs",
+      "method": "CEGEN",
+      "suite": "linear_gaussian_sde_suite",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-obs",
+      "method": "CEGEN",
+      "suite": "gradient_flow_transient",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-latent",
+      "method": "Hasan SDE",
+      "suite": "hasan_latent_sde",
+      "seed": 0
+    },
+    {
+      "cell": "C4",
+      "subblock": "C4-latent",
+      "method": "Latent SDE (Wang)",
+      "suite": "hasan_latent_sde",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "GANITE",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Wu-IPTW",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Causal Transformer",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "EDTS",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CEPAE",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CITE-VAE",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CTVN",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CaTSG",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "Fed-CausalDiff",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CRN",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CEPAE",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "CaTSG",
+      "suite": "tumour_growth",
+      "seed": 0
+    },
+    {
+      "cell": "C7-obs",
+      "subblock": "C7-obs",
+      "method": "PatchTST",
+      "suite": "harmonic",
+      "seed": 0
+    },
+    {
+      "cell": "C7-graph",
+      "subblock": "C7-graph",
+      "method": "PFD-BDCM",
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 0
+    },
+    {
+      "cell": "C7-graph",
+      "subblock": "C7-graph",
+      "method": "CaTSG (graph-conditioned)",
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 0
+    },
+    {
+      "cell": "C7-graph",
+      "subblock": "C7-graph",
+      "method": "CTVN (graph-conditioned)",
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 0
+    },
+    {
+      "cell": "C7-graph",
+      "subblock": "C7-graph",
+      "method": "VGAN-CHG",
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 0
+    },
+    {
+      "cell": "C7-graph",
+      "subblock": "C7-graph",
+      "method": "PFD-BDCM",
+      "suite": "eeg_semi_synthetic_multidose",
+      "seed": 0
+    },
+    {
+      "cell": "C7-graph",
+      "subblock": "C7-graph",
+      "method": "CTVN (graph-conditioned)",
+      "suite": "eeg_semi_synthetic_multidose",
+      "seed": 0
+    },
+    {
+      "cell": "C8",
+      "subblock": "C8",
+      "method": "TNCM-VAE",
+      "suite": "temporal_AR1_OU_SCM",
+      "seed": 0
+    },
+    {
+      "cell": "C8",
+      "subblock": "C8",
+      "method": "LCD",
+      "suite": "temporal_AR1_OU_SCM",
+      "seed": 0
+    }
+  ]
+}

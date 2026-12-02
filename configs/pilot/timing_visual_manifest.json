@@ -1,0 +1,68 @@
+{
+  "description": "Visual timing scan; run with one worker to avoid GPU OOM.",
+  "tasks": [
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "CITRIS",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "iCITRIS",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "CITRIS-NF",
+      "suite": "Interventional_Pong",
+      "seed": 0
+    },
+    {
+      "cell": "C5",
+      "subblock": "C5",
+      "method": "iSSM",
+      "suite": "Interventional_Pong",
+      "seed": 0
+    },
+    {
+      "cell": "C6",
+      "subblock": "C6",
+      "method": "iVAE",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C6",
+      "subblock": "C6",
+      "method": "LEAP",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C6",
+      "subblock": "C6",
+      "method": "TDRL",
+      "suite": "Causal3DIdent_video",
+      "seed": 0
+    },
+    {
+      "cell": "C6",
+      "subblock": "C6",
+      "method": "NCTRL",
+      "suite": "Interventional_Pong",
+      "seed": 0
+    },
+    {
+      "cell": "C6",
+      "subblock": "C6",
+      "method": "SlowVAE",
+      "suite": "Interventional_Pong",
+      "seed": 0
+    }
+  ]
+}
