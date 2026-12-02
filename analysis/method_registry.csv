@@ -1,0 +1,46 @@
+method,family,cells,declared_provenance,implementation_provenance,role,interface,ambiguity_class,native_metrics,source,available,notes
+LEAP,crl,"C1-obs,C1-hid,C6",off,off,method,encode/decode/transition,permutation + component-wise invertible,"mcc,r2_diag,dci",https://github.com/weiranyao/LEAP (vendored),True,official adapter; u observed in C1-obs and withheld in C1-hid/C6
+TDRL,crl,"C1-obs,C1-hid,C6",off,off,method,encode/decode/transition,permutation + component-wise invertible,"mcc,r2_diag,dci",https://github.com/yao-ml/TDRL (vendored),True,official adapter; u observed in C1-obs and withheld in C1-hid/C6
+iVAE,crl,"C1-obs,C6",off,off,method,encode/decode/transition,permutation + linear demixing,"mcc,r2_diag,dci",https://github.com/ilkhem/iVAE (vendored),True,official adapter; auxiliary regime u observed
+CDHM,crl,C1-obs,ad,ad,diagnostic,encode/decode/transition,unknown,"mcc,r2_diag,dci",paper-faithful implementation,True,diagnostic row; excluded from M and the model confidence set
+NCTRL,crl,"C1-hid,C6",off,off,method,encode/decode/transition,permutation + component-wise invertible,"mcc,r2_diag,dci",https://github.com/xiangchensong/nctrl (vendored),True,official adapter; regime hidden
+CtrlNS,crl,C1-hid,off,ad,method,encode/decode/transition,permutation + component-wise invertible,"mcc,r2_diag,dci",paper-faithful implementation,True,declared off; implemented as paper-faithful ad (no author code wired)
+UDA,crl,C1-hid,ad,ad,method,encode/decode/transition,permutation + component-wise invertible,"mcc,r2_diag,dci",paper-faithful implementation,True,unknown-domain HMM
+Regime-SSM,crl,C1-hid,ad,ad,diagnostic,encode/decode/transition,unknown,"mcc,r2_diag,dci",paper-faithful implementation,True,diagnostic row
+GCIM,crl,C1-hid,ad,ad,diagnostic,encode/decode/transition,unknown,"mcc,r2_diag,dci",paper-faithful implementation,True,diagnostic row; descriptor condition recorded
+DAG-VAE,crl,C1-hid,ad,ad,diagnostic,encode/decode/transition,permutation + component-wise invertible,"mcc,r2_diag,dci",paper-faithful implementation,True,diagnostic row
+DCL,crl,C2,ad,ad,method,encode/decode,linear demixing,"mcc,r2,dci",paper-faithful implementation,True,contrastive temporal encoder
+SNICA,crl,C2,ad,ad,method,encode/decode,permutation + component-wise invertible,"mcc,r2,dci",paper-faithful implementation,True,sparse nonstationary ICA
+CaRiNG,crl,C2,ad,ad,method,encode/decode,permutation + component-wise invertible,"mcc,r2,dci",paper-faithful implementation,True,time-lag augmented non-invertible mixing
+MOSAIC,crl,C3,off,off,method,encode/decode/transition,observed graph; support up to permutation,"shd,auprc",https://github.com/shichengfan/MOSAIC (vendored),True,official adapter; support@k diagnostic
+CaDRe,crl,C3,ad,ad,method,encode/decode/transition,observed graph; support up to permutation,"shd,auprc",paper-faithful implementation,True,module sensitivity graph
+IDOL,crl,C3,off,ad,method,encode/decode/transition,instantaneous + lagged graph,"shd,auprc",paper-faithful implementation,True,declared off; implemented as paper-faithful ad (no author code wired)
+Diff. causal discovery,crl,C3,ad,ad,diagnostic,encode/decode/transition,markov equivalence,"shd,auprc",paper-faithful implementation,True,diagnostic row
+APPEX,sde,C4,off,ad,method,encode/decode/transition,linear demixing,"shd,coefficient_error",paper-faithful implementation,True,declared off; implemented as paper-faithful ad (no author code wired)
+Gradient-flow SDE,sde,C4,ad,ad,method,encode/decode/transition,linear demixing,"shd,coefficient_error",paper-faithful implementation,True,away-from-equilibrium Hessian
+Hasan SDE,sde,C4,ad,ad,method,encode/decode/transition,permutation + isometry,"shd,coefficient_error",paper-faithful implementation,True,latent sub-block; isometry penalty
+CEGEN,sde,C4,ad,ad,diagnostic,encode/decode,unknown,w2,paper-faithful implementation,True,observation-space W2 diagnostic
+Latent SDE (Wang),sde,C4,ad,ad,diagnostic,encode/decode/transition,markov equivalence,"shd,coefficient_error",paper-faithful implementation,True,diagnostic row
+CITRIS,crl,C5,off,off,method,encode/decode,permutation + element-wise monotone,"mcc,r2_diag,isolation",https://github.com/phlippe/CITRIS (vendored),True,official image adapter
+iCITRIS,crl,C5,off,off,method,encode/decode,permutation + element-wise monotone,"mcc,r2_diag,isolation",https://github.com/phlippe/CITRIS (vendored),True,official image adapter
+CITRIS-NF,crl,C5,off,ad,method,encode/decode,permutation + element-wise monotone,"mcc,r2_diag,isolation",paper-faithful implementation,True,declared off; joint flow adapter (official module needs a pretrained autoencoder)
+iSSM,crl,C5,off,ad,method,encode/decode,permutation + element-wise monotone,"mcc,r2_diag,isolation",paper-faithful implementation,True,declared off; implemented as paper-faithful ad (no author code wired)
+SlowVAE,crl,C6,ad,ad,method,encode/decode,permutation + component-wise monotone,"mcc,r2_diag,isolation",paper-faithful implementation,True,sparse slow temporal prior
+GANITE,ctee,C7-obs,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,counterfactual supervision rejected
+Wu-IPTW,ctee,C7-obs,off,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,declared off; implemented as paper-faithful ad (no author code wired)
+CRN,ctee,C7-obs,base,base,baseline,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",shared-protocol baseline,True,adversarially balanced recurrent baseline
+Causal Transformer,ctee,C7-obs,base,base,baseline,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",shared-protocol baseline,True,causal transformer baseline
+EDTS,ctee,C7-obs,off,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,declared off; implemented as paper-faithful ad (no author code wired)
+CEPAE,ctee,C7-obs,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,conditional-entropy penalised autoencoder
+CITE-VAE,ctee,C7-obs,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,invariant/responsive split
+CTVN,ctee,C7-obs,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,treatment/outcome/confounder split
+CaTSG,ctee,C7-obs,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,environment-guided diffusion
+Fed-CausalDiff,ctee,C7-obs,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,centralised single-site adapter
+PFD-BDCM,ctee,C7-graph,ad,ad,method,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,dynamic backdoor diffusion
+VGAN-CHG,ctee,C7-graph,sur,sur,diagnostic,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",compact surrogate,True,diagnostic only; not rankable
+CaTSG (graph-conditioned),ctee,C7-graph,ad,ad,ablation,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,graph summary in the environment encoder
+CTVN (graph-conditioned),ctee,C7-graph,ad,ad,ablation,abduction/action/prediction,individual effect,"pehe,cf_mae,mmd2",paper-faithful implementation,True,graph-conditioned decoder
+TNCM-VAE,ctee,C8,ad,ad,method,abduction/action/prediction,known mechanism,"mmd2,cf_mae,pehe",paper-faithful implementation,True,AR(1)/OU shared-noise counterfactual
+LCD,ctee,C8,ad,ad,diagnostic,abduction/action/prediction,known mechanism,"mmd2,cf_mae,pehe",paper-faithful implementation,True,diagnostic row
+PatchTST,observational,C7-obs,base,base,level_1_observational_baseline,forecast,not applicable,"ood_mse,ood_mae",paper-faithful implementation,True,OOD forecast control; never CTEE-ranked
+Chronos (zero-shot),observational,C7-obs,base,base,level_1_observational_baseline,forecast,not applicable,"ood_mse,ood_mae",official adapter (optional dependency),False,requires the `chronos` package
