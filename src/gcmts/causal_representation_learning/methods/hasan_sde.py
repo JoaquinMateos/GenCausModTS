@@ -54,6 +54,7 @@ class HasanSDE(LatentTemporalVAE):
         self.isometry_weight = float(isometry_weight)
         self.drift = MLP(latent_dim, latent_dim, hidden_dims=hidden_dims)
         self._last_adjacency = None
+        self._forward_count = 0
 
     def _prior(
         self, z_past: Tensor, context: dict[str, Tensor] | None = None
@@ -86,6 +87,11 @@ class HasanSDE(LatentTemporalVAE):
         self, z: Tensor, x_recon: Tensor, batch: Batch
     ) -> dict[str, Tensor]:
         del x_recon, batch
+        self._forward_count += 1
+        # The decoder Jacobian is expensive; evaluate it periodically during
+        # training and always at evaluation time.
+        if self.training and self._forward_count % 10 != 0:
+            return {"aux_isometry": torch.zeros((), device=z.device, dtype=z.dtype)}
         return {"aux_isometry": self.isometry_weight * self._isometry_penalty(z)}
 
     def _drift_jacobian(self, z: Tensor) -> Tensor | None:

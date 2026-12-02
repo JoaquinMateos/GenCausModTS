@@ -199,7 +199,7 @@ def _certificate(history: dict[str, list[float]], updates: int) -> ConvergenceCe
         reasons.append("non-finite loss")
     if not late < early * 1.02:
         reasons.append("loss did not decrease over the first 10% window")
-    if math.isfinite(val_loss) and not math.isfinite(val_loss):
+    if val_values and not math.isfinite(val_loss):
         reasons.append("non-finite validation loss")
     return ConvergenceCertificate(
         certified=not reasons,

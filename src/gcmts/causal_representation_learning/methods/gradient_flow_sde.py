@@ -50,6 +50,7 @@ class GradientFlowSDE(BaseCausalRepresentationLearner):
         self.potential_scale = nn.Parameter(torch.tensor(float(potential_scale)))
         self.diffusion_raw = nn.Parameter(0.1 * torch.eye(observed_dim))
         self._last_jacobian: Tensor | None = None
+        self._eval_sample: Tensor | None = None
 
     def _potential(self, x: Tensor) -> Tensor:
         return 0.5 * self.potential_scale * x.pow(2).sum(-1, keepdim=True) + self.potential(x)
@@ -101,15 +102,13 @@ class GradientFlowSDE(BaseCausalRepresentationLearner):
         mean = start + drift * self.dt
         target = x[:, 1:].reshape(-1, self.observed_dim)
         nll = self._nll(mean, target)
-        # Store a small Jacobian summary for the evaluation metric.
-        with torch.enable_grad():
-            sample = start[: min(16, start.shape[0])].detach().requires_grad_(True)
-            jacobians = []
-            for index in range(sample.shape[0]):
-                point = sample[index].detach().requires_grad_(True)
-                jacobians.append(torch.autograd.functional.jacobian(self.drift, point))
-            jacobian = torch.stack(jacobians, dim=0)
-            self._last_jacobian = jacobian.detach().abs().mean(dim=0)
+        # The Jacobian summary is only needed for evaluation.  Computing it on
+        # every training step is prohibitively expensive for the 10,000-step
+        # C4 budget, so training stores a small evaluation sample and the
+        # metric accessor computes the Jacobian lazily.
+        self._eval_sample = start[: min(16, start.shape[0])].detach()
+        if not self.training:
+            self._last_jacobian = self._jacobian_at(self._eval_sample)
         x_recon = x.clone()
         x_recon[:, 1:] = mean.reshape(x.shape[0], x.shape[1] - 1, self.observed_dim)
         return CausalRepresentationOutput(z=x, x_recon=x_recon, extras={"nll": nll})
@@ -120,7 +119,18 @@ class GradientFlowSDE(BaseCausalRepresentationLearner):
         nll = outputs.extras["nll"]
         return {"loss": nll, "nll": nll}
 
+    def _jacobian_at(self, sample: Tensor) -> Tensor:
+        with torch.enable_grad():
+            points = sample.detach()
+            jacobians = []
+            for index in range(points.shape[0]):
+                point = points[index].detach().requires_grad_(True)
+                jacobians.append(torch.autograd.functional.jacobian(self.drift, point))
+        return torch.stack(jacobians, dim=0).detach().abs().mean(dim=0)
+
     def get_latent_adjacency(self) -> Tensor | None:
+        if self._last_jacobian is None and self._eval_sample is not None:
+            self._last_jacobian = self._jacobian_at(self._eval_sample)
         if self._last_jacobian is None:
             return None
         return self._last_jacobian.unsqueeze(-1)
