@@ -88,7 +88,7 @@ Two classes of correction are recorded rather than hidden:
   `1e-5`.
 - Stage 2 calibration: 39 diagnostic records, **0 non-finite**, status
   `diagnostic_record_no_exclusion` (calibration never excludes a method).
-- Full unit suite: **345 passed, 1 skipped**.
+- Full unit suite: **346 passed, 1 skipped**.
 - Local smoke matrix: all ten protocol cells completed one task each with
   `--smoke --seeds 1 --hpo none`, **10/10 complete, 0 failed**. The rows are
   smoke artefacts under `/tmp`, not results and not copied into the manuscript.

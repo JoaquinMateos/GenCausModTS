@@ -38,7 +38,7 @@ def test_protocol_instances_are_registered() -> None:
     # The pydantic register keeps the instance table in an extra field.
     instance_register = (register.model_extra or {}).get("instance_register", [])
     names = {entry["name"] for entry in instance_register}
-    assert len(names) == 35
+    assert len(names) == 36
     missing = {name for name in names if name not in SUITES}
     # The visual releases are registered under their official release names.
     visual = {
@@ -227,3 +227,21 @@ def test_hpo_choice_json_roundtrip() -> None:
     loaded = HPOChoice(**{**payload, "trials": trials})
     assert loaded.params == choice.params
     assert loaded.to_dict()["params"] == choice.params
+
+
+def test_instance_register_counts_include_c4b_subblock() -> None:
+    from gcmts.protocol import load_protocol
+
+    register = load_protocol(ROOT.parent / "BENCHMARK_PROTOCOL.yaml")
+    instance_register = (register.model_extra or {}).get("instance_register", [])
+    assert len(instance_register) == 36
+    core = [
+        entry
+        for entry in instance_register
+        if entry.get("role") != "diagnostic_subblock"
+    ]
+    assert len(core) == 35
+    c4b = [entry for entry in instance_register if entry.get("id") == "I39"]
+    assert len(c4b) == 1
+    assert c4b[0]["cells"] == "C4/C4b"
+    assert c4b[0]["name"] == "hasan_latent_sde"

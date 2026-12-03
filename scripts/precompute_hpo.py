@@ -23,7 +23,7 @@ import json
 import logging
 from pathlib import Path
 
-from gcmts.benchmark.hpo import HPO_TRIALS, HPO_UPDATES, run_hpo
+from gcmts.benchmark.hpo import HPO_TRIALS, hpo_updates_for_cell, run_hpo
 from gcmts.benchmark.registry import METHODS
 from gcmts.benchmark.runner import _hpo_cache_path, plan_tasks
 
@@ -38,7 +38,7 @@ def main() -> int:
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--out-dir", type=Path, default=Path("outputs/protocol"))
     parser.add_argument("--trials", type=int, default=HPO_TRIALS)
-    parser.add_argument("--updates", type=int, default=HPO_UPDATES)
+    parser.add_argument("--updates", type=int, default=0, help="0 uses the cell-level HPO horizon")
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--force", action="store_true")
@@ -86,7 +86,7 @@ def main() -> int:
             cell_id,
             device=args.device,
             trials=args.trials,
-            updates=args.updates,
+            updates=args.updates or hpo_updates_for_cell(cell_id),
             one_se=cell_id == "C5",
         )
         cache.parent.mkdir(parents=True, exist_ok=True)

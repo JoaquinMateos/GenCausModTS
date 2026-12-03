@@ -83,7 +83,7 @@ cd gcmts
 git status --short                 # must be clean
 git rev-parse HEAD                 # record the commit hash
 ./.venv/bin/python scripts/validate_protocol.py
-./.venv/bin/python -m pytest -q   # current tree: 345 passed, 1 skipped
+./.venv/bin/python -m pytest -q   # current tree: 346 passed, 1 skipped
 ./.venv/bin/python scripts/run_validation_gate.py \
   --out outputs/validation_gate.json --stage2 --device cuda
 ```
@@ -121,8 +121,9 @@ PYTHONPATH=src ./.venv/bin/python scripts/precompute_hpo.py \
 The cache layout is
 `outputs/protocol/hpo/{cell}/{method}__{suite}.json`. A pair is complete when
 the JSON exists; rerunning skips it. The HPO budget is fixed: 20 trials, three
-tuning seeds `(1000, 1001, 1002)`, 500 updates per trial, family-specific
-objective, and the one-standard-error rule for C5. Every trial is logged in the
+tuning seeds `(1000, 1001, 1002)`, 500 updates per trial (1,250 for C4/C8), the
+cell-level validation objective, and separate one-standard-error rules for HPO
+and for the C5 checkpoint. Every trial is logged in the
 JSON (`trials`, `mean_score`, `std_score`, `selection_rule`).
 
 ## 4. Phase 2 — final cells
@@ -193,10 +194,10 @@ PYTHONPATH=src ./.venv/bin/python scripts/run_ablations.py \
 
 ## 7. HPO in the paper
 
-Appendix E now states the unified form: family-specific validation objective
+Appendix E now states the unified form: cell-level validation objective
 $\widehat{\mathcal L}_m(\lambda;s)$ averaged over three tuning seeds, the
-minimiser, the one-standard-error band, and the shared 20-trial × 500-update
-budget. Random search is the default because it is a strong and embarrassingly
+minimiser, the one-standard-error band, and the shared 20-trial budget with a
+500-update minimum (1,250 for C4/C8). Random search is the default because it is a strong and embarrassingly
 parallel baseline \cite{bergstraRandomSearchHyperParameter2012}; Bayesian
 optimisation \cite{snoekPracticalBayesianOptimization2012} or Optuna
 \cite{akibaOptunaNextGeneration2019} is the optional sampler when trials are

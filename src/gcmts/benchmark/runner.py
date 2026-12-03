@@ -25,6 +25,7 @@ from gcmts.benchmark.hpo import (
     convergence_certificate,
     count_flops,
     device_minutes,
+    hpo_updates_for_cell,
     run_hpo,
 )
 from gcmts.benchmark.metrics import (
@@ -231,7 +232,7 @@ def _run_task(
                 plan.cell_id,
                 device=device,
                 trials=max(1, trials),
-                updates=500 if hpo_mode == "full" else 100,
+                updates=hpo_updates_for_cell(plan.cell_id) if hpo_mode == "full" else 100,
                 one_se=plan.cell_id == "C5",
             )
             cache.parent.mkdir(parents=True, exist_ok=True)

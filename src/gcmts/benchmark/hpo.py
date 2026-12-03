@@ -1,8 +1,9 @@
 """Deterministic HPO, one-standard-error selection and convergence certificates.
 
 The protocol fixes the search budget: 20 trials per method--suite pair, three
-tuning seeds disjoint from the final seeds, a 500-update validation run, and a
-one-standard-error checkpoint rule.  This module implements exactly that
+tuning seeds disjoint from the final seeds, a cell-level validation horizon of
+500 updates (1,250 for C4/C8), and separate one-standard-error rules for
+hyperparameter and checkpoint selection.  This module implements exactly that
 contract and records every trial, so the final run can be audited.
 """
 
@@ -19,13 +20,14 @@ import torch
 from gcmts.benchmark.registry import MethodRecord
 from gcmts.benchmark.suites import SuiteSpec
 from gcmts.core.trainer import SimpleTrainer, training_view
-from gcmts.evaluation.metrics import MCCMetric
+from gcmts.evaluation.metrics import MCCMetric, SHDMetric
 
 __all__ = [
     "HPOChoice",
     "TrialRecord",
     "ConvergenceCertificate",
     "run_hpo",
+    "hpo_updates_for_cell",
     "evaluate_validation",
     "convergence_certificate",
     "count_flops",
@@ -36,7 +38,31 @@ __all__ = [
 TUNING_SEEDS: tuple[int, ...] = (1000, 1001, 1002)
 HPO_TRIALS = 20
 HPO_UPDATES = 500
+HPO_MAX_UPDATES = 1_250
 STEPS_PER_EPOCH = 100
+
+# Full cell update budgets from the frozen protocol.  The HPO horizon is the
+# larger of 500 updates and 12.5% of the full budget, capped at 1,250, so the
+# continuous-time cells are not disadvantaged by a fixed absolute horizon.
+CELL_FULL_UPDATES: dict[str, int] = {
+    "C1-obs": 4_000,
+    "C1-hid": 4_000,
+    "C2": 4_000,
+    "C3": 4_000,
+    "C4": 10_000,
+    "C5": 4_000,
+    "C6": 4_000,
+    "C7-obs": 2_000,
+    "C7-graph": 2_000,
+    "C8": 10_000,
+}
+
+
+def hpo_updates_for_cell(cell: str) -> int:
+    """Return the pre-registered HPO trial horizon for a cell."""
+
+    full = CELL_FULL_UPDATES.get(cell, 4_000)
+    return int(max(HPO_UPDATES, min(HPO_MAX_UPDATES, round(0.125 * full))))
 
 
 @dataclass(frozen=True)
@@ -98,14 +124,14 @@ def _space(family: str) -> dict[str, tuple[Any, ...]]:
         common["kl_weight"] = (0.1, 0.5, 1.0, 2.0)
         common["prior_scale"] = (0.5, 1.0, 2.0)
     elif family == "ctee":
-        common["obs_noise"] = (0.05, 0.1, 0.2)
         common["balance_weight"] = (0.01, 0.1, 0.5)
-    elif family == "observational":
-        common["patch_len"] = (4, 8)
-        common["stride"] = (2, 4)
+        common["guidance"] = (0.1, 0.5, 1.0)
+        common["adversarial_weight"] = (0.1, 0.5, 1.0)
     elif family == "sde":
         common["dt"] = (0.05, 0.1, 0.2)
         common["diffusion_min"] = (1e-4, 1e-3, 1e-2)
+    # Observational controls keep patch length/stride at their method defaults:
+    # changing them after construction changes the embedding dimension.
     return common
 
 
@@ -129,10 +155,48 @@ def _validation_batch(spec: SuiteSpec, seed: int) -> Any:
     return training_view(generator.sample(256))
 
 
+def _normalized_mse(prediction: torch.Tensor, target: torch.Tensor) -> float:
+    """MSE divided by the target variance (a fixed, scale-free normalization)."""
+
+    if prediction.shape != target.shape:
+        return float("inf")
+    variance = float(target.detach().float().var(unbiased=False).item())
+    mse = float(torch.mean((prediction.detach().float() - target.detach().float()) ** 2).item())
+    return mse / max(variance, 1e-8)
+
+
+def _reconstruction_objective(model: Any, batch: Any, outputs: Any) -> float:
+    """Common reconstruction term for CRL/structural cells."""
+
+    z = getattr(outputs, "z", None)
+    if z is None:
+        return float("inf")
+    with torch.no_grad():
+        reconstruction = model.decode(z)
+    return _normalized_mse(reconstruction, batch.x)
+
+
 def evaluate_validation(
-    model: Any, batch: Any, family: str, *, device: torch.device | None = None
+    model: Any,
+    batch: Any,
+    family: str,
+    *,
+    cell_id: str | None = None,
+    device: torch.device | None = None,
 ) -> float:
-    """Return a lower-is-better validation objective for the family."""
+    """Return the cell-level, lower-is-better validation objective.
+
+    The objective is the *same* for every method competing inside a cell:
+
+    * CRL/visual cells: ``1 - MCC + 0.1 * MSE / Var(x)``;
+    * C3/C4: ``SHD / d^2 + 0.1 * MSE / Var(x)`` when a native adjacency exists,
+      otherwise the CRL objective;
+    * C7/C8: ``MSE(factual counterfactual, x) / Var(x)``;
+    * observational controls: OOD forecast MSE.
+
+    The normalization is fixed (not selected per method), so the 0.1 weight is
+    comparable across bounded recovery metrics and unbounded losses.
+    """
 
     device = device or torch.device("cpu")
     batch = _to_device(batch, device)
@@ -146,16 +210,44 @@ def evaluate_validation(
         model.train()
     if not math.isfinite(loss_value):
         return float("inf")
-    if family in {"crl"} and getattr(batch, "z", None) is not None:
-        z = getattr(outputs, "z", None)
-        if z is not None and z.shape[-1] == batch.z.shape[-1]:
-            mcc = MCCMetric()(z, batch.z).value
-            if math.isfinite(mcc):
-                return float(-mcc + 0.1 * loss_value)
+
+    cell = cell_id or ""
     if family == "observational":
         mse = losses.get("mse")
         if mse is not None:
             return float(mse.detach().cpu())
+        return loss_value
+
+    if cell in {"C7-obs", "C7-graph", "C8"}:
+        action = None if batch.context is None else batch.context.get("A")
+        if action is None:
+            action = torch.zeros(
+                batch.x.shape[0], batch.x.shape[1], 1, device=batch.x.device
+            )
+        with torch.no_grad():
+            factual = model.counterfactual(batch, {"A": action}).counterfactual
+        return _normalized_mse(factual, batch.x)
+
+    # CRL, C2, C3, C4, C5, C6 use latent recovery as the first term.
+    if getattr(batch, "z", None) is not None:
+        z = getattr(outputs, "z", None)
+        if z is not None and z.shape[-1] == batch.z.shape[-1]:
+            mcc = MCCMetric()(z, batch.z).value
+            if math.isfinite(mcc):
+                reconstruction = _reconstruction_objective(model, batch, outputs)
+                if cell in {"C3", "C4"}:
+                    adjacency = model.get_latent_adjacency()
+                    target = batch.adjacency
+                    if target is None and batch.instantaneous_adjacency is not None:
+                        target = batch.instantaneous_adjacency.unsqueeze(-1)
+                    if adjacency is not None and target is not None:
+                        adjacency_t = torch.as_tensor(adjacency)
+                        target_t = torch.as_tensor(target)
+                        if adjacency_t.shape[:2] == target_t.shape[:2]:
+                            shd = SHDMetric(aligned=True)(adjacency_t.cpu(), target_t.cpu()).value
+                            edges = max(target_t.shape[0] * target_t.shape[1], 1)
+                            return float(shd / edges + 0.1 * reconstruction)
+                return float((1.0 - mcc) + 0.1 * reconstruction)
     return loss_value
 
 
@@ -219,13 +311,15 @@ def run_hpo(
     *,
     device: str = "cpu",
     trials: int = HPO_TRIALS,
-    updates: int = HPO_UPDATES,
+    updates: int | None = None,
     tuning_seeds: tuple[int, ...] = TUNING_SEEDS,
     one_se: bool = False,
     seed_offset: int = 0,
 ) -> HPOChoice:
     """Run the pre-registered HPO grid and return the selected configuration."""
 
+    if updates is None:
+        updates = hpo_updates_for_cell(cell)
     rng = random.Random(hash((record.name, spec.name, cell, seed_offset)) & 0xFFFFFFFF)
     resolved = torch.device(device if device != "auto" else "cpu")
     records: list[TrialRecord] = []
@@ -242,17 +336,19 @@ def run_hpo(
             model = record.factory(spec, cell)
             _apply_params(model, params)
             trainer = SimpleTrainer(
-                max_epochs=max(1, updates // STEPS_PER_EPOCH),
+                # One epoch with exactly ``updates`` steps gives an exact HPO
+                # horizon instead of flooring to a multiple of 100.
+                max_epochs=1,
                 lr=float(params.get("lr", 1e-3)),
                 batch_size=int(params.get("batch_size", 64)),
-                steps_per_epoch=STEPS_PER_EPOCH,
+                steps_per_epoch=int(updates),
                 device=str(resolved),
                 grad_clip=float(params.get("grad_clip", 1.0)),
                 weight_decay=float(params.get("weight_decay", 0.0)),
                 seed=seed,
                 scheduler="cosine",
                 val_size=256,
-                val_every=max(1, updates // STEPS_PER_EPOCH),
+                val_every=1,
                 log_every=0,
                 kl_warmup_epochs=1 if record.family == "crl" else 0,
             )
@@ -261,7 +357,11 @@ def run_hpo(
             if not certificate.certified:
                 finite = False
             batch = _validation_batch(spec, seed + 104729)
-            scores.append(evaluate_validation(model, batch, record.family, device=resolved))
+            scores.append(
+                evaluate_validation(
+                    model, batch, record.family, cell_id=cell, device=resolved
+                )
+            )
         seconds += time.perf_counter() - start
         mean = sum(scores) / len(scores)
         variance = sum((score - mean) ** 2 for score in scores) / max(len(scores) - 1, 1)
