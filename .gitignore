@@ -72,3 +72,7 @@ data/citris/*
 
 # Generated static supplementary site
 _site/
+
+# Frozen supplementary archive contains outputs/validation_gate.json
+!supplementary_archive/outputs/
+!supplementary_archive/outputs/validation_gate.json
