@@ -34,6 +34,7 @@
     var branchByParadigm = {};
     var subByBranch = {};
     var graphMethodBySub = {};
+    var graphDirectMethodsByBranch = {};
     var graphMethodByMethodId = {};
 
     graphNodes.forEach(function (n) {
@@ -48,6 +49,7 @@
         if (!branchByParadigm[p]) branchByParadigm[p] = [];
         branchByParadigm[p].push(n);
         subByBranch[n.id] = [];
+        graphDirectMethodsByBranch[n.id] = [];
       }
     });
     graphNodes.forEach(function (n) {
@@ -61,9 +63,14 @@
     graphNodes.forEach(function (n) {
       if (n.type === "method") {
         graphMethodByMethodId[n.method_id] = n;
-        var sid = "sub:" + n.subbranch;
-        if (!graphMethodBySub[sid]) graphMethodBySub[sid] = [];
-        graphMethodBySub[sid].push(n);
+        var sid = n.subbranch ? "sub:" + n.subbranch : "";
+        if (sid && graphMethodBySub[sid]) {
+          graphMethodBySub[sid].push(n);
+        } else {
+          var directBranchId = "branch:" + n.branch;
+          if (!graphDirectMethodsByBranch[directBranchId]) graphDirectMethodsByBranch[directBranchId] = [];
+          graphDirectMethodsByBranch[directBranchId].push(n);
+        }
       }
     });
 
@@ -169,8 +176,8 @@
       var m = methodById[activeMethodId];
       var g = graphMethodFor(m || {});
       if (!m || !g) return info;
-      var sub = graphNodeById["sub:" + g.subbranch];
-      var branch = sub ? graphNodeById["branch:" + sub.branch_code] : null;
+      var sub = g.subbranch ? graphNodeById["sub:" + g.subbranch] : null;
+      var branch = sub ? graphNodeById["branch:" + sub.branch_code] : graphNodeById["branch:" + g.branch];
       var paradigm = branch ? graphNodeById[branch.parent] : null;
       var chain = [paradigm, branch, sub, g].filter(Boolean);
       chain.forEach(function (n) { info.nodes.add(n.id); });
@@ -202,22 +209,41 @@
             visibleSubIds.add(s.id);
             return { node: s, matchingMethods: matches, allMethods: subAllGraphMethods };
           }).filter(Boolean);
-          if (!bSubs.length) return null;
-          return { node: b, subs: bSubs };
+          var directGraph = graphDirectMethodsByBranch[b.id] || [];
+          var directMatches = directGraph.map(function (gm) { return methodById[gm.method_id]; }).filter(Boolean)
+            .filter(function (m) { return !!matchingById[m.id]; });
+          if (!bSubs.length && !directMatches.length) return null;
+          return { node: b, subs: bSubs, directGraph: directGraph, directMatches: directMatches };
         }).filter(Boolean);
         if (!pBranches.length) return;
         layout.push({ paradigm: p, branches: pBranches });
       });
 
-      // If a filter is active, hide structural nodes without matching methods (0-sub branches too).
+      // If a filter is active, hide structural nodes without matching methods.
       if (state.filterActive) {
-        layout = layout.filter(function (p) { return p.branches.some(function (b) { return b.subs.length > 0; }); });
+        layout = layout.filter(function (p) {
+          return p.branches.some(function (b) { return b.subs.length > 0 || b.directMatches.length > 0; });
+        });
       }
 
       var nodesHtml = [];
       var edgesHtml = [];
       var edgeList = [];
       var active = activePathInfo();
+
+      function pushMethodNode(gm, m, pCode, mx, my) {
+        var methodTitle = m.name + (m.ct ? " (continuous-time)" : "") + " — select for assumptions and provenance";
+        nodesHtml.push(
+          '<button type="button" class="tax-node tax-node--method p-' + pCode +
+          (activeMethodId === m.id ? " is-active" : "") + (active.nodes.has(gm.id) ? " is-path" : "") + '"' +
+          ' style="left:' + mx + 'px;top:' + my + 'px;width:' + COLS.method.w + 'px;height:' + H.method + 'px"' +
+          ' data-node-id="' + escAttr(gm.id) + '" data-node-type="method" data-method-id="' + escAttr(m.id) + '"' +
+          ' title="' + escAttr(methodTitle) + '">' +
+          '<span class="tax-node-label">' + escHtml(m.name) + '</span>' +
+          '<span class="tax-node-meta">' + (m.ct ? "CT" : "") + '</span>' +
+          '</button>'
+        );
+      }
 
       function placeAndDraw(paradigmLayout) {
         var p = paradigmLayout.paradigm;
@@ -280,17 +306,7 @@
               if (!m) return;
               var my = methodY + mi * (H.method + 4);
               var mx = COLS.method.x;
-              var methodTitle = m.name + (m.ct ? " (continuous-time)" : "") + " — select for assumptions and provenance";
-              nodesHtml.push(
-                '<button type="button" class="tax-node tax-node--method p-' + subParadigmCode(s) +
-                (activeMethodId === m.id ? " is-active" : "") + (active.nodes.has(gm.id) ? " is-path" : "") + '"' +
-                ' style="left:' + mx + 'px;top:' + my + 'px;width:' + COLS.method.w + 'px;height:' + H.method + 'px"' +
-                ' data-node-id="' + escAttr(gm.id) + '" data-node-type="method" data-method-id="' + escAttr(m.id) + '"' +
-                ' title="' + escAttr(methodTitle) + '">' +
-                '<span class="tax-node-label">' + escHtml(m.name) + '</span>' +
-                '<span class="tax-node-meta">' + (m.ct ? "CT" : "") + '</span>' +
-                '</button>'
-              );
+              pushMethodNode(gm, m, subParadigmCode(s), mx, my);
               var edgeKey = s.id + "->" + gm.id;
               edgeList.push({
                 from: s.id, to: gm.id,
@@ -303,6 +319,31 @@
             if (si < bLayout.subs.length - 1) cursor += GAP_SUB;
           });
 
+          // Branches without sub-families attach their methods directly to the
+          // branch node; those methods are always visible under the current filters.
+          var directBoxes = [];
+          if (bLayout.directMatches.length) {
+            var shownDirect = bLayout.directMatches.map(function (m) {
+              return bLayout.directGraph.find(function (gm) { return gm.method_id === m.id; });
+            }).filter(Boolean);
+            if (shownDirect.length) {
+              if (bLayout.subs.length) cursor += GAP_SUB;
+              var dBodyH = shownDirect.length * H.method + (shownDirect.length - 1) * 4;
+              var dSlotH = Math.max(H.sub, dBodyH + 16);
+              var dSlotTop = cursor;
+              var dStartY = dSlotTop + Math.round((dSlotH - dBodyH) / 2);
+              var dmx = COLS.method.x;
+              shownDirect.forEach(function (gm, di) {
+                var m = methodById[gm.method_id];
+                if (!m) return;
+                var my = dStartY + di * (H.method + 4);
+                pushMethodNode(gm, m, bCode, dmx, my);
+                directBoxes.push({ node: gm, x: dmx, y: my });
+              });
+              cursor += dSlotH;
+            }
+          }
+
           var branchHasQuestion = !!(b.question && (subByBranch[b.id] || []).length > 1);
           var branchNodeH = branchHasQuestion ? H.branchWithQuestion : H.branch;
           var branchStackH = cursor - bStart;
@@ -311,28 +352,39 @@
           var branchBox = { id: b.id, type: "branch", x: branchX, y: branchBoxY, w: COLS.branch.w, h: branchNodeH, paradigmCode: bCode };
           var branchMethodsCount = 0;
           bLayout.subs.forEach(function (sL) { branchMethodsCount += sL.matchingMethods.length; });
+          branchMethodsCount += bLayout.directMatches.length;
           var branchToggleIds = bLayout.subs.filter(function (sL) { return sL.allMethods.length > 0; }).map(function (sL) { return sL.node.id; });
-          var branchAllExpanded = branchToggleIds.length > 0 && branchToggleIds.every(function (id) { return isSubExpanded(id, state, true); });
+          var branchHasToggle = branchToggleIds.length > 0;
+          var branchHasMethods = branchMethodsCount > 0;
+          var branchAllExpanded = branchHasToggle && branchToggleIds.every(function (id) { return isSubExpanded(id, state, true); });
           var branchTitle = b.label + (branchHasQuestion ? " — " + b.question : "") + " — " + branchMethodsCount + " matching methods";
           nodesHtml.push(
             '<button type="button" class="tax-node tax-node--branch p-' + bCode + (branchHasQuestion ? " has-question" : "") + (active.nodes.has(b.id) ? " is-path" : "") + '"' +
             ' style="left:' + branchX + 'px;top:' + branchBoxY + 'px;width:' + COLS.branch.w + 'px;height:' + branchNodeH + 'px"' +
             ' data-node-id="' + escAttr(b.id) + '" data-node-type="branch"' +
             ' data-toggle-ids="' + escAttr(branchToggleIds.join("|")) + '"' +
-            (branchToggleIds.length ? ' title="' + escAttr(branchTitle + "; select to expand or collapse") + '"' : ' disabled title="' + escAttr(branchTitle + "; no benchmarked methods") + '"') + '>' +
+            (branchHasMethods ? ' title="' + escAttr(branchTitle + (branchHasToggle ? "; select to expand or collapse" : "")) + '"' : ' disabled title="' + escAttr(branchTitle + "; no methods") + '"') + '>' +
             '<span class="tax-node-label">' + escHtml(b.label) + '</span>' +
-            '<span class="tax-node-meta">' + branchMethodsCount + (branchToggleIds.length ? (branchAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
+            '<span class="tax-node-meta">' + branchMethodsCount + (branchHasToggle ? (branchAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
             (branchHasQuestion ? '<span class="tax-node-question">' + escHtml(b.question) + '</span>' : '') +
             '</button>'
           );
           branchBoxes.push({ node: b, box: branchBox, subs: subBoxes });
 
-          // Branch → sub edges & Paradigm → branch edge data
+          // Branch → sub and Branch → direct-method edges.
           subBoxes.forEach(function (sb) {
             var edgeKey = b.id + "->" + sb.node.id;
             edgeList.push({
               from: b.id, to: sb.node.id,
               d: edgePath(branchX + COLS.branch.w, branchBoxY + branchNodeH / 2, COLS.sub.x, sb.box.y + H.sub / 2),
+              active: active.edges.has(edgeKey)
+            });
+          });
+          directBoxes.forEach(function (db) {
+            var edgeKey = b.id + "->" + db.node.id;
+            edgeList.push({
+              from: b.id, to: db.node.id,
+              d: edgePath(branchX + COLS.branch.w, branchBoxY + branchNodeH / 2, db.x, db.y + H.method / 2),
               active: active.edges.has(edgeKey)
             });
           });
@@ -359,7 +411,10 @@
         var pX = COLS.paradigm.x;
         var pToggleIds = paradigmSubIds[p.id] || [];
         var pMethodsCount = 0;
-        paradigmLayout.branches.forEach(function (bL) { bL.subs.forEach(function (sL) { pMethodsCount += sL.matchingMethods.length; }); });
+        paradigmLayout.branches.forEach(function (bL) {
+          bL.subs.forEach(function (sL) { pMethodsCount += sL.matchingMethods.length; });
+          pMethodsCount += bL.directMatches.length;
+        });
         var pHasToggle = pToggleIds.some(function (id) { return visibleSubIds.has(id); });
         var pAllExpanded = pToggleIds.length > 0 && pToggleIds.every(function (id) { return !visibleSubIds.has(id) || isSubExpanded(id, state, true); });
         nodesHtml.push(
@@ -431,7 +486,7 @@
       drawerTitle.textContent = m.name;
       var html = [];
       html.push('<div class="drawer-actions">');
-      html.push('<a class="button small primary" href="' + escAttr(m.links.results) + '">Filter in Results Explorer</a>');
+      if (m.in_benchmark !== false) html.push('<a class="button small primary" href="' + escAttr(m.links.results) + '">Filter in Results Explorer</a>');
       if (m.assumption_table_label) html.push('<a class="button small" href="' + escAttr(m.links.s3) + '">S3 assumptions table</a>');
       if (m.placements && m.placements.length) html.push('<a class="button small" href="' + escAttr(m.links.s2) + '">S2 placement note</a>');
       html.push('</div>');
@@ -500,9 +555,11 @@
     function ensureMethodVisible(m) {
       var g = graphMethodFor(m);
       if (!g) return;
-      var subId = "sub:" + g.subbranch;
-      expandedSubs.add(subId);
-      collapsedSubs.delete(subId);
+      if (g.subbranch) {
+        var subId = "sub:" + g.subbranch;
+        expandedSubs.add(subId);
+        collapsedSubs.delete(subId);
+      }
       var already = false;
       mapEl.querySelectorAll(".tax-node--method").forEach(function (el) {
         if (el.getAttribute("data-method-id") === m.id) already = true;

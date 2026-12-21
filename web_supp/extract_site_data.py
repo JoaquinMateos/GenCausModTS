@@ -105,6 +105,30 @@ PLACEMENT_ALIASES = {
     "wang latent sde": "Latent SDE (Wang)",
 }
 
+# Display names for representative works cited in the Adjacent Branches (III) of
+# the object-returned taxonomy table. These works are not in the assumption
+# tables or the benchmark registry; they are review-only taxonomy members.
+ADJACENT_METHOD_NAMES = {
+    "xuemingyanLacaDMLatentCausal2025": "LacaDM",
+    "fengAdaDiffuserLatentAwareAdaptive2026": "Ada-Diffuser",
+    "gumucioAlgorithmicRecourseSequential2026": "SCARF",
+    "caoCausalawareDeepReinforcement2026": "CADRL",
+    "yangCausalReinforcementLearning2025a": "Yang et al. (2025)",
+    "zhuGBTPLGraphConstrainedGenerative2026a": "GBTPL",
+    "rahmatk.adesunkanmiRootCauseAnalysis2025": "Adesunkanmi et al. (2025)",
+    "j.m.lopezalcarazExplainingTimeSeries2025": "CausalConceptTS",
+    "beckerExplainableNeuralNetwork2026": "Becker et al. (2026)",
+    "wangERCIExplainableExperience2025": "ERCI",
+    "wangCIERExperienceReplayCausal2024": "CIER",
+}
+ADJACENT_EXTRA_METHODS = [
+    {
+        "name": "RCA-VAE",
+        "branch": "III.B",
+        "object": "Graph, root cause & propagation path",
+    },
+]
+
 ASSUMPTION_TAG_PATTERNS = {
     "Injective/invertible mixing": r"injective|invertible|bijective|diffeomorphism",
     "Sufficient variability": r"sufficient[ -]variability|sufficient variability",
@@ -1500,12 +1524,18 @@ def _parse_taxonomy_table(table: dict, renderer: LatexRenderer) -> dict:
         if sm:
             sub_code = sm.group(1)
             sub_label = sm.group(2).strip()
+            synthetic_sub = False
         elif sub_plain and sub_plain not in {"---", "--", "—"}:
             sub_code = f"{current_branch_code}.1"
             sub_label = sub_plain
+            synthetic_sub = False
         else:
+            # No sub-branch exists in the source taxonomy for this branch; keep
+            # the row's citations/object under a marked placeholder only, never
+            # as a rendered sub-family node.
             sub_code = f"{current_branch_code}.1"
             sub_label = BRANCH_LABELS.get(current_branch_code, current_branch_code)
+            synthetic_sub = True
         cites = _extract_cite_keys(cites_raw)
         subs = branches[current_branch_code]["subbranches"]
         found = next((s for s in subs if s["code"] == sub_code), None)
@@ -1515,6 +1545,7 @@ def _parse_taxonomy_table(table: dict, renderer: LatexRenderer) -> dict:
                 "label": sub_label,
                 "object": _plain_inline(obj_raw, renderer),
                 "citations": [],
+                "synthetic": synthetic_sub,
             }
             subs.append(found)
         for c in cites:
@@ -1543,6 +1574,7 @@ def extract_methods(
     *,
     tables_by_label: dict[str, dict],
     renderer: LatexRenderer,
+    bib: dict[str, dict],
     registry: list[dict],
     taxonomy: dict,
     validation_gate: dict,
@@ -1596,14 +1628,19 @@ def extract_methods(
                     "pearl_levels": _parse_levels(guarantee_raw + " " + assumptions_raw + " " + ambiguity_raw),
                     "placements": [],
                     "registry": None,
+                    "in_benchmark": True,
                 }
                 methods[name] = entry
             for cite in _extract_cite_keys(method_raw):
                 cite_to_method.setdefault(cite, []).append(name)
 
-    # Resolve subbranch from the main taxonomy table citation lists.
+    # Resolve subbranch from the main taxonomy table citation lists. A branch
+    # left undivided in the source taxonomy has no sub-family node: its methods
+    # attach directly to the branch.
     for branch in taxonomy["branches"]:
         for sub in branch["subbranches"]:
+            if sub.get("synthetic"):
+                continue
             for cite in sub["citations"]:
                 for name in cite_to_method.get(cite, []):
                     m = methods.get(name)
@@ -1611,25 +1648,28 @@ def extract_methods(
                         m["subbranch"] = sub["code"]
                         m["subbranch_label"] = sub["label"]
                         m["object_returned"] = m["object_returned"] or sub.get("object")
-    # Also map methods whose branch has a matching single subbranch or fallback label.
     branch_subs: dict[str, list[dict]] = {}
     for branch in taxonomy["branches"]:
         branch_subs[branch["code"]] = branch["subbranches"]
+    # Undivided branches still carry the row's object description under a
+    # synthetic placeholder; copy it to their methods without creating a level.
+    for branch in taxonomy["branches"]:
+        synth = next((sub for sub in branch["subbranches"] if sub.get("synthetic")), None)
+        if synth:
+            for m in methods.values():
+                if m["branch"] == branch["code"] and not m.get("object_returned"):
+                    m["object_returned"] = synth.get("object")
     for m in methods.values():
         if m.get("subbranch"):
             continue
-        subs = branch_subs.get(m["branch"], [])
+        subs = [sub for sub in branch_subs.get(m["branch"], []) if not sub.get("synthetic")]
         if subs:
             m["subbranch"] = subs[0]["code"]
             m["subbranch_label"] = subs[0]["label"]
             m["object_returned"] = m["object_returned"] or subs[0].get("object")
         else:
-            code = f"{m['branch']}.1"
-            m["subbranch"] = code
-            m["subbranch_label"] = m["branch_label"]
-            branch_subs.setdefault(m["branch"], []).append({
-                "code": code, "label": m["branch_label"], "object": "", "citations": []
-            })
+            m["subbranch"] = None
+            m["subbranch_label"] = None
 
     # Attach registry metadata, matching by method name/aliases.
     for m in methods.values():
@@ -1664,23 +1704,18 @@ def extract_methods(
                 break
         if found:
             continue
-        # add observational/registry-only method
-        cells = [c.strip() for c in row.get("cells", "").split(",") if c.strip()]
         fam = row.get("family", "")
         if fam == "observational":
-            paradigm = "Observational controls (Level 1)"
-            branch = "OBS"
-            branch_label = "Observational controls (Level 1)"
-            subbranch = "OBS.1"
-            subbranch_label = "Observational forecast controls"
-        else:
-            paradigm = "Causal Representation Learning" if fam == "crl" else "Counterfactual & Treatment-Effect Estimation"
-            branch = "I.E" if fam == "crl" else "II.D"
-            branch_label = BRANCH_LABELS[branch]
-            subbranch = f"{branch}.1"
-            subbranch_label = branch_label
-        if branch not in BRANCH_LABELS and branch != "OBS":
-            pass
+            # Observational forecast controls are benchmark baselines, not part
+            # of the object-returned taxonomy.
+            continue
+        # Add any non-observational registry-only method under its review branch.
+        cells = [c.strip() for c in row.get("cells", "").split(",") if c.strip()]
+        paradigm = "Causal Representation Learning" if fam == "crl" else "Counterfactual & Treatment-Effect Estimation"
+        branch = "I.E" if fam == "crl" else "II.D"
+        branch_label = BRANCH_LABELS[branch]
+        subbranch = None
+        subbranch_label = None
         entry = {
             "id": _slug(name),
             "name": name,
@@ -1718,21 +1753,83 @@ def extract_methods(
             "source": row.get("source", ""),
             "available": row.get("available", "True").lower() == "true",
             "notes": row.get("notes", ""),
+            "in_benchmark": True,
         }
         methods[name] = entry
-        if branch == "OBS" and not any(b.get("code") == "OBS" for b in taxonomy["branches"]):
-            # ensure pseudo-branch metadata exists
-            taxonomy["branches"].append({
-                "code": "OBS",
-                "label": "Observational controls (Level 1)",
-                "paradigm": paradigm,
-                "subbranches": [{"code": "OBS.1", "label": "Observational forecast controls", "object": "Level-1 forecast only", "citations": []}],
-            })
 
-    # Ensure OBS branch handles both observational methods.
+    # Add the Adjacent Branches members listed in the object-returned taxonomy
+    # table. They are review-only taxonomy representatives (no assumption-table
+    # row and no benchmark protocol cell) and populate III.A--III.C directly.
+    def _unique_id(base: str) -> str:
+        candidate = base
+        n = 2
+        existing = {m["id"] for m in methods.values()}
+        while candidate in existing:
+            candidate = f"{base}-{n}"
+            n += 1
+        return candidate
+
+    def _add_adjacent_method(name: str, branch_code: str, object_text: str, cite_key: str | None = None) -> None:
+        if not name or name in methods:
+            return
+        branch_meta = next((b for b in taxonomy["branches"] if b["code"] == branch_code), None)
+        if not branch_meta:
+            branch_meta = {"label": BRANCH_LABELS.get(branch_code, branch_code)}
+        assumption_note = (
+            "Representative work in the Adjacent Branches; no extended-assumptions table "
+            "or benchmark protocol cell is defined for this branch."
+        )
+        methods[name] = {
+            "id": _unique_id(_slug(name)),
+            "name": name,
+            "paradigm": PARADIGMS.get(branch_code.split(".")[0], "Adjacent Branches"),
+            "branch": branch_code,
+            "branch_label": BRANCH_LABELS.get(branch_code, branch_meta.get("label", branch_code)),
+            "subbranch": None,
+            "subbranch_label": None,
+            "object_returned": object_text,
+            "assumptions": assumption_note,
+            "guarantee": "",
+            "ambiguity": "",
+            "assumptions_raw": "",
+            "guarantee_raw": "",
+            "ambiguity_raw": "",
+            "assumptions_html": html.escape(assumption_note),
+            "guarantee_html": "",
+            "ambiguity_html": "",
+            "assumption_table_label": None,
+            "assumption_table_number": None,
+            "citations": [cite_key] if cite_key else [],
+            "ct": False,
+            "pearl_levels": [],
+            "placements": [],
+            "registry": None,
+            "in_benchmark": False,
+            "notes": "Representative work in the Adjacent Branches; not instantiated as a benchmark cell.",
+        }
+
+    for branch in taxonomy["branches"]:
+        if branch["code"].split(".")[0] != "III":
+            continue
+        branch_cites: list[str] = []
+        for sub in branch["subbranches"]:
+            for cite in sub.get("citations", []):
+                if cite not in branch_cites:
+                    branch_cites.append(cite)
+        obj = next((sub.get("object") for sub in branch["subbranches"] if sub.get("object")), "")
+        for cite in branch_cites:
+            display = ADJACENT_METHOD_NAMES.get(cite)
+            if not display:
+                b = bib.get(cite) or {}
+                author = b.get("author_short") or b.get("key") or cite
+                year = b.get("year") or "n.d."
+                display = f"{author} ({year})"
+            _add_adjacent_method(display, branch["code"], obj, cite_key=cite)
+    for extra in ADJACENT_EXTRA_METHODS:
+        _add_adjacent_method(extra["name"], extra["branch"], extra["object"], cite_key=None)
+
     for m in methods.values():
-        if m.get("branch") == "OBS":
-            pass
+        m.setdefault("in_benchmark", True)
 
     # Attach placements (S4/S5 non-obvious placement tables).
     for table in placements_tables:
@@ -1832,15 +1929,12 @@ def extract_methods(
             "s3": ("s3.html#method-" + html.escape(m["id"])) if m.get("assumption_table_label") else "s3.html",
         }
     # deterministic ordering: paradigm, branch order, subbranch, name
+    paradigm_order = {label: i for i, label in enumerate(PARADIGMS.values())}
+
     def sort_key(m: dict):
         br = m.get("branch", "")
-        if br == "OBS":
-            bi = len(BRANCH_ORDER)
-        elif br in BRANCH_ORDER:
-            bi = BRANCH_ORDER.index(br)
-        else:
-            bi = 99
-        return (0 if m.get("paradigm", "").startswith("Causal") else 1, bi, m.get("subbranch") or "", m["name"].lower())
+        bi = BRANCH_ORDER.index(br) if br in BRANCH_ORDER else 99
+        return (paradigm_order.get(m.get("paradigm", ""), 99), bi, m.get("subbranch") or "", m["name"].lower())
     ordered = sorted(methods.values(), key=sort_key)
     return ordered
 
@@ -1889,10 +1983,6 @@ def extract_division_questions(raw_docs: dict[str, list[dict]], tables_by_id: di
         if not q.endswith("?"):
             q += "?"
         paradigm_questions[code] = q
-    # Observational controls are benchmark baselines rather than a CRL/CTEE
-    # taxonomy branch; they are not discussed in the S2 construction paragraph.
-    paradigm_questions["OBS"] = "Which Level-1 observational forecast baselines are included?"
-
     audit = tables_by_id.get("tab:taxonomy_audit")
     if not audit:
         raise ExtractionError(
@@ -2094,6 +2184,7 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
     methods = extract_methods(
         tables_by_label=all_tables_by_id,
         renderer=renderer,
+        bib=bib,
         registry=registry,
         taxonomy=taxonomy,
         validation_gate=validation_gate,
@@ -2300,68 +2391,59 @@ def build_taxonomy_graph(taxonomy: dict, methods: list[dict], division_questions
     def add_edge(source: str, target: str) -> None:
         elements.append({"data": {"id": f"e:{source}->{target}", "source": source, "target": target}})
 
-    # Paradigms
+    # Paradigms (the three branches of the object-returned taxonomy)
     for pcode, plabel in PARADIGMS.items():
         add_node(f"par:{pcode}", plabel, "paradigm", paradigm_code=pcode,
                  question=paradigm_questions.get(pcode))
-    add_node("par:OBS", "Observational controls (Level 1)", "paradigm", paradigm_code="OBS",
-             question=paradigm_questions.get("OBS"))
 
-    # Branches / subbranches
+    # Branches and real sub-branches. Branches left undivided in the source
+    # taxonomy have no synthetic sub-family node; their methods attach directly.
     branch_meta = {b["code"]: b for b in taxonomy["branches"]}
-    # add observational branch if methods exist but taxonomy didn't get it
-    if any(m.get("branch") == "OBS" for m in methods) and "OBS" not in branch_meta:
-        branch_meta["OBS"] = {
-            "code": "OBS", "label": "Observational controls (Level 1)",
-            "paradigm": "Observational controls (Level 1)",
-            "subbranches": [{"code": "OBS.1", "label": "Observational forecast controls", "object": "Level-1 forecast only"}],
-        }
     for code, b in branch_meta.items():
-        pcode = "OBS" if code == "OBS" else code.split(".")[0]
+        pcode = code.split(".")[0]
+        parad_id = f"par:{pcode}"
+        if parad_id not in seen_nodes:
+            raise ExtractionError(
+                f"Taxonomy branch {code} refers to unknown paradigm {pcode!r}"
+            )
         branch_id = f"branch:{code}"
         add_node(branch_id, f"{code} {b['label']}", "branch", branch_code=code,
-                 paradigm=b.get("paradigm", ""), parent=f"par:{pcode}",
+                 paradigm=b.get("paradigm", ""), parent=parad_id,
                  question=branch_questions.get(code))
-        add_edge(f"par:{pcode}", branch_id)
-        # If no subbranches (branch undivided), create a single property node for 4-level structure
-        subs = b.get("subbranches") or []
-        if not subs:
-            subs = [{"code": f"{code}.1", "label": b["label"], "object": "", "citations": []}]
-        for sub in subs:
+        add_edge(parad_id, branch_id)
+        real_subs = [sub for sub in (b.get("subbranches") or []) if not sub.get("synthetic")]
+        for sub in real_subs:
             sid = f"sub:{sub['code']}"
             add_node(sid, f"{sub['code']} {sub['label']}", "subbranch",
                      branch_code=code, subbranch_code=sub["code"], paradigm=b.get("paradigm", ""))
             add_edge(branch_id, sid)
 
-    # Methods
-    used_sub_ids: set[str] = set()
+    # Methods; attach to their real sub-family when the branch has one, otherwise
+    # directly to the branch node.
     for m in methods:
         mid = f"method:{m['id']}"
+        branch_id = f"branch:{m.get('branch', '')}"
+        if branch_id not in seen_nodes:
+            raise ExtractionError(
+                f"Method {m.get('name', m.get('id'))!r} refers to unknown taxonomy branch "
+                f"{m.get('branch', '')!r}"
+            )
+        sub_code = m.get("subbranch")
+        sid = f"sub:{sub_code}" if sub_code else None
         add_node(mid, m["name"], "method",
                  method_id=m["id"], paradigm=m.get("paradigm", ""),
                  branch=m.get("branch", ""), branch_label=m.get("branch_label", ""),
-                 subbranch=m.get("subbranch") or "", subbranch_label=m.get("subbranch_label", ""),
+                 subbranch=sub_code or "", subbranch_label=m.get("subbranch_label") or "",
                  ct=bool(m.get("ct")), pearl_levels=",".join(m.get("pearl_levels", [])),
                  assumption_tags="|".join(m.get("assumption_tags", [])),
+                 in_benchmark=bool(m.get("in_benchmark", True)),
                  search_text=" ".join([m.get("name", ""), m.get("branch_label", ""),
                                        m.get("assumptions", ""), m.get("guarantee", ""),
                                        m.get("ambiguity", ""), m.get("notes", "")]).lower())
-        sub = m.get("subbranch") or f"{m.get('branch','')}.1"
-        sid = f"sub:{sub}"
-        if sid not in seen_nodes:
-            # fallback subnode if needed
-            add_node(sid, sub, "subbranch", branch_code=m.get("branch", ""),
-                     subbranch_code=sub, paradigm=m.get("paradigm", ""))
-            branch_id = f"branch:{m.get('branch','')}"
-            if branch_id not in seen_nodes:
-                pcode = m.get("branch", "I").split(".")[0]
-                pid = f"par:{pcode}" if f"par:{pcode}" in seen_nodes else "par:I"
-                add_node(branch_id, m.get("branch_label", m.get("branch", "")), "branch",
-                         branch_code=m.get("branch", ""), paradigm=m.get("paradigm", ""), parent=pid)
-                add_edge(pid, branch_id)
-            add_edge(branch_id, sid)
-        add_edge(sid, mid)
-        used_sub_ids.add(sid)
+        if sid and sid in seen_nodes:
+            add_edge(sid, mid)
+        else:
+            add_edge(branch_id, mid)
 
     return {"elements": elements, "nodes": sum(1 for e in elements if "source" not in e["data"]),
             "edges": sum(1 for e in elements if "source" in e["data"]),
