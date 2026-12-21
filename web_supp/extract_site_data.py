@@ -671,10 +671,14 @@ LAYOUT_COMMANDS = {
 
 
 class LatexRenderer:
-    def __init__(self, *, label_map: dict[str, dict], bib: dict[str, dict], macros: dict[str, str]):
+    def __init__(self, *, label_map: dict[str, dict], bib: dict[str, dict], macros: dict[str, str],
+                 main_ref_numbers: dict[str, str] | None = None,
+                 supplement_figures: dict[str, str] | None = None):
         self.label_map = label_map
         self.bib = bib
         self.macros = macros
+        self.main_ref_numbers = main_ref_numbers or {}
+        self.supplement_figures = supplement_figures or {}
 
     # -- references / citations ------------------------------------------------
     def _ref(self, kind: str, label: str) -> str:
@@ -688,9 +692,24 @@ class LatexRenderer:
                 text = entry.get("text") or label
             url = entry.get("url") or "#"
             return f'<a class="xref" href="{html.escape(url, quote=True)}" data-label="{html.escape(label)}">{html.escape(text)}</a>'
-        # External references into the main article: retain a readable non-broken label.
+        # Supplement figures live in the PDF we serve; link to the PDF with their number.
+        if label in self.supplement_figures:
+            num = self.supplement_figures[label]
+            text = f"Figure {num}"
+            return (
+                f'<a class="xref" href="assets/supplementary.pdf" data-label="{html.escape(label, quote=True)}" '
+                f'title="Supplementary PDF, Figure {html.escape(num, quote=True)}">{html.escape(text)}</a>'
+            )
+        # External references into the main article: include the numbered location.
         prefix = label.split(":", 1)[0]
-        kind_name = {"tab": "Table", "sec": "Section", "eq": "Equation", "app": "Appendix"}.get(prefix, "Reference")
+        kind_name = {"tab": "Table", "sec": "Section", "fig": "Figure", "eq": "Equation", "app": "Appendix"}.get(prefix, "Reference")
+        number = self.main_ref_numbers.get(label)
+        if number:
+            text = f"{kind_name} {number} (main text)"
+            return (
+                f'<span class="xref xref-external" data-label="{html.escape(label, quote=True)}" '
+                f'title="Main manuscript {html.escape(kind_name)} {html.escape(number)}">{html.escape(text)}</span>'
+            )
         return f'<span class="xref xref-external" title="Reference to main manuscript ({html.escape(label)})">{html.escape(kind_name)} (main text)</span>'
 
     def _cite_key(self, key: str, *, textual: bool = False) -> str:
@@ -2271,7 +2290,22 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
                     add_label(lb, text=num, autoref_text=f"Equation ({num})",
                               url=f"{page_key}.html#{blk['anchor']}", kind="equation")
 
-    renderer = LatexRenderer(label_map=label_map, bib=bib, macros=macros)
+    ref_numbers_path = paths.get("reference_numbers")
+    main_ref_numbers: dict[str, str] = {}
+    supplement_figures: dict[str, str] = {}
+    if ref_numbers_path:
+        ref_path = Path(ref_numbers_path)
+        if not ref_path.is_file():
+            raise ExtractionError(f"Reference-number map is missing: {ref_path}")
+        try:
+            ref_numbers = json.loads(ref_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise ExtractionError(f"Could not parse reference-number map {ref_path}: {exc}") from exc
+        main_ref_numbers = ref_numbers.get("main", {})
+        supplement_figures = ref_numbers.get("supplement_figures", {})
+    renderer = LatexRenderer(label_map=label_map, bib=bib, macros=macros,
+                             main_ref_numbers=main_ref_numbers,
+                             supplement_figures=supplement_figures)
 
     # Parse taxonomy table before rendering method metadata
     taxonomy = _parse_taxonomy_table(taxonomy_table, renderer)

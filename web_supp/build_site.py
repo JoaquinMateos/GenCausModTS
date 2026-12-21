@@ -45,6 +45,7 @@ TAXONOMY_TABLE_TEX = LATEX_DIR / "pic" / "taxonomy" / "table.tex"
 MAIN_TEX = LATEX_DIR / "main.tex"
 BIBLIOGRAPHY = LATEX_DIR / "bibliography.bib"
 PREAMBLE_FILES = [LATEX_DIR / "main.tex", SUPP_TEX_ROOT / "supplementary.tex"]
+REFERENCE_NUMBERS_JSON = WEB_DIR / "reference_numbers.json"
 
 MANIFEST_PATH = ARCHIVE_DIR / "MANIFEST.json"
 VALIDATION_GATE_JSON = ARCHIVE_DIR / "outputs" / "validation_gate.json"
@@ -149,6 +150,7 @@ def build_site() -> int:
         "preamble_paths": PREAMBLE_FILES,
         "method_registry_csv": METHOD_REGISTRY_CSV,
         "validation_gate_json": VALIDATION_GATE_JSON,
+        "reference_numbers": REFERENCE_NUMBERS_JSON,
     }
     try:
         data = extract_all(paths)
