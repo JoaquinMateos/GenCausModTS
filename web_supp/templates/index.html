@@ -11,8 +11,8 @@
   <p class="hero-affiliations">{{ data.affiliations|join('; ') }}</p>
   <div class="hero-actions">
     <a class="button primary" href="assets/supplementary.pdf" download>Download supplementary.pdf</a>
-    <a class="button" href="results.html">Open Results Explorer</a>
-    <a class="button" href="taxonomy.html">Explore Taxonomy Graph</a>
+    <a class="button" href="results.html">S6 Results</a>
+    <a class="button" href="taxonomy.html">Taxonomy</a>
     <a class="button ghost" href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>
   </div>
 </section>
@@ -33,18 +33,18 @@
 <section class="section-block">
   <div class="section-heading">
     <div>
-      <h2>Cell-to-Table Navigation Matrix <span class="table-tag">Table S23</span></h2>
+      <h2>Cell-to-Table Navigation Matrix <span class="table-tag">Table {{ nav_table_number }}</span></h2>
     </div>
-    <p class="section-lede">Click any protocol cell in the first column to jump directly to the filtered Results Explorer view.</p>
+    <p class="section-lede">Click a protocol cell to filter the S6 results.</p>
   </div>
   <div class="table-block">
     {{ nav_matrix|safe }}
   </div>
   <div class="quick-grid">
     <a class="quick-card" href="taxonomy.html">
-      <span class="quick-kicker">Interactive</span>
-      <strong>Interactive Taxonomy Graph</strong>
-      <span>Paradigm → Branch → Sub-family → Method. Click any method to inspect assumptions, identifiability guarantees, Pearl levels, CT support and validation-gate status.</span>
+      <span class="quick-kicker">S2</span>
+      <strong>Taxonomy</strong>
+      <span>Object-returned taxonomy across paradigms, branches and sub-families, with method assumptions.</span>
     </a>
     <a class="quick-card" href="s1.html">
       <span class="quick-kicker">S1</span>

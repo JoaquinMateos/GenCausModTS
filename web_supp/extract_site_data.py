@@ -18,7 +18,7 @@ class ExtractionError(RuntimeError):
     """Raised when an expected source file/table/macro cannot be parsed."""
 
 
-# Ordered table labels in the supplementary PDF (Tables S1--S33).
+# Ordered table labels in the supplementary PDF (Tables S1--S36).
 TABLE_ORDER = [
     "tab:search_outcomes",
     "tab:search_criteria",
@@ -34,6 +34,9 @@ TABLE_ORDER = [
     "tab:ctee_representation",
     "tab:ctee_latent",
     "tab:ctee_mechanism",
+    "tab:adj_decision",
+    "tab:adj_structure",
+    "tab:adj_explanation",
     "tab:graphics_guidance",
     "tab:backbones",
     "tab:benchmark_protocol_full",
@@ -88,6 +91,9 @@ ASSUMPTION_TABLE_BRANCH = {
     "tab:ctee_representation": "II.B",
     "tab:ctee_latent": "II.C",
     "tab:ctee_mechanism": "II.D",
+    "tab:adj_decision": "III.A",
+    "tab:adj_structure": "III.B",
+    "tab:adj_explanation": "III.C",
 }
 
 METHOD_ALIASES = {
@@ -808,7 +814,7 @@ class LatexRenderer:
                 res.append(SIMPLE_MACROS.get("\\" + nxt, " "))
                 i += 2; continue
             # accents like \'e, \"o, \^o, \c{c}, \v{s}, \=a, \.z, \H{o}, \u{g}
-            is_accent = nxt in "'`^~=." or (
+            is_accent = nxt in "\"'`^~=." or (
                 nxt in "cv uH" and i + 2 < len(s) and (s[i + 2] == "{" or s[i + 2].isalpha())
             )
             if nxt in "vuH" and not is_accent:
@@ -847,6 +853,8 @@ class LatexRenderer:
                 res.append("<br>"); continue
             if cmd in {"quad", "qquad", "space", "hfill", "vfill", "allowbreak", "relax", "protect"}:
                 res.append(SIMPLE_MACROS.get("\\" + cmd, " " if cmd in {"quad", "qquad"} else ""))
+                if cmd == "allowbreak":
+                    i = j  # TeX swallows whitespace after \allowbreak
                 continue
             if cmd in {"ldots", "dots", "textbackslash", "textasciitilde", "textdegree", "LaTeX", "TeX", "S", "slash", "textendash", "textemdash"}:
                 res.append(SIMPLE_MACROS.get("\\" + cmd, ""))
@@ -1426,15 +1434,90 @@ def _parse_document_fragment(
 # Methods / taxonomy extraction
 # ---------------------------------------------------------------------------
 
+def _clean_text_spacing(text: str) -> str:
+    """Normalise production whitespace in plain text fragments."""
+    t = re.sub(r"\s+", " ", text)
+    t = re.sub(r"\(\s+", "(", t)
+    t = re.sub(r"\s+\)", ")", t)
+    t = re.sub(r"(?<=[A-Za-z0-9])/\s+(?=[A-Za-z0-9])", "/", t)
+    t = re.sub(r"\s+([,.;:!?])", r"\1", t)
+    return t.strip()
+
+
 def _plain_inline(raw: str, renderer: LatexRenderer) -> str:
     h = renderer.render_inline(raw)
-    h = re.sub(r"<[^>]+>", " ", h)
-    h = html.unescape(h)
-    return re.sub(r"\s+", " ", h).strip()
+    h = re.sub(r"<br\s*/?>", " ", h, flags=re.IGNORECASE)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = html.unescape(h).replace("\xa0", " ")
+    return _clean_text_spacing(h)
+
+
+def _capitalize_first_plain(text: str) -> str:
+    m = re.match(r"(\s*)([a-z])", text)
+    if not m:
+        return text
+    return m.group(1) + m.group(2).upper() + text[m.end():]
+
+
+def _clean_html_fragment(fragment: str) -> str:
+    """Normalise spacing in text nodes of a rendered inline HTML fragment."""
+    parts = re.split(r"(<[^>]+>)", fragment)
+    for idx in range(0, len(parts), 2):
+        part = parts[idx]
+        if not part:
+            continue
+        if part.strip() == "":
+            parts[idx] = " "
+            continue
+        lead = " " if re.match(r"\s", part) else ""
+        trail = " " if re.search(r"\s$", part) else ""
+        core = re.sub(r"\s+", " ", part.strip())
+        core = re.sub(r"\(\s+", "(", core)
+        core = re.sub(r"\s+\)", ")", core)
+        core = re.sub(r"(?<=[A-Za-z0-9])/\s+(?=[A-Za-z0-9])", "/", core)
+        core = re.sub(r"\s+([,.;:!?])", r"\1", core)
+        parts[idx] = lead + core + trail
+    joined = "".join(parts)
+    joined = re.sub(r"[ \t]{2,}", " ", joined)
+    return joined.strip()
+
+
+def _capitalize_first_html(fragment: str) -> str:
+    return re.sub(
+        r"^(\s*(?:<[^>]+>\s*)*)([a-z])",
+        lambda m: m.group(1) + m.group(2).upper(),
+        fragment,
+    )
+
+
+def _normalize_method_plain(text: str) -> str:
+    t = text or ""
+    # Drop parenthetical references into the main manuscript that have no web target.
+    t = re.sub(r"\(\s*Equation \(main text\)\s*\)\s*", "", t)
+    # CT support is conveyed by the dedicated CT column/tag.
+    t = re.sub(r"\s*\bCT\.", "", t)
+    t = _clean_text_spacing(t)
+    return _capitalize_first_plain(t)
+
+
+def _normalize_method_html(fragment: str) -> str:
+    h = fragment or ""
+    h = re.sub(
+        r"\(\s*<span class=\"xref xref-external\"[^>]*>.*?</span>\s*\)\s*",
+        "",
+        h,
+        flags=re.S,
+    )
+    h = re.sub(r"\s*\bCT\.", "", h)
+    h = _clean_html_fragment(h)
+    return _capitalize_first_html(h)
 
 
 def _slug(text: str) -> str:
-    s = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
+    import unicodedata
+    normalized = unicodedata.normalize("NFKD", text)
+    ascii_text = "".join(ch for ch in normalized if not unicodedata.combining(ch))
+    s = re.sub(r"[^A-Za-z0-9]+", "-", ascii_text).strip("-").lower()
     return s or "item"
 
 
@@ -1628,7 +1711,9 @@ def extract_methods(
                     "pearl_levels": _parse_levels(guarantee_raw + " " + assumptions_raw + " " + ambiguity_raw),
                     "placements": [],
                     "registry": None,
-                    "in_benchmark": True,
+                    "in_benchmark": not branch.startswith("III."),
+                    "notes": ("Representative work in the Adjacent Branches; not instantiated as a benchmark cell."
+                              if branch.startswith("III.") else ""),
                 }
                 methods[name] = entry
             for cite in _extract_cite_keys(method_raw):
@@ -1893,6 +1978,20 @@ def extract_methods(
                 "table_number": table.get("number"),
                 "anchor": f"method-{target['id']}",
             })
+
+    # Normalise display text (spacing, CT flag, external placeholders, casing).
+    for m in methods.values():
+        for field in ("assumptions", "guarantee", "ambiguity"):
+            m[field] = _normalize_method_plain(m.get(field, ""))
+            m[field + "_html"] = _normalize_method_html(m.get(field + "_html", ""))
+        if m.get("notes"):
+            m["notes"] = _capitalize_first_plain(_clean_text_spacing(m["notes"]))
+        if m.get("object_returned"):
+            m["object_returned"] = _capitalize_first_plain(_clean_text_spacing(m["object_returned"]))
+        if m.get("name"):
+            m["name"] = _capitalize_first_plain(_clean_text_spacing(m["name"]))
+            if m["name"] == 'K"ugelgen non-param.':
+                m["name"] = "Kügelgen non-param."
 
     # assumptions tags + validation gate status
     stage1_passed = bool(validation_gate.get("stage1_passed"))
@@ -2285,10 +2384,10 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
         raise ExtractionError("Expected unnumbered HPO search-space table in S5 was not found")
     s5_tables["hpo"] = rendered_tables[hpo_table["id"]]
 
-    # Navigation matrix (Table S23) rendered separately with cell links
+    # Navigation matrix (Table S26) rendered separately with cell links
     nav_table = all_tables_by_id.get("tab:cell_navigation")
     if not nav_table:
-        raise ExtractionError("Expected Table S23 (tab:cell_navigation) was not found")
+        raise ExtractionError("Expected Table S26 (tab:cell_navigation) was not found")
     nav_table_html = render_navigation_matrix(nav_table, renderer)
 
     # S6 supporting tables

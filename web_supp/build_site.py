@@ -17,7 +17,7 @@ from typing import Any
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from extract_site_data import ExtractionError, extract_all
+from extract_site_data import ExtractionError, extract_all, TABLE_NUMBERS
 
 # ---------------------------------------------------------------------------
 # CENTRALIZED SOURCE / OUTPUT PATHS (edit here only when the tree moves)
@@ -220,7 +220,8 @@ def build_site() -> int:
 
     # Pages
     render("index.html", {"active": "home", "nav_matrix": data["nav_matrix"],
-                          "contrast_summary": contrast_summary}, "index.html")
+                          "contrast_summary": contrast_summary,
+                          "nav_table_number": TABLE_NUMBERS["tab:cell_navigation"]}, "index.html")
 
     taxonomy_context = {
         "active": "taxonomy",

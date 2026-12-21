@@ -115,6 +115,9 @@ types {
    equations, macros and the taxonomy graph on every build; if a table
    environment, label or macro is missing/unparseable, the build fails with the
    file and line.
+   The S3 page includes the three Adjacent-Branch assumption tables
+   (`tab:adj_decision`, `tab:adj_structure`, `tab:adj_explanation`) parsed
+   from `latex/pic/adjacent/table_full.tex` alongside the CRL and CTEE tables.
 2. **Archived results / metadata change:** update the frozen
    `supplementary_archive/` (including `MANIFEST.json`, final statistics and
    metadata). The build refuses to publish if any manifest SHA-256 does not

@@ -2,7 +2,7 @@
 \section{Extended Method Assumptions and Identifiability Guarantees}
 \label{app:details}
 
-This section expands the high-level summaries of the main text. \autoref{app:crl_details} lists the exact assumptions, guarantees and ambiguity classes of the CRL methods; \autoref{app:ctee_details} does the same for the effect estimators; \autoref{app:sanity} states the implementation-validation gate and the metric-applicability conditions.
+This section expands the high-level summaries of the main text. \autoref{app:crl_details} lists the exact assumptions, guarantees and ambiguity classes of the CRL methods; \autoref{app:ctee_details} does the same for the effect estimators; \autoref{app:adjacent_details} applies the same reporting standard to the Adjacent-Branch methods; \autoref{app:sanity} states the implementation-validation gate and the metric-applicability conditions.
 
 \subsection{Causal Representation Learning}
 \label{app:crl_details}
@@ -20,6 +20,15 @@ This section expands the high-level summaries of the main text. \autoref{app:crl
 \FloatBarrier
 \input{pic/CTEE/table_full}
 
+\subsection{Adjacent Branches}
+\label{app:adjacent_details}
+
+The Adjacent Branches return a decision (III.A), a structure (III.B) or an explanation (III.C) rather than a latent causal model or an effect; their members are reviewed in \autoref{sec:adjacent} and listed in \autoref{tab:full_classification}. \autoref{tab:adj_decision}--\autoref{tab:adj_explanation} apply the same reporting convention as the two preceding subsections: the \textbf{Key assumptions} column records the conditions the source actually states, and the \textbf{Guarantee (status)} and \textbf{Ambiguity / limits} columns separate formal results from empirical claims. These branches are not instantiated as benchmark cells; no entry in these tables enters the comparative ranking or the validation gate. Where a work states no identifiability theorem, that is recorded explicitly rather than inferred. Because the Adjacent Branches are defined by the returned object rather than by a common Pearl-level target, the causal level is noted only where the source states it explicitly (CausalConceptTS is a Level-3 explanation); its absence is not an L1 claim.
+
+\FloatBarrier
+\input{pic/adjacent/table_full}
+
+\FloatBarrier
 \subsection{Implementation Validation and Metric Applicability}
 \label{app:sanity}
 
