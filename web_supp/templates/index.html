@@ -1,76 +1,62 @@
 {% extends "base.html" %}
 {% block title %}{{ site_title }} — Supplementary Material{% endblock %}
 {% block content %}
-<section class="hero">
-  <p class="eyebrow">Supplementary Material</p>
+<section class="maketitle">
+  <p class="doc-kind">Supplementary Material</p>
   <h1>{{ site_title }}</h1>
-  <p class="hero-subtitle">Interactive companion to Sections S1–S6: searchable protocol registers, taxonomy graph with full method assumptions, metric definitions, and the empirical results explorer.</p>
-  <p class="hero-authors">
-    {% for author in data.authors %}{{ author.name }}{% if author.email %} <span class="author-email">{{ author.email }}</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+  <p class="maketitle-authors">
+    {% for author in data.authors %}{{ author.name }}{% if author.email %} <span class="author-email">{{ author.email }}</span>{% endif %}{% if not loop.last %}<span class="author-sep">, </span>{% endif %}{% endfor %}
   </p>
-  <p class="hero-affiliations">{{ data.affiliations|join('; ') }}</p>
-  <div class="hero-actions">
-    <a class="button primary" href="assets/supplementary.pdf" download>Download supplementary.pdf</a>
-    <a class="button" href="results.html">S6 Results</a>
-    <a class="button" href="taxonomy.html">Taxonomy</a>
-    <a class="button ghost" href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>
-  </div>
+  <p class="maketitle-affiliation">{{ data.affiliations|join('; ') }}</p>
+  <p class="maketitle-links">[<a href="assets/supplementary.pdf" download>supplementary.pdf</a>] · [<a href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>] · [<a href="archive/BENCHMARK_PROTOCOL.yaml">BENCHMARK_PROTOCOL.yaml</a>] · [<a href="archive/PROVENANCE.md">PROVENANCE.md</a>]</p>
 </section>
 
-<section class="summary-grid two" aria-label="Supplementary material at a glance">
-  <article class="stat-card">
-    <p class="stat-label">Execution state</p>
-    <p class="stat-value">6,240 complete rows</p>
-    <p class="stat-note">All ten protocol cells complete; 70 declared-unavailable rows skipped; 0 failed rows. Protocol updated {{ archive.protocol_updated }}.</p>
-  </article>
-  <article class="stat-card">
-    <p class="stat-label">Site contents</p>
-    <p class="stat-value">{{ summary.table_count }} tables · {{ summary.method_count }} methods</p>
-    <p class="stat-note">{{ summary.equation_count }} numbered equations · {{ summary.query_count }} search strings · {{ contrast_summary.total }} paired contrasts in the explorer.</p>
-  </article>
+<section class="abstract" aria-label="Overview">
+  <h2>Overview</h2>
+  <p>All ten protocol cells are complete: 6,240 rows, with 70 declared-unavailable rows skipped and 0 failed (protocol updated {{ archive.protocol_updated }}). This supplement contains {{ summary.table_count }} tables and {{ summary.method_count }} methods, {{ summary.equation_count }} numbered equations, {{ summary.query_count }} search strings, and {{ contrast_summary.total }} paired contrasts in the S6 results table.</p>
+</section>
+
+<section class="section-block contents-block">
+  <h2>Contents</h2>
+  <ol class="toc-list">
+    <li>
+      <span class="toc-id">S1</span>
+      <div><a href="s1.html">Literature search and screening</a><p>PRISMA flow, eligibility reason codes, and database query strings SRCH-01–SRCH-04.</p></div>
+    </li>
+    <li>
+      <span class="toc-id">S2</span>
+      <div><a href="s2.html">Taxonomy construction and audit</a><p>Construction principles, retention audit, and placement rationale; see also the <a href="taxonomy.html">taxonomy map</a>.</p></div>
+    </li>
+    <li>
+      <span class="toc-id">S3</span>
+      <div><a href="s3.html">Method assumptions and identifiability</a><p>Extended assumptions, guarantees, and ambiguity classes for CRL and CTEE methods.</p></div>
+    </li>
+    <li>
+      <span class="toc-id">S4</span>
+      <div><a href="s4.html">Evaluation metrics and axiomatic validation</a><p>Formal metric definitions, numbered equations, and applicability conditions.</p></div>
+    </li>
+    <li>
+      <span class="toc-id">S5</span>
+      <div><a href="s5.html">Benchmark protocol and registers</a><p>Protocol cells, core instances, expansions, dataset accounting, HPO grid, and reporting views.</p></div>
+    </li>
+    <li>
+      <span class="toc-id">S6</span>
+      <div><a href="results.html">Empirical results</a><p>Paired contrasts, protocol documents, and archived result artifacts.</p></div>
+    </li>
+  </ol>
 </section>
 
 <section class="section-block">
-  <div class="section-heading">
-    <div>
-      <h2>Cell-to-Table Navigation Matrix <span class="table-tag">Table {{ nav_table_number }}</span></h2>
-    </div>
-    <p class="section-lede">Click a protocol cell to filter the S6 results.</p>
-  </div>
-  <div class="table-block">
-    {{ nav_matrix|safe }}
-  </div>
-  <div class="quick-grid">
-    <a class="quick-card" href="taxonomy.html">
-      <span class="quick-kicker">S2</span>
-      <strong>Taxonomy</strong>
-      <span>Object-returned taxonomy across paradigms, branches and sub-families, with method assumptions.</span>
-    </a>
-    <a class="quick-card" href="s1.html">
-      <span class="quick-kicker">S1</span>
-      <strong>Literature search &amp; screening</strong>
-      <span>PRISMA flow, eligibility reason codes, and one-click copy buttons for SRCH-01–SRCH-04.</span>
-    </a>
-    <a class="quick-card" href="s4.html">
-      <span class="quick-kicker">S4</span>
-      <strong>Metrics &amp; axioms</strong>
-      <span>Formal definitions rendered with KaTeX, numbered equations and applicability notes.</span>
-    </a>
-    <a class="quick-card" href="s5.html">
-      <span class="quick-kicker">S5</span>
-      <strong>Protocol &amp; registers</strong>
-      <span>Searchable tabs for core instances, Tier-2 expansions, dataset inventory, HPO grids and backbone archetypes.</span>
-    </a>
-  </div>
+  <div class="table-block">{{ nav_matrix|safe }}</div>
 </section>
 
 <section class="section-block two-col">
   <div>
-    <h2>Archive &amp; downloads</h2>
-    <p>The datasets, protocol files and final statistics referenced in the Supplementary Material are available under <code>archive/</code>; the article&rsquo;s supplementary PDF is also available as a single download.</p>
+    <h2>Archive and downloads</h2>
+    <p>The datasets, protocol files, and final statistics referenced in the Supplementary Material are available under <code>archive/</code>; the supplementary PDF is available as a single download.</p>
     <ul class="link-list">
       <li><a href="archive/BENCHMARK_PROTOCOL.yaml">BENCHMARK_PROTOCOL.yaml</a> — canonical protocol-cell register and post-freeze audit state</li>
-      <li><a href="archive/PROVENANCE.md">PROVENANCE.md</a> — implementation provenance, calibration and Phase 1 audits</li>
+      <li><a href="archive/PROVENANCE.md">PROVENANCE.md</a> — implementation provenance, calibration, and Phase 1 audits</li>
       <li><a href="archive/outputs/validation_gate.json">validation_gate.json</a> — Stage 1 / Stage 2 validation gate output</li>
       <li><a href="archive/analysis/final_stats/paired_suite_contrasts.json">paired_suite_contrasts.json</a> — complete across-suite paired contrasts</li>
       <li><a href="archive/analysis/final_stats/per_suite_stats.json">per_suite_stats.json</a> — per-suite summaries</li>
@@ -80,13 +66,12 @@
   </div>
   <div>
     <h2>Current protocol state</h2>
-    <p class="muted">Current protocol state ({{ archive.protocol_updated }}):</p>
-    <p><code>{{ archive.protocol_current_state }}</code></p>
+    <p>State ({{ archive.protocol_updated }}): <code>{{ archive.protocol_current_state }}</code></p>
     {% if archive.post_freeze %}
     <ul class="status-list">
       <li><strong>Policy/timing auditor:</strong> final full-budget benchmark complete for all ten protocol cells.</li>
-      <li><strong>Phase 1 audits:</strong> cost-normalization Pareto plots complete; AB6 logged-estimator pass complete, remaining sub-checks planned.</li>
-      <li><strong>Planned only:</strong> C9 external validity, AB1–AB5, AB7, AB8, anytime budget-response curves and AB6 remaining sub-checks are excluded from active rankings.</li>
+      <li><strong>Phase 1 audits:</strong> cost-normalization Pareto plots complete; AB6 logged-estimator pass complete; remaining sub-checks planned.</li>
+      <li><strong>Planned only:</strong> C9 external validity, AB1–AB5, AB7, AB8, anytime budget-response curves, and AB6 remaining sub-checks are excluded from active rankings.</li>
     </ul>
     {% endif %}
   </div>

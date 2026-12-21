@@ -1,15 +1,11 @@
 {% extends "base.html" %}
-{% block title %}S6 Empirical Results Explorer — {{ site_title }}{% endblock %}
+{% block title %}S6 Results — {{ site_title }}{% endblock %}
 {% block content %}
 <section class="page-hero">
-  <p class="eyebrow">S6 · Empirical results explorer</p>
-  <h1>Empirical Results Explorer</h1>
-  <p class="page-lede">Complete all-pairs across-suite paired contrasts loaded directly from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Filter by cell, metric, method A/B or significance, and export the filtered rows to CSV. Cross-suite summaries use median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
-  <div class="summary-grid three">
-    <article class="stat-card"><p class="stat-label">Multi-suite contrasts</p><p class="stat-value">{{ contrast_summary.multi_suite }}</p></article>
-    <article class="stat-card"><p class="stat-label">C8 descriptive contrasts</p><p class="stat-value">{{ contrast_summary.c8 }}</p></article>
-    <article class="stat-card"><p class="stat-label">Holm-significant (all pairs)</p><p class="stat-value">{{ contrast_summary.significant_all }} <span class="muted small">/ {{ contrast_summary.multi_suite }}</span></p></article>
-  </div>
+  <p class="eyebrow">Section S6</p>
+  <h1>Empirical Results</h1>
+  <p class="page-lede">Complete all-pairs across-suite paired contrasts from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Filter by cell, metric, method A/B or significance, and export the filtered rows to CSV. Cross-suite summaries use median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
+  <p class="result-counts">Multi-suite contrasts: {{ contrast_summary.multi_suite }} · C8 descriptive contrasts: {{ contrast_summary.c8 }} · Holm-significant (all pairs): {{ contrast_summary.significant_all }} / {{ contrast_summary.multi_suite }}</p>
 </section>
 
 <section class="section-block explorer-shell" id="contrasts">
@@ -83,7 +79,7 @@
     </div>
   </details>
   <details class="details-card">
-    <summary>S6 narrative &amp; protocol notes</summary>
+    <summary>S6 narrative and protocol notes</summary>
     <div class="document-body">{{ s6_html|safe }}</div>
   </details>
 </section>

@@ -240,18 +240,18 @@
           headerWordWrap: true,
           columnDefaults: { headerHozAlign: "left", resizable: true, headerSort: false },
           columns: [
-            { title: "Cell", field: "cell", width: 64, frozen: true },
-            { title: "Metric", field: "metric", width: 68, frozen: true },
-            { title: "Contrast (A vs B)", field: "contrast", width: 130, formatter: formatContrastCell },
-            { title: "n", field: "n", width: 44, hozAlign: "right" },
-            { title: "HL Δ [95% CI]", field: "hl_ci", width: 170 },
-            { title: "p_raw", field: "p_raw", width: 64, formatter: sigFormatter, hozAlign: "right" },
+            { title: "Cell", field: "cell", width: 60, frozen: true },
+            { title: "Metric", field: "metric", width: 64, frozen: true },
+            { title: "Contrast (A vs B)", field: "contrast", width: 120, formatter: formatContrastCell },
+            { title: "n", field: "n", width: 42, hozAlign: "right" },
+            { title: "HL Δ [95% CI]", field: "hl_ci", width: 172 },
+            { title: "p_raw", field: "p_raw", width: 62, formatter: sigFormatter, hozAlign: "right" },
             { title: "p_Holm (all pairs)", field: "p_holm_all", width: 120, formatter: sigFormatter, hozAlign: "right" },
             { title: "p_Holm (primary)", field: "p_holm_primary", width: 120, formatter: sigFormatter, hozAlign: "right" },
             { title: "MDE flag", field: "power_mde_flag", width: 92 },
-            { title: "Primary", field: "primary_only_significant", width: 70, formatter: function (c) { return c.getValue() ? "yes" : "—"; } },
-            { title: "PE", field: "practical_equivalent", width: 44 },
-            { title: "Block", field: "block", width: 76 }
+            { title: "Primary", field: "primary_only_significant", width: 66, formatter: function (c) { return c.getValue() ? "yes" : "—"; } },
+            { title: "PE", field: "practical_equivalent", width: 40 },
+            { title: "Block", field: "block", width: 72 }
           ],
           rowFormatter: function (row) {
             if (row.getData().significant_all) row.getElement().classList.add("sig-row");

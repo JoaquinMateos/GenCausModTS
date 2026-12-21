@@ -4,7 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site_title }}{% endblock %}</title>
-  <meta name="description" content="Supplementary Material for {{ site_title }} — interactive taxonomy, protocol, metrics and empirical results explorer.">
+  <meta name="description" content="Supplementary Material for {{ site_title }} — taxonomy, protocol, metrics and empirical results.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
   <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
   <link rel="stylesheet" href="assets/vendor/tabulator/tabulator.min.css">
   <link rel="stylesheet" href="assets/style.css">
@@ -13,17 +16,12 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand">
-        <a href="index.html" class="brand-link">
-          <span class="brand-kicker">GenCausModTS · Supplementary Material</span>
-          <span class="brand-title">{{ site_title }}</span>
-        </a>
-      </div>
+      <a href="index.html" class="site-brand">Supplementary Material</a>
       <nav class="site-nav" aria-label="Supplementary sections">
         <a href="index.html" class="{% if active == 'home' %}active{% endif %}">Home</a>
         <a href="s1.html" class="{% if active == 's1' %}active{% endif %}">S1 Literature Search</a>
         <a href="s2.html" class="{% if active == 's2' %}active{% endif %}">S2 Taxonomy Construction</a>
-        <a href="taxonomy.html" class="{% if active == 'taxonomy' %}active{% endif %}">Taxonomy Explorer</a>
+        <a href="taxonomy.html" class="{% if active == 'taxonomy' %}active{% endif %}">Taxonomy</a>
         <a href="s3.html" class="{% if active == 's3' %}active{% endif %}">S3 Method Assumptions</a>
         <a href="s4.html" class="{% if active == 's4' %}active{% endif %}">S4 Evaluation Metrics</a>
         <a href="s5.html" class="{% if active == 's5' %}active{% endif %}">S5 Benchmark Protocol</a>

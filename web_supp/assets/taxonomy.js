@@ -1,4 +1,4 @@
-/* Taxonomy explorer: a deterministic SVG/DOM map with collapsible sub-families. */
+/* Taxonomy map: deterministic SVG/DOM tree with collapsible sub-families. */
 (function () {
   "use strict";
 
@@ -102,6 +102,7 @@
     var expandedSubs = new Set();
     var collapsedSubs = new Set();
     var activeMethodId = null;
+    var lastFocusedElement = null;
     var lastState = { narrowFilter: false };
     var mapGeometry = { edges: [] };
 
@@ -129,7 +130,7 @@
       if (state.ct && !m.ct) return false;
       if (state.search) {
         var hay = [
-          m.name, m.paradigm, m.branch_label, m.subbranch_label,
+          m.name, m.paradigm, m.branch_label, m.subbranch_label, m.object_returned,
           m.assumptions, m.guarantee, m.ambiguity, m.notes,
           m.role, m.registry_name, (m.cells || []).join(" "),
           (m.assumption_tags || []).join(" "),
@@ -153,7 +154,9 @@
         ct: !!(ctEl && ctEl.checked),
         paradigms: checkedParadigms
       };
-      state.narrowFilter = !!(state.search || state.branch || state.assumption || state.level || state.ct);
+      state.secondaryCount = (state.branch ? 1 : 0) + (state.assumption ? 1 : 0) +
+        (state.level ? 1 : 0) + (state.ct ? 1 : 0);
+      state.narrowFilter = !!(state.search || state.secondaryCount);
       state.defaultParadigms = checkedParadigms.length === 3;
       state.filterActive = state.narrowFilter || !state.defaultParadigms;
       return state;
@@ -443,8 +446,9 @@
 
       var countEl = document.getElementById("tax-count");
       if (countEl) {
-        countEl.textContent = matching.length + " of " + methods.length + " methods" +
-          (visibleSubCount ? " · " + visibleSubCount + " sub-families" : "");
+        countEl.textContent = matching.length === methods.length
+          ? methods.length + " methods"
+          : matching.length + " of " + methods.length + " methods";
       }
 
       if (!layout.length || (state.filterActive && !matching.length)) {
@@ -468,6 +472,11 @@
       if (opts.resetCollapsed) collapsedSubs.clear();
       var st = readState();
       lastState = st;
+      var countBadge = document.getElementById("tax-filter-count");
+      if (countBadge) {
+        countBadge.hidden = st.secondaryCount === 0;
+        countBadge.textContent = String(st.secondaryCount);
+      }
       var scrollTop = viewport ? viewport.scrollTop : 0;
       var scrollLeft = viewport ? viewport.scrollLeft : 0;
       renderMap();
@@ -482,13 +491,17 @@
       var drawerKicker = document.getElementById("drawer-kicker");
       var drawerTitle = document.getElementById("drawer-title");
       var drawerBody = document.getElementById("drawer-body");
-      drawerKicker.textContent = (m.paradigm || "Method") + (m.branch ? " · " + m.branch : "") + (m.subbranch ? " · " + m.subbranch : "");
+      var kickerParts = [];
+      if (m.paradigm) kickerParts.push(m.paradigm);
+      if (m.branch) kickerParts.push(m.branch + " " + (m.branch_label || ""));
+      if (m.subbranch) kickerParts.push(m.subbranch + " " + (m.subbranch_label || ""));
+      drawerKicker.textContent = kickerParts.join(" — ") || "Method details";
       drawerTitle.textContent = m.name;
       var html = [];
       html.push('<div class="drawer-actions">');
-      if (m.in_benchmark !== false) html.push('<a class="button small primary" href="' + escAttr(m.links.results) + '">Filter in Results Explorer</a>');
-      if (m.assumption_table_label) html.push('<a class="button small" href="' + escAttr(m.links.s3) + '">S3 assumptions table</a>');
-      if (m.placements && m.placements.length) html.push('<a class="button small" href="' + escAttr(m.links.s2) + '">S2 placement note</a>');
+      if (m.in_benchmark !== false) html.push('<a class="text-link" href="' + escAttr(m.links.results) + '">View in S6 Results</a>');
+      if (m.assumption_table_label) html.push('<a class="text-link" href="' + escAttr(m.links.s3) + '">S3 assumptions</a>');
+      if (m.placements && m.placements.length) html.push('<a class="text-link" href="' + escAttr(m.links.s2) + '">S2 placement</a>');
       html.push('</div>');
 
       html.push('<dl class="kv">');
@@ -496,17 +509,19 @@
       html.push('<dt>Branch</dt><dd>' + escHtml((m.branch ? m.branch + " " : "") + (m.branch_label || "—")) + '</dd>');
       html.push('<dt>Sub-family</dt><dd>' + escHtml((m.subbranch ? m.subbranch + " " : "") + (m.subbranch_label || "—")) + '</dd>');
       if (m.object_returned) html.push('<dt>Object returned</dt><dd>' + escHtml(m.object_returned) + '</dd>');
-      html.push('<dt>Pearl level</dt><dd>' + ((m.pearl_levels && m.pearl_levels.length) ? m.pearl_levels.map(function (l) { return '<span class="tag">' + escHtml(l) + '</span>'; }).join("") : "—") + '</dd>');
-      html.push('<dt>Continuous time</dt><dd>' + (m.ct ? '<span class="tag ct">CT support</span>' : "No") + '</dd>');
+      html.push('<dt>Pearl level</dt><dd>' + ((m.pearl_levels && m.pearl_levels.length) ? escHtml(m.pearl_levels.join(", ")) : "—") + '</dd>');
+      html.push('<dt>Continuous time</dt><dd>' + (m.ct ? "Yes (CT support)" : "No") + '</dd>');
       if (m.registry) {
-        html.push('<dt>Role</dt><dd>' + escHtml(m.role || "—") + (m.cells && m.cells.length ? " · cells: " + m.cells.map(function (c) { return '<span class="tag">' + escHtml(c) + '</span>'; }).join("") : "") + '</dd>');
+        var roleText = String(m.role || "—").replace(/_/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+        var cellsText = (m.cells && m.cells.length) ? "; cells: " + m.cells.join(", ") : "";
+        html.push('<dt>Role</dt><dd>' + escHtml(roleText + cellsText) + '</dd>');
         html.push('<dt>Provenance</dt><dd>' + escHtml((m.provenance && m.provenance.declared) || "—") + " declared → " + escHtml((m.provenance && m.provenance.implementation) || "—") + " implementation</dd>");
         if (m.interface) html.push('<dt>Interface</dt><dd>' + escHtml(m.interface) + '</dd>');
         if (m.native_metrics) html.push('<dt>Native metrics</dt><dd>' + escHtml(m.native_metrics) + '</dd>');
         if (m.source) html.push('<dt>Source</dt><dd>' + escHtml(m.source) + '</dd>');
       }
       if (m.assumption_tags && m.assumption_tags.length) {
-        html.push('<dt>Assumption tags</dt><dd>' + m.assumption_tags.map(function (t) { return '<span class="tag">' + escHtml(t) + '</span>'; }).join("") + '</dd>');
+        html.push('<dt>Assumption tags</dt><dd>' + escHtml(m.assumption_tags.join(", ")) + '</dd>');
       }
       html.push('</dl>');
 
@@ -524,7 +539,7 @@
 
       html.push('<div class="drawer-section"><h3>Assumptions, guarantee &amp; ambiguity</h3>');
       if (m.assumption_table_number) {
-        html.push('<p class="muted small">Source: Table ' + escHtml(m.assumption_table_number) + ' · <a href="' + escAttr(m.links.s3) + '">open in S3</a></p>');
+        html.push('<p class="muted small">Source: Table ' + escHtml(m.assumption_table_number) + '; <a href="' + escAttr(m.links.s3) + '">open in S3</a></p>');
       } else {
         html.push('<p class="muted small">No separate S3 assumptions-table row is present for this method.</p>');
       }
@@ -536,9 +551,9 @@
 
       var vg = m.validation_gate || {};
       html.push('<div class="drawer-section"><h3>Validation gate</h3>');
-      html.push('<p>' + (vg.overall_stage1_passed ? '<span class="tag ok">Stage 1 passed</span>' : '<span class="tag">Stage 1 failed</span>') +
-        ' ' + escHtml(vg.overall_stage1_checks || 0) + ' checks, ' + escHtml(vg.overall_stage1_failures || 0) + ' failures · ' +
-        '<span class="tag ok">' + escHtml(vg.overall_stage2_status || "Stage 2 diagnostic") + '</span> (' + escHtml(vg.overall_stage2_records || 0) + ' records)</p>');
+      html.push('<p>' + (vg.overall_stage1_passed ? 'Stage 1 passed' : 'Stage 1 failed') +
+        ': ' + escHtml(vg.overall_stage1_checks || 0) + ' checks, ' + escHtml(vg.overall_stage1_failures || 0) + ' failures; ' +
+        escHtml(vg.overall_stage2_status || "Stage 2 diagnostic") + ' (' + escHtml(vg.overall_stage2_records || 0) + ' records).</p>');
       if (vg.method_stage1_checks) {
         html.push('<p class="small muted">Method-specific Stage 1 records: ' + escHtml(vg.method_stage1_checks) +
           ' checks (' + (vg.method_stage1_passed ? 'all passed' : 'check details in archive') + ') · Stage 2 records: ' +
@@ -586,7 +601,11 @@
           el.classList.toggle("is-active", active.edges.has(el.getAttribute("data-from") + "->" + el.getAttribute("data-to")));
         });
       }
+      var trigger = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+      if (trigger && trigger !== document.getElementById("drawer-close")) lastFocusedElement = trigger;
       renderDrawer(m);
+      var closeBtnEl = document.getElementById("drawer-close");
+      if (trigger && closeBtnEl) closeBtnEl.focus();
       var activeEl = null;
       mapEl.querySelectorAll(".tax-node--method").forEach(function (el) {
         if (el.getAttribute("data-method-id") === methodId) activeEl = el;
@@ -597,9 +616,17 @@
     }
 
     function closeDrawer() {
+      var previous = lastFocusedElement;
+      var closedId = activeMethodId;
+      lastFocusedElement = null;
       drawer.hidden = true;
       activeMethodId = null;
       applyFilters();
+      var mapEquivalent = closedId ? Array.from(mapEl.querySelectorAll(".tax-node--method")).find(function (el) {
+        return el.getAttribute("data-method-id") === closedId;
+      }) : null;
+      if (previous && document.contains(previous)) previous.focus();
+      else if (mapEquivalent) mapEquivalent.focus();
     }
     function clearActiveHighlight() {
       activeMethodId = null;

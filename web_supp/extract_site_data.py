@@ -1469,16 +1469,17 @@ def _clean_html_fragment(fragment: str) -> str:
         if part.strip() == "":
             parts[idx] = " "
             continue
-        lead = " " if re.match(r"\s", part) else ""
-        trail = " " if re.search(r"\s$", part) else ""
         core = re.sub(r"\s+", " ", part.strip())
         core = re.sub(r"\(\s+", "(", core)
         core = re.sub(r"\s+\)", ")", core)
         core = re.sub(r"(?<=[A-Za-z0-9])/\s+(?=[A-Za-z0-9])", "/", core)
         core = re.sub(r"\s+([,.;:!?])", r"\1", core)
+        lead = " " if re.match(r"\s", part) and core[0] not in ",.;:!?)]" else ""
+        trail = " " if re.search(r"\s$", part) and core[-1] not in "([/" else ""
         parts[idx] = lead + core + trail
     joined = "".join(parts)
     joined = re.sub(r"[ \t]{2,}", " ", joined)
+    joined = re.sub(r"\s+([,.;:!?])(?=\s|<|$)", r"\1", joined)
     return joined.strip()
 
 
