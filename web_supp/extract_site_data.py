@@ -1846,6 +1846,91 @@ def extract_methods(
 
 
 # ---------------------------------------------------------------------------
+# Division questions (S2 taxonomy construction)
+# ---------------------------------------------------------------------------
+
+def extract_division_questions(raw_docs: dict[str, list[dict]], tables_by_id: dict[str, dict], renderer: "LatexRenderer") -> dict[str, Any]:
+    """Extract the single question that generates each division of the taxonomy.
+
+    Top-level and paradigm questions are stated in the construction-principle
+    paragraphs of S2; branch refinement questions are the second column of the
+    sub-branch retention audit (Table S3 / tab:taxonomy_audit).
+    """
+    s2_paragraphs = [b.get("raw", "") for b in raw_docs.get("s2", []) if b.get("type") == "paragraph"]
+    s2_text = "\n\n".join(s2_paragraphs)
+
+    top_m = re.search(r"At the top level,\s+the question is\s+(.+?)\.\s+Its answers", s2_text, flags=re.S)
+    if not top_m:
+        raise ExtractionError(
+            "S2 taxonomy audit: could not locate the top-level division question "
+            "(expected 'At the top level, the question is ... Its answers ...')"
+        )
+    top_phrase = _plain_inline(top_m.group(1), renderer)
+    if top_phrase.startswith("the object "):
+        top_question = "What is " + top_phrase + "?"
+    else:
+        top_question = top_phrase.rstrip("?") + "?"
+
+    paradigm_patterns = {
+        "I": r"Causal Representation Learning asks\s+\\emph\{([^}]+)\}",
+        "II": r"Counterfactual \\& Treatment-Effect Estimation asks\s+\\emph\{([^}]+)\}",
+        "III": r"The Adjacent Branches ask\s+\\emph\{([^}]+)\}",
+    }
+    paradigm_questions: dict[str, str] = {}
+    for code, pat in paradigm_patterns.items():
+        pm = re.search(pat, s2_text, flags=re.S)
+        if not pm:
+            raise ExtractionError(
+                f"S2 taxonomy audit: could not locate the paradigm question for {code} "
+                f"(pattern {pat!r})"
+            )
+        q = _plain_inline(pm.group(1), renderer)
+        q = q[:1].upper() + q[1:]
+        if not q.endswith("?"):
+            q += "?"
+        paradigm_questions[code] = q
+    # Observational controls are benchmark baselines rather than a CRL/CTEE
+    # taxonomy branch; they are not discussed in the S2 construction paragraph.
+    paradigm_questions["OBS"] = "Which Level-1 observational forecast baselines are included?"
+
+    audit = tables_by_id.get("tab:taxonomy_audit")
+    if not audit:
+        raise ExtractionError(
+            "S2 taxonomy audit: expected Table S3 (tab:taxonomy_audit) with the refinement questions"
+        )
+    branch_questions: dict[str, str] = {}
+    for row in audit.get("body", []):
+        if row.get("type") == "group":
+            continue
+        cells = row.get("cells", [])
+        if len(cells) < 2:
+            continue
+        first = _plain_inline(_strip_citations(cells[0]), renderer)
+        bm = re.match(r"^((?:I|II|III)\.[A-Z])(?:\s|$)", first)
+        if not bm:
+            continue
+        q = _plain_inline(_strip_citations(cells[1]), renderer)
+        if not q:
+            continue
+        if not q.endswith("?"):
+            q += "?"
+        branch_questions[bm.group(1)] = q
+
+    required = {"I.A", "I.B", "I.C", "I.D", "I.E", "II.A", "II.B", "II.C", "II.D"}
+    missing = sorted(required - set(branch_questions))
+    if missing:
+        raise ExtractionError(
+            "S2 taxonomy audit table: missing refinement question(s) for branches " + ", ".join(missing)
+        )
+
+    return {
+        "top": top_question,
+        "paradigms": paradigm_questions,
+        "branches": branch_questions,
+    }
+
+
+# ---------------------------------------------------------------------------
 # Main extraction entry point
 # ---------------------------------------------------------------------------
 
@@ -2015,8 +2100,9 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
         placements_tables=placements_tables,
     )
 
-    # Taxonomy graph elements
-    taxonomy_graph = build_taxonomy_graph(taxonomy, methods)
+    # Taxonomy graph elements (with the question generating each division)
+    division_questions = extract_division_questions(raw_docs, all_tables_by_id, renderer)
+    taxonomy_graph = build_taxonomy_graph(taxonomy, methods, division_questions)
 
     # Render documents & tables to HTML
     rendered_tables: dict[str, str] = {}
@@ -2196,7 +2282,10 @@ def taxonomies_paradigms(taxonomy: dict) -> list[dict]:
     return out
 
 
-def build_taxonomy_graph(taxonomy: dict, methods: list[dict]) -> dict:
+def build_taxonomy_graph(taxonomy: dict, methods: list[dict], division_questions: dict[str, Any] | None = None) -> dict:
+    division_questions = division_questions or {"top": "", "paradigms": {}, "branches": {}}
+    paradigm_questions = division_questions.get("paradigms", {})
+    branch_questions = division_questions.get("branches", {})
     elements: list[dict] = []
     seen_nodes: set[str] = set()
 
@@ -2213,8 +2302,10 @@ def build_taxonomy_graph(taxonomy: dict, methods: list[dict]) -> dict:
 
     # Paradigms
     for pcode, plabel in PARADIGMS.items():
-        add_node(f"par:{pcode}", plabel, "paradigm", paradigm_code=pcode)
-    add_node("par:OBS", "Observational controls (Level 1)", "paradigm", paradigm_code="OBS")
+        add_node(f"par:{pcode}", plabel, "paradigm", paradigm_code=pcode,
+                 question=paradigm_questions.get(pcode))
+    add_node("par:OBS", "Observational controls (Level 1)", "paradigm", paradigm_code="OBS",
+             question=paradigm_questions.get("OBS"))
 
     # Branches / subbranches
     branch_meta = {b["code"]: b for b in taxonomy["branches"]}
@@ -2229,7 +2320,8 @@ def build_taxonomy_graph(taxonomy: dict, methods: list[dict]) -> dict:
         pcode = "OBS" if code == "OBS" else code.split(".")[0]
         branch_id = f"branch:{code}"
         add_node(branch_id, f"{code} {b['label']}", "branch", branch_code=code,
-                 paradigm=b.get("paradigm", ""), parent=f"par:{pcode}")
+                 paradigm=b.get("paradigm", ""), parent=f"par:{pcode}",
+                 question=branch_questions.get(code))
         add_edge(f"par:{pcode}", branch_id)
         # If no subbranches (branch undivided), create a single property node for 4-level structure
         subs = b.get("subbranches") or []
@@ -2272,7 +2364,8 @@ def build_taxonomy_graph(taxonomy: dict, methods: list[dict]) -> dict:
         used_sub_ids.add(sid)
 
     return {"elements": elements, "nodes": sum(1 for e in elements if "source" not in e["data"]),
-            "edges": sum(1 for e in elements if "source" in e["data"])}
+            "edges": sum(1 for e in elements if "source" in e["data"]),
+            "questions": division_questions}
 
 
 def render_table_html(table: dict, renderer: LatexRenderer, *, methods: list[dict] | None = None) -> str:

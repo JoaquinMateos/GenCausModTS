@@ -144,6 +144,9 @@ and emits the hierarchy graph elements plus the method table/drawer payload
 directly into `taxonomy.html` at build time. `assets/taxonomy.js` lays out the
 paradigm → branch → sub-family → method tree as a deterministic map with
 expandable method branches, search/filter support and a method details drawer.
+The S2 construction questions are extracted as well: the root question sits
+above the map, each paradigm shows the question that generates its branches,
+and each split branch shows the refinement question behind its sub-families.
 Changing the LaTeX tables or registry and rebuilding automatically updates the
 map, filters, drawer and S2/S3 reference links.
 

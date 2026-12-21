@@ -88,7 +88,7 @@
       method: { x: 790, w: 272 }
     };
     var MAP_WIDTH = 1074;
-    var H = { paradigm: 46, branch: 36, sub: 36, method: 28 };
+    var H = { paradigm: 84, branch: 36, branchWithQuestion: 70, sub: 36, method: 28 };
     var GAP_SUB = 5, GAP_BRANCH = 10, GAP_PARADIGM = 20, PAD_Y = 16;
     var METHOD_ROW = 32;
 
@@ -303,21 +303,26 @@
             if (si < bLayout.subs.length - 1) cursor += GAP_SUB;
           });
 
-          var branchBoxY = bStart + Math.round(((cursor - bStart) - H.branch) / 2);
+          var branchHasQuestion = !!(b.question && (subByBranch[b.id] || []).length > 1);
+          var branchNodeH = branchHasQuestion ? H.branchWithQuestion : H.branch;
+          var branchStackH = cursor - bStart;
+          var branchBoxY = bStart + Math.round((branchStackH - branchNodeH) / 2);
           var branchX = COLS.branch.x;
-          var branchBox = { id: b.id, type: "branch", x: branchX, y: branchBoxY, w: COLS.branch.w, h: H.branch, paradigmCode: bCode };
+          var branchBox = { id: b.id, type: "branch", x: branchX, y: branchBoxY, w: COLS.branch.w, h: branchNodeH, paradigmCode: bCode };
           var branchMethodsCount = 0;
           bLayout.subs.forEach(function (sL) { branchMethodsCount += sL.matchingMethods.length; });
           var branchToggleIds = bLayout.subs.filter(function (sL) { return sL.allMethods.length > 0; }).map(function (sL) { return sL.node.id; });
           var branchAllExpanded = branchToggleIds.length > 0 && branchToggleIds.every(function (id) { return isSubExpanded(id, state, true); });
+          var branchTitle = b.label + (branchHasQuestion ? " — " + b.question : "") + " — " + branchMethodsCount + " matching methods";
           nodesHtml.push(
-            '<button type="button" class="tax-node tax-node--branch p-' + bCode + (active.nodes.has(b.id) ? " is-path" : "") + '"' +
-            ' style="left:' + branchX + 'px;top:' + branchBoxY + 'px;width:' + COLS.branch.w + 'px;height:' + H.branch + 'px"' +
+            '<button type="button" class="tax-node tax-node--branch p-' + bCode + (branchHasQuestion ? " has-question" : "") + (active.nodes.has(b.id) ? " is-path" : "") + '"' +
+            ' style="left:' + branchX + 'px;top:' + branchBoxY + 'px;width:' + COLS.branch.w + 'px;height:' + branchNodeH + 'px"' +
             ' data-node-id="' + escAttr(b.id) + '" data-node-type="branch"' +
             ' data-toggle-ids="' + escAttr(branchToggleIds.join("|")) + '"' +
-            (branchToggleIds.length ? ' title="' + escAttr(b.label + " — " + branchMethodsCount + " matching methods; select to expand or collapse") + '"' : ' disabled title="' + escAttr(b.label + " — no benchmarked methods") + '"') + '>' +
+            (branchToggleIds.length ? ' title="' + escAttr(branchTitle + "; select to expand or collapse") + '"' : ' disabled title="' + escAttr(branchTitle + "; no benchmarked methods") + '"') + '>' +
             '<span class="tax-node-label">' + escHtml(b.label) + '</span>' +
             '<span class="tax-node-meta">' + branchMethodsCount + (branchToggleIds.length ? (branchAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
+            (branchHasQuestion ? '<span class="tax-node-question">' + escHtml(b.question) + '</span>' : '') +
             '</button>'
           );
           branchBoxes.push({ node: b, box: branchBox, subs: subBoxes });
@@ -327,7 +332,7 @@
             var edgeKey = b.id + "->" + sb.node.id;
             edgeList.push({
               from: b.id, to: sb.node.id,
-              d: edgePath(branchX + COLS.branch.w, branchBoxY + H.branch / 2, COLS.sub.x, sb.box.y + H.sub / 2),
+              d: edgePath(branchX + COLS.branch.w, branchBoxY + branchNodeH / 2, COLS.sub.x, sb.box.y + H.sub / 2),
               active: active.edges.has(edgeKey)
             });
           });
@@ -335,12 +340,19 @@
         });
         // Remove trailing branch gap before computing paradigm box
         cursor -= GAP_BRANCH;
-        var pBoxY = pStart + Math.round(((cursor - pStart) - H.paradigm) / 2);
+        var pStackH = cursor - pStart;
+        var pBoxY;
+        if (pStackH < H.paradigm) {
+          pBoxY = pStart;
+          cursor = pStart + H.paradigm;
+        } else {
+          pBoxY = pStart + Math.round((pStackH - H.paradigm) / 2);
+        }
         branchBoxes.forEach(function (bb) {
           var edgeKey = p.id + "->" + bb.node.id;
           edgeList.push({
             from: p.id, to: bb.node.id,
-            d: edgePath(COLS.paradigm.x + COLS.paradigm.w, pBoxY + H.paradigm / 2, COLS.branch.x, bb.box.y + H.branch / 2),
+            d: edgePath(COLS.paradigm.x + COLS.paradigm.w, pBoxY + H.paradigm / 2, COLS.branch.x, bb.box.y + bb.box.h / 2),
             active: active.edges.has(edgeKey)
           });
         });
@@ -351,13 +363,14 @@
         var pHasToggle = pToggleIds.some(function (id) { return visibleSubIds.has(id); });
         var pAllExpanded = pToggleIds.length > 0 && pToggleIds.every(function (id) { return !visibleSubIds.has(id) || isSubExpanded(id, state, true); });
         nodesHtml.push(
-          '<button type="button" class="tax-node tax-node--paradigm p-' + pCode + (active.nodes.has(p.id) ? " is-path" : "") + '"' +
+          '<button type="button" class="tax-node tax-node--paradigm has-question p-' + pCode + (active.nodes.has(p.id) ? " is-path" : "") + '"' +
           ' style="left:' + pX + 'px;top:' + pBoxY + 'px;width:' + COLS.paradigm.w + 'px;height:' + H.paradigm + 'px"' +
           ' data-node-id="' + escAttr(p.id) + '" data-node-type="paradigm"' +
           ' data-toggle-ids="' + escAttr(visibleSubIds.size ? pToggleIds.filter(function (id) { return visibleSubIds.has(id); }).join("|") : "") + '"' +
-          ' title="' + escAttr(p.label + " — " + pMethodsCount + " matching methods") + '">' +
+          ' title="' + escAttr(p.label + (p.question ? " — " + p.question : "") + " — " + pMethodsCount + " matching methods") + '">' +
           '<span class="tax-node-label">' + escHtml(p.label) + '</span>' +
           '<span class="tax-node-meta">' + pMethodsCount + (pHasToggle ? (pAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
+          (p.question ? '<span class="tax-node-question">' + escHtml(p.question) + '</span>' : '') +
           '</button>'
         );
 

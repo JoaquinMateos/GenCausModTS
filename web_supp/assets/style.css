@@ -246,6 +246,10 @@ input[type="search"]:focus, select:focus { outline: 2px solid #a9bccc; outline-o
 .tax-ct { align-self: end; padding-bottom: .42rem; }
 
 .graph-panel { background: var(--surface); border: 1px solid var(--rule); overflow: hidden; }
+.top-question { margin: 0; padding: .62rem .85rem; border-bottom: 1px solid var(--rule); background: var(--surface); font-family: var(--serif); font-size: .98rem; line-height: 1.35; color: var(--ink); }
+.top-question-label { font-style: italic; color: var(--muted); margin-right: .5rem; }
+.top-question-label::after { content: ":"; }
+.top-question-text { font-weight: 600; }
 .graph-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1rem; padding: .5rem .75rem; border-bottom: 1px solid var(--rule); background: #f7f4ee; flex-wrap: wrap; }
 .graph-hint { margin: 0; font-size: .74rem; color: var(--muted); font-family: var(--serif); font-style: italic; }
 .graph-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
@@ -269,12 +273,19 @@ input[type="search"]:focus, select:focus { outline: 2px solid #a9bccc; outline-o
 .tax-node:hover { border-color: var(--rule-strong); background: #fff; }
 .tax-node.is-path:not(.tax-node--method):not(.tax-node--paradigm) { box-shadow: 0 0 0 1px var(--p-color); }
 .tax-node:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.tax-node-label { flex: 1 1 auto; min-width: 0; }
+.tax-node-label { flex: 1 1 0%; min-width: 0; }
 .tax-node-meta { flex: 0 0 auto; font-size: .66rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tax-node--paradigm { background: var(--p-color); border-color: var(--p-color); color: #fff; font-family: var(--serif); font-size: 13px; font-weight: 600; padding: .35rem .65rem; }
+.tax-node--paradigm { background: var(--p-color); border-color: var(--p-color); color: #fff; font-family: var(--serif); font-size: 12.5px; font-weight: 600; padding: .32rem .65rem; align-items: flex-start; align-content: center; flex-wrap: wrap; row-gap: 1px; }
+.tax-node--paradigm .tax-node-label { line-height: 1.18; }
 .tax-node--paradigm:hover { background: var(--p-color); border-color: var(--p-color); color: #fff; filter: brightness(1.06); }
-.tax-node--paradigm .tax-node-meta { color: rgba(255,255,255,.72); font-family: var(--sans); }
+.tax-node--paradigm .tax-node-meta { color: rgba(255,255,255,.72); font-family: var(--sans); padding-top: .1rem; }
+.tax-node--paradigm .tax-node-question { color: rgba(255,255,255,.82); font-family: var(--serif); font-style: italic; font-size: 9.8px; margin-top: 1px; }
 .tax-node--branch { background: var(--p-tint); border-color: #c8c1b4; border-left: 3px solid var(--p-color); font-size: 11px; font-weight: 600; }
+.tax-node--branch.has-question { align-items: flex-start; align-content: center; flex-wrap: wrap; row-gap: 1px; padding-top: .3rem; padding-bottom: .3rem; }
+.tax-node--branch.has-question .tax-node-label { line-height: 1.17; }
+.tax-node--branch.has-question .tax-node-meta { padding-top: .1rem; }
+.tax-node--branch .tax-node-question { color: var(--muted); font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 9.6px; line-height: 1.2; margin-top: 1px; }
+.tax-node-question { flex: 1 0 100%; min-width: 0; }
 .tax-node--sub { background: #fff; border-color: #cdc6b8; border-left: 3px solid var(--p-color); font-size: 11.4px; font-weight: 500; }
 .tax-node--sub.is-expanded { background: var(--p-tint); border-color: var(--p-color); }
 .tax-node--method { background: #faf8f3; border-color: #d2cbbd; border-left: 3px solid var(--p-color); font-size: 11px; color: var(--ink-soft); }
