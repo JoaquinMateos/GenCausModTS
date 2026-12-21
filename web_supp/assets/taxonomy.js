@@ -559,7 +559,6 @@
           ' checks (' + (vg.method_stage1_passed ? 'all passed' : 'check details in archive') + ') · Stage 2 records: ' +
           escHtml(vg.method_stage2_records || 0) + '</p>');
       }
-      html.push('<p class="small"><a href="' + escAttr(vg.validation_gate_artifact || "archive/outputs/validation_gate.json") + '">Open validation_gate.json</a></p>');
       html.push('</div>');
 
       drawerBody.innerHTML = html.join("");

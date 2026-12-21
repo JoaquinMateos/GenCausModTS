@@ -8,7 +8,7 @@
     {% for author in data.authors %}{{ author.name }}{% if author.email %} <span class="author-email">{{ author.email }}</span>{% endif %}{% if not loop.last %}<span class="author-sep">, </span>{% endif %}{% endfor %}
   </p>
   <p class="maketitle-affiliation">{{ data.affiliations|join('; ') }}</p>
-  <p class="maketitle-links">[<a href="assets/supplementary.pdf" download>supplementary.pdf</a>] · [<a href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>] · [<a href="archive/BENCHMARK_PROTOCOL.yaml">BENCHMARK_PROTOCOL.yaml</a>] · [<a href="archive/PROVENANCE.md">PROVENANCE.md</a>]</p>
+  <p class="maketitle-links">[<a href="assets/supplementary.pdf" download>supplementary.pdf</a>] · [<a href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>]</p>
 </section>
 
 <section class="abstract" aria-label="Overview">
@@ -50,30 +50,8 @@
   <div class="table-block">{{ nav_matrix|safe }}</div>
 </section>
 
-<section class="section-block two-col">
-  <div>
-    <h2>Archive and downloads</h2>
-    <p>The datasets, protocol files, and final statistics referenced in the Supplementary Material are available under <code>archive/</code>; the supplementary PDF is available as a single download.</p>
-    <ul class="link-list">
-      <li><a href="archive/BENCHMARK_PROTOCOL.yaml">BENCHMARK_PROTOCOL.yaml</a> — canonical protocol-cell register and post-freeze audit state</li>
-      <li><a href="archive/PROVENANCE.md">PROVENANCE.md</a> — implementation provenance, calibration, and Phase 1 audits</li>
-      <li><a href="archive/outputs/validation_gate.json">validation_gate.json</a> — Stage 1 / Stage 2 validation gate output</li>
-      <li><a href="archive/analysis/final_stats/paired_suite_contrasts.json">paired_suite_contrasts.json</a> — complete across-suite paired contrasts</li>
-      <li><a href="archive/analysis/final_stats/per_suite_stats.json">per_suite_stats.json</a> — per-suite summaries</li>
-      <li><a href="archive/analysis/final_stats/pairwise.csv">pairwise.csv</a> — within-suite seed-level paired contrasts</li>
-      <li><a href="assets/supplementary.pdf" download>supplementary.pdf</a> — static PDF of the supplementary material</li>
-    </ul>
-  </div>
-  <div>
-    <h2>Current protocol state</h2>
-    <p>State ({{ archive.protocol_updated }}): <code>{{ archive.protocol_current_state }}</code></p>
-    {% if archive.post_freeze %}
-    <ul class="status-list">
-      <li><strong>Policy/timing auditor:</strong> final full-budget benchmark complete for all ten protocol cells.</li>
-      <li><strong>Phase 1 audits:</strong> cost-normalization Pareto plots complete; AB6 logged-estimator pass complete; remaining sub-checks planned.</li>
-      <li><strong>Planned only:</strong> C9 external validity, AB1–AB5, AB7, AB8, anytime budget-response curves, and AB6 remaining sub-checks are excluded from active rankings.</li>
-    </ul>
-    {% endif %}
-  </div>
+<section class="section-block">
+  <h2>Data and code</h2>
+  <p>The supplementary PDF is available above. Final statistics and paired comparisons are presented in the <a href="results.html">S6 results</a>; machine-readable tables are provided as <a href="archive/analysis/final_stats/paired_suite_contrasts.json">paired contrasts (JSON)</a>, <a href="archive/analysis/final_stats/per_suite_stats.json">per-suite summaries (JSON)</a>, and <a href="archive/analysis/final_stats/pairwise.csv">within-suite contrasts (CSV)</a>. Code and manuscript sources are available in the <a href="{{ repo_url }}">GitHub repository</a>.</p>
 </section>
 {% endblock %}
