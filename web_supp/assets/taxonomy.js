@@ -1,4 +1,4 @@
-/* Interactive taxonomy graph + method details drawer (Cytoscape.js, local). */
+/* Taxonomy explorer: a deterministic SVG/DOM map with collapsible sub-families. */
 (function () {
   "use strict";
 
@@ -8,280 +8,446 @@
     try { return JSON.parse(el.textContent); }
     catch (err) { console.error("Could not parse " + id, err); return fallback; }
   }
+  function escHtml(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function escAttr(v) { return escHtml(v); }
 
   document.addEventListener("DOMContentLoaded", function () {
     var graphData = parseJsonScript("taxonomy-graph-data", { elements: [] });
     var methods = parseJsonScript("methods-data", []);
+    var mapEl = document.getElementById("taxonomy-map");
+    var viewport = document.getElementById("taxonomy-viewport");
+    var drawer = document.getElementById("method-drawer");
+    if (!mapEl || !drawer) return;
+
     var methodById = {};
     methods.forEach(function (m) { methodById[m.id] = m; });
 
-    var cyContainer = document.getElementById("cy");
-    if (!cyContainer || !window.cytoscape) return;
+    var graphNodes = (graphData.elements || []).filter(function (el) { return !el.data.source; }).map(function (el) { return el.data; });
+    var graphNodeById = {};
+    graphNodes.forEach(function (n) { graphNodeById[n.id] = n; });
 
-    var cy = window.cytoscape({
-      container: cyContainer,
-      elements: graphData.elements,
-      minZoom: 0.15,
-      maxZoom: 2.5,
-      wheelSensitivity: 0.22,
-      style: [
-        {
-          selector: "node",
-          style: {
-            "font-family": "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-            "font-size": 10,
-            "color": "#1c1b18",
-            "text-valign": "center",
-            "text-halign": "center",
-            "text-wrap": "wrap",
-            "text-max-width": 135,
-            "padding": 3,
-            "border-width": 1.2,
-            "border-color": "rgba(0,0,0,0.28)",
-            "background-color": "#2e7d4f",
-            "width": "label",
-            "height": "label"
-          }
-        },
-        {
-          selector: 'node[type="paradigm"]',
-          style: {
-            "shape": "round-rectangle",
-            "background-color": "#244b6b",
-            "color": "#ffffff",
-            "font-size": 11,
-            "font-weight": 700,
-            "text-max-width": 150,
-            "padding": 7
-          }
-        },
-        {
-          selector: 'node[type="branch"]',
-          style: {
-            "shape": "round-rectangle",
-            "background-color": "#7c9cb5",
-            "color": "#111111",
-            "font-size": 10,
-            "font-weight": 600,
-            "text-max-width": 155,
-            "padding": 5
-          }
-        },
-        {
-          selector: 'node[type="subbranch"]',
-          style: {
-            "shape": "round-diamond",
-            "background-color": "#d7c596",
-            "color": "#27231a",
-            "font-size": 8.6,
-            "text-max-width": 145,
-            "padding": 4
-          }
-        },
-        {
-          selector: 'node[type="method"]',
-          style: {
-            "shape": "ellipse",
-            "background-color": "#2e7d4f",
-            "color": "#ffffff",
-            "font-size": 8.6,
-            "text-max-width": 112,
-            "padding": 3.5
-          }
-        },
-        {
-          selector: 'node[type="method"][?ct]',
-          style: { "border-color": "#1d4d8a", "border-width": 2.4 }
-        },
-        {
-          selector: "edge",
-          style: {
-            "width": 0.9,
-            "line-color": "#b9b09f",
-            "target-arrow-color": "#b9b09f",
-            "target-arrow-shape": "triangle",
-            "curve-style": "bezier",
-            "arrow-scale": 0.55,
-            "opacity": 0.72
-          }
-        },
-        { selector: "node:selected", style: { "border-color": "#a46b17", "border-width": 3, "overlay-opacity": 0 } },
-        { selector: "node.hidden, edge.hidden", style: { "display": "none" } },
-        { selector: "node.dimmed", style: { "opacity": 0.16 } },
-        { selector: "edge.dimmed", style: { "opacity": 0.12 } }
-      ]
+    var paradigmOrder = [];
+    var branchByParadigm = {};
+    var subByBranch = {};
+    var graphMethodBySub = {};
+    var graphMethodByMethodId = {};
+
+    graphNodes.forEach(function (n) {
+      if (n.type === "paradigm") {
+        paradigmOrder.push(n);
+        branchByParadigm[n.id] = [];
+      }
+    });
+    graphNodes.forEach(function (n) {
+      if (n.type === "branch") {
+        var p = n.parent || "par:III";
+        if (!branchByParadigm[p]) branchByParadigm[p] = [];
+        branchByParadigm[p].push(n);
+        subByBranch[n.id] = [];
+      }
+    });
+    graphNodes.forEach(function (n) {
+      if (n.type === "subbranch") {
+        var bid = "branch:" + n.branch_code;
+        if (!subByBranch[bid]) subByBranch[bid] = [];
+        subByBranch[bid].push(n);
+        graphMethodBySub[n.id] = [];
+      }
+    });
+    graphNodes.forEach(function (n) {
+      if (n.type === "method") {
+        graphMethodByMethodId[n.method_id] = n;
+        var sid = "sub:" + n.subbranch;
+        if (!graphMethodBySub[sid]) graphMethodBySub[sid] = [];
+        graphMethodBySub[sid].push(n);
+      }
     });
 
-    // Breadth-first hierarchy layout from paradigm roots.
-    cy.layout({
-      name: "breadthfirst",
-      directed: true,
-      roots: cy.nodes('[type="paradigm"]'),
-      padding: 26,
-      spacingFactor: 1.05,
-      avoidOverlap: true,
-      animate: false
-    }).run();
+    var branchSubIds = {};
+    graphNodes.forEach(function (n) {
+      if (n.type === "branch") branchSubIds[n.id] = (subByBranch[n.id] || []).map(function (s) { return s.id; });
+    });
+    var paradigmSubIds = {};
+    paradigmOrder.forEach(function (p) {
+      var ids = [];
+      (branchByParadigm[p.id] || []).forEach(function (b) {
+        ids = ids.concat(branchSubIds[b.id] || []);
+      });
+      paradigmSubIds[p.id] = ids;
+    });
 
-    function fitVisible() {
-      var visible = cy.elements().filter(function (ele) { return !ele.hasClass("hidden"); });
-      if (visible.length) cy.fit(visible, 36);
-    }
-    document.getElementById("tax-fit").addEventListener("click", fitVisible);
-
-    var filterIds = {
-      search: "tax-search", branch: "tax-branch", assumption: "tax-assumption",
-      level: "tax-level", ct: "tax-ct"
+    // Layout geometry in CSS pixels (the map has a fixed 1074px canvas).
+    var COLS = {
+      paradigm: { x: 8, w: 200 },
+      branch: { x: 232, w: 215 },
+      sub: { x: 475, w: 285 },
+      method: { x: 790, w: 272 }
     };
-    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
-    function checkedValues(sel) {
-      return Array.from(document.querySelectorAll(sel)).filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
-    }
+    var MAP_WIDTH = 1074;
+    var H = { paradigm: 46, branch: 36, sub: 36, method: 28 };
+    var GAP_SUB = 5, GAP_BRANCH = 10, GAP_PARADIGM = 20, PAD_Y = 16;
+    var METHOD_ROW = 32;
 
-    var countEl = document.getElementById("tax-count");
+    var expandedSubs = new Set();
+    var collapsedSubs = new Set();
+    var activeMethodId = null;
+    var lastState = { narrowFilter: false };
+    var mapGeometry = { edges: [] };
+
+    function paradigmCode(branchCode) {
+      if (!branchCode) return "";
+      if (branchCode === "OBS") return "OBS";
+      return branchCode.split(".")[0];
+    }
+    function subParadigmCode(subNode) {
+      return paradigmCode(subNode.branch_code);
+    }
+    function graphMethodFor(m) {
+      return graphMethodByMethodId[m.id] || null;
+    }
+    function methodGraphNodeId(m) {
+      var g = graphMethodFor(m);
+      return g ? g.id : "method:" + m.id;
+    }
 
     function methodMatches(m, state) {
-      if (state.paradigms.length && state.paradigms.indexOf(m.paradigm) === -1) return false;
+      if (state.paradigms.indexOf(m.paradigm) === -1) return false;
       if (state.branch && m.branch !== state.branch) return false;
       if (state.assumption && (m.assumption_tags || []).indexOf(state.assumption) === -1) return false;
       if (state.level && (m.pearl_levels || []).indexOf(state.level) === -1) return false;
       if (state.ct && !m.ct) return false;
       if (state.search) {
-        var hay = [m.name, m.paradigm, m.branch_label, m.subbranch_label,
-          m.assumptions, m.guarantee, m.ambiguity, m.notes, (m.assumption_tags || []).join(" "),
-          m.placements ? m.placements.map(function (p) { return p.reason; }).join(" ") : ""]
-          .join(" ").toLowerCase();
+        var hay = [
+          m.name, m.paradigm, m.branch_label, m.subbranch_label,
+          m.assumptions, m.guarantee, m.ambiguity, m.notes,
+          m.role, m.registry_name, (m.cells || []).join(" "),
+          (m.assumption_tags || []).join(" "),
+          (m.placements || []).map(function (p) { return p.reason; }).join(" ")
+        ].join(" ").toLowerCase();
         if (hay.indexOf(state.search) === -1) return false;
       }
       return true;
     }
 
-    function applyFilters() {
+    function readState() {
+      function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+      var checkedParadigms = Array.from(document.querySelectorAll(".tax-paradigm"))
+        .filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+      var ctEl = document.getElementById("tax-ct");
       var state = {
-        search: val(filterIds.search).toLowerCase(),
-        branch: val(filterIds.branch),
-        assumption: val(filterIds.assumption),
-        level: val(filterIds.level),
-        ct: document.getElementById(filterIds.ct).checked,
-        paradigms: checkedValues(".tax-paradigm")
+        search: val("tax-search").toLowerCase(),
+        branch: val("tax-branch"),
+        assumption: val("tax-assumption"),
+        level: val("tax-level"),
+        ct: !!(ctEl && ctEl.checked),
+        paradigms: checkedParadigms
       };
-      var visibleMethodIds = {};
-      var visibleParadigms = {};
-      var visibleBranches = {};
-      var visibleSubs = {};
-      var visibleCount = 0;
-      methods.forEach(function (m) {
-        if (!methodMatches(m, state)) return;
-        visibleCount += 1;
-        visibleMethodIds["method:" + m.id] = true;
-        visibleParadigms["par:" + (m.branch === "OBS" ? "OBS" : (m.branch || "").split(".")[0])] = true;
-        if (m.branch) visibleBranches["branch:" + m.branch] = true;
-        if (m.subbranch) visibleSubs["sub:" + m.subbranch] = true;
-      });
-      // If no method filters are active, show all structure nodes.
-      var structuralAlways = !state.search && !state.branch && !state.assumption && !state.level && !state.ct && state.paradigms.length > 0;
-      cy.batch(function () {
-        cy.nodes().forEach(function (node) {
-          var id = node.id();
-          var type = node.data("type");
-          var show = true;
-          if (type === "method") show = !!visibleMethodIds[id];
-          else if (type === "subbranch") show = structuralAlways || !!visibleSubs[id] || (visibleCount === 0 && false);
-          else if (type === "branch") show = structuralAlways || !!visibleBranches[id];
-          else if (type === "paradigm") show = structuralAlways || !!visibleParadigms[id];
-          node.toggleClass("hidden", !show);
-        });
-        cy.edges().forEach(function (edge) {
-          var show = !edge.source().hasClass("hidden") && !edge.target().hasClass("hidden");
-          edge.toggleClass("hidden", !show);
-        });
-      });
-      if (countEl) countEl.textContent = visibleCount + " of " + methods.length + " methods shown";
-      if (state.search || state.branch || state.assumption || state.level || state.ct || state.paradigms.length < 3) {
-        fitVisible();
-      } else {
-        cy.fit(undefined, 32);
+      state.narrowFilter = !!(state.search || state.branch || state.assumption || state.level || state.ct);
+      state.defaultParadigms = checkedParadigms.length === 3;
+      state.filterActive = state.narrowFilter || !state.defaultParadigms;
+      return state;
+    }
+
+    function isSubExpanded(subId, state, hasMethods) {
+      if (!hasMethods) return false;
+      if (state.narrowFilter) return !collapsedSubs.has(subId);
+      return expandedSubs.has(subId);
+    }
+
+    function edgePath(x1, y1, x2, y2) {
+      var dx = Math.max(26, (x2 - x1) * 0.42);
+      return "M" + x1 + " " + y1 + " C" + (x1 + dx) + " " + y1 + " " + (x2 - dx) + " " + y2 + " " + x2 + " " + y2;
+    }
+
+    function activePathInfo() {
+      var info = { nodes: new Set(), edges: new Set() };
+      if (!activeMethodId) return info;
+      var m = methodById[activeMethodId];
+      var g = graphMethodFor(m || {});
+      if (!m || !g) return info;
+      var sub = graphNodeById["sub:" + g.subbranch];
+      var branch = sub ? graphNodeById["branch:" + sub.branch_code] : null;
+      var paradigm = branch ? graphNodeById[branch.parent] : null;
+      var chain = [paradigm, branch, sub, g].filter(Boolean);
+      chain.forEach(function (n) { info.nodes.add(n.id); });
+      for (var i = 0; i + 1 < chain.length; i += 1) {
+        info.edges.add(chain[i].id + "->" + chain[i + 1].id);
       }
-      // Sync fallback table visibility too
-      filterMethodTable();
+      return info;
     }
 
-    function filterMethodTable() {
-      var input = document.getElementById("method-table-search");
-      var term = (input && input.value || "").trim().toLowerCase();
-      var rows = document.querySelectorAll("#method-table tbody tr");
-      rows.forEach(function (row) {
-        var text = row.getAttribute("data-search") || row.textContent.toLowerCase();
-        row.style.display = (!term || text.indexOf(term) !== -1) ? "" : "none";
+    function renderMap() {
+      var state = lastState;
+      var matching = methods.filter(function (m) { return methodMatches(m, state); });
+      var matchingById = {};
+      matching.forEach(function (m) { matchingById[m.id] = m; });
+
+      var layout = [];
+      var visibleSubIds = new Set();
+      var visibleSubCount = 0;
+      var cursor = PAD_Y;
+
+      paradigmOrder.forEach(function (p) {
+        var pBranches = (branchByParadigm[p.id] || []).map(function (b) {
+          var bSubs = (subByBranch[b.id] || []).map(function (s) {
+            var subAllGraphMethods = graphMethodBySub[s.id] || [];
+            var matches = subAllGraphMethods.map(function (gm) { return methodById[gm.method_id]; }).filter(Boolean)
+              .filter(function (m) { return !!matchingById[m.id]; });
+            var visible = matches.length > 0 || (!state.filterActive && subAllGraphMethods.length === 0);
+            if (!visible) return null;
+            visibleSubIds.add(s.id);
+            return { node: s, matchingMethods: matches, allMethods: subAllGraphMethods };
+          }).filter(Boolean);
+          if (!bSubs.length) return null;
+          return { node: b, subs: bSubs };
+        }).filter(Boolean);
+        if (!pBranches.length) return;
+        layout.push({ paradigm: p, branches: pBranches });
       });
+
+      // If a filter is active, hide structural nodes without matching methods (0-sub branches too).
+      if (state.filterActive) {
+        layout = layout.filter(function (p) { return p.branches.some(function (b) { return b.subs.length > 0; }); });
+      }
+
+      var nodesHtml = [];
+      var edgesHtml = [];
+      var edgeList = [];
+      var active = activePathInfo();
+
+      function placeAndDraw(paradigmLayout) {
+        var p = paradigmLayout.paradigm;
+        var pStart = cursor;
+        var pCode = paradigmCode(p.paradigm_code);
+        var branchBoxes = [];
+
+        paradigmLayout.branches.forEach(function (bLayout, bi) {
+          var b = bLayout.node;
+          var bStart = cursor;
+          var subBoxes = [];
+          var bCode = paradigmCode(b.branch_code);
+
+          bLayout.subs.forEach(function (sLayout, si) {
+            var s = sLayout.node;
+            var matches = sLayout.matchingMethods;
+            var hasMethods = sLayout.allMethods.length > 0;
+            var expanded = isSubExpanded(s.id, state, hasMethods);
+            var shownMethods = expanded ? matches : [];
+            var shownGraphMethods = sLayout.allMethods.filter(function (gm) {
+              return shownMethods.some(function (m) { return m.id === gm.method_id; });
+            });
+            // When not narrow-filtered, expanded shows all matching methods (same paradigm => all).
+            if (expanded && !state.narrowFilter) {
+              shownGraphMethods = sLayout.allMethods.slice();
+            }
+            var n = shownGraphMethods.length;
+            var bodyH = n ? (n * H.method + (n - 1) * 4) : 0;
+            var slotH = n ? Math.max(H.sub, bodyH + 16) : H.sub;
+            var slotTop = cursor;
+            var subBoxY = slotTop + Math.round((slotH - H.sub) / 2);
+            var methodY = slotTop + Math.round((slotH - bodyH) / 2);
+
+            var subX = COLS.sub.x;
+            var subNode = { id: s.id, type: "subbranch", x: subX, y: subBoxY, w: COLS.sub.w, h: H.sub, paradigmCode: subParadigmCode(s) };
+            subBoxes.push({ node: s, box: subNode });
+            visibleSubCount += 1;
+
+            var subTitle = s.label + (hasMethods ? (state.narrowFilter && matches.length !== sLayout.allMethods.length
+              ? " — " + matches.length + " matching method" + (matches.length === 1 ? "" : "s")
+              : " — " + sLayout.allMethods.length + " method" + (sLayout.allMethods.length === 1 ? "" : "s") + "; select to " + (expanded ? "collapse" : "expand"))
+              : " — no benchmarked methods");
+            var meta = hasMethods ? String(matches.length) + (expanded ? " ▾" : " ▸") : "0";
+            var subCls = "tax-node--sub" + (expanded ? " is-expanded" : "") + (hasMethods ? "" : " is-empty") + (active.nodes.has(s.id) ? " is-path" : "");
+            nodesHtml.push(
+              '<button type="button" class="tax-node ' + subCls + ' p-' + subParadigmCode(s) + '"' +
+              ' style="left:' + subX + 'px;top:' + subBoxY + 'px;width:' + COLS.sub.w + 'px;height:' + H.sub + 'px"' +
+              ' data-node-id="' + escAttr(s.id) + '" data-node-type="subbranch" data-sub-id="' + escAttr(s.id) + '"' +
+              ' data-toggle-ids="' + escAttr(s.id) + '"' +
+              (hasMethods ? ' aria-expanded="' + (expanded ? "true" : "false") + '"' : ' disabled') +
+              ' title="' + escAttr(subTitle) + '">' +
+              '<span class="tax-node-label">' + escHtml(s.label) + '</span>' +
+              '<span class="tax-node-meta">' + escHtml(meta) + '</span>' +
+              '</button>'
+            );
+
+            // Method nodes and sub -> method edges
+            shownGraphMethods.forEach(function (gm, mi) {
+              var m = methodById[gm.method_id];
+              if (!m) return;
+              var my = methodY + mi * (H.method + 4);
+              var mx = COLS.method.x;
+              var methodTitle = m.name + (m.ct ? " (continuous-time)" : "") + " — select for assumptions and provenance";
+              nodesHtml.push(
+                '<button type="button" class="tax-node tax-node--method p-' + subParadigmCode(s) +
+                (activeMethodId === m.id ? " is-active" : "") + (active.nodes.has(gm.id) ? " is-path" : "") + '"' +
+                ' style="left:' + mx + 'px;top:' + my + 'px;width:' + COLS.method.w + 'px;height:' + H.method + 'px"' +
+                ' data-node-id="' + escAttr(gm.id) + '" data-node-type="method" data-method-id="' + escAttr(m.id) + '"' +
+                ' title="' + escAttr(methodTitle) + '">' +
+                '<span class="tax-node-label">' + escHtml(m.name) + '</span>' +
+                '<span class="tax-node-meta">' + (m.ct ? "CT" : "") + '</span>' +
+                '</button>'
+              );
+              var edgeKey = s.id + "->" + gm.id;
+              edgeList.push({
+                from: s.id, to: gm.id,
+                d: edgePath(subX + COLS.sub.w, subBoxY + H.sub / 2, mx, my + H.method / 2),
+                active: active.edges.has(edgeKey)
+              });
+            });
+
+            cursor += slotH;
+            if (si < bLayout.subs.length - 1) cursor += GAP_SUB;
+          });
+
+          var branchBoxY = bStart + Math.round(((cursor - bStart) - H.branch) / 2);
+          var branchX = COLS.branch.x;
+          var branchBox = { id: b.id, type: "branch", x: branchX, y: branchBoxY, w: COLS.branch.w, h: H.branch, paradigmCode: bCode };
+          var branchMethodsCount = 0;
+          bLayout.subs.forEach(function (sL) { branchMethodsCount += sL.matchingMethods.length; });
+          var branchToggleIds = bLayout.subs.filter(function (sL) { return sL.allMethods.length > 0; }).map(function (sL) { return sL.node.id; });
+          var branchAllExpanded = branchToggleIds.length > 0 && branchToggleIds.every(function (id) { return isSubExpanded(id, state, true); });
+          nodesHtml.push(
+            '<button type="button" class="tax-node tax-node--branch p-' + bCode + (active.nodes.has(b.id) ? " is-path" : "") + '"' +
+            ' style="left:' + branchX + 'px;top:' + branchBoxY + 'px;width:' + COLS.branch.w + 'px;height:' + H.branch + 'px"' +
+            ' data-node-id="' + escAttr(b.id) + '" data-node-type="branch"' +
+            ' data-toggle-ids="' + escAttr(branchToggleIds.join("|")) + '"' +
+            (branchToggleIds.length ? ' title="' + escAttr(b.label + " — " + branchMethodsCount + " matching methods; select to expand or collapse") + '"' : ' disabled title="' + escAttr(b.label + " — no benchmarked methods") + '"') + '>' +
+            '<span class="tax-node-label">' + escHtml(b.label) + '</span>' +
+            '<span class="tax-node-meta">' + branchMethodsCount + (branchToggleIds.length ? (branchAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
+            '</button>'
+          );
+          branchBoxes.push({ node: b, box: branchBox, subs: subBoxes });
+
+          // Branch → sub edges & Paradigm → branch edge data
+          subBoxes.forEach(function (sb) {
+            var edgeKey = b.id + "->" + sb.node.id;
+            edgeList.push({
+              from: b.id, to: sb.node.id,
+              d: edgePath(branchX + COLS.branch.w, branchBoxY + H.branch / 2, COLS.sub.x, sb.box.y + H.sub / 2),
+              active: active.edges.has(edgeKey)
+            });
+          });
+          cursor += GAP_BRANCH;
+        });
+        // Remove trailing branch gap before computing paradigm box
+        cursor -= GAP_BRANCH;
+        var pBoxY = pStart + Math.round(((cursor - pStart) - H.paradigm) / 2);
+        branchBoxes.forEach(function (bb) {
+          var edgeKey = p.id + "->" + bb.node.id;
+          edgeList.push({
+            from: p.id, to: bb.node.id,
+            d: edgePath(COLS.paradigm.x + COLS.paradigm.w, pBoxY + H.paradigm / 2, COLS.branch.x, bb.box.y + H.branch / 2),
+            active: active.edges.has(edgeKey)
+          });
+        });
+        var pX = COLS.paradigm.x;
+        var pToggleIds = paradigmSubIds[p.id] || [];
+        var pMethodsCount = 0;
+        paradigmLayout.branches.forEach(function (bL) { bL.subs.forEach(function (sL) { pMethodsCount += sL.matchingMethods.length; }); });
+        var pHasToggle = pToggleIds.some(function (id) { return visibleSubIds.has(id); });
+        var pAllExpanded = pToggleIds.length > 0 && pToggleIds.every(function (id) { return !visibleSubIds.has(id) || isSubExpanded(id, state, true); });
+        nodesHtml.push(
+          '<button type="button" class="tax-node tax-node--paradigm p-' + pCode + (active.nodes.has(p.id) ? " is-path" : "") + '"' +
+          ' style="left:' + pX + 'px;top:' + pBoxY + 'px;width:' + COLS.paradigm.w + 'px;height:' + H.paradigm + 'px"' +
+          ' data-node-id="' + escAttr(p.id) + '" data-node-type="paradigm"' +
+          ' data-toggle-ids="' + escAttr(visibleSubIds.size ? pToggleIds.filter(function (id) { return visibleSubIds.has(id); }).join("|") : "") + '"' +
+          ' title="' + escAttr(p.label + " — " + pMethodsCount + " matching methods") + '">' +
+          '<span class="tax-node-label">' + escHtml(p.label) + '</span>' +
+          '<span class="tax-node-meta">' + pMethodsCount + (pHasToggle ? (pAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
+          '</button>'
+        );
+
+        cursor += GAP_PARADIGM;
+      }
+
+      layout.forEach(placeAndDraw);
+      if (layout.length) cursor -= GAP_PARADIGM;
+      var mapHeight = Math.max(140, cursor + PAD_Y);
+
+      // Update edge HTML after all boxes are positioned. (Paths were already computed above.)
+      edgeList.forEach(function (e) {
+        edgesHtml.push('<path class="taxonomy-edge' + (e.active ? " is-active" : "") + '" data-from="' + escAttr(e.from) + '" data-to="' + escAttr(e.to) + '" d="' + e.d + '"></path>');
+      });
+
+      var countEl = document.getElementById("tax-count");
+      if (countEl) {
+        countEl.textContent = matching.length + " of " + methods.length + " methods" +
+          (visibleSubCount ? " · " + visibleSubCount + " sub-families" : "");
+      }
+
+      if (!layout.length || (state.filterActive && !matching.length)) {
+        mapEl.classList.add("is-empty");
+        mapEl.style.height = "";
+        mapEl.innerHTML = '<p class="taxonomy-map-empty">No methods match the current filters. Adjust the search or reset the filters to see the taxonomy.</p>';
+        mapGeometry = { edges: [] };
+        return;
+      }
+
+      mapEl.classList.remove("is-empty");
+      mapEl.style.height = mapHeight + "px";
+      mapEl.innerHTML =
+        '<svg class="taxonomy-edges" width="' + MAP_WIDTH + '" height="' + mapHeight + '" viewBox="0 0 ' + MAP_WIDTH + ' ' + mapHeight + '" aria-hidden="true">' +
+        edgesHtml.join("") + '</svg>' + nodesHtml.join("");
+      mapGeometry = { edges: edgeList };
     }
 
-    Object.keys(filterIds).forEach(function (key) {
-      var el = document.getElementById(filterIds[key]);
-      if (!el) return;
-      el.addEventListener("input", applyFilters);
-      el.addEventListener("change", applyFilters);
-    });
-    document.querySelectorAll(".tax-paradigm").forEach(function (cb) { cb.addEventListener("change", applyFilters); });
-    var reset = document.getElementById("tax-reset");
-    if (reset) reset.addEventListener("click", function () {
-      document.getElementById("tax-search").value = "";
-      document.getElementById("tax-branch").value = "";
-      document.getElementById("tax-assumption").value = "";
-      document.getElementById("tax-level").value = "";
-      document.getElementById("tax-ct").checked = false;
-      document.querySelectorAll(".tax-paradigm").forEach(function (cb) { cb.checked = true; });
-      applyFilters();
-    });
-
-    // Drawer
-    var drawer = document.getElementById("method-drawer");
-    var drawerTitle = document.getElementById("drawer-title");
-    var drawerKicker = document.getElementById("drawer-kicker");
-    var drawerBody = document.getElementById("drawer-body");
-
-    function esc(v) {
-      return String(v == null ? "" : v)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    function applyFilters(opts) {
+      opts = opts || {};
+      if (opts.resetCollapsed) collapsedSubs.clear();
+      var st = readState();
+      lastState = st;
+      var scrollTop = viewport ? viewport.scrollTop : 0;
+      var scrollLeft = viewport ? viewport.scrollLeft : 0;
+      renderMap();
+      if (viewport) {
+        viewport.scrollTop = scrollTop;
+        viewport.scrollLeft = scrollLeft;
+      }
     }
-    function tag(text, cls) { return '<span class="tag ' + (cls || "") + '">' + esc(text) + "</span>"; }
 
     function renderDrawer(m) {
-      drawerKicker.textContent = (m.paradigm || "Method") + (m.branch ? " · " + m.branch : "");
+      if (!drawer || !m) return;
+      var drawerKicker = document.getElementById("drawer-kicker");
+      var drawerTitle = document.getElementById("drawer-title");
+      var drawerBody = document.getElementById("drawer-body");
+      drawerKicker.textContent = (m.paradigm || "Method") + (m.branch ? " · " + m.branch : "") + (m.subbranch ? " · " + m.subbranch : "");
       drawerTitle.textContent = m.name;
       var html = [];
       html.push('<div class="drawer-actions">');
-      html.push('<a class="button small primary" href="' + esc(m.links.results) + '">Filter this method in Results Explorer</a>');
-      if (m.assumption_table_label) html.push('<a class="button small" href="' + esc(m.links.s3) + '">S3 assumptions table</a>');
-      if (m.placements && m.placements.length) html.push('<a class="button small" href="' + esc(m.links.s2) + '">S2 placement note</a>');
+      html.push('<a class="button small primary" href="' + escAttr(m.links.results) + '">Filter in Results Explorer</a>');
+      if (m.assumption_table_label) html.push('<a class="button small" href="' + escAttr(m.links.s3) + '">S3 assumptions table</a>');
+      if (m.placements && m.placements.length) html.push('<a class="button small" href="' + escAttr(m.links.s2) + '">S2 placement note</a>');
       html.push('</div>');
 
       html.push('<dl class="kv">');
-      html.push('<dt>Paradigm</dt><dd>' + esc(m.paradigm || "—") + '</dd>');
-      html.push('<dt>Branch</dt><dd>' + esc((m.branch ? m.branch + " " : "") + (m.branch_label || "—")) + '</dd>');
-      html.push('<dt>Sub-family / property</dt><dd>' + esc((m.subbranch ? m.subbranch + " " : "") + (m.subbranch_label || "—")) + '</dd>');
-      if (m.object_returned) html.push('<dt>Object returned</dt><dd>' + esc(m.object_returned) + '</dd>');
-      html.push('<dt>Pearl causal level</dt><dd>' + ((m.pearl_levels && m.pearl_levels.length) ? m.pearl_levels.map(function (l) { return tag(l); }).join("") : "—") + '</dd>');
-      html.push('<dt>Continuous time</dt><dd>' + (m.ct ? tag("CT support", "ct") : "No") + '</dd>');
+      html.push('<dt>Paradigm</dt><dd>' + escHtml(m.paradigm || "—") + '</dd>');
+      html.push('<dt>Branch</dt><dd>' + escHtml((m.branch ? m.branch + " " : "") + (m.branch_label || "—")) + '</dd>');
+      html.push('<dt>Sub-family</dt><dd>' + escHtml((m.subbranch ? m.subbranch + " " : "") + (m.subbranch_label || "—")) + '</dd>');
+      if (m.object_returned) html.push('<dt>Object returned</dt><dd>' + escHtml(m.object_returned) + '</dd>');
+      html.push('<dt>Pearl level</dt><dd>' + ((m.pearl_levels && m.pearl_levels.length) ? m.pearl_levels.map(function (l) { return '<span class="tag">' + escHtml(l) + '</span>'; }).join("") : "—") + '</dd>');
+      html.push('<dt>Continuous time</dt><dd>' + (m.ct ? '<span class="tag ct">CT support</span>' : "No") + '</dd>');
       if (m.registry) {
-        html.push('<dt>Role</dt><dd>' + esc(m.role || "—") + (m.cells && m.cells.length ? " · cells: " + m.cells.map(function (c) { return tag(c); }).join("") : "") + '</dd>');
-        html.push('<dt>Provenance</dt><dd>' + esc((m.provenance && m.provenance.declared) || "—") + " declared → " + esc((m.provenance && m.provenance.implementation) || "—") + " implementation</dd>");
-        if (m.interface) html.push('<dt>Interface</dt><dd>' + esc(m.interface) + '</dd>');
-        if (m.native_metrics) html.push('<dt>Native metrics</dt><dd>' + esc(m.native_metrics) + '</dd>');
-        if (m.source) html.push('<dt>Source</dt><dd>' + esc(m.source) + '</dd>');
+        html.push('<dt>Role</dt><dd>' + escHtml(m.role || "—") + (m.cells && m.cells.length ? " · cells: " + m.cells.map(function (c) { return '<span class="tag">' + escHtml(c) + '</span>'; }).join("") : "") + '</dd>');
+        html.push('<dt>Provenance</dt><dd>' + escHtml((m.provenance && m.provenance.declared) || "—") + " declared → " + escHtml((m.provenance && m.provenance.implementation) || "—") + " implementation</dd>");
+        if (m.interface) html.push('<dt>Interface</dt><dd>' + escHtml(m.interface) + '</dd>');
+        if (m.native_metrics) html.push('<dt>Native metrics</dt><dd>' + escHtml(m.native_metrics) + '</dd>');
+        if (m.source) html.push('<dt>Source</dt><dd>' + escHtml(m.source) + '</dd>');
       }
       if (m.assumption_tags && m.assumption_tags.length) {
-        html.push('<dt>Assumption tags</dt><dd>' + m.assumption_tags.map(function (t) { return tag(t); }).join("") + '</dd>');
+        html.push('<dt>Assumption tags</dt><dd>' + m.assumption_tags.map(function (t) { return '<span class="tag">' + escHtml(t) + '</span>'; }).join("") + '</dd>');
       }
       html.push('</dl>');
 
       html.push('<div class="drawer-section"><h3>Taxonomy placement &amp; rationale</h3>');
       if (m.placements && m.placements.length) {
         m.placements.forEach(function (p) {
-          html.push('<p><strong>Home:</strong> ' + (p.home_html || esc(p.home)) + '<br><strong>Alternative considered:</strong> ' + (p.alternative_html || esc(p.alternative)) +
-            '<br><strong>Decisive reason:</strong> ' + (p.reason_html || esc(p.reason)) +
-            (p.table_number ? ' <span class="muted small">(Table ' + esc(p.table_number) + ')</span>' : '') + '</p>');
+          html.push('<p><strong>Home:</strong> ' + (p.home_html || escHtml(p.home)) + '<br><strong>Alternative considered:</strong> ' + (p.alternative_html || escHtml(p.alternative)) +
+            '<br><strong>Decisive reason:</strong> ' + (p.reason_html || escHtml(p.reason)) +
+            (p.table_number ? ' <span class="muted small">(Table ' + escHtml(p.table_number) + ')</span>' : '') + '</p>');
         });
       } else {
         html.push('<p class="muted">No non-obvious placement note is recorded for this method in Tables S4–S5.</p>');
@@ -290,67 +456,187 @@
 
       html.push('<div class="drawer-section"><h3>Assumptions, guarantee &amp; ambiguity</h3>');
       if (m.assumption_table_number) {
-        html.push('<p class="muted small">Source: Table ' + esc(m.assumption_table_number) + ' · <a href="' + esc(m.links.s3) + '">open in S3</a></p>');
+        html.push('<p class="muted small">Source: Table ' + escHtml(m.assumption_table_number) + ' · <a href="' + escAttr(m.links.s3) + '">open in S3</a></p>');
       } else {
         html.push('<p class="muted small">No separate S3 assumptions-table row is present for this method.</p>');
       }
-      html.push('<p><strong>Key assumptions / relaxations:</strong> ' + (m.assumptions_html || esc(m.assumptions || "—")) + '</p>');
-      html.push('<p><strong>Identifiability consequence:</strong> ' + (m.guarantee_html || esc(m.guarantee || "—")) + '</p>');
-      html.push('<p><strong>Residual ambiguity / limits:</strong> ' + (m.ambiguity_html || esc(m.ambiguity || "—")) + '</p>');
-      if (m.notes) html.push('<p><strong>Protocol notes:</strong> ' + esc(m.notes) + '</p>');
+      html.push('<p><strong>Key assumptions / relaxations:</strong> ' + (m.assumptions_html || escHtml(m.assumptions || "—")) + '</p>');
+      html.push('<p><strong>Identifiability consequence:</strong> ' + (m.guarantee_html || escHtml(m.guarantee || "—")) + '</p>');
+      html.push('<p><strong>Residual ambiguity / limits:</strong> ' + (m.ambiguity_html || escHtml(m.ambiguity || "—")) + '</p>');
+      if (m.notes) html.push('<p><strong>Protocol notes:</strong> ' + escHtml(m.notes) + '</p>');
       html.push('</div>');
 
       var vg = m.validation_gate || {};
       html.push('<div class="drawer-section"><h3>Validation gate</h3>');
-      html.push('<p>' + (vg.overall_stage1_passed ? tag("Stage 1 passed", "ok") : tag("Stage 1 failed")) +
-        ' ' + esc(vg.overall_stage1_checks || 0) + ' checks, ' + esc(vg.overall_stage1_failures || 0) + ' failures · ' +
-        tag(esc(vg.overall_stage2_status || "Stage 2 diagnostic"), "ok") + ' (' + esc(vg.overall_stage2_records || 0) + ' records)</p>');
+      html.push('<p>' + (vg.overall_stage1_passed ? '<span class="tag ok">Stage 1 passed</span>' : '<span class="tag">Stage 1 failed</span>') +
+        ' ' + escHtml(vg.overall_stage1_checks || 0) + ' checks, ' + escHtml(vg.overall_stage1_failures || 0) + ' failures · ' +
+        '<span class="tag ok">' + escHtml(vg.overall_stage2_status || "Stage 2 diagnostic") + '</span> (' + escHtml(vg.overall_stage2_records || 0) + ' records)</p>');
       if (vg.method_stage1_checks) {
-        html.push('<p class="small muted">Method-specific Stage 1 records: ' + esc(vg.method_stage1_checks) +
+        html.push('<p class="small muted">Method-specific Stage 1 records: ' + escHtml(vg.method_stage1_checks) +
           ' checks (' + (vg.method_stage1_passed ? 'all passed' : 'check details in archive') + ') · Stage 2 records: ' +
-          esc(vg.method_stage2_records || 0) + '</p>');
+          escHtml(vg.method_stage2_records || 0) + '</p>');
       }
-      html.push('<p class="small"><a href="' + esc(vg.validation_gate_artifact || "archive/outputs/validation_gate.json") + '">Open validation_gate.json</a></p>');
+      html.push('<p class="small"><a href="' + escAttr(vg.validation_gate_artifact || "archive/outputs/validation_gate.json") + '">Open validation_gate.json</a></p>');
       html.push('</div>');
 
       drawerBody.innerHTML = html.join("");
       drawer.hidden = false;
-      window.renderSiteMath(drawerBody);
+      if (window.renderSiteMath) window.renderSiteMath(drawerBody);
     }
 
-    function openMethod(methodId) {
+    function ensureMethodVisible(m) {
+      var g = graphMethodFor(m);
+      if (!g) return;
+      var subId = "sub:" + g.subbranch;
+      expandedSubs.add(subId);
+      collapsedSubs.delete(subId);
+      var already = false;
+      mapEl.querySelectorAll(".tax-node--method").forEach(function (el) {
+        if (el.getAttribute("data-method-id") === m.id) already = true;
+      });
+      if (!already) applyFilters();
+    }
+
+    function openMethod(methodId, opts) {
       var m = methodById[methodId];
       if (!m) return;
+      activeMethodId = methodId;
+      if (!opts || !opts.fromMap) {
+        ensureMethodVisible(m);
+        // Re-render highlight state without disturbing scroll.
+        applyFilters();
+      } else {
+        // Update active classes and active edges on the rendered map.
+        var active = activePathInfo();
+        mapEl.querySelectorAll(".tax-node").forEach(function (el) {
+          el.classList.toggle("is-active", el.getAttribute("data-method-id") === methodId);
+          el.classList.toggle("is-path", active.nodes.has(el.getAttribute("data-node-id")));
+        });
+        mapEl.querySelectorAll(".taxonomy-edge").forEach(function (el) {
+          el.classList.toggle("is-active", active.edges.has(el.getAttribute("data-from") + "->" + el.getAttribute("data-to")));
+        });
+      }
       renderDrawer(m);
-      var node = cy.$id("method:" + methodId);
-      if (node && node.length) {
-        cy.elements().unselect();
-        node.select();
-        cy.animate({ center: { eles: node }, zoom: Math.max(cy.zoom(), 0.7) }, { duration: 250 });
+      var activeEl = null;
+      mapEl.querySelectorAll(".tax-node--method").forEach(function (el) {
+        if (el.getAttribute("data-method-id") === methodId) activeEl = el;
+      });
+      if (activeEl && opts && opts.scroll) {
+        activeEl.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
     }
+
     function closeDrawer() {
       drawer.hidden = true;
-      cy.elements().unselect();
+      activeMethodId = null;
+      applyFilters();
     }
-    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
-    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !drawer.hidden) closeDrawer(); });
+    function clearActiveHighlight() {
+      activeMethodId = null;
+    }
+    var closeBtn = document.getElementById("drawer-close");
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !drawer.hidden) closeDrawer();
+    });
 
-    cy.on("tap", "node", function (evt) {
-      if (evt.target.data("type") === "method") openMethod(evt.target.data("method_id"));
+    // Map interactions (delegated).
+    mapEl.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest(".tax-node") : null;
+      if (!btn || btn.disabled) return;
+      var type = btn.getAttribute("data-node-type");
+      if (type === "method") {
+        openMethod(btn.getAttribute("data-method-id"), { fromMap: true });
+        return;
+      }
+      if (type === "subbranch") {
+        var subId = btn.getAttribute("data-sub-id");
+        if (lastState.narrowFilter) {
+          if (collapsedSubs.has(subId)) collapsedSubs.delete(subId); else collapsedSubs.add(subId);
+        } else if (expandedSubs.has(subId)) expandedSubs.delete(subId); else expandedSubs.add(subId);
+        applyFilters();
+        return;
+      }
+      if (type === "branch" || type === "paradigm") {
+        var raw = btn.getAttribute("data-toggle-ids") || "";
+        var ids = raw ? raw.split("|").filter(function (id) { return visibleSubIdsSet().has(id); }) : [];
+        if (!ids.length) return;
+        var allOpen = ids.every(function (id) { return isSubExpanded(id, lastState, true); });
+        ids.forEach(function (id) {
+          if (lastState.narrowFilter) {
+            if (allOpen) collapsedSubs.add(id); else collapsedSubs.delete(id);
+          } else if (allOpen) expandedSubs.delete(id); else expandedSubs.add(id);
+        });
+        applyFilters();
+      }
     });
-    document.querySelectorAll(".method-open").forEach(function (btn) {
-      btn.addEventListener("click", function () { openMethod(btn.getAttribute("data-method-id")); });
+    function visibleSubIdsSet() {
+      var set = new Set();
+      mapEl.querySelectorAll(".tax-node--sub").forEach(function (el) {
+        if (!el.disabled) set.add(el.getAttribute("data-sub-id"));
+      });
+      return set;
+    }
+
+    // Controls
+    ["tax-search", "tax-branch", "tax-assumption", "tax-level", "tax-ct"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("input", function () { applyFilters({ resetCollapsed: true }); });
+      el.addEventListener("change", function () { applyFilters({ resetCollapsed: true }); });
     });
+    document.querySelectorAll(".tax-paradigm").forEach(function (cb) {
+      cb.addEventListener("change", function () { applyFilters({ resetCollapsed: false }); });
+    });
+    var resetBtn = document.getElementById("tax-reset");
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      ["tax-search", "tax-branch", "tax-assumption", "tax-level"].forEach(function (id) {
+        var el = document.getElementById(id); if (el) el.value = "";
+      });
+      var ctEl = document.getElementById("tax-ct"); if (ctEl) ctEl.checked = false;
+      document.querySelectorAll(".tax-paradigm").forEach(function (cb) { cb.checked = true; });
+      expandedSubs.clear();
+      collapsedSubs.clear();
+      applyFilters();
+    });
+    var expandAllBtn = document.getElementById("tax-expand-all");
+    if (expandAllBtn) expandAllBtn.addEventListener("click", function () {
+      collapsedSubs.clear();
+      expandedSubs.clear();
+      graphNodes.forEach(function (n) {
+        if (n.type === "subbranch" && (graphMethodBySub[n.id] || []).length) expandedSubs.add(n.id);
+      });
+      applyFilters();
+    });
+    var collapseAllBtn = document.getElementById("tax-collapse-all");
+    if (collapseAllBtn) collapseAllBtn.addEventListener("click", function () {
+      expandedSubs.clear();
+      if (lastState.narrowFilter) {
+        graphNodes.forEach(function (n) {
+          if (n.type === "subbranch" && (graphMethodBySub[n.id] || []).length) collapsedSubs.add(n.id);
+        });
+      } else {
+        collapsedSubs.clear();
+      }
+      applyFilters();
+    });
+
+    // Fallback table search + buttons.
     var tableSearch = document.getElementById("method-table-search");
+    function filterMethodTable() {
+      var term = (tableSearch && tableSearch.value || "").trim().toLowerCase();
+      document.querySelectorAll("#method-table tbody tr").forEach(function (row) {
+        var hay = row.getAttribute("data-search") || row.textContent.toLowerCase();
+        row.style.display = (!term || hay.indexOf(term) !== -1) ? "" : "none";
+      });
+    }
     if (tableSearch) tableSearch.addEventListener("input", filterMethodTable);
+    document.querySelectorAll(".method-open").forEach(function (btn) {
+      btn.addEventListener("click", function () { openMethod(btn.getAttribute("data-method-id"), { scroll: false }); });
+    });
 
-    // initial state
+    // Initial render, optional deep link (?method=<id|name|registry name>).
     applyFilters();
-    fitVisible();
-    window.addEventListener("resize", function () { cy.resize(); });
-
-    // Deep link: taxonomy.html?method=<id|name|registry name>
     try {
       var qp = new URLSearchParams(window.location.search);
       var want = qp.get("method");
@@ -359,8 +645,8 @@
           return m.id === want || m.name.toLowerCase() === want.toLowerCase() ||
             (m.registry_name || "").toLowerCase() === want.toLowerCase();
         });
-        if (target) openMethod(target.id);
+        if (target) openMethod(target.id, { scroll: true });
       }
-    } catch (e) { /* no query params */ }
+    } catch (err) { /* no query params */ }
   });
 })();

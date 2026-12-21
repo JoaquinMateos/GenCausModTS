@@ -22,9 +22,11 @@ and historical archive; they are read-only inputs to the site generator.
   equations, search strings, taxonomy graph and method metadata). It fails
   loudly with file/line context on missing files/tables/macros.
 - `web_supp/templates/` — Jinja2 page templates for Home, S1–S6, the Taxonomy
-  Graph (`taxonomy.html`) and Results Explorer (`results.html` / `s6.html`).
+  Explorer (`taxonomy.html`) and Results Explorer (`results.html` / `s6.html`).
 - `web_supp/assets/` — local styles, site JS, and pinned vendored dependencies:
-  - Cytoscape.js 3.30.2
+  - Cytoscape.js 3.30.2 (kept available locally; the current map is rendered
+    directly as SVG connectors and HTML nodes for crisp typography and
+    keyboard-accessible controls)
   - Tabulator 6.3.0
   - KaTeX 0.16.11 (including `fonts/`)
   - Versions and licenses are in `assets/vendor/`.
@@ -138,10 +140,12 @@ No duplicated taxonomy JSON is stored in the repository. On every run,
    `supplementary_archive/outputs/validation_gate.json` for provenance, cells,
    roles, implementation notes and validation-gate status;
 
-and emits the Cytoscape elements plus the method table/drawer payload directly
-into `taxonomy.html` at build time. Changing the LaTeX tables or registry and
-rebuilding automatically updates the graph, filters, drawer and S2/S3 reference
-links.
+and emits the hierarchy graph elements plus the method table/drawer payload
+directly into `taxonomy.html` at build time. `assets/taxonomy.js` lays out the
+paradigm → branch → sub-family → method tree as a deterministic map with
+expandable method branches, search/filter support and a method details drawer.
+Changing the LaTeX tables or registry and rebuilding automatically updates the
+map, filters, drawer and S2/S3 reference links.
 
 ## Notes on equations and metadata choices
 

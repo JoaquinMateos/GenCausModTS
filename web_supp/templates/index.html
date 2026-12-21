@@ -2,7 +2,7 @@
 {% block title %}{{ site_title }} — Supplementary Material{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">Supplementary Material · Static Benchmark Archive</p>
+  <p class="eyebrow">Supplementary Material</p>
   <h1>{{ site_title }}</h1>
   <p class="hero-subtitle">Interactive companion to Sections S1–S6: searchable protocol registers, taxonomy graph with full method assumptions, metric definitions, and the empirical results explorer.</p>
   <p class="hero-authors">
@@ -19,23 +19,23 @@
 
 <section class="summary-grid" aria-label="Archive verification and build summary">
   <article class="stat-card verified-card">
-    <p class="stat-label">Archive manifest verification</p>
+    <p class="stat-label">Archive manifest</p>
     <p class="stat-value">{{ archive.manifest.verified }} / {{ archive.manifest.total }} <span class="ok-badge">SHA-256 verified</span></p>
     <p class="stat-note">Checked at build time against <a href="archive/MANIFEST.json"><code>supplementary_archive/MANIFEST.json</code></a>; any mismatch fails the build.</p>
   </article>
   <article class="stat-card">
-    <p class="stat-label">Built PDF checksum</p>
+    <p class="stat-label">Supplementary PDF</p>
     <p class="stat-value">{{ archive.pdf.size_human }}</p>
     <p class="stat-note">Computed at build time for <a href="assets/supplementary.pdf" download><code>{{ archive.pdf.filename }}</code></a> (not included in MANIFEST.json):</p>
     <code class="hash-line">{{ archive.pdf.sha256 }}</code>
   </article>
   <article class="stat-card">
-    <p class="stat-label">Frozen execution state</p>
+    <p class="stat-label">Execution state</p>
     <p class="stat-value">6,240 complete rows</p>
     <p class="stat-note">All ten protocol cells complete; 70 declared-unavailable rows skipped; 0 failed rows. Protocol updated {{ archive.protocol_updated }}.</p>
   </article>
   <article class="stat-card">
-    <p class="stat-label">Extracted content</p>
+    <p class="stat-label">Site contents</p>
     <p class="stat-value">{{ summary.table_count }} tables · {{ summary.method_count }} methods</p>
     <p class="stat-note">{{ summary.equation_count }} numbered equations · {{ summary.query_count }} search strings · {{ contrast_summary.total }} paired contrasts in the explorer.</p>
   </article>
@@ -44,7 +44,6 @@
 <section class="section-block">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">Interactive navigation</p>
       <h2>Cell-to-Table Navigation Matrix <span class="table-tag">Table S23</span></h2>
     </div>
     <p class="section-lede">Click any protocol cell in the first column to jump directly to the filtered Results Explorer view.</p>
@@ -54,7 +53,7 @@
   </div>
   <div class="quick-grid">
     <a class="quick-card" href="taxonomy.html">
-      <span class="quick-kicker">High priority</span>
+      <span class="quick-kicker">Interactive</span>
       <strong>Interactive Taxonomy Graph</strong>
       <span>Paradigm → Branch → Sub-family → Method. Click any method to inspect assumptions, identifiability guarantees, Pearl levels, CT support and validation-gate status.</span>
     </a>
