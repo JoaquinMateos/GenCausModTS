@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}S5 Protocol, Registers & HPO — {{ site_title }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow">S5 · Benchmark execution protocol, registers and HPO</p>
+  <h1>Benchmark Protocol, Registers &amp; HPO</h1>
+  <p class="page-lede">Searchable/tabbed views of the extended protocol-cell register, Core Instances, Tier-2 expansion suites, literature inventory, executed accounting, coverage, backbone archetypes and the exact HPO search grid.</p>
+</section>
+
+<section class="section-block">
+  <div class="table-tools">
+    <label class="field-label" for="s5-table-search">Filter active table</label>
+    <input id="s5-table-search" type="search" placeholder="Filter rows in the selected table…" autocomplete="off">
+    <span class="muted small" id="s5-row-count" aria-live="polite"></span>
+  </div>
+  <div class="tabs" role="tablist" aria-label="S5 protocol tables">
+    <button class="tab-btn active" role="tab" data-tab="tab-protocol" aria-selected="true">Protocol register (S17)</button>
+    <button class="tab-btn" role="tab" data-tab="tab-instances" aria-selected="false">Core instances (S18)</button>
+    <button class="tab-btn" role="tab" data-tab="tab-expansion" aria-selected="false">Tier-2 expansion (S19)</button>
+    <button class="tab-btn" role="tab" data-tab="tab-inventory" aria-selected="false">Literature inventory (S20)</button>
+    <button class="tab-btn" role="tab" data-tab="tab-hpo" aria-selected="false">HPO search grid</button>
+    <button class="tab-btn" role="tab" data-tab="tab-backbones" aria-selected="false">Backbones (S16)</button>
+    <button class="tab-btn" role="tab" data-tab="tab-accounting" aria-selected="false">Accounting &amp; coverage (S21–S22)</button>
+    <button class="tab-btn" role="tab" data-tab="tab-views" aria-selected="false">Reporting views (S15)</button>
+  </div>
+  <div class="tab-panels">
+    <div id="tab-protocol" class="tab-panel active">{{ tables.protocol|safe }}</div>
+    <div id="tab-instances" class="tab-panel">{{ tables.instances|safe }}</div>
+    <div id="tab-expansion" class="tab-panel">{{ tables.expansion|safe }}</div>
+    <div id="tab-inventory" class="tab-panel">{{ tables.inventory|safe }}</div>
+    <div id="tab-hpo" class="tab-panel">{{ tables.hpo|safe }}</div>
+    <div id="tab-backbones" class="tab-panel">{{ tables.backbones|safe }}</div>
+    <div id="tab-accounting" class="tab-panel">{{ tables.accounting|safe }}{{ tables.coverage|safe }}</div>
+    <div id="tab-views" class="tab-panel">{{ tables.analysis_views|safe }}</div>
+  </div>
+</section>
+
+<section class="section-block">
+  <details class="details-card">
+    <summary>Protocol narrative &amp; pre-registration details (S5 text)</summary>
+    <div class="document-body">{{ page_html|safe }}</div>
+  </details>
+</section>
+{% endblock %}

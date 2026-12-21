@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}{{ site_title }} — Supplementary Material{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">Supplementary Material · Static Benchmark Archive</p>
+  <h1>{{ site_title }}</h1>
+  <p class="hero-subtitle">Interactive companion to Sections S1–S6: searchable protocol registers, taxonomy graph with full method assumptions, metric definitions, and the empirical results explorer.</p>
+  <p class="hero-authors">
+    {% for author in data.authors %}{{ author.name }}{% if author.email %} <span class="author-email">{{ author.email }}</span>{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}
+  </p>
+  <p class="hero-affiliations">{{ data.affiliations|join('; ') }}</p>
+  <div class="hero-actions">
+    <a class="button primary" href="assets/supplementary.pdf" download>Download supplementary.pdf</a>
+    <a class="button" href="results.html">Open Results Explorer</a>
+    <a class="button" href="taxonomy.html">Explore Taxonomy Graph</a>
+    <a class="button ghost" href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>
+  </div>
+</section>
+
+<section class="summary-grid" aria-label="Archive verification and build summary">
+  <article class="stat-card verified-card">
+    <p class="stat-label">Archive manifest verification</p>
+    <p class="stat-value">{{ archive.manifest.verified }} / {{ archive.manifest.total }} <span class="ok-badge">SHA-256 verified</span></p>
+    <p class="stat-note">Checked at build time against <a href="archive/MANIFEST.json"><code>supplementary_archive/MANIFEST.json</code></a>; any mismatch fails the build.</p>
+  </article>
+  <article class="stat-card">
+    <p class="stat-label">Built PDF checksum</p>
+    <p class="stat-value">{{ archive.pdf.size_human }}</p>
+    <p class="stat-note">Computed at build time for <a href="assets/supplementary.pdf" download><code>{{ archive.pdf.filename }}</code></a> (not included in MANIFEST.json):</p>
+    <code class="hash-line">{{ archive.pdf.sha256 }}</code>
+  </article>
+  <article class="stat-card">
+    <p class="stat-label">Frozen execution state</p>
+    <p class="stat-value">6,240 complete rows</p>
+    <p class="stat-note">All ten protocol cells complete; 70 declared-unavailable rows skipped; 0 failed rows. Protocol updated {{ archive.protocol_updated }}.</p>
+  </article>
+  <article class="stat-card">
+    <p class="stat-label">Extracted content</p>
+    <p class="stat-value">{{ summary.table_count }} tables · {{ summary.method_count }} methods</p>
+    <p class="stat-note">{{ summary.equation_count }} numbered equations · {{ summary.query_count }} search strings · {{ contrast_summary.total }} paired contrasts in the explorer.</p>
+  </article>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Interactive navigation</p>
+      <h2>Cell-to-Table Navigation Matrix <span class="table-tag">Table S23</span></h2>
+    </div>
+    <p class="section-lede">Click any protocol cell in the first column to jump directly to the filtered Results Explorer view.</p>
+  </div>
+  <div class="table-block">
+    {{ nav_matrix|safe }}
+  </div>
+  <div class="quick-grid">
+    <a class="quick-card" href="taxonomy.html">
+      <span class="quick-kicker">High priority</span>
+      <strong>Interactive Taxonomy Graph</strong>
+      <span>Paradigm → Branch → Sub-family → Method. Click any method to inspect assumptions, identifiability guarantees, Pearl levels, CT support and validation-gate status.</span>
+    </a>
+    <a class="quick-card" href="s1.html">
+      <span class="quick-kicker">S1</span>
+      <strong>Literature search &amp; screening</strong>
+      <span>PRISMA flow, eligibility reason codes, and one-click copy buttons for SRCH-01–SRCH-04.</span>
+    </a>
+    <a class="quick-card" href="s4.html">
+      <span class="quick-kicker">S4</span>
+      <strong>Metrics &amp; axioms</strong>
+      <span>Formal definitions rendered with KaTeX, numbered equations and applicability notes.</span>
+    </a>
+    <a class="quick-card" href="s5.html">
+      <span class="quick-kicker">S5</span>
+      <strong>Protocol &amp; registers</strong>
+      <span>Searchable tabs for core instances, Tier-2 expansions, dataset inventory, HPO grids and backbone archetypes.</span>
+    </a>
+  </div>
+</section>
+
+<section class="section-block two-col">
+  <div>
+    <h2>Frozen archive &amp; downloads</h2>
+    <p>The GitHub Pages site is the canonical browsable version of the Supplementary Material. The raw archive stays read-only at <code>supplementary_archive/</code>; copies served here are under <code>archive/</code> (starting with <a href="archive/README.md"><code>archive/README.md</code></a>) and preserve the manifest hashes.</p>
+    <ul class="link-list">
+      <li><a href="archive/BENCHMARK_PROTOCOL.yaml">BENCHMARK_PROTOCOL.yaml</a> — canonical protocol-cell register and post-freeze audit state</li>
+      <li><a href="archive/PROVENANCE.md">PROVENANCE.md</a> — implementation, calibration, Phase 1 audits and reproduction manifest</li>
+      <li><a href="archive/MANIFEST.json">MANIFEST.json</a> — SHA-256 checksums for every bundled archive file</li>
+      <li><a href="archive/outputs/validation_gate.json">validation_gate.json</a> — Stage 1 / Stage 2 validation gate output</li>
+      <li><a href="archive/analysis/final_stats/paired_suite_contrasts.json">paired_suite_contrasts.json</a> — complete across-suite paired contrasts</li>
+      <li><a href="archive/analysis/final_stats/per_suite_stats.json">per_suite_stats.json</a> — per-suite summaries</li>
+      <li><a href="archive/analysis/final_stats/pairwise.csv">pairwise.csv</a> — within-suite seed-level paired contrasts</li>
+      <li><a href="assets/supplementary.pdf" download>supplementary.pdf</a> — static PDF of the supplementary material</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Archive status</h2>
+    <p class="muted">Current protocol state ({{ archive.protocol_updated }}):</p>
+    <p><code>{{ archive.protocol_current_state }}</code></p>
+    {% if archive.post_freeze %}
+    <ul class="status-list">
+      <li><strong>Policy/timing auditor:</strong> final full-budget benchmark complete for all ten protocol cells.</li>
+      <li><strong>Phase 1 audits:</strong> cost-normalization Pareto plots complete; AB6 logged-estimator pass complete, remaining sub-checks planned.</li>
+      <li><strong>Planned only:</strong> C9 external validity, AB1–AB5, AB7, AB8, anytime budget-response curves and AB6 remaining sub-checks are excluded from active rankings.</li>
+    </ul>
+    {% endif %}
+    <p class="muted small">Authors and repository are public. This site is generated with <code>web_supp/build_site.py</code> and deployed by GitHub Actions to GitHub Pages.</p>
+  </div>
+</section>
+{% endblock %}

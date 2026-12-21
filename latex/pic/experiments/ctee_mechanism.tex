@@ -1,0 +1,29 @@
+\begin{table}[H]
+  \centering
+  \fontsize{6.2}{7.3}\selectfont
+  \setlength{\tabcolsep}{1.8pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{C8 diagnostic case (AR(1)/OU SCM; 20 paired seeds). TNCM-VAE native; LCD diagnostic. $\Delta$=TNCM$-$LCD paired mean difference with 95\% BCa CI; $p$ unadjusted descriptive Wilcoxon (one pair per metric, so $p_{\mathrm{Holm}}$ is the identity and C8 remains diagnostic, never ranked). Oracle analytic zero; derived duplicates omitted. $^{\mathrm{ns}}$No Holm-significant separation (underpowered) for: CF MBE$_l$, Rev., CF MBE$_s$, ATE bias.}\label{tab:exp_ctee_mechanism}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r r r r @{}}
+    \toprule
+    \textbf{Metric} & \textbf{Better} & \textbf{TNCM-VAE} & \textbf{LCD} & \textbf{$\Delta$ (TNCM$-$LCD) [95\% CI]} & \textbf{$p$} \\
+    \midrule
+    MMD$^2_l$ & $\downarrow$ & $\mathbf{6.62e-3}$\,{\fontsize{5.21}{6.15}\selectfont[$ 4.97e-3$, $7.29e-3$]} & $2.63e-1$\,{\fontsize{5.21}{6.15}\selectfont[$ 1.12e-1$, $4.43e-1$]} & $-3.25e-1$\,{\fontsize{4.71}{5.56}\selectfont[$ -4.59e-1$, $-2.15e-1$]} & $<$0.001 \\
+    CF MAE$_l$ & $\downarrow$ & $\mathbf{0.062}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.062$, $0.067$]} & $0.229$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.122$, $0.516$]} & $-0.274$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.402$, $-0.172$]} & $<$0.001 \\
+    CF MBE$_l$ & $\to0$ & $-0.0033$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.0045$, $-0.0021$]} & $0.0687$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.0672$, $0.2890$]} & $-0.1470$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.3144$, $+0.0026$]} & $0.154$ \\
+    PEHE & $\downarrow$ & $\mathbf{0.010}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.009$, $0.015$]} & $0.235$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.116$, $0.564$]} & $-0.361$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.571$, $-0.233$]} & $<$0.001 \\
+    Rec. & $\downarrow$ & $\mathbf{0.164}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.144$, $0.189$]} & \underline{$0.195$}\,{\fontsize{5.21}{6.15}\selectfont[$ 0.155$, $0.224$]} & $-0.059$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.111$, $-0.028$]} & $0.003$ \\
+    Rev. & $\downarrow$ & $0.169$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.148$, $0.193$]} & $0.176$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.138$, $0.195$]} & $-0.025$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.057$, $-0.001$]} & $0.189$ \\
+    Skill & $\uparrow$ & $\mathbf{0.960}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.923$, $0.972$]} & $0.121$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.302$, $0.301$]} & $+0.987$\,{\fontsize{4.71}{5.56}\selectfont[$ +0.817$, $+1.351$]} & $<$0.001 \\
+    $\epsilon_{\mathrm{ATE}}$ & $\downarrow$ & $\mathbf{0.005}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.002$, $0.012$]} & $0.047$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.021$, $0.110$]} & $-0.119$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.264$, $-0.060$]} & $<$0.001 \\
+    MMD$^2_s$ & $\downarrow$ & $\mathbf{6.40e-4}$\,{\fontsize{5.21}{6.15}\selectfont[$ 4.54e-4$, $8.18e-4$]} & $1.20e-1$\,{\fontsize{5.21}{6.15}\selectfont[$ 5.38e-2$, $3.18e-1$]} & $-2.06e-1$\,{\fontsize{4.71}{5.56}\selectfont[$ -3.13e-1$, $-1.31e-1$]} & $<$0.001 \\
+    CF MAE$_s$ & $\downarrow$ & $\mathbf{0.053}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.051$, $0.055$]} & $0.236$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.119$, $0.557$]} & $-0.271$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.401$, $-0.170$]} & $<$0.001 \\
+    CF MBE$_s$ & $\to0$ & $-0.0027$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.0045$, $-0.0023$]} & $0.1260$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.0575$, $0.4149$]} & $-0.1788$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.3426$, $-0.0287$]} & $0.105$ \\
+    ATE bias & $\to0$ & $-0.0024$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.0117$, $0.0014$]} & $-0.0265$\,{\fontsize{5.21}{6.15}\selectfont[$ -0.0715$, $0.0124$]} & $+0.0665$\,{\fontsize{4.71}{5.56}\selectfont[$ -0.0079$, $+0.2082$]} & $0.154$ \\
+    Sign acc. & $\uparrow$ & $\mathbf{0.930}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.879$, $0.975$]} & $0.730$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.697$, $0.782$]} & $+0.167$\,{\fontsize{4.71}{5.56}\selectfont[$ +0.130$, $+0.237$]} & $<$0.001 \\
+    NRMSE & $\downarrow$ & $\mathbf{0.329}$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.320$, $0.337$]} & $1.282$\,{\fontsize{5.21}{6.15}\selectfont[$ 0.720$, $2.691$]} & $-1.413$\,{\fontsize{4.71}{5.56}\selectfont[$ -2.042$, $-0.906$]} & $<$0.001 \\
+    \midrule
+    True-SCM reference (analytic zero) & -- & $0$ [$0$, $0$] & $0$ [$0$, $0$] & -- & -- \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

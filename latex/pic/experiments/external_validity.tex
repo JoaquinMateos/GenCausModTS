@@ -1,0 +1,22 @@
+% Non-ranked external-validity block (C9, E6).
+\begin{table}[!htbp]
+  \centering
+  \fontsize{6.0}{7.0}\selectfont
+  \setlength{\tabcolsep}{1.5pt}
+  \renewcommand{\arraystretch}{1.05}
+  \caption{\textcolor{red}{[Planned]} Planned / Future-Work Specifications: pre-registered external-validity block (C9, theme E6; planned protocol, not executed in this report; no results are claimed). These datasets have no individual counterfactual ground truth and never enter a rankable cell. Evaluated scope: every trained model from C1-obs, C1-hid, C3 and C6 whose observation modality matches the dataset, plus the C7-obs Level-1 controls PatchTST and Chronos for ETTh1 and WeatherBench; C7-obs generative estimators are used only for their forecast head, and C8 is excluded. Models are not retrained: each dataset uses ten evaluation seeds over its fixed test split, one forward pass per test unit, no HPO and zero gradient updates; inference time is logged separately. The block is descriptive and non-ranked; its design is retained here for transparency and no scores are reported.}
+\label{tab:exp_external_validity}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{0.12\textwidth} p{0.045\textwidth} p{0.16\textwidth} p{0.22\textwidth} p{0.16\textwidth} p{0.16\textwidth} p{0.075\textwidth} @{}}
+    \toprule
+    \multicolumn{7}{@{}p{\textwidth}@{} }{\textbf{Status: \textcolor{red}{[Planned]} (not executed; excluded from active empirical counts and rankings)}}\\
+    \midrule
+    \textbf{Dataset} & \textbf{Level} & \textbf{Distribution shift} & \textbf{Evaluated method scope} & \textbf{Seeds / inference} & \textbf{Primary diagnostics} & \textbf{Role} \\
+    \midrule
+    scPerturb / Perturb-seq & L2 & Unseen interventional distribution shift & C1-obs, C1-hid, C3 and C6 single-cell-compatible models; C7-obs generative estimators only for their forecast head if a treatment/outcome channel exists (none here); C8 excluded & 10 evaluation seeds; no retraining; one forward pass per unit; 0 updates; no HPO & Interventional MMD$^2$; J-FTSD & External validity only \\
+    \cmidrule[0.3pt](l){1-7}
+    ETTh1 & L1/L2 & Non-stationary regime shift & C1-obs, C1-hid, C3 and C6 temporal models; C7-obs forecast head and Level-1 controls PatchTST/Chronos & 10 evaluation seeds; no retraining; one forward pass per unit; 0 updates; no HPO & OOD forecast MSE/MAE; proxy graph stability & External validity only \\
+    \cmidrule[0.3pt](l){1-7}
+    WeatherBench (ERA5) & L1/L2 & Non-stationary regime and spatial shift & C1-obs, C1-hid, C3 and C6 spatio-temporal models; C7-obs forecast head and PatchTST/Chronos where applicable & 10 evaluation seeds; no retraining; one forward pass per unit; 0 updates; no HPO & OOD forecast MSE/MAE; proxy graph stability & External validity only \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

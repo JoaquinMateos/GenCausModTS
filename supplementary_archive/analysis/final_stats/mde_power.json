@@ -1,0 +1,742 @@
+{
+  "method": "paired sign-flip power simulation via gcmts.evaluation.stats.simulate_power",
+  "alpha": 0.05,
+  "target_power": 0.8,
+  "n_sim": 500,
+  "rng_seed": 0,
+  "effect_units": "within-pair SD",
+  "realized_mde_sd": {
+    "10": {
+      "mde_sd": 1.0254,
+      "iterations": 9,
+      "seconds": 0.19
+    },
+    "20": {
+      "mde_sd": 0.6562,
+      "iterations": 9,
+      "seconds": 144.07
+    }
+  },
+  "cell_metric_comparison": {
+    "C1-obs": {
+      "n_seeds_per_suite": 10,
+      "realized_mde_sd": 1.0254,
+      "metrics": {
+        "mcc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.1005477178531418,
+          "target_in_sd_units": 0.4972763287678902,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.10310162988661162,
+          "realized_over_target": 2.062032597732232,
+          "n_paired_sd_values": 108
+        },
+        "r2_diag": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.13004155306152154,
+          "target_in_sd_units": 0.38449248584677725,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.1333446085092842,
+          "realized_over_target": 2.6668921701856836,
+          "n_paired_sd_values": 108
+        },
+        "r2_sep": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.09401099233328788,
+          "target_in_sd_units": 0.5318526989135477,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.09639887153855341,
+          "realized_over_target": 1.927977430771068,
+          "n_paired_sd_values": 108
+        },
+        "dci": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.1389110895667862,
+          "target_in_sd_units": 0.3599424650395591,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.14243943124178257,
+          "realized_over_target": 2.848788624835651,
+          "n_paired_sd_values": 108
+        }
+      }
+    },
+    "C1-hid": {
+      "n_seeds_per_suite": 10,
+      "realized_mde_sd": 1.0254,
+      "metrics": {
+        "mcc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.0843198990098871,
+          "target_in_sd_units": 0.59297983734702,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.08646162444473823,
+          "realized_over_target": 1.7292324888947648,
+          "n_paired_sd_values": 504
+        },
+        "r2_diag": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.1092155141132641,
+          "target_in_sd_units": 0.4578104164592085,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.11198958817174103,
+          "realized_over_target": 2.23979176343482,
+          "n_paired_sd_values": 504
+        },
+        "r2_sep": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.08466534129864596,
+          "target_in_sd_units": 0.5905604257075102,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.08681584096763158,
+          "realized_over_target": 1.7363168193526313,
+          "n_paired_sd_values": 504
+        },
+        "dci": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.12149282053722743,
+          "target_in_sd_units": 0.41154695214833015,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.12457873817887302,
+          "realized_over_target": 2.4915747635774603,
+          "n_paired_sd_values": 504
+        }
+      }
+    },
+    "C2": {
+      "n_seeds_per_suite": 10,
+      "realized_mde_sd": 1.0254,
+      "metrics": {
+        "mcc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.048655396590011404,
+          "target_in_sd_units": 1.0276352368745183,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.0498912436633977,
+          "realized_over_target": 0.997824873267954,
+          "n_paired_sd_values": 24
+        },
+        "r2_diag": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.05334578353099665,
+          "target_in_sd_units": 0.937281199946148,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.05470076643268397,
+          "realized_over_target": 1.0940153286536793,
+          "n_paired_sd_values": 24
+        },
+        "r2_sep": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.048104578063731834,
+          "target_in_sd_units": 1.0394021112451501,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.049326434346550624,
+          "realized_over_target": 0.9865286869310125,
+          "n_paired_sd_values": 24
+        },
+        "dci": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.0491910734431571,
+          "target_in_sd_units": 1.0164445802911306,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.0504405267086133,
+          "realized_over_target": 1.008810534172266,
+          "n_paired_sd_values": 24
+        }
+      }
+    },
+    "C3": {
+      "n_seeds_per_suite": 10,
+      "realized_mde_sd": 1.0254,
+      "metrics": {
+        "shd": {
+          "target_mde": 1.0,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 2.1659647631963495,
+          "target_in_sd_units": 0.4616880278902985,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 2.220980268181537,
+          "realized_over_target": 2.220980268181537,
+          "n_paired_sd_values": 30
+        },
+        "auprc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.1269458953849018,
+          "target_in_sd_units": 0.3938685835284337,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.13017032112767832,
+          "realized_over_target": 2.6034064225535665,
+          "n_paired_sd_values": 30
+        },
+        "coefficient_error": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.020757169470880153,
+          "target_in_sd_units": 2.4088062714978586,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.021284401575440513,
+          "realized_over_target": 0.4256880315088102,
+          "n_paired_sd_values": 30
+        }
+      }
+    },
+    "C4": {
+      "n_seeds_per_suite": 20,
+      "realized_mde_sd": 0.6562,
+      "metrics": {
+        "shd": {
+          "target_mde": 1.0,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.6048053188292994,
+          "target_in_sd_units": 1.6534246126268617,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.3968732502157863,
+          "realized_over_target": 0.3968732502157863,
+          "n_paired_sd_values": 5
+        },
+        "auprc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.15026657015652525,
+          "target_in_sd_units": 0.33274200607571913,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.09860492333671188,
+          "realized_over_target": 1.9720984667342374,
+          "n_paired_sd_values": 3
+        },
+        "coefficient_error": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.09874120158079872,
+          "target_in_sd_units": 0.5063742308127132,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.06479397647732012,
+          "realized_over_target": 1.2958795295464023,
+          "n_paired_sd_values": 6
+        }
+      }
+    },
+    "C5": {
+      "n_seeds_per_suite": 20,
+      "realized_mde_sd": 0.6562,
+      "metrics": {
+        "mcc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.046368043044286836,
+          "target_in_sd_units": 1.0783288816447187,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.030426709845661024,
+          "realized_over_target": 0.6085341969132204,
+          "n_paired_sd_values": 36
+        },
+        "r2_diag": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.04972011479713498,
+          "target_in_sd_units": 1.0056292147354646,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.032626339329879975,
+          "realized_over_target": 0.6525267865975994,
+          "n_paired_sd_values": 36
+        },
+        "r2_sep": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.03944221740317851,
+          "target_in_sd_units": 1.2676772071128708,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.02588198305996574,
+          "realized_over_target": 0.5176396611993147,
+          "n_paired_sd_values": 36
+        },
+        "dci": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.029525296288206014,
+          "target_in_sd_units": 1.693463107429431,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.019374499424320787,
+          "realized_over_target": 0.3874899884864157,
+          "n_paired_sd_values": 36
+        },
+        "isolation": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.12383765749042375,
+          "target_in_sd_units": 0.40375440728815837,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.08126227084521606,
+          "realized_over_target": 1.6252454169043211,
+          "n_paired_sd_values": 36
+        }
+      }
+    },
+    "C6": {
+      "n_seeds_per_suite": 20,
+      "realized_mde_sd": 0.6562,
+      "metrics": {
+        "mcc": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.03754703125082733,
+          "target_in_sd_units": 1.3316632057001383,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.024638361906792895,
+          "realized_over_target": 0.49276723813585793,
+          "n_paired_sd_values": 60
+        },
+        "r2_diag": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.03790900023529624,
+          "target_in_sd_units": 1.3189479988830224,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.02487588595440139,
+          "realized_over_target": 0.49751771908802783,
+          "n_paired_sd_values": 60
+        },
+        "r2_sep": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.032533797196965905,
+          "target_in_sd_units": 1.5368633331452313,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.021348677720649026,
+          "realized_over_target": 0.4269735544129805,
+          "n_paired_sd_values": 60
+        },
+        "dci": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.03101163238027375,
+          "target_in_sd_units": 1.6122982301249191,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.020349833167935635,
+          "realized_over_target": 0.4069966633587127,
+          "n_paired_sd_values": 60
+        }
+      }
+    },
+    "C7-obs": {
+      "n_seeds_per_suite": 10,
+      "realized_mde_sd": 1.0254,
+      "metrics": {
+        "pehe": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.24757331027269877,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.25386167235362533,
+          "realized_over_target": 10.254,
+          "n_paired_sd_values": 315
+        },
+        "skill": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.39129772957028364,
+          "target_in_sd_units": 0.12777993896082437,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.4012366919013689,
+          "realized_over_target": 8.024733838027377,
+          "n_paired_sd_values": 315
+        },
+        "epsilon_ate": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.2512435350055854,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.25762512079472727,
+          "realized_over_target": 20.508,
+          "n_paired_sd_values": 315
+        },
+        "cf_mae_short": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.03405944651438567,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.034924556455851075,
+          "realized_over_target": 10.254,
+          "n_paired_sd_values": 315
+        },
+        "cf_mae_long": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.0590905189729046,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.06059141815481638,
+          "realized_over_target": 10.254,
+          "n_paired_sd_values": 315
+        },
+        "cf_mbe_short": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.03575033198859682,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.03665839042110718,
+          "realized_over_target": 20.508,
+          "n_paired_sd_values": 315
+        },
+        "cf_mbe_long": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.08922137853669465,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.0914876015515267,
+          "realized_over_target": 20.508,
+          "n_paired_sd_values": 315
+        },
+        "mmd2_short": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.025919549623680243,
+          "target_in_sd_units": 1.9290458640654669,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.026577906184121723,
+          "realized_over_target": 0.5315581236824345,
+          "n_paired_sd_values": 315
+        },
+        "mmd2_long": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.03363840637816921,
+          "target_in_sd_units": 1.4863962174037237,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.034492821900174706,
+          "realized_over_target": 0.689856438003494,
+          "n_paired_sd_values": 315
+        },
+        "reconstruction_fidelity": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.055263342356903083,
+          "target_in_sd_units": 0.9047588847791501,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.056667031252768424,
+          "realized_over_target": 1.1333406250553684,
+          "n_paired_sd_values": 315
+        },
+        "reversibility": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.04964580817213061,
+          "target_in_sd_units": 1.0071343753059947,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.05090681169970273,
+          "realized_over_target": 1.0181362339940545,
+          "n_paired_sd_values": 315
+        },
+        "effectiveness": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.31625159144855225,
+          "target_in_sd_units": 0.15810197119002956,
+          "realized_mde_sd": 1.0254,
+          "realized_mde_reported_metric": 0.3242843818713455,
+          "realized_over_target": 6.485687637426909,
+          "n_paired_sd_values": 315
+        }
+      }
+    },
+    "C7-graph": {
+      "n_seeds_per_suite": 20,
+      "realized_mde_sd": 0.6562,
+      "metrics": {
+        "pehe": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.04346810604121173,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.028523771184243134,
+          "realized_over_target": 6.561999999999999,
+          "n_paired_sd_values": 36
+        },
+        "skill": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.30064594536009714,
+          "target_in_sd_units": 0.16630857914984604,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.19728386934529574,
+          "realized_over_target": 3.9456773869059147,
+          "n_paired_sd_values": 36
+        },
+        "epsilon_ate": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.043734007304546824,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.028698255593243627,
+          "realized_over_target": 13.123999999999999,
+          "n_paired_sd_values": 36
+        },
+        "cf_mae_short": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.021419064646302187,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.014055190220903496,
+          "realized_over_target": 6.561999999999999,
+          "n_paired_sd_values": 36
+        },
+        "cf_mae_long": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.017826263505273006,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.011697594112160146,
+          "realized_over_target": 6.561999999999999,
+          "n_paired_sd_values": 36
+        },
+        "cf_mbe_short": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.026292473318479538,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.01725312099158627,
+          "realized_over_target": 13.123999999999999,
+          "n_paired_sd_values": 36
+        },
+        "cf_mbe_long": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.017862198171030498,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.011721174439830213,
+          "realized_over_target": 13.123999999999999,
+          "n_paired_sd_values": 36
+        },
+        "mmd2_short": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.022219632019913768,
+          "target_in_sd_units": 2.25026228855585,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.014580522531467415,
+          "realized_over_target": 0.29161045062934826,
+          "n_paired_sd_values": 36
+        },
+        "mmd2_long": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.036933366382076706,
+          "target_in_sd_units": 1.3537894023184511,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.024235675019918735,
+          "realized_over_target": 0.4847135003983747,
+          "n_paired_sd_values": 36
+        },
+        "reconstruction_fidelity": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.004963342597903372,
+          "target_in_sd_units": 10.073856280064394,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.0032569454127441924,
+          "realized_over_target": 0.06513890825488385,
+          "n_paired_sd_values": 36
+        },
+        "reversibility": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.0055477441687324,
+          "target_in_sd_units": 9.012672264486282,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.0036404297235222006,
+          "realized_over_target": 0.07280859447044401,
+          "n_paired_sd_values": 36
+        },
+        "effectiveness": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.043734007304546824,
+          "target_in_sd_units": 1.1432750639981197,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.028698255593243627,
+          "realized_over_target": 0.5739651118648724,
+          "n_paired_sd_values": 36
+        }
+      }
+    },
+    "C8": {
+      "n_seeds_per_suite": 20,
+      "realized_mde_sd": 0.6562,
+      "metrics": {
+        "mmd2_long": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.2924876138573587,
+          "target_in_sd_units": 0.1709474098427435,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.19193037221319878,
+          "realized_over_target": 3.8386074442639755,
+          "n_paired_sd_values": 1
+        },
+        "cf_mae_long": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.27780980796431876,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.18229879598618598,
+          "realized_over_target": 6.561999999999999,
+          "n_paired_sd_values": 1
+        },
+        "pehe": {
+          "target_mde": 0.1,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.3776970826537884,
+          "target_in_sd_units": 0.1,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.24784482563741594,
+          "realized_over_target": 6.561999999999999,
+          "n_paired_sd_values": 1
+        },
+        "cf_mbe_long": {
+          "target_mde": 0.05,
+          "target_units": "within_pair_sd",
+          "observed_median_paired_sd": 0.37408494411458365,
+          "target_in_sd_units": 0.05,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.2454745403279898,
+          "realized_over_target": 13.123999999999999,
+          "n_paired_sd_values": 1
+        },
+        "reconstruction_fidelity": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.08939146731088188,
+          "target_in_sd_units": 0.5593375017115684,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.058658680849400686,
+          "realized_over_target": 1.1731736169880138,
+          "n_paired_sd_values": 1
+        },
+        "reversibility": {
+          "target_mde": 0.05,
+          "target_units": "reported_metric",
+          "observed_median_paired_sd": 0.06344450908662286,
+          "target_in_sd_units": 0.7880902653330231,
+          "realized_mde_sd": 0.6562,
+          "realized_mde_reported_metric": 0.04163228686264192,
+          "realized_over_target": 0.8326457372528384,
+          "n_paired_sd_values": 1
+        }
+      }
+    }
+  },
+  "summary": {
+    "n_cell_metrics": 57,
+    "n_realized_exceeds_target": 37
+  },
+  "realized_mde_sd_by_suite_n": {
+    "6": 1.8203,
+    "7": 1.3516,
+    "10": 1.0254,
+    "12": 0.8672,
+    "18": 0.7109,
+    "20": 0.6562
+  },
+  "contrast_power_summary": {
+    "note": "per-contrast pre-registered-MDE power flags from paired_suite_contrasts.json; the original seed-level cell_metric_comparison audit is retained unchanged.",
+    "cells": {
+      "C1-obs": {
+        "underpowered": 23,
+        "total": 36,
+        "--": 12,
+        "powered": 1
+      },
+      "C1-hid": {
+        "powered": 34,
+        "total": 168,
+        "underpowered": 78,
+        "--": 56
+      },
+      "C2": {
+        "powered": 5,
+        "total": 15,
+        "underpowered": 4,
+        "--": 6
+      },
+      "C3": {
+        "underpowered": 8,
+        "total": 48,
+        "powered": 1,
+        "--": 39
+      },
+      "C4b": {
+        "underpowered_n<6": 1,
+        "total": 4,
+        "underpowered": 2,
+        "--": 1
+      },
+      "C5": {
+        "underpowered": 28,
+        "total": 30,
+        "powered": 2
+      },
+      "C6": {
+        "underpowered": 34,
+        "total": 40,
+        "powered": 6
+      },
+      "C7-obs": {
+        "underpowered": 527,
+        "total": 630,
+        "--": 90,
+        "powered": 13
+      },
+      "C7-graph": {
+        "underpowered": 71,
+        "total": 84,
+        "--": 12,
+        "powered": 1
+      }
+    },
+    "total_underpowered": 776,
+    "total_powered": 63,
+    "total_no_target": 216,
+    "c8_underpowered": 5
+  },
+  "practical_equivalence_summary": {
+    "note": "separate from rankability; 95% BCa CI inside [-delta,+delta]; CF MBE delta=0.05 paired SD, Rec/Rev delta=0.05 absolute",
+    "cells": {
+      "C7-obs": {
+        "evaluated": 180,
+        "equivalent": 0
+      },
+      "C7-graph": {
+        "evaluated": 24,
+        "equivalent": 0
+      },
+      "C8": {
+        "evaluated": 4,
+        "equivalent": 0
+      }
+    }
+  }
+}

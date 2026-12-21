@@ -69,3 +69,6 @@ data/synthetic_*/
 # official CITRIS/iCITRIS video releases (see scripts/download_citris_datasets.py)
 data/citris/*
 !data/citris/README.md
+
+# Generated static supplementary site
+_site/

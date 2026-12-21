@@ -1,0 +1,132 @@
+{
+  "source": "gcmts/outputs/protocol_full/**/protocol_rows.jsonl (complete rows)",
+  "note": "Row-level compute/device timings summed from protocol rows; not wall-clock.",
+  "per_cell": {
+    "C1-hid": {
+      "seconds": 97033.5067,
+      "train_seconds": 88337.7766,
+      "eval_seconds": 8509.2461,
+      "build_seconds": 186.484,
+      "device_minutes": 1617.2251,
+      "updates": 1430000,
+      "rows": 1440
+    },
+    "C1-obs": {
+      "seconds": 85100.7645,
+      "train_seconds": 80377.2801,
+      "eval_seconds": 4300.6498,
+      "build_seconds": 422.8346,
+      "device_minutes": 1418.3461,
+      "updates": 840000,
+      "rows": 720
+    },
+    "C2": {
+      "seconds": 2461.8874,
+      "train_seconds": 754.1698,
+      "eval_seconds": 1707.6288,
+      "build_seconds": 0.0887,
+      "device_minutes": 41.0315,
+      "updates": 220000,
+      "rows": 310
+    },
+    "C3": {
+      "seconds": 30502.9241,
+      "train_seconds": 27798.2031,
+      "eval_seconds": 2703.3985,
+      "build_seconds": 1.3225,
+      "device_minutes": 508.3821,
+      "updates": 1185000,
+      "rows": 920
+    },
+    "C4": {
+      "seconds": 27557.0514,
+      "train_seconds": 27538.0491,
+      "eval_seconds": 18.6955,
+      "build_seconds": 0.3068,
+      "device_minutes": 459.2842,
+      "updates": 2030000,
+      "rows": 480
+    },
+    "C5": {
+      "seconds": 97017.3662,
+      "train_seconds": 91745.9434,
+      "eval_seconds": 5266.7194,
+      "build_seconds": 4.7034,
+      "device_minutes": 1616.9561,
+      "updates": 740000,
+      "rows": 480
+    },
+    "C6": {
+      "seconds": 28880.5095,
+      "train_seconds": 22880.5444,
+      "eval_seconds": 5861.0823,
+      "build_seconds": 138.8828,
+      "device_minutes": 481.3418,
+      "updates": 440000,
+      "rows": 600
+    },
+    "C7-graph": {
+      "seconds": 5629.5852,
+      "train_seconds": 5595.0407,
+      "eval_seconds": 33.8347,
+      "build_seconds": 0.7098,
+      "device_minutes": 93.8264,
+      "updates": 500000,
+      "rows": 480
+    },
+    "C7-obs": {
+      "seconds": 10551.3705,
+      "train_seconds": 10479.9377,
+      "eval_seconds": 70.3302,
+      "build_seconds": 1.1026,
+      "device_minutes": 175.8562,
+      "updates": 585000,
+      "rows": 770
+    },
+    "C8": {
+      "seconds": 317.3049,
+      "train_seconds": 314.9596,
+      "eval_seconds": 2.3325,
+      "build_seconds": 0.0128,
+      "device_minutes": 5.2884,
+      "updates": 70000,
+      "rows": 40
+    }
+  },
+  "total": {
+    "rows": 6240,
+    "seconds": 385052.2704,
+    "train_seconds": 355821.9044,
+    "eval_seconds": 28473.9179,
+    "build_seconds": 756.448,
+    "device_minutes": 6417.5378,
+    "updates": 8040000
+  },
+  "stage_wall_clock": {
+    "C6": {
+      "wall_seconds": 112151.48475251487,
+      "hours": 31.15,
+      "source": "gpu_210:~/audit_run/gcmts/outputs/full_gpu.log final summary"
+    },
+    "C5": {
+      "start": "2026-12-08 19:23 CET",
+      "end": "2026-12-11 00:27 CET",
+      "hours": 53.07,
+      "source": "FULL_RUN_LEDGER.md"
+    },
+    "C2": {
+      "wall_seconds": 2963.8517895829864,
+      "minutes": 49.4,
+      "source": "outputs/protocol_full/cpu/c2/parallel_summary.json"
+    },
+    "note": "Tier A/Tier B parallel_summary wall_seconds were reset on resume and are not used."
+  },
+  "hardware": {
+    "host": "gpu_210",
+    "gpu": "NVIDIA RTX 2080 Ti 11 GB (GPU 1)",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "python": "3.14.10",
+    "mixed_precision": false
+  }
+}

@@ -1,0 +1,116 @@
+\section{Literature Search and Screening Methodology}
+\label{app:search}
+\label{app:search_details}
+\sloppy
+
+This section documents the protocol by which the literature of this review was identified, screened and retained, so that the corpus and the taxonomy built from it are reproducible and auditable. The protocol is PRISMA-aligned: it records the databases and exact query strings, the eligibility criteria, the screening workflow and reason codes, the forward/backward citation search, and the resulting counts. All database queries were executed in September 2026 and their exports (RIS) are archived with the review.
+
+\subsection{Search register}
+A general search was run across four databases on 17 September 2026: Scopus (283 records), IEEE Xplore (136), arXiv (541) and Web of Science Core Collection (245), for 1,205 records in total. The terms spanned the whole of generative causal modelling---causal representation learning, counterfactual and treatment-effect estimation, and the adjacent branches. The retained PRISMA-style outcome counts are summarized below.
+
+\subsection{Screening outcomes}
+\autoref{tab:search_outcomes} reports the PRISMA-style outcome of the pipeline; the numbers are the ones recorded in the archived screening registers.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Screening outcomes.}
+  \label{tab:search_outcomes}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.62\textwidth} r@{}}
+    \toprule
+    \textbf{Stage} & \textbf{Records} \\
+    \midrule
+    Records identified through database searching & 1205 \\
+    After duplicate removal and the first a-priori (Zotero) filter & 680 \\
+    \quad-- passing the first filter directly & 59 \\
+    \quad-- flagged a priori and re-examined & 621 \\
+    Confirmed generative causal models after abstract triage & 224 \\
+    \quad-- from the 59 directly-passed records & 52 \\
+    \quad-- re-admitted from the 621 flagged records & 172 \\
+    Documents retained for detailed review after full-text eligibility & 143 \\
+    Documents cited in the review (bibliography) & 116 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent The fall from the $224$ confirmed candidates to the $143$ reviewed documents is due to duplicate removal at the corpus stage (the four databases overlap heavily) and to full-text exclusion of records that passed the abstract check but failed the methodology or reproducibility checks of Stage~2. Of the $143$ documents, $116$ are cited directly; the remainder are superseded preprints of the same work or are used only to corroborate a claim already cited.
+
+\subsection{Forward and backward citation search}
+In addition to the database search, we performed forward and backward citation (snowball) searching: for every paper admitted at Stage~2 we inspected its reference list (backward search) and the works citing it (forward search), starting from the core methods and from the surveys already identified~\cite{kugelgenIdentifiableCausalRepresentation2024, komanduriIdentifiableCausalRepresentations2024, dengDeepCausalLearning2026, sadeghiCausalRepresentationLearning2026, rungeCausalInferenceTime2023, assaadSurveyEvaluationCausal2022, hasanSurveyCausalDiscovery2023}. This step is what adds the foundational and background literature that the eligibility criteria of \autoref{tab:search_criteria} deliberately exclude from the \emph{corpus}---textbooks and monographs~\cite{pearlCausalityModelsReasoning2009, bongersFoundationsStructuralCausal2021, petersElementsCausalInference2017, spirtesCausationPredictionSearch2000}, the metric and evaluation literature, and the classic time-series causality results~\cite{grangerInvestigatingCausalRelations1969, schreiberMeasuringInformationTransfer2000}. Such works are cited as foundations but are not counted among the reviewed methods, because they return no generative causal object of their own.
+
+\subsection{Verbatim database query strings}
+\label{app:search_queries}
+
+The exact query strings are reproduced below (verbatim; executed through each database's advanced search or API).
+
+\begin{quote}\small\ttfamily\raggedright
+SRCH-01 (Scopus): TITLE-ABS-KEY(("time series" OR "temporal" OR "sequential" OR "dynamical system*" OR "spatio-temporal") AND ("causal representation*" OR "structural causal" OR "identifiab*" OR "counterfactual*") AND ("generative" OR "variational autoencoder*" OR "VAE*" OR "diffusion" OR "flow-based" OR "state space model*"))
+\end{quote}
+
+\begin{quote}\small\ttfamily\raggedright
+SRCH-02 (IEEE Xplore): (("All Metadata":"time series" OR "All Metadata":"temporal" OR "All Metadata":"sequential data" OR "All Metadata":"dynamical systems") AND ("All Metadata":"causal representation learning" OR "All Metadata":"structural causal model" OR "All Metadata":"identifiability" OR "All Metadata":"counterfactual synthesis") AND ("All Metadata":"variational autoencoder" OR "All Metadata":"VAE" OR "All Metadata":"diffusion model" OR "All Metadata":"world model" OR "All Metadata":"deep generative"))
+\end{quote}
+
+\begin{quote}\small\ttfamily\raggedright
+SRCH-03 (arXiv): (cat:cs.LG OR cat:cs.AI OR cat:stat.ML OR cat:cs.CV OR cat:cs.RO) AND (abs:"time series" OR abs:"temporal" OR abs:"dynamical system" OR abs:"dynamical systems" OR abs:"spatio-temporal") AND (abs:"causal representation" OR abs:"causal representations" OR abs:"structural causal" OR abs:"identifiability" OR abs:"counterfactual generation" OR abs:"counterfactual synthesis" OR abs:"latent causal") AND (abs:"generative model" OR abs:"generative models" OR abs:"variational autoencoder" OR abs:"VAEs" OR abs:"VAE" OR abs:"diffusion" OR abs:"flow-based" OR abs:"state space model")
+\end{quote}
+
+\begin{quote}\small\ttfamily\raggedright
+SRCH-04 (Web of Science): TS=(("time series" OR "temporal" OR "sequential" OR "dynamical system*" OR "spatio-temporal") AND ("causal representation*" OR "structural causal" OR "identifiab*" OR "counterfactual*") AND ("generative" OR "variational autoencoder*" OR "VAE*" OR "diffusion" OR "flow-based" OR "state space model*"))
+\end{quote}
+
+\noindent The queries deliberately include wildcards, exclude the classical econometrics and clinical literature by field restriction, and are run only over title/abstract/keyword metadata (or ``All Metadata'' where the database offers no separate abstract field) to avoid the false positives of full-text crawling.
+
+\subsection{Eligibility criteria and reason codes}
+\label{app:search_criteria}
+A record was admitted only if it satisfied all inclusion criteria and none of the exclusion criteria in \autoref{tab:search_criteria}.
+
+\begin{table}[b]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Eligibility criteria and reason codes.}
+  \label{tab:search_criteria}
+  \begin{tabular}{@{}l l >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.39\textwidth} >{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+    \toprule
+    \textbf{Type} & \textbf{Code} & \textbf{Category} & \textbf{Condition} & \textbf{Decision / reason} \\
+    \midrule
+    Include & INC-01 & Temporal dynamics & Evaluates time series, sequential trajectories, or discrete/continuous dynamical systems. & must \\
+    \cmidrule(l){1-5}
+    Include & INC-02 & Causal formalism & Formalises causality via SCMs, interventional ($do$-calculus) or counterfactual logic, or causal DAGs. & must \\
+    \cmidrule(l){1-5}
+    Include & INC-03 & Generative backbone & Employs a deep generative backbone (explicit-likelihood VAE/flow, score-based diffusion, neural ODE/SDE, GAN, state-space or attention model, or action-conditioned world model) to sample or embed. & must \\
+    \cmidrule(l){1-5}
+    Include & INC-04 & GCM objective & Targets at least one pillar: latent identifiability, counterfactual synthesis, causally structured dynamics, or causal augmentation. & must \\
+    \cmidrule(l){1-5}
+    Include & INC-05 & Empirical validation & Contains experiments on synthetic or real time-series data. & must \\
+    \midrule
+    Exclude & EXC-01 & Non-causal DL & Standard forecasting/sequence models (LSTM, Transformer, Mamba) without structural causal mechanisms. & EX-NONCAUSAL \\
+    \cmidrule(l){1-5}
+    Exclude & EXC-02 & Static / i.i.d. & Evaluated strictly on static or independent data without lagged/dynamical structure. & EX-STATIC \\
+    \cmidrule(l){1-5}
+    Exclude & EXC-03 & False-friend causality & ``Causal'' used only for non-anticipative autoregressive masking (causal convolutions/attention) without structural semantics. & EX-MASKING \\
+    \cmidrule(l){1-5}
+    Exclude & EXC-04 & Observed-space discovery & Discovery applied directly to observed channels (PC, FCI, NOTEARS, Granger) without a generative latent space. & EX-OBSERVED \\
+    \cmidrule(l){1-5}
+    Exclude & EXC-05 & Effect balancing only & Representation used only for covariate balancing (propensity matching, DragonNet) for ATE, not generative mechanisms. & EX-ATE \\
+    \cmidrule(l){1-5}
+    Exclude & EXC-06 & Theory / format & Pure theory without computational benchmarks; position papers, tutorials, extended abstracts, or surveys. & EX-NOEMP / EX-FORMAT \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Duplicate records across databases were removed before screening (reason code EX-DUP).
+
+\subsection{Two-stage screening workflow}
+\label{app:screening_workflow}
+Each record advanced through \emph{Inbox} $\rightarrow$ \emph{Screened In} $\rightarrow$ \emph{Read (deep)} $\rightarrow$ \emph{Code verified} $\rightarrow$ \emph{Benchmarked}, or was marked \emph{Rejected} with a reason code. Priority labels (P0 must-include baseline, P1 state-of-the-art, P2 variant/niche, P3 background) were assigned during deep reading.
+
+Stage~1 (title/abstract screening) checked each record in sequence: (i) does it concern temporal/sequential/dynamical data (else EX-STATIC)? (ii) does it address structural causality, interventions, counterfactuals or latent identifiability (else EX-NONCAUSAL or EX-MASKING)? (iii) does it use a generative model (else EX-OBSERVED or EX-ATE)? Records passing all three (or remaining uncertain) were labelled \emph{Screened In}.
+
+Stage~2 (full-text eligibility) read the screened-in records in full against an extraction schema recording the formal problem setup and assumptions, the generative backbone, the causal pillar, the identifiability statement, the downstream task, and the benchmark evidence. Records without a structural SCM, counterfactual procedure or nonlinear-ICA identifiability result were excluded as EX-NONCAUSAL; records without reproducible benchmark or computational metrics as EX-NOEMP.
+
+To make Stage~1 tractable at scale, the title/abstract screening was assisted by a large-language-model workflow executed over the exported candidate pool. For every record it returned a structured verdict (a validity flag, an exclusion reason, the generative backbone, the causal pillar, the identifiability assumptions, and the concrete downstream task) which was used to partition the pool; every positive verdict and every borderline case was then confirmed manually at Stage~2. The classification was run against the authors' a-priori filter, so that records the a-priori pass had set aside were re-examined rather than trusted by default.

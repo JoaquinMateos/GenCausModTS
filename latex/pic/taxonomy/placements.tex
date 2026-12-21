@@ -1,0 +1,56 @@
+% =====================================================================
+% Non-obvious taxonomy placements, split into two single-page floats.
+% =====================================================================
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.05}
+  \caption{Non-obvious placements in the object-returned taxonomy, Part~I: causal representation learning. ``Alternative'' is a home that was considered but rejected; ``Decisive reason'' states the assumption that does the identifying, as established from the primary source. Part~II covers effect estimation.}\label{tab:taxonomy_placements}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+    \toprule
+    \textbf{Paradigm} & \textbf{Method} & \textbf{Home} & \textbf{Alternative} & \textbf{Decisive reason} \\
+    \midrule
+    CRL & CHiLD \cite{zijianliIdentifiabilityHierarchicalTemporal2025} & I.C partial labels \& multiple views & I.E hierarchical layering & The proof identifies the multi-layer latent joint from three conditionally independent views; hierarchy is the object, not the identifying constraint. \\
+    CRL & CaRiNG \cite{chenCaRiNGLearningTemporal2024a} & I.A discrete transition laws & I.B shift & The time-lag context recovers the information lost by a \assumption{non-invertible mixing} map. \\
+    CRL & GCIM \cite{zhaoGenerativeCausalInterpretation2023} & I.B latent regime/environment variables & I.C observed auxiliaries & Domains are inferred, not observed; component-wise identifiability requires $R\ge 2K+1$ latent domains. \\
+    CRL & CDHM \cite{changCausalDisentanglementBasedHidden2025} & I.C environment/domain labels & I.B shift & It consumes observed domain and fault labels for guidance and has no identifiability theorem. \\
+    CRL & DEAR \cite{shenWeaklySupervisedDisentangled2022} & I.C partial labels \& SCM priors & I.B / I.E & A few weak factor labels plus a known super-graph are the constraint. \\
+    CRL & DAG-VAE \cite{spulerDisentanglingRegionalImpacts2026} & I.B.2 boundary case (physics-informed DAG) & I.E structural constraints & No invariance partition or domain index: the identifying device is a physics-informed latent DAG over climate fields; placement in I.E is equally defensible. \\
+    CRL & Wang latent SDE \cite{yuanyuanwangDisentanglingContinuousTimeLatent2026} & I.B latent regime/environment variables & I.A continuous-time path laws & The identifying signal is the environment-specific diffusion, not the temporal law alone. \\
+    CRL & IDOL \cite{liIdentificationTemporallyCausal2026} & I.E structural constraints & I.A temporal structure & The decisive assumption is transition sparsity under coarse sampling. \\
+    CRL & DMM \cite{ruichucaiCausalViewTime2025} & I.E structural constraints & I.A temporal structure & The distinctive structural assumption is the missingness m-graph; temporal sufficiency is shared baseline. \\
+    CRL & \textcite{lachapelleNonparametricPartialDisentanglement2026} & I.E mechanism sparsity & I.D recorded interventions & It works with unknown targets; sparsity is the identification device. \\
+    CRL & MOSAIC \cite{shichengfanMOSAICModuleDiscovery2026} & I.E structural constraints & I.A temporal structure & Module supports come from the sparse additive decoder. \\
+    CRL & CaDRe \cite{minghaofuLearningGeneralCausal2025} & I.E structural constraints & I.B shift & Graph recovery rests on functional faithfulness and sparse latent transitions. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.05}
+  \caption{Non-obvious placements in the object-returned taxonomy, Part~II: counterfactual effect estimation.}\label{tab:taxonomy_placements_b}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+    \toprule
+    \textbf{Paradigm} & \textbf{Method} & \textbf{Home} & \textbf{Alternative} & \textbf{Decisive reason} \\
+    \midrule
+    CTEE & GANITE \cite{yoonGANITEEstimationIndividualized2018} & II.A conditioning on observed variables & II.B representation-based & Identification is \assumption{unconfoundedness} and \assumption{overlap}; the GAN only imputes potential outcomes. \\
+    CTEE & VGAN-CHG \cite{x.zhouVariationalGANEnhancedCausal2026} & II.C latent confounders & II.B representation-based & Global/regional latents separate inherent confounding from treatment effects; propensity weighting is secondary. \\
+    CTEE & Fed-CausalDiff \cite{p.liFedCausalDiffDecoupledSynchronization2026} & II.C latent confounders & II.A / II.D & A site-specific confounding subspace is modelled explicitly. \\
+    CTEE & CEPAE \cite{tomasgarrigaCEPAEConditionalEntropyPenalized2026} & II.B disentangled causal factors & II.D given mechanisms & The entropy penalty isolates an event-independent factor; the SCM is the secondary device. \\
+    CTEE & CausCell \cite{gaoCausalDisentanglementSinglecell2025} & II.B disentangled causal factors & II.D structural mechanisms & Concept disentanglement is the device; the linear-Gaussian DAG is predefined and secondary. \\
+    CTEE & CGN \cite{sauerCounterfactualGenerativeNetworks2021} & II.D given mechanisms & II.B representation-based & Independent mechanisms (shape, texture, background) are prescribed and then intervened on. \\
+    CTEE & CausalGAN \cite{kocaogluCausalGANLearningCausal2017} & II.D given mechanisms & II.B representation-based & A known DAG in the generator yields interventional laws; no representation invariance is used. \\
+    CTEE & LCD / CLIPR \cite{larslorchLatentCausalDiffusions2026} & II.D equilibrium mechanisms & II.B representation-based & Identification is read off the assumed equilibrium SDE and known perturbations ($\mathbf{J}=\mathbf{V}\mathbf{L}^{+}$). \\
+    CTEE & TNCM-VAE \cite{dennisthummCausalMarketSimulators2025}, \textcite{badreDesignIntegratedDriftaware2025} & II.D given mechanisms & II.A adjustment & A known or literature-derived graph drives the counterfactuals. \\
+    CTEE & EDTS \cite{norimatsuEncodeDecoderbasedGANEstimating2025} & II.B invariant \& balanced & II.A adjustment & Distributional invariance across treatment/dosage arms is the identification device. \\
+    CTEE & CITE-VAE \cite{wenkangjiangLearningLatentDynamical2026} & II.B invariant \& balanced & I.B (CRL) & It separates perturbation-invariant from responsive blocks for effect estimation. \\
+    CTEE & \textcite{reddyCounterfactualGenerationConfounding2022}, CFAMG \cite{wangMitigatingDataImbalance2025} & II.B disentangled causal factors & II.A / II.C & Attribute-modifying generative factors with independence penalties are the identification device. \\
+    CTEE & \textcite{singhMatchedSampleSelection2021} & II.A re-weighting \& matching & II.B representation-based & Balanced matched sampling in a GAN latent space. \\
+    CTEE & \textcite{faveroSpatioTemporalConditionalDiffusion2026} & II.A conditioning on observed variables & II.D given mechanisms & Observational conditioning with a treatment embedding; only qualitative (L1) counterfactuals. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

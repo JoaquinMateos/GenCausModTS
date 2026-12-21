@@ -1,0 +1,49 @@
+% Protocol-cell register (final-paper view).
+% One row is one fully instantiated protocol cell (6-tuple + metadata).
+% Budget and statistical-design details are in Sections 8.2 and 8.4.
+% C1-obs, C1-hid, C2, C3, C4, C5, C6, C7-obs, C7-graph and C8 are executed. Execution state is in \autoref{app:freeze_status}.
+{\setlength{\tabcolsep}{1.8pt}
+\begin{table}[!htbp]
+  \centering
+  \captionsetup{font=scriptsize}
+  \fontsize{5.7}{6.8}\selectfont
+  \renewcommand{\arraystretch}{1.00}
+  \caption{Extended protocol-cell register (full version of the main-text register). One row is one fully instantiated protocol cell; C1-obs, C1-hid, C2, C3, C4a/C4b, C5, C6, C7-obs, C7-graph and C8 are populated from completed full-budget runs. Status follows the registered comparison class: rankable requires $M\ge2$ primary competitors; C4b and C7-graph are single-primary / ablation-only; C2 and C8 are diagnostic case studies. C9, diagnostic ablations AB1--AB8 and the anytime budget-response diagnostic are Planned / Future-Work Specifications (AB6 logged-estimator pass complete; remaining sub-checks planned), excluded from active empirical counts and rankings.}\label{tab:benchmark_protocol_full}\label{tab:comparability}\label{tab:protocol_blocks}
+
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.185\textwidth}>{\raggedright\arraybackslash}p{0.130\textwidth}>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.110\textwidth}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}p{0.105\textwidth}@{}}
+    \toprule
+    \textbf{Cell (theme)} & \textbf{Declared method set} & \textbf{Object (ambiguity class)} & \textbf{DGP / split / n} & \textbf{Information} & \textbf{Native metrics} & \textbf{Status} \\
+    \midrule
+    \rowcolor{black!7}\multicolumn{7}{@{}p{\textwidth}@{}}{\textbf{I.\ \ Causal representation learning}\quad\emph{returns a latent model, an observed-process law, a graph or a support}}\\
+    \addlinespace[2pt]
+    C1-obs (E1) & LEAP, TDRL, iVAE, CDHM (diagnostic) & Latent (permutation + component-wise) & 18 shared suites; fixed split; 10 seeds per suite & $u$ observed & MCC, $R^2_{\mathrm{diag}/\mathrm{sep}}$, DCI-D & rankable \\
+    \cmidrule[0.3pt](l){1-7}
+    C1-hid (E1) & NCTRL, CtrlNS, UDA;\newline LEAP/TDRL without $u$ (ablation);\newline Regime-SSM, GCIM, DAG-VAE (diagnostic) & Latent (permutation + component-wise) & 18 shared suites; fixed split; 10 seeds per suite & $u$ hidden or inferred & MCC, $R^2_{\mathrm{diag}/\mathrm{sep}}$, DCI-D & rankable \\
+    \cmidrule[0.3pt](l){1-7}
+    C2 diagnostic source separation (E1) & DCL, SNICA, CaRiNG & Latent sources (nonlinear mixing) & 13 synthetic suites (3 original plus 10 rank-deficient/square-nonstationary expansions); 10 seeds per suite & Suite-specific mixing and noise; method-suite availability & MCC, $R^2$, DCI-D & diagnostic \\
+    \cmidrule[0.3pt](l){1-7}
+    C3 structural (E2) & MOSAIC, CaDRe, IDOL, Diff.\ causal discovery (diagnostic) & Commensurate observed-to-observed graph on bijective-mixing suites & 23 suites (18 original plus 5 square-SCM/ring expansions); native graph/support metrics on 10 suites; 10 seeds per suite & Native graph/support regime & SHD, AUPRC, F1; MOSAIC support@$k$ diagnostic & rankable \\
+    \cmidrule[0.3pt](l){1-7}
+    C4a continuous time: observed SDEs (E2) & APPEX, Gradient-flow SDE, CEGEN (diagnostic) & Observed SDE coefficients & 6 observed SDE suites: 3 linear-Gaussian and 3 gradient-flow; 20 seeds per suite & Marginal-observation protocol & SHD, coefficient error; CEGEN W$_2$ diagnostic & rankable \\
+    \cmidrule[0.3pt](l){1-7}
+    C4b latent paired-frame SDE sub-block (E2; single-primary / ablation-only) & Hasan SDE (sole primary); Latent SDE (Wang, diagnostic) & Latent SDE coefficients & 6 latent paired-frame SDE suites; 20 seeds & Latent paired-frame protocol; $M=1$ primary, no between-method contrast & SHD, coefficient error; diagnostic row excluded from $M$ & single-primary / ablation-only \\
+    \cmidrule[0.3pt](l){1-7}
+    C5 visual target-aware (E3) & CITRIS, iCITRIS, CITRIS-NF, iSSM & Minimal causal variables (element-wise) & 6 visual suites (4 official releases plus 2 added suites); one release split; 20 seeds per suite & $I_t$ observed & MCC, $R^2$, DCI-D, isolation & rankable \\
+    \cmidrule[0.3pt](l){1-7}
+    C6 visual target-free (E3) & iVAE, LEAP (diagnostic), TDRL, NCTRL, SlowVAE & Latent (permutation + component-wise); static reference & Same 6 visual suites; one release split; 20 seeds per suite & $I_t$ not used & MCC, $R^2$, DCI-D & rankable \\
+    \midrule
+    \rowcolor{black!7}\multicolumn{7}{@{}p{\textwidth}@{}}{\textbf{II.\ \ Counterfactual and treatment-effect estimation}\quad\emph{returns an effect: a distribution or a treatment effect}}\\
+    \addlinespace[2pt]
+    C7-obs observational CTEE (E4) & GANITE, Wu-IPTW, CRN,\newline Causal Transformer, EDTS, CEPAE, CITE-VAE, CTVN,\newline CaTSG, Fed-CausalDiff$^{\mathrm{ad}}$ & ITE / final-outcome potential outcomes; counterfactual trajectory & 7 suites: harmonic, linear SEM, tumour, MIMIC-III/IV semi-synthetic, nonlinear physiological, PFST-DSCM spatio-temporal, EEG multi-dose; 10 seeds per suite & Factual trajectory and covariates/treatments only & PEHE, skill, $\epsilon_{\mathrm{ATE}}$, CF MAE/MBE, MMD$^2$, axioms & rankable \\
+    \cmidrule[0.3pt](l){1-7}
+    C7-graph graph-conditioned CTEE (E4; single-primary / ablation-only) & PFD-BDCM, \mbox{VGAN-CHG}$^{\mathrm{sur}}$ (diagnostic), CaTSG (graph-conditioned), CTVN (graph-conditioned) & Graph-conditioned counterfactual trajectory & 6 suites: 2 original (PFST-DSCM, EEG multi-dose) plus 4 graph proxies; 20 seeds per suite & Factual trajectory plus known skeleton/backdoor set & PEHE, EATE ($\epsilon_{\mathrm{ATE}}$), CF MAE/MBE at both horizons & single-primary / ablation-only \\
+    \cmidrule[0.3pt](l){1-7}
+    C8 diagnostic given mechanism (E5) & TNCM-VAE, LCD (diagnostic) & Counterfactual trajectory (AR(1)/OU SCM) & Temporal AR(1)/OU SCM; fixed split; 20 seeds & Known mechanism & MMD$^2$, CF MAE, CF MBE, PEHE, Rec., Rev. & diagnostic \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textbf{Planned / Future-Work Specifications (excluded from active empirical counts and rankings)}}\\
+    C9 external validity (E6) & scPerturb, ETTh1, WeatherBench proxies & Level-1/2 external-validity proxy & Not executed; inference-only design & No individual counterfactual ground truth & OOD forecast MSE/MAE, MMD$^2$, J-FTSD & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-7}
+    AB1--AB8 diagnostic child cells; anytime budget-response diagnostic & Child cells of C1--C8; cross-cell checkpoint curves on C1-obs, C1-hid, C3 and C7-obs & One-factor diagnostic perturbations; evaluation at 25/50/100\% of the R4 cap & Not executed; pre-registered (AB6 logged-estimator pass complete; remaining sub-checks planned) & Ablation contrasts and cost--soundness profiles & No scores claimed & \textcolor{red}{[Planned] (AB6: logged-estimator pass complete; remaining [Planned])} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}}

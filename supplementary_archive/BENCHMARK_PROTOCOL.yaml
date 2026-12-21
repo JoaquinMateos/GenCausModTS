@@ -1,0 +1,2287 @@
+# Canonical protocol-cell register.
+# One primary cell = one fully instantiated six-tuple (O,D,I,B,M,A) + metadata.
+# A child cell names a parent cell and the single coordinate it perturbs.
+# Current state: FINAL FULL-BUDGET RUNS COMPLETE for the ten primary protocol cells.
+# Phase 1 zero-retraining audits (cost-normalization re-plots; AB6 logged-estimator
+# pass) are complete. C9, AB1--AB5, AB7, AB8, the remaining AB6 sub-checks and the
+# anytime budget-response diagnostic are PLANNED and excluded from active counts/rankings.
+# Rankability requires M >= 2 primary competitors; C4b and C7-graph are
+# single-primary / ablation-only rows, not rankable cells.
+version: 14
+register: protocol-cell-register
+paper: 'Generative Causal Modelling in Time Series: An Experimental Review and Benchmark'
+updated: '2026-12-21'
+current_state: final_factorial_executed; phase1_cost_normalization_and_ab6_logged_pass_complete; C9_AB1_AB5_AB7_AB8_anytime_budget_response_and_AB6_remaining_subchecks_planned
+implementation_status: final_factorial_complete; phase1_zero_retraining_audits_complete; planned_future_work_unexecuted
+freeze:
+  required_at: submission
+  commit: "<sha>"
+  doi: "<zenodo-doi>"
+  source_tree: gcmts/
+  provenance_policy: one commit and one data tree; no --allow-mixed and no --allow-partial
+  execution_evidence: verified final rows in gcmts/outputs/protocol_full (6,240 complete, 70 skipped, 0 failed); statistics in supplementary_archive/analysis/final_stats/
+register_note: Per-cell status/audit fields below are the frozen pre-launch v14 register specification; post-execution evidence, completed Phase 1 audits and current planned statuses are recorded in post_freeze_audits and supplementary_archive/analysis/final_stats/.
+post_freeze_audits:
+  cost_normalization_pareto:
+    status: complete
+    date: '2026-12-20'
+    script: gcmts/scripts/make_cost_normalization_pareto.py
+    artifact: supplementary_archive/analysis/final_stats/cost_normalization_pareto.json
+    figures:
+    - latex/pic/experiments/figures/cost_flops_pareto.pdf
+    - latex/pic/experiments/figures/cost_updates_pareto.pdf
+    scope: [C1-obs, C1-hid, C3, C5, C6, C7-obs]
+    flops_logged_coverage:
+      C1-obs: 4/4
+      C1-hid: 7/8
+      C3: 3/4
+      C5: 2/4
+      C6: 5/5
+      C7-obs: 11/11
+    updates_logged_coverage: all methods logged in each of the six cells
+    note: missing FLOPs are excluded and never imputed; C4a/C4b skipped because C4a has disjoint supports and C4b is single-primary
+  ab6_logged_estimator_pass:
+    status: complete
+    date: '2026-12-20'
+    script: gcmts/scripts/run_ab6_rescoring_audit.py
+    artifact: supplementary_archive/analysis/final_stats/ab6_rescoring_audit.json
+    estimators:
+    - Pearson vs Spearman MCC
+    - linear vs nonlinear R2
+    findings: MCC rank agreement near-perfect across CRL cells (rho 0.88-1.00, top method matches); linear-vs-nonlinear R2 rank agreement is cell-dependent (C1-hid 0.00, C1-obs/C5 0.40, C2 0.50, C6 0.80, C3 1.00)
+    remaining_subchecks:
+    - alternative SHD thresholds and alignment
+    - alternative R2 regressors
+    - CTEE estimators (MAE vs RMSE)
+    remaining_subchecks_status: Planned - requires eval_artifacts or re-evaluation
+  saved_artifacts_check:
+    gpu_210_protocol_full: no eval_artifacts directories or checkpoint files found; only gpu/ output shards present
+    local_protocol_full: no eval_artifacts directories or checkpoint files found
+themes:
+- id: E1
+  label: Latent recovery
+  cells:
+  - C1-obs
+  - C1-hid
+  - C2
+- id: E2
+  label: Structural recovery
+  cells:
+  - C3
+  - C4
+- id: E3
+  label: Visual interventional representation
+  cells:
+  - C5
+  - C6
+- id: E4
+  label: Temporal counterfactual estimation
+  cells:
+  - C7-obs
+  - C7-graph
+- id: E5
+  label: Given-mechanism generation
+  cells:
+  - C8
+- id: E6
+  label: External validity
+  cells: []
+  # C9 (the non-ranked external-validity block) maps to E6 through the
+  # external_validity entry below; it is not a primary protocol cell.
+reporting_blocks:
+- section: '9.1'
+  label: Causal representation learning
+  themes:
+  - E1
+  - E2
+  cells:
+  - C1-obs
+  - C1-hid
+  - C2
+  - C3
+  - C4
+  note: Section 9.1 reports C4 as its two sub-block rows, C4a (rankable) and C4b (single-primary / ablation-only, non-ranked); the ten protocol cells display eleven register rows. Rankable is reserved for rows with M >= 2 primary competitors; C7-graph is also single-primary / ablation-only.
+- section: '9.2'
+  label: Visual interventional benchmarks
+  themes:
+  - E3
+  cells:
+  - C5
+  - C6
+- section: '9.3'
+  label: Counterfactual and treatment-effect estimation
+  themes:
+  - E4
+  - E5
+  cells:
+  - C7-obs
+  - C7-graph
+  - C8
+  note: Section 9.3.3 summarises the C8 diagnostic case; the full C8 template is Table exp_ctee_mechanism in Appendix E.4.
+- section: '9.4'
+  label: External-validity block
+  themes:
+  - E6
+  cells:
+  - C9
+budget_policies:
+  standard:
+    applies_to:
+    - C1-obs
+    - C1-hid
+    - C2
+    - C3
+    - C5
+    - C6
+    max_epochs: 200
+    hpo_trials: 20
+    patience_epochs: 50
+    checkpoint_rule: one-standard-error rule on the frozen cell validation objective
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 240
+  longitudinal:
+    applies_to:
+    - C7-obs
+    - C7-graph
+    max_epochs: 100
+    hpo_trials: 20
+    patience_epochs: 20
+    checkpoint_rule: one-standard-error rule on the frozen cell validation objective
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+  continuous_time:
+    applies_to:
+    - C4
+    max_steps: 10000
+    hpo_trials: 20
+    patience_steps: 1000
+    checkpoint_rule: one-standard-error rule on the frozen cell validation objective
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+  given_mechanism:
+    applies_to:
+    - C8
+    max_steps_temporal: 10000
+    hpo_trials: 20
+    patience_steps_temporal: 1000
+    checkpoint_rule: one-standard-error rule on the frozen cell validation objective
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+statistical_design:
+  cardinality_plan:
+    tier_a_multi_suite:
+      cells:
+      - C1-obs
+      - C1-hid
+      - C3
+      - C7-obs
+      within_suite: paired two-sided Wilcoxon signed-rank or sign-flip permutation, 10000 resamples
+      interval: stratified bootstrap 95% CI, 10000 resamples
+      summary: median [IQR] of suite-level normalized scores
+      mcs: block-bootstrap over suites, alpha=0.05, only when M>=4
+      excluded:
+      - crossed LMM
+      - Bayesian ROPE
+      - Hasse diagram
+      - suite-level cluster bootstrap for S<5
+    tier_b_low_suite:
+      cells:
+      - C4
+      - C5
+      - C6
+      - C7-graph
+      test: exact paired sign-flip, 2^10 or 2^20 permutations
+      multiplicity: Holm-Bonferroni across pairwise contrasts within suite
+      interval: BCa 95% CI
+      effect: Hodges-Lehmann median difference
+      pooling: none; per-suite results only
+      diagnostic:
+      - C2
+      - C8
+    practical_equivalence:
+      cells:
+      - C7-obs
+      - C7-graph
+      - C8
+      rule: 95% BCa CI entirely inside [-delta,+delta]
+      margins:
+        CF_MBE: 0.05 SD
+        reconstruction_fidelity: 0.05 absolute
+        reversibility: 0.05 absolute
+  underpowered_rule: a cell whose realised MDE exceeds its target under the assigned test is reported as underpowered and is not ranked
+  no_bolding: true
+  no_mean_ranks: true
+  mde:
+    C1-obs:
+      MCC: 0.05
+      R2: 0.05
+      DCI: 0.05
+      unit: absolute
+    C1-hid:
+      MCC: 0.05
+      R2: 0.05
+      DCI: 0.05
+      unit: absolute
+    C3:
+      SHD: 1
+      AUPRC: 0.05
+      unit: edge / absolute
+    C2:
+      MCC: 0.05
+      R2: 0.05
+      DCI: 0.05
+      unit: absolute
+    C4:
+      SHD: 1
+      coefficient_error: 0.05
+      unit: edge / absolute
+    C5:
+      MCC: 0.05
+      R2: 0.05
+      DCI: 0.05
+      isolation: 0.05
+      unit: absolute
+    C6:
+      MCC: 0.05
+      R2: 0.05
+      DCI: 0.05
+      isolation: 0.05
+      unit: absolute
+    C8:
+      MMD2: 0.05 normalised
+      CF_MAE: 0.10 SD
+      CF_MBE: 0.05 SD
+      PEHE: 0.10 SD
+      reconstruction: 0.05
+      reversibility: 0.05
+    C7-obs: &1
+      PEHE: 0.10 SD at tau_long
+      skill: 0.05
+      epsilon_ATE: 0.05 SD
+      CF_MAE: 0.10 SD at each horizon
+      CF_MBE: 0.05 SD at each horizon
+      MMD2: 0.05 normalised
+      reconstruction: 0.05
+      effectiveness: 0.05
+      reversibility: 0.05
+    C7-graph: *1
+ctee_design:
+  temporal_suites:
+  - id: C7-S1
+    name: harmonic
+    type: exact counterfactual simulator
+    n: 10
+  - id: C7-S2
+    name: linear_sem
+    type: exact counterfactual simulator
+    n: 10
+  - id: C7-S3
+    name: tumour_growth
+    type: shared-noise counterfactual simulator
+    n: 10
+  - id: C7-S4
+    name: MIMIC-III/IV_semi_synthetic
+    type: longitudinal clinical cohort with time-varying confounding and sequential treatment policies
+    n: 10
+  - id: C7-S5
+    name: nonlinear_physiological
+    type: nonlinear coupled dynamical/physiological simulator with observational noise
+    n: 10
+  - id: C7-S6
+    name: pfst_dscm_spatiotemporal
+    type: synthetic spatio-temporal panel with a functional covariate and dynamic unmeasured confounders
+    n: 10
+  - id: C7-S7
+    name: eeg_semi_synthetic_multidose
+    type: semi-synthetic EEG cohort with treatment type x dose, high-dimensional covariates and multi-output outcomes
+    n: 10
+  horizons:
+    short: tau_short = first 25% of each held-out trajectory (at least one step)
+    long: tau_long = full trajectory including the final outcome
+  estimands:
+  - PEHE at tau_long (individual effect)
+  - Skill = 1 - PEHE/PEHE_oracle_mean
+  - epsilon_ATE = |ATE_hat - ATE| (marginal effect)
+  - CF MAE at tau_short and tau_long
+  - CF MBE at tau_short and tau_long (signed bias, scored by distance from zero)
+  - MMD2 at tau_short and tau_long
+  axioms:
+  - id: reconstruction_fidelity
+    direction: lower
+    definition: x(epsilon_f) = x_f
+  - id: effectiveness
+    direction: higher
+    definition: intervened variable reaches the requested value
+  - id: reversibility
+    direction: lower
+    definition: a -> a' -> a recovers the factual state
+  branch_coverage:
+    C8:
+      C8_temporal:
+      - TNCM-VAE
+      - LCD
+    C7-obs:
+      II.A:
+      - GANITE
+      - Wu-IPTW
+      - PFD-BDCM
+      II.B:
+      - EDTS
+      - CEPAE
+      - CITE-VAE
+      - CTVN
+      baselines:
+      - CRN
+      - Causal Transformer
+      II.C:
+      - CaTSG
+      - VGAN-CHG
+      - Fed-CausalDiff
+    C7-graph:
+      II.A:
+      - PFD-BDCM
+      II.C:
+      - VGAN-CHG
+      ablations:
+      - CaTSG (graph-conditioned)
+      - CTVN (graph-conditioned)
+analysis_templates:
+  A: 'invariant-cell execution matrix: methods x tasks, mean [CI], class, assumption, information regime, n, status'
+  B: 'paired contrasts vs common baselines: delta [CI], probability of improvement, win/tie/loss, normalised score'
+  C: 'profiles: fraction of tasks within tau=5/10/20% of the best, interquartile mean, stratified bootstrap CI'
+  D: 'thematic synthesis: crossed LMM + two-stage hierarchical bootstrap for multi-suite cells; pooled effect [CI], I^2, tau^2, boundary condition, conclusion'
+  E: 'ablation / sensitivity: parent cell, ablated child cell, delta [CI], interpretation; TOST where the metric is an equivalence check'
+  F: 'cost and robustness: metric, seed SD, failure rate, GPU-hours, memory'
+auxiliary_records: []
+calibration_records: []
+coverage_records: []
+instance_register:
+- id: I01
+  cells: C1-obs/C1-hid/C3
+  name: npvar
+  n: 10
+  status: protocol_target
+- id: I02
+  cells: C1-obs/C1-hid/C3
+  name: npvar_linear
+  n: 10
+  status: protocol_target
+- id: I03
+  cells: C1-obs/C1-hid/C3
+  name: npvar_hard
+  n: 10
+  status: protocol_target
+- id: I04
+  cells: C1-obs/C1-hid/C3
+  name: causal3d
+  n: 10
+  status: protocol_target
+- id: I05
+  cells: C1-obs/C1-hid/C3
+  name: cartpole
+  n: 10
+  status: protocol_target
+- id: I06
+  cells: C1-obs/C1-hid/C3
+  name: voronoi
+  n: 10
+  status: protocol_target
+- id: I07
+  cells: C1-obs/C1-hid/C3
+  name: child
+  n: 10
+  status: protocol_target
+- id: I08
+  cells: C1-obs/C1-hid/C3
+  name: lorenz
+  n: 10
+  status: protocol_target
+- id: I09
+  cells: C1-obs/C1-hid/C3
+  name: lorenz96
+  n: 10
+  status: protocol_target
+- id: I10
+  cells: C1-obs/C1-hid/C3
+  name: pcl
+  n: 10
+  status: protocol_target
+- id: I11
+  cells: C1-obs/C1-hid/C3
+  name: kuramoto
+  n: 10
+  status: protocol_target
+- id: I12
+  cells: C1-obs/C1-hid/C3
+  name: lotka_volterra
+  n: 10
+  status: protocol_target
+- id: I13
+  cells: C1-obs/C1-hid/C3
+  name: duffing
+  n: 10
+  status: protocol_target
+- id: I14
+  cells: C1-obs/C1-hid/C3
+  name: fitzhugh_nagumo
+  n: 10
+  status: protocol_target
+- id: I15
+  cells: C1-obs/C1-hid/C3
+  name: chua
+  n: 10
+  status: protocol_target
+- id: I16
+  cells: C1-obs/C1-hid/C3
+  name: van_der_pol
+  n: 10
+  status: protocol_target
+- id: I17
+  cells: C1-obs/C1-hid/C3
+  name: pendulum
+  n: 10
+  status: protocol_target
+- id: I18
+  cells: C1-obs/C1-hid/C3
+  name: mountain_car
+  n: 10
+  status: protocol_target
+- id: I19
+  cells: C2
+  name: nonlinear_mixing_suite
+  n: 10
+  status: protocol_target
+- id: I20
+  cells: C4/C4a
+  name: linear_gaussian_sde_suite
+  n: 20
+  status: protocol_target
+- id: I21
+  cells: C5/C6
+  name: Causal3DIdent_video
+  n: 20
+  status: protocol_target
+- id: I22
+  cells: C5/C6
+  name: Interventional_Pong
+  n: 20
+  status: protocol_target
+- id: I23
+  cells: C5/C6
+  name: Causal_Pinball
+  n: 20
+  status: protocol_target
+- id: I24
+  cells: C5/C6
+  name: Ball_in_Boxes
+  n: 20
+  status: protocol_target
+- id: I25
+  cells: C7-obs
+  name: harmonic
+  n: 10
+  status: protocol_target
+- id: I26
+  cells: C7-obs
+  name: linear_SEM
+  n: 10
+  status: protocol_target
+- id: I27
+  cells: C7-obs
+  name: tumour_growth
+  n: 10
+  status: protocol_target
+- id: I28
+  cells: C7-obs
+  name: MIMIC_III_IV_semi_synthetic
+  n: 10
+  status: protocol_target
+- id: I29
+  cells: C7-obs
+  name: nonlinear_coupled_physiological
+  n: 10
+  status: protocol_target
+- id: I30
+  cells: C8
+  name: temporal_AR1_OU_SCM
+  n: 20
+  status: protocol_target
+- id: I37
+  cells: C7-obs/C7-graph
+  name: pfst_dscm_spatiotemporal
+  n: 20
+  status: protocol_target
+- id: I38
+  cells: C7-obs/C7-graph
+  name: eeg_semi_synthetic_multidose
+  n: 20
+  status: protocol_target
+- id: I31
+  cells: C2
+  name: dcl_slds
+  n: 10
+  status: protocol_target
+- id: I32
+  cells: C2
+  name: caring_rank_deficient
+  n: 10
+  status: protocol_target
+- id: I33
+  cells: C4/C4a
+  name: gradient_flow_transient
+  n: 20
+  status: protocol_target
+- id: I39
+  cells: C4/C4b
+  name: hasan_latent_sde
+  display_name: latent paired-frame SDE suite
+  n: 20
+  status: protocol_target
+  role: diagnostic_subblock
+  note: C4b is a non-ranked single-method plus diagnostic sub-block; Hasan SDE is primary and Latent SDE (Wang) is diagnostic; registered here but not counted in the 35 core instances.
+instance_count:
+  total: 35
+  core_instances: 35
+  registered_suite_rows: 36
+  c4b_subblock_suites: 1
+  crl_shared: 18
+  crl_visual: 4
+  crl_single_object: 5
+  c7_temporal: 7
+  c8_given_mechanism: 1
+  auxiliary_records: 0
+  core_register_rows: 35
+  npvar_grid_configurations: 18
+  note: '35 core benchmark instances, all temporal: 18 shared CRL suites + 4 visual releases + 5 single-object CRL suites (C2 diagnostic K=3, C4 K=2) + 7 C7 suites (shared by C7-obs and C7-graph) + 1 C8 diagnostic case. The C4b latent paired-frame SDE suite (I39) is a registered diagnostic sub-block, giving 36 registered suite rows; it is not included in the 35 core instances and is not ranked. 10 protocol cells: 8 rankable targets plus 2 diagnostic cases (C2, C8); 6 registered child cells (AB1--AB6) plus planned extensions AB7/AB8 and the anytime budget-response diagnostic, 0 auxiliary records; C9 external validity is non-ranked. C3 applies only to the shared bijective-mixing subset (D=d) of the 18 shared suites, as in the cell register and Section 9.1. The 18 NP/VAR grid configurations are a separate 3x2x3 design and are not counted.'
+  protocol_cells: 10
+  child_cells: 6
+  c7_obs_suites: 7
+  c7_graph_suites: 2
+  rankable_targets: 7
+  single_primary_ablation_only_rows: 2
+  planned_excluded_blocks: 10
+  diagnostic_cases: 2
+  external_validity: 1
+protocol_targets:
+- cell: C1-obs
+  methods:
+  - LEAP
+  - TDRL
+  - iVAE
+  gate: R1 executed and verified; R2 u observed; R4 HPO and checkpoint parity; R6 MDE
+  plan: 10 seeds; paired Wilcoxon; Holm; MDE 0.05
+- cell: C1-hid
+  methods:
+  - NCTRL
+  - CtrlNS
+  - UDA
+  - LEAP
+  - TDRL
+  gate: R1 executed and verified; R2 u hidden/inferred; R4 HPO and checkpoint parity; R6 MDE
+  plan: 10 seeds; paired Wilcoxon; Holm; MDE 0.05
+- cell: C3
+  methods:
+  - MOSAIC
+  - CaDRe
+  - IDOL
+  gate: R1 executed and verified; R3 common graph object; R5 native SHD/AUPRC
+  plan: 10 seeds; paired Wilcoxon; Holm; MDE 1 edge / 0.05
+- cell: C4
+  methods:
+  - APPEX
+  - Gradient-flow SDE
+  - Hasan SDE
+  gate: R1 executed and verified; R3 common SDE object; R5 native SHD/coefficient error
+  plan: 20 seeds per suite; stratified exact sign-flip; Holm/Westfall-Young; MDE 1 edge / 0.05
+- cell: C5
+  methods:
+  - CITRIS
+  - iCITRIS
+  - CITRIS-NF
+  - iSSM
+  gate: R1 executed and verified; R4 source budget curve
+  plan: 10 seeds; paired Wilcoxon; Holm; MDE 0.05
+- cell: C6
+  methods:
+  - iVAE
+  - LEAP
+  - TDRL
+  - NCTRL
+  - SlowVAE
+  gate: R1 executed and verified; R2 I_t withheld; R3 static reference flagged
+  plan: 10 seeds; paired Wilcoxon; Holm; MDE 0.05
+- cell: C7-obs
+  methods:
+  - GANITE
+  - Wu-IPTW
+  - CRN
+  - Causal Transformer
+  - EDTS
+  - CEPAE
+  - CITE-VAE
+  - CTVN
+  - CaTSG
+  - Fed-CausalDiff
+  gate: R1 executed and verified; R2 factual trajectory only; R3/R5 separation
+  plan: 10 seeds per suite; Wilcoxon/sign-flip within suite; Holm correction; median [IQR] across suite mean scores
+- cell: C7-graph
+  methods:
+  - PFD-BDCM
+  - VGAN-CHG
+  - CaTSG (graph-conditioned)
+  - CTVN (graph-conditioned)
+  gate: R1 executed and verified; R2 known skeleton/backdoor set; R3 graph-conditioned object
+  plan: 10 seeds per suite; exact sign-flip within suite; Holm; BCa 95% CI and Hodges-Lehmann; no pooling
+invariant_cell_protocol:
+  task_manifest: frozen task list with a content hash; no method-specific split or preprocessing
+  split: same train/validation/test for every method; hash recorded
+  seeds: same seed or replication schedule, paired by task; seed dispersion reported
+  information: same input set; if a method needs u, I_t, a graph or a treatment sequence, run native and common regimes and record the regime as a coordinate of the cell
+  budget: same epochs or steps, early stopping, checkpoint rule and search-space shape; tuning trials recorded
+  tuning: training-only nested CV or held-out validation; same selection metric and trial count; test rows never read
+  metric: one evaluation script and one estimator per metric; native/proxy status per cell
+  references: no-effect, oracle mean, ERM/Ridge, persistence/AR(1), treat-all and no-treatment on the same draw
+  analysis: paired differences, bootstrap/permutation interval, exact test, multiplicity policy, minimum detectable effect, mixed-effects synthesis within theme
+protocol_cells:
+- cell_id: C1-obs
+  label: C1-obs nonstationary latent, u observed
+  theme_id: E1
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: rankable
+  object_spec:
+    name: latent z_t
+    ambiguity_class: permutation + component-wise monotone
+    native_metric: MCC
+  dgp_spec:
+    task_manifest: shared bijective-mixing subset (D=d) of the 18 temporal suites
+    split: fixed per-seed train/eval split
+    seeds: 10
+  info_spec:
+    regime: u observed
+    description: u is supplied to LEAP, TDRL and iVAE
+  budget_spec:
+    policy: standard
+    schedule: 'standard: 200 epochs; 20 HPO trials; patience 50; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 50
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 240
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 240
+  metric_spec:
+    metrics:
+    - name: MCC
+      direction: higher
+      estimator: absolute Pearson/Spearman + Hungarian
+    - name: R2_diag
+      direction: higher
+      estimator: pre-specified gradient-boosted regressor
+    - name: R2_sep
+      direction: lower
+      estimator: pre-specified gradient-boosted regressor
+    - name: DCI
+      direction: higher
+      estimator: fixed boosted ensemble
+    - name: MCC_spearman
+      direction: higher
+      estimator: Spearman correlation + Hungarian
+    - name: R2_linear
+      direction: higher
+      estimator: linear probe
+    - name: R2_nonlinear
+      direction: higher
+      estimator: gradient-boosted probe
+    statistical_plan: 10 seeds per suite; paired Wilcoxon/sign-flip within suite; Holm correction; median [IQR] across suite mean scores
+    reference_rows: no-effect, oracle mean, AR(1)
+    ambiguity_note: iVAE k=1 is identified up to an invertible linear mixing; LEAP/TDRL/NCTRL up to component-wise nonlinear transforms
+  method_set:
+  - method: LEAP
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: TDRL
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: iVAE
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: CDHM
+    provenance: ad
+    n: 10
+    status: target
+    role: diagnostic
+    bibkey: changCausalDisentanglementBasedHidden2025
+    note: diagnostic row; excluded from M
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T1-obs
+  statistical_regime: tier_a_multi_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: false
+  seed_schedule: 10 seeds per suite
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_a_multi_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - stratified bootstrap 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+- cell_id: C1-hid
+  label: C1-hid nonstationary latent, u hidden or inferred
+  theme_id: E1
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: rankable
+  object_spec:
+    name: latent z_t
+    ambiguity_class: permutation + component-wise monotone
+    native_metric: MCC
+  dgp_spec:
+    task_manifest: shared bijective-mixing subset (D=d) of the 18 temporal suites
+    split: fixed per-seed train/eval split
+    seeds: 10
+  info_spec:
+    regime: u hidden or inferred
+    description: u is not supplied; NCTRL, CtrlNS and UDA infer it; LEAP and TDRL are re-run without u
+  budget_spec:
+    policy: standard
+    schedule: 'standard: 200 epochs; 20 HPO trials; patience 50; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 50
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 240
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 240
+  metric_spec:
+    metrics:
+    - name: MCC
+      direction: higher
+      estimator: absolute Pearson/Spearman + Hungarian
+    - name: R2_diag
+      direction: higher
+      estimator: pre-specified gradient-boosted regressor
+    - name: R2_sep
+      direction: lower
+      estimator: pre-specified gradient-boosted regressor
+    - name: DCI
+      direction: higher
+      estimator: fixed boosted ensemble
+    - name: MCC_spearman
+      direction: higher
+      estimator: Spearman correlation + Hungarian
+    - name: R2_linear
+      direction: higher
+      estimator: linear probe
+    - name: R2_nonlinear
+      direction: higher
+      estimator: gradient-boosted probe
+    statistical_plan: 10 seeds per suite; paired Wilcoxon/sign-flip within suite; Holm correction; median [IQR] across suite mean scores
+    reference_rows: no-effect, oracle mean, AR(1)
+    ambiguity_note: iVAE k=1 is identified up to an invertible linear mixing; LEAP/TDRL/NCTRL up to component-wise nonlinear transforms
+  method_set:
+  - method: NCTRL
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: CtrlNS
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: UDA
+    provenance: ad
+    n: 10
+    status: target
+  - method: LEAP
+    provenance: 'off'
+    n: 10
+    status: target
+    note: u-hidden information ablation
+  - method: TDRL
+    provenance: 'off'
+    n: 10
+    status: target
+    note: u-hidden information ablation
+  - method: Regime-SSM
+    provenance: ad
+    n: 10
+    status: target
+    role: diagnostic
+    bibkey: prakulsunilhiremathLearningNonlinearRegime2026
+    note: diagnostic row; excluded from M
+  - method: GCIM
+    provenance: ad
+    n: 10
+    status: target
+    role: diagnostic
+    bibkey: zhaoGenerativeCausalInterpretation2023
+    note: diagnostic row; excluded from M
+  - method: DAG-VAE
+    provenance: ad
+    n: 10
+    status: target
+    role: diagnostic
+    bibkey: spulerDisentanglingRegionalImpacts2026
+    note: diagnostic row; excluded from M
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T1-hid
+  statistical_regime: tier_a_multi_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: false
+  seed_schedule: 10 seeds per suite
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_a_multi_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - stratified bootstrap 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+- cell_id: C2
+  label: C2 diagnostic source-separation block
+  theme_id: E1
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: diagnostic
+  object_spec:
+    name: latent sources under nonlinear mixing
+    ambiguity_class: permutation + component-wise monotone
+    native_metric: MCC
+  dgp_spec:
+    task_manifest: '3 suites: full-rank nonlinear mixing, switching-linear latent dynamics, rank-deficient non-invertible mixing'
+    split: fixed per-suite split
+    seeds: 10
+  info_spec:
+    regime: suite-specific mixing and noise protocol
+    description: same protocol within each suite; method-suite availability recorded
+  budget_spec:
+    policy: standard
+    schedule: 'standard: 200 epochs; 20 HPO trials; patience 50; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 50
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 240
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 240
+  metric_spec:
+    metrics:
+    - name: MCC
+      direction: higher
+      estimator: absolute Pearson/Spearman + Hungarian
+    - name: R2
+      direction: higher
+      estimator: pre-specified gradient-boosted regressor
+    - name: DCI
+      direction: higher
+      estimator: fixed boosted ensemble
+    statistical_plan: 10 seeds per suite; exact paired sign-flip within suite; Holm across pairwise contrasts; BCa 95% CI and Hodges-Lehmann; no pooling
+    reference_rows: no-effect, oracle mean
+  method_set:
+  - method: DCL
+    provenance: ad
+    n: 10
+    status: target
+  - method: SNICA
+    provenance: ad
+    n: 10
+    status: target
+  - method: CaRiNG
+    provenance: ad
+    n: 10
+    status: target
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T3
+  statistical_regime: tier_b_low_suite
+  multiplicity_control: westfall_young_max_t
+  mcs_membership: false
+  seed_schedule: 10 seeds per suite
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_b_low_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - BCa 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+  suite_availability:
+    C2-S1 full-rank nonlinear mixing:
+      DCL: T
+      SNICA: T
+      CaRiNG: "-"
+    C2-S2 switching-linear dynamics:
+      DCL: T
+      SNICA: "-"
+      CaRiNG: "-"
+    C2-S3 rank-deficient mixing:
+      DCL: "-"
+      SNICA: "-"
+      CaRiNG: T
+- cell_id: C3
+  label: C3 structural
+  theme_id: E2
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: rankable
+  object_spec:
+    name: graph or support
+    ambiguity_class: observed graph; support up to permutation
+    native_metric: SHD / AUPRC
+  dgp_spec:
+    task_manifest: shared bijective-mixing subset (D=d) of the 18 temporal suites
+    split: fixed per-seed train/eval split
+    seeds: 10
+  info_spec:
+    regime: native graph/support regime
+    description: native graph/support regime
+  budget_spec:
+    policy: standard
+    schedule: 'standard: 200 epochs; 20 HPO trials; patience 50; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 50
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 240
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 240
+  metric_spec:
+    metrics:
+    - name: SHD
+      direction: lower
+      estimator: fixed threshold; held-out alignment
+    - name: AUPRC
+      direction: higher
+      estimator: absolute coefficient ranking
+    statistical_plan: 10 seeds per suite; paired Wilcoxon/sign-flip within suite; Holm correction; median [IQR] across suite mean scores
+    reference_rows: native support/oracle graph
+    diagnostic_metrics:
+    - MOSAIC bipartite support@k
+  method_set:
+  - method: MOSAIC
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: CaDRe
+    provenance: ad
+    n: 10
+    status: target
+  - method: IDOL
+    provenance: 'off'
+    n: 10
+    status: target
+  - method: Diff. causal discovery
+    provenance: ad
+    n: 10
+    status: target
+    role: diagnostic
+    bibkey: prashantDifferentiableCausalDiscovery2024
+    note: diagnostic row; excluded from M
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T2
+  statistical_regime: tier_a_multi_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: false
+  seed_schedule: 10 seeds per suite
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_a_multi_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - stratified bootstrap 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+- cell_id: C4
+  label: C4 continuous-time SDE
+  theme_id: E2
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: subblock-dependent (C4a rankable; C4b single-primary / ablation-only)
+  object_spec:
+    name: latent or observed SDE coefficients
+    ambiguity_class: coefficient equivalence class
+    native_metric: SHD / coefficient error
+  dgp_spec:
+    task_manifest: '2 observed suites: linear-Gaussian SDE; transient gradient-flow SDE; plus a separate latent paired-frame sub-block'
+    split: coarse observation protocol
+    seeds: 20
+  subblocks:
+  - id: C4a
+    label: observed SDE coefficients
+    suites:
+    - C4-S1 linear-Gaussian SDE
+    - C4-S2 transient gradient-flow SDE
+    methods:
+    - APPEX
+    - Gradient-flow SDE
+    - CEGEN
+    primary_method_count: 2
+    ranked: true
+    rankability: rankable
+    mcs: false
+    pooling: none; not pooled with C4b
+  - id: C4b
+    label: latent paired-frame SDE sub-block
+    suites:
+    - C4-S3 latent paired-frame SDE
+    methods:
+    - Hasan SDE
+    - Latent SDE (Wang)
+    primary_method_count: 1
+    ranked: false
+    rankability: single-primary / ablation-only
+    mcs: false
+    note: Hasan SDE is the sole primary method and Latent SDE (Wang) is diagnostic; C4b is a single-primary / ablation-only sub-block, not rankable
+    pooling: none; not pooled with C4a
+  info_spec:
+    regime: marginal-observation protocol
+    description: linear-Gaussian and transient gradient-flow marginals form C4a; Hasan SDE and Latent SDE (Wang) form the separate latent paired-frame sub-block C4b; the two are never pooled
+  budget_spec:
+    policy: continuous-time
+    schedule: 'continuous_time: 10000 steps; 20 HPO trials; patience 1000; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 1000
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 480
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+  metric_spec:
+    metrics:
+    - name: SHD
+      direction: lower
+      estimator: fixed threshold; held-out alignment
+    - name: coefficient_error
+      direction: lower
+      estimator: normalised coefficient error
+    - name: W2
+      direction: lower
+      estimator: CEGEN observation-space conditional W2 diagnostic
+    statistical_plan: 20 seeds per suite; exact paired sign-flip within suite; Holm across pairwise contrasts; BCa 95% CI and Hodges-Lehmann; no pooling
+    reference_rows: true coefficients/oracle graph
+  method_set:
+  - method: APPEX
+    provenance: 'off'
+    n: 20
+    status: target
+    role: method
+    subblock: C4a
+  - method: Gradient-flow SDE
+    provenance: ad
+    n: 20
+    status: target
+    role: method
+    subblock: C4a
+  - method: Hasan SDE
+    provenance: ad
+    n: 20
+    status: target
+    role: method
+    subblock: C4b
+  - method: CEGEN
+    provenance: ad
+    n: 20
+    status: target
+    role: diagnostic
+    subblock: C4a
+    note: observation-space W2 diagnostic; not a latent/observed coefficient method
+  - method: Latent SDE (Wang)
+    provenance: ad
+    n: 20
+    status: target
+    role: diagnostic
+    subblock: C4b
+    bibkey: yuanyuanwangDisentanglingContinuousTimeLatent2026
+    note: diagnostic row; excluded from M
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T4
+  statistical_regime: tier_b_low_suite
+  multiplicity_control: westfall_young_max_t
+  mcs_membership: false
+  seed_schedule: 20 seeds per suite
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_b_low_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - BCa 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+  suite_availability:
+    C4-S1 linear-Gaussian SDE:
+      APPEX: T
+      Gradient-flow SDE: "-"
+      Hasan SDE: "-"
+      CEGEN: T
+      Latent SDE (Wang): "-"
+    C4-S2 transient gradient-flow SDE:
+      APPEX: "-"
+      Gradient-flow SDE: T
+      Hasan SDE: "-"
+      CEGEN: T
+      Latent SDE (Wang): "-"
+    C4-S3 latent paired-frame SDE:
+      APPEX: "-"
+      Gradient-flow SDE: "-"
+      Hasan SDE: T
+      CEGEN: "-"
+      Latent SDE (Wang): T
+- cell_id: C5
+  known_limitations: 'iSSM uses an MLP frame encoder with a convolutional decoder so the linear-Gaussian state space is fitted on all four visual releases; no release is excluded.'
+  label: C5 visual target-aware
+  theme_id: E3
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: rankable
+  object_spec:
+    name: minimal causal variables
+    ambiguity_class: element-wise monotone
+    native_metric: MCC / R2_diag
+  dgp_spec:
+    task_manifest: 4 official visual releases
+    split: one release split
+    seeds: 20
+  info_spec:
+    regime: I_t observed
+    description: I_t observed
+  budget_spec:
+    policy: standard; main cell = one-standard-error validation checkpoint
+    schedule: 'standard: 200 epochs; 20 HPO trials; patience 50; 200/1000/5000-epoch curve; main cell = standard validation one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 50
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 300
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 300
+  metric_spec:
+    metrics:
+    - name: MCC
+      direction: higher
+      estimator: absolute Pearson/Spearman + Hungarian
+    - name: R2_diag
+      direction: higher
+      estimator: pre-specified gradient-boosted regressor
+    - name: R2_sep
+      direction: lower
+      estimator: pre-specified gradient-boosted regressor
+    - name: DCI
+      direction: higher
+      estimator: fixed boosted ensemble
+    - name: isolation
+      direction: lower
+      estimator: d_other/(d_self+d_other)
+    statistical_plan: 20 seeds per suite; exact paired sign-flip within suite; Holm across pairwise contrasts; BCa 95% CI and Hodges-Lehmann; no pooling
+    reference_rows: target-free reference
+  method_set:
+  - method: CITRIS
+    provenance: 'off'
+    n: 20
+    status: target
+  - method: iCITRIS
+    provenance: 'off'
+    n: 20
+    status: target
+  - method: CITRIS-NF
+    provenance: 'off'
+    n: 20
+    status: target
+  - method: iSSM
+    provenance: 'off'
+    n: 20
+    status: target
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T5
+  statistical_regime: tier_b_low_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: false
+  seed_schedule: 20 seeds per suite or release
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_b_low_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - BCa 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+- cell_id: C6
+  label: C6 visual target-free
+  theme_id: E3
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: rankable
+  object_spec:
+    name: latent model
+    ambiguity_class: permutation + component-wise monotone
+    native_metric: MCC / R2_diag
+  dgp_spec:
+    task_manifest: 4 official visual releases
+    split: one release split
+    seeds: 20
+  info_spec:
+    regime: I_t withheld
+    description: I_t not used
+  budget_spec:
+    policy: standard
+    schedule: 'standard: 200 epochs; 20 HPO trials; patience 50'
+    hpo_trials: 20
+    patience: 50
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 300
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 300
+  metric_spec:
+    metrics:
+    - name: MCC
+      direction: higher
+      estimator: absolute Pearson/Spearman + Hungarian
+    - name: R2_diag
+      direction: higher
+      estimator: pre-specified gradient-boosted regressor
+    - name: R2_sep
+      direction: lower
+      estimator: pre-specified gradient-boosted regressor
+    - name: DCI
+      direction: higher
+      estimator: fixed boosted ensemble
+    - name: isolation
+      direction: lower
+      estimator: d_other/(d_self+d_other)
+    statistical_plan: 20 seeds per suite; exact paired sign-flip within suite; Holm across pairwise contrasts; BCa 95% CI and Hodges-Lehmann; no pooling
+    reference_rows: static iVAE reference
+  method_set:
+  - method: iVAE
+    provenance: 'off'
+    n: 20
+    status: target
+    note: static reference row (linear-subspace equivalence class, k=1); counted in M as a declared method row
+  - method: LEAP
+    provenance: 'off'
+    n: 20
+    status: target
+    role: diagnostic
+    note: R3 diagnostic in C6 — LEAP requires observed non-stationary regimes; the target-free visual release supplies I_t withheld and no regime label, so LEAP is excluded from M and the rank
+  - method: TDRL
+    provenance: 'off'
+    n: 20
+    status: target
+  - method: NCTRL
+    provenance: 'off'
+    n: 20
+    status: target
+  - method: SlowVAE
+    provenance: ad
+    n: 20
+    status: target
+    note: temporal sparse-coding model (Klindt et al.)
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T6
+  statistical_regime: tier_b_low_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: false
+  seed_schedule: 20 seeds per suite or release
+  equivalence_metrics: []
+  equivalence_bounds: {}
+  stat_plan:
+    tier_type: tier_b_low_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - BCa 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+- cell_id: C7-obs
+  label: C7-obs observational trajectory CTEE
+  theme_id: E4
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: rankable
+  object_spec:
+    name: ITE / final-outcome potential outcomes; counterfactual trajectory
+    ambiguity_class: individual effect plus trajectory
+    native_metric: PEHE / CF MAE / MMD2
+  dgp_spec:
+    task_manifest: '7 suites: harmonic, linear SEM, tumour, MIMIC-III/IV, nonlinear physiological, PFST-DSCM spatio-temporal, EEG multi-dose'
+    split: fixed per-suite split
+    seeds: 10
+  info_spec:
+    regime: factual trajectory and covariates/treatments only
+    description: no causal skeleton or backdoor set is supplied
+  budget_spec:
+    policy: longitudinal
+    schedule: 'longitudinal: 100 epochs; 20 HPO trials; patience 20; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 20
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 480
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+  metric_spec:
+    metrics:
+    - name: PEHE
+      direction: lower
+      estimand: tau_long
+      estimator: final-outcome PEHE
+    - name: skill
+      direction: higher
+      estimator: 1 - PEHE/PEHE_oracle_mean
+    - name: epsilon_ATE
+      direction: lower
+      estimator: absolute ATE error
+    - name: CF_MAE_short
+      direction: lower
+      horizon: tau_short
+      estimator: trajectory MAE
+    - name: CF_MAE_long
+      direction: lower
+      horizon: tau_long
+      estimator: trajectory MAE
+    - name: CF_MBE_short
+      direction: zero
+      horizon: tau_short
+      estimator: signed trajectory bias
+    - name: CF_MBE_long
+      direction: zero
+      horizon: tau_long
+      estimator: signed trajectory bias
+    - name: MMD2_short
+      direction: lower
+      horizon: tau_short
+      estimator: RBF kernel, median heuristic
+    - name: MMD2_long
+      direction: lower
+      horizon: tau_long
+      estimator: RBF kernel, median heuristic
+    - name: reconstruction_fidelity
+      direction: lower
+      estimator: axiom diagnostic
+    - name: effectiveness
+      direction: higher
+      estimator: axiom diagnostic; only where target value defined
+    - name: reversibility
+      direction: lower
+      estimator: axiom diagnostic
+    - name: NRMSE
+      direction: lower
+      estimator: counterfactual-range/SD normalized RMSE; machine-readable record only
+    statistical_plan: 10 seeds per suite; paired Wilcoxon/sign-flip within suite; Holm correction; median [IQR] across suite mean scores
+    reference_rows: no-effect, oracle mean
+  method_set:
+  - method: GANITE
+    provenance: ad
+    n: 10
+    status: target
+    role: method
+  - method: Wu-IPTW
+    provenance: 'off'
+    n: 10
+    status: target
+    role: method
+  - method: CRN
+    provenance: base
+    n: 10
+    status: target
+    role: baseline
+  - method: Causal Transformer
+    provenance: base
+    n: 10
+    status: target
+    role: baseline
+  - method: EDTS
+    provenance: 'off'
+    n: 10
+    status: target
+    role: method
+  - method: CEPAE
+    provenance: ad
+    n: 10
+    status: target
+    role: method
+  - method: CITE-VAE
+    provenance: ad
+    n: 10
+    status: target
+    role: method
+  - method: CTVN
+    provenance: ad
+    n: 10
+    status: target
+    role: method
+  - method: CaTSG
+    provenance: ad
+    n: 10
+    status: target
+    role: method
+  - method: Fed-CausalDiff
+    provenance: ad
+    n: 10
+    status: target
+    note: centralized single-site adapter; R2 common regime
+    role: method
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T7
+  statistical_regime: tier_a_multi_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: true
+  seed_schedule: 10 seeds per suite
+  equivalence_metrics:
+  - CF_MBE
+  - reconstruction_fidelity
+  - reversibility
+  equivalence_bounds:
+    CF_MBE: 0.05
+    reconstruction_fidelity: 0.05
+    reversibility: 0.05
+  stat_plan:
+    tier_type: tier_a_multi_suite
+    mcs: true
+    hasse: false
+    effect_sizes:
+    - stratified bootstrap 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+  observational_controls:
+  - method: PatchTST
+    provenance: base
+    role: level_1_observational_baseline
+    metrics:
+    - OOD forecast MSE
+    - OOD forecast MAE
+    n: 10
+  - method: Chronos (zero-shot)
+    provenance: base
+    role: level_1_observational_baseline
+    metrics:
+    - OOD forecast MSE
+    - OOD forecast MAE
+    n: 10
+- cell_id: C7-graph
+  known_limitations: 'PFD-BDCM is evaluated on both graph-conditioned suites (PFST-DSCM and EEG multi-dose) with the same per-prefix outcome readout; every suite is reported separately and no suite is excluded.'
+  label: C7-graph graph-conditioned CTEE
+  theme_id: E4
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: target
+  rankability: single-primary / ablation-only
+  ranked: false
+  object_spec:
+    name: ITE / final-outcome potential outcomes; graph-conditioned counterfactual trajectory
+    ambiguity_class: individual effect plus trajectory
+    native_metric: PEHE / CF MAE / MMD2
+  dgp_spec:
+    task_manifest: '2 graph-conditioned suites: PFST-DSCM spatio-temporal; EEG multi-dose'
+    split: fixed per-suite split
+    seeds: 20
+  info_spec:
+    regime: factual trajectory plus known causal skeleton/backdoor set
+    description: known causal skeleton or backdoor set supplied with the trajectory
+  budget_spec:
+    policy: longitudinal
+    schedule: 'longitudinal: 100 epochs; 20 HPO trials; patience 20; one-standard-error checkpoint'
+    hpo_trials: 20
+    patience: 20
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 480
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+  metric_spec:
+    metrics:
+    - name: PEHE
+      direction: lower
+      estimand: tau_long
+      estimator: final-outcome PEHE
+    - name: skill
+      direction: higher
+      estimator: 1 - PEHE/PEHE_oracle_mean
+    - name: epsilon_ATE
+      direction: lower
+      estimator: absolute ATE error
+    - name: EATE
+      direction: lower
+      estimator: absolute average-treatment-effect error; graph-conditioned block label for epsilon_ATE
+      note: reported separately for C7-graph; never averaged with PEHE
+    - name: CF_MAE_short
+      direction: lower
+      horizon: tau_short
+      estimator: trajectory MAE
+    - name: CF_MAE_long
+      direction: lower
+      horizon: tau_long
+      estimator: trajectory MAE
+    - name: CF_MBE_short
+      direction: zero
+      horizon: tau_short
+      estimator: signed trajectory bias
+    - name: CF_MBE_long
+      direction: zero
+      horizon: tau_long
+      estimator: signed trajectory bias
+    - name: MMD2_short
+      direction: lower
+      horizon: tau_short
+      estimator: RBF kernel, median heuristic
+    - name: MMD2_long
+      direction: lower
+      horizon: tau_long
+      estimator: RBF kernel, median heuristic
+    - name: reconstruction_fidelity
+      direction: lower
+      estimator: axiom diagnostic
+    - name: effectiveness
+      direction: higher
+      estimator: axiom diagnostic; only where target value defined
+    - name: reversibility
+      direction: lower
+      estimator: axiom diagnostic
+    statistical_plan: 20 seeds per suite; exact paired sign-flip within suite; Holm across pairwise contrasts; BCa 95% CI and Hodges-Lehmann; no pooling
+    reference_rows: no-effect, oracle mean
+  method_set:
+  - method: PFD-BDCM
+    provenance: ad
+    n: 20
+    status: target
+    role: method
+  - method: VGAN-CHG
+    provenance: sur
+    n: 20
+    status: target
+    role: diagnostic
+  - method: CaTSG (graph-conditioned)
+    provenance: ad
+    n: 20
+    status: target
+    role: ablation
+  - method: CTVN (graph-conditioned)
+    provenance: ad
+    n: 20
+    status: target
+    role: ablation
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T7
+  statistical_regime: tier_b_low_suite
+  multiplicity_control: holm_bonferroni
+  mcs_membership: false
+  seed_schedule: 20 seeds per suite or release
+  equivalence_metrics:
+  - CF_MBE
+  - reconstruction_fidelity
+  - reversibility
+  equivalence_bounds:
+    CF_MBE: 0.05
+    reconstruction_fidelity: 0.05
+    reversibility: 0.05
+  stat_plan:
+    tier_type: tier_b_low_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - BCa 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+- cell_id: C8
+  label: C8 diagnostic given-mechanism case study
+  theme_id: E5
+  cell_kind: primary
+  parent_cell_ids: []
+  delta_axis: 
+  status: diagnostic
+  object_spec:
+    name: counterfactual trajectory under AR(1)/OU
+    ambiguity_class: known mechanism
+    native_metric: MMD2 / CF MAE / CF MBE / PEHE
+  dgp_spec:
+    task_manifest: temporal AR(1)/OU SCM
+    split: fixed
+    seeds: 20
+  info_spec:
+    regime: known mechanism
+    description: known AR(1)/OU coefficients and intervention protocol
+  budget_spec:
+    policy: given_mechanism_temporal
+    schedule: 10000 steps; 20 HPO trials; patience 1000; one-standard-error on validation MMD2
+    hpo_trials: 20
+    patience: 1000
+    checkpoint_rule: one-standard-error on frozen cell validation objective
+    mode: compute_normalized_steps
+    max_gradient_updates: 
+    wall_clock_cap_min: 480
+    hpo_tuning_seeds: 3
+    update_ceiling: unconstrained; log total gradient updates
+    wall_clock_cap_gpu_minutes: 480
+  metric_spec:
+    metrics:
+    - name: MMD2
+      direction: lower
+      estimator: RBF kernel, median heuristic
+    - name: CF_MAE
+      direction: lower
+      estimator: counterfactual MAE
+    - name: CF_MBE
+      direction: zero
+      estimator: signed counterfactual bias
+    - name: PEHE
+      direction: lower
+      estimand: C8 tau_long
+      estimator: final-outcome PEHE where exact counterfactual exists
+    - name: reconstruction_fidelity
+      direction: lower
+      estimator: axiom diagnostic
+    - name: reversibility
+      direction: lower
+      estimator: axiom diagnostic
+    statistical_plan: 20 seeds per suite; exact paired sign-flip within suite; Holm across pairwise contrasts; BCa 95% CI and Hodges-Lehmann; no pooling
+    reference_rows: true-SCM oracle
+  method_set:
+  - method: TNCM-VAE
+    provenance: ad
+    n: 20
+    status: target
+    role: method
+  - method: LCD
+    provenance: ad
+    n: 20
+    status: target
+    role: diagnostic
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted protocol target; no result, rank or claim.
+  legacy_ids:
+  - T8b
+  statistical_regime: tier_b_low_suite
+  multiplicity_control: westfall_young_max_t
+  mcs_membership: false
+  seed_schedule: 20 seeds per suite
+  equivalence_metrics:
+  - CF_MBE
+  - reconstruction_fidelity
+  - reversibility
+  equivalence_bounds:
+    CF_MBE: 0.05
+    reconstruction_fidelity: 0.05
+    reversibility: 0.05
+  stat_plan:
+    tier_type: tier_b_low_suite
+    mcs: false
+    hasse: false
+    effect_sizes:
+    - BCa 95% CI
+    - Hodges-Lehmann
+    rope: false
+  validation_gate:
+    mode: structural_unit_test_only
+    calibration: diagnostic_record_no_exclusion
+  suite_availability:
+    C8-S1 AR(1)/OU market SCM:
+      TNCM-VAE: T
+      LCD: "-"
+child_cells:
+- cell_id: AB1
+  label: AB1 diagnostic child cell
+  theme_id: 
+  cell_kind: ablation
+  parent_cell_ids:
+  - C7-obs
+  - C7-graph
+  - C8
+  delta_axis: O
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  factor: full abduction of factual noise versus reset noise (zero or independent prior sample)
+  question: does the generator use factual exogenous noise or only fit interventional marginals?
+  metric_spec:
+    metrics:
+    - PEHE
+    - CF_MAE
+    - CF_MBE
+    - MMD2
+    - reconstruction_fidelity
+    - reversibility
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted diagnostic child cell; no rank or pooled claim.
+  legacy_ids:
+  - AB1
+- cell_id: AB2
+  label: AB2 diagnostic child cell
+  theme_id: 
+  cell_kind: ablation
+  parent_cell_ids:
+  - C7-obs
+  delta_axis: I
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  factor: full treatment sequence versus last-treatment-only versus masked treatment history where accepted
+  question: does performance depend on sequential confounding and long-range treatment effects?
+  metric_spec:
+    metrics:
+    - PEHE
+    - CF_MAE
+    - CF_MBE
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted diagnostic child cell; no rank or pooled claim.
+  legacy_ids:
+  - AB2
+- cell_id: AB3
+  label: AB3 diagnostic child cell
+  theme_id: 
+  cell_kind: ablation
+  parent_cell_ids:
+  - C8
+  delta_axis: D
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  factor: perturb one known edge or coefficient, or replace the true mechanism with an estimated one
+  question: how much does the given-mechanism assumption buy, and how gracefully does the method degrade?
+  metric_spec:
+    metrics:
+    - MMD2
+    - CF_MAE
+    - CF_MBE
+    - PEHE
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted diagnostic child cell; no rank or pooled claim.
+  legacy_ids:
+  - AB3
+- cell_id: AB4
+  label: AB4 diagnostic child cell
+  theme_id: 
+  cell_kind: ablation
+  parent_cell_ids:
+  - C1-obs
+  - C1-hid
+  - C2
+  - C4
+  delta_axis: D
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  factor: 'DGP variants violating one assumption at a time: stationarity, Gaussian noise, injective mixing, coarse sampling'
+  question: where is the identifiability boundary and which methods fail first?
+  metric_spec:
+    metrics:
+    - MCC
+    - R2
+    - DCI
+    - SHD
+    - coefficient_error
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted diagnostic child cell; no rank or pooled claim.
+  legacy_ids:
+  - AB4
+- cell_id: AB5
+  label: AB5 diagnostic child cell
+  theme_id: 
+  cell_kind: ablation
+  parent_cell_ids:
+  - C5
+  delta_axis: I
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  factor: true I_t versus shuffled or temporally permuted I_t versus withheld I_t where accepted
+  question: does the method use the target image or a dataset shortcut?
+  metric_spec:
+    metrics:
+    - MCC
+    - R2
+    - DCI
+    - isolation
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted diagnostic child cell; no rank or pooled claim.
+  legacy_ids:
+  - AB5
+- cell_id: AB6
+  label: AB6 diagnostic child cell
+  theme_id: 
+  cell_kind: ablation
+  parent_cell_ids:
+  - C1-obs
+  - C1-hid
+  - C2
+  - C3
+  - C4
+  - C5
+  - C6
+  - C7-obs
+  - C7-graph
+  - C8
+  delta_axis: M
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  factor: 're-score the same predictions with alternative estimators: Pearson versus Spearman MCC, alternative R2 regressor, different SHD threshold and alignment draw'
+  question: do conclusions survive the estimator choice required by R5?
+  metric_spec:
+    metrics:
+    - metric_delta
+    - conclusion_agreement
+  audit_record:
+    executed: false
+    R1: pending_unexecuted
+    R2: pending_unexecuted
+    R3: pending_unexecuted
+    R4: pending_unexecuted
+    R5: pending_unexecuted
+    R6: pending_unexecuted
+    evidence: none in this version
+  claim: none
+  evidence_boundary: Unexecuted diagnostic child cell; no rank or pooled claim.
+  legacy_ids:
+  - AB7
+provenance_policy:
+  no_surrogates_in_rankable_cells: true
+  allowed_rankable_provenance:
+  - 'off'
+  - ad
+  note: sur methods are diagnostic only
+validation_gate:
+  mode: structural_unit_test_only
+  stage1:
+  - tensor shapes
+  - causal masking/non-anticipativity
+  - intervention operator invariance
+  - finite loss and gradients
+  - noiseless linear-Gaussian oracle recovery
+  tolerance: 1.0e-05
+  stage2: diagnostic calibration record; no performance exclusion
+external_validity:
+  id: C9
+  theme: E6
+  status: diagnostic
+  planning_status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+  ranked: false
+  description: Level 1/2 proxy evaluation only; never enters a rankable cell
+  evaluated_scope: all trained models from C1-obs, C1-hid, C3 and C6 whose observation modality matches the dataset (for scPerturb, the single-cell-compatible subset); C7-obs generative estimators contribute only their forecast head and only where a treatment/outcome channel exists (none for scPerturb); C7-obs observational controls PatchTST and Chronos for ETTh1/WeatherBench; C2 and C8 excluded
+  evaluation_seeds: 10
+  inference_budget: no retraining; one forward pass per test unit; no HPO; zero gradient updates; inference wall-clock logged separately
+  datasets:
+  - name: scPerturb / Perturb-seq
+    shift: unseen interventional distribution shift
+    metrics:
+    - interventional MMD2
+    - J-FTSD
+    level: L2
+  - name: ETTh1
+    shift: non-stationary regime shift
+    metrics:
+    - OOD forecast MSE
+    - OOD forecast MAE
+    - proxy graph stability
+    level: L1/L2
+  - name: WeatherBench
+    shift: non-stationary regime shift
+    metrics:
+    - OOD forecast MSE
+    - OOD forecast MAE
+    - proxy graph stability
+    level: L1/L2
+single_primary_ablation_only:
+- id: C4b
+  label: C4b latent paired-frame SDE sub-block
+  primary_method: Hasan SDE
+  diagnostic_or_ablation_rows:
+  - Latent SDE (Wang)
+  reason: sole primary method (M=1); no between-method rank
+- id: C7-graph
+  label: C7-graph graph-conditioned CTEE
+  primary_method: PFD-BDCM
+  diagnostic_or_ablation_rows:
+  - CaTSG (graph-conditioned)
+  - CTVN (graph-conditioned)
+  - VGAN-CHG
+  reason: sole primary method (M=1); CaTSG/CTVN are in-cell ablations and VGAN-CHG is a surrogate diagnostic
+planned_future_work:
+- id: C9
+  label: External-validity Level-1/2 proxy block
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB1
+  label: Factual noise abduction vs reset noise
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB2
+  label: Temporal treatment-history ablation
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB3
+  label: True vs misspecified mechanism
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB4
+  label: Identifiability-boundary DGP variants
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB5
+  label: Target-aware vs target-free visual shortcut check
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB6
+  label: Re-scoring audit
+  status: In Progress (logged-estimator pass complete; remaining sub-checks planned)
+  excluded_from_active_counts: true
+- id: AB7
+  label: Backbone-matched diagnostic on C1-hid (shared 2-layer MLP hidden width 128)
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: AB8
+  label: Observable-only HPO diagnostic on C1-hid using MSE_recon/Var(x)
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+- id: Anytime-Budget-Response
+  label: Cross-cell anytime budget-response curves at 25/50/100% of R4 cap
+  status: Planned / Future-Work Specifications
+  excluded_from_active_counts: true
+diagnostic_cases:
+- cell: C8
+  label: Diagnostic given-mechanism case study
+  reason: TNCM-VAE and LCD do not share a DGP; no rankable contrast
+  location: Section 9.3.3 summary; full template in Appendix E.4 (tab:exp_ctee_mechanism)
+- cell: C2
+  label: Diagnostic partial-coverage source-separation block
+  reason: 'R1 partial method-suite coverage (unavailable method-suite pairs are not imputed) and R3 suite-specific mixing/noise assumptions; not rankable'
+  location: Section 9.1 / Appendix E
+budget_saturation_check:
+  trigger: diffusion/SDE method fails convergence certificate at primary GPU-minute cap
+  extra_gpu_minutes: 960
+  use: diagnostic saturation check only; not a ranking run
+hpo_design:
+  tuning_seeds: 3
+  per_suite_search: true  # HPO runs separately per method-suite pair; selected config reused across evaluation seeds of that suite
+  update_horizon:
+    rule: max(500, min(1250, round(0.125 * full_cell_updates)))
+    full_update_budgets:
+      C1-obs: 4000
+      C1-hid: 4000
+      C2: 4000
+      C3: 4000
+      C5: 4000
+      C6: 4000
+      C7-obs: 2000
+      C7-graph: 2000
+      C4: 10000
+      C8: 10000
+    by_cell:
+      C1-obs: 500
+      C1-hid: 500
+      C2: 500
+      C3: 500
+      C4: 1250
+      C5: 500
+      C6: 500
+      C7-obs: 500
+      C7-graph: 500
+      C8: 1250
+    note: 'u_full is the nominal full-training update budget of the cell budget policy, frozen before the run: 4,000 updates for the standard 240-GPU-min epoch-based cells (C1-obs, C1-hid, C2, C3, C5, C6), 2,000 updates for the longitudinal 480-GPU-min cells (C7-obs, C7-graph) and 10,000 steps for the step-based continuous-time and given-mechanism cells (C4, C8). The HPO horizon is 12.5% of u_full bounded to [500, 1,250]: the standard cells sit at the floor, the longitudinal cells are raised to the 500-update floor (12.5% of 2,000 is 250), and C4/C8 receive 12.5% of 10,000 = 1,250. The R4 budget itself remains the wall-clock cap with an unconstrained update ceiling: the 12.5% fraction fixes only the HPO trial horizon, not the training budget, and the realised update total is logged in the cost-soundness Pareto data.'
+  selection_rule:
+    hyperparameters: 'the minimiser lambda*_m trains every cell; the one-standard-error band Lambda_m^1SE is formed from the seed-level standard error of the frozen cell objective across the three tuning seeds'
+    c5_tie_breaker: 'in C5 only, the simplest configuration inside the 1-SE band is selected instead of the minimiser, ordered by smaller learning rate then stronger regularization (weight decay); the latent dimension d is fixed by the cell and is not a tie-breaker axis'
+    checkpoint: 'the selected hyperparameters are retrained on the three tuning seeds for the full cell budget; the frozen validation objective is evaluated every 500 updates on the standardized grid, and the earliest checkpoint inside the one-standard-error band is selected (Eq. 33) for every cell'
+  cell_objectives:
+    C1-obs: 1 - MCC + 0.1 * MSE_recon / Var(x)
+    C1-hid: 1 - MCC + 0.1 * MSE_recon / Var(x)
+    C2: 1 - MCC + 0.1 * MSE_recon / Var(x)
+    C3: SHD / d^2 + 0.1 * MSE_recon / Var(x); fallback 1 - MCC + 0.1 * MSE_recon / Var(x) when the native support is not an adjacency
+    C4: SHD / d^2 + 0.1 * MSE_recon / Var(x); fallback 1 - MCC + 0.1 * MSE_recon / Var(x) when the native coefficient object is unavailable
+    C5: 1 - MCC + 0.1 * MSE_recon / Var(x)
+    C6: 1 - MCC + 0.1 * MSE_recon / Var(x)
+    C7-obs: MSE(factual_hat, x) / Var(x)
+    C7-graph: MSE(factual_hat, x) / Var(x)
+    C8: MSE(factual_hat, x) / Var(x)
+    observational_controls: OOD forecast MSE
+  ctee_factual_objective_note: 'the C7-obs, C7-graph and C8 objective is factual reconstruction MSE only: no counterfactual error enters hyperparameter selection, so the ground-truth counterfactual of the held-out split cannot leak into model selection. The representation-balancing weights (balance, adversarial/critic, treatment-classifier, invariance) are tuned on that same frozen factual objective, matching the source papers, which tune on factual validation losses. Balance-weight sensitivity is audited post hoc without re-selection: the cell record logs the frozen objective and the native metrics across the balance-weight grid at the selected configuration, and a neighbouring weight inside the 1-SE factual band is reported as practically equivalent, never re-selected.'
+  normalization:
+    recovery: MCC is in [0,1]; the objective uses 1 - MCC
+    reconstruction: MSE divided by the variance of the validation target
+    structural: SHD divided by d^2
+    ctee: factual reconstruction MSE divided by the variance of the validation trajectory
+    weight: reconstruction/structural weight fixed at 0.1; no trial-dependent rescaling
+  sampler:
+    default: random_search
+    allowed: [random_search, optuna_tpe, optuna_gp]
+    invariance: every method in a cell uses the exact same sampler; samplers are never mixed across competitors in one cell
+  search_space:
+    common:
+      lr: {type: categorical, values: [0.0001, 0.0003, 0.001, 0.003]}
+      batch_size: {type: categorical, values: [32, 64, 128]}
+      weight_decay: {type: categorical, values: [0.0, 0.00001, 0.0001]}
+      grad_clip: {type: categorical, values: [0.5, 1.0]}
+    crl_elbo:
+      kl_weight: {type: categorical, values: [0.1, 0.5, 1.0, 2.0]}
+      prior_scale: {type: categorical, values: [0.5, 1.0, 2.0]}
+      applicability: 'ELBO/VAE-family axes; N/A for non-variational rows, and for any adapter that does not expose the axis (recorded as n/a in the trial log; the MOSAIC and LEAP/TDRL/NCTRL vendor adapters fix their past/future KL weights in the core)'
+    structural:
+      sparsity: {type: categorical, values: [0.001, 0.01, 0.1]}
+      acyclicity: {type: categorical, values: [0.00001, 0.0001, 0.001]}
+      applies_to:
+        sparsity: [IDOL, CaDRe, APPEX]
+        acyclicity: [IDOL, CaDRe]
+      note: 'IDOL gradient sparsity/transition-sparsity penalty and acyclicity weight; CaDRe alpha/beta sparsity and DAG penalties (CaDRe paper tunes the sparsity and DAG penalty); APPEX drift-sparsity penalty; the MOSAIC official adapter fixes its paper values and records these axes as n/a'
+    ctee:
+      balance_weight: {type: categorical, values: [0.01, 0.1, 0.5]}
+      adversarial_weight: {type: categorical, values: [0.1, 0.5, 1.0]}
+      guidance: {type: categorical, values: [0.1, 0.5, 1.0]}
+      treatment_classifier_weight: {type: categorical, values: [0.01, 0.1, 0.5]}
+      invariance_weight: {type: categorical, values: [0.01, 0.1, 0.5]}
+      applies_to:
+        balance_weight: [EDTS]
+        adversarial_weight: [CRN, GANITE, VGAN-CHG]
+        guidance: [CaTSG]
+        treatment_classifier_weight: [CTVN]
+        invariance_weight: [CITE-VAE]
+      applicability: 'adapters without the term record the axis as n/a (Causal Transformer, CEPAE, TNCM-VAE, LCD, PFD-BDCM, Fed-CausalDiff, Wu-IPTW)'
+    sde:
+      dt: {type: categorical, values: [0.05, 0.1, 0.2]}
+      diffusion_min: {type: categorical, values: [0.0001, 0.001, 0.01]}
+      isometry_weight: {type: categorical, values: [0.001, 0.01, 0.1]}
+      n_regions: {type: categorical, values: [2, 4, 8]}
+      applies_to:
+        dt: [APPEX, Gradient-flow SDE, CEGEN, Hasan SDE]
+        diffusion_min: [APPEX, Gradient-flow SDE, CEGEN]
+        isometry_weight: [Hasan SDE]
+        n_regions: [CEGEN]
+      note: 'dt is the Euler/transition step; diffusion_min is the numerical-diffusion floor; isometry_weight is the Hasan SDE permutation-isometry penalty; n_regions is the CEGEN localisation mesh (Deep Euler scheme)'
+    fixed_by_cell:
+      latent_dim: fixed to the suite's declared d; not tuned, so the returned object and ambiguity class stay comparable across methods
+      diffusion_steps: fixed by the backbone (8 in the shared protocol; 20 is the CaTSG default but is not used in the shared C7 cell)
+      patch_len_stride: fixed by PatchTST method defaults
+      hidden_width: fixed by the backbone and provenance
+  objective_note: the previous family-level objectives are replaced by the cell-level objectives above; every method inside a cell is scored on the same target and scale
+

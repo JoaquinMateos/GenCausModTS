@@ -1,0 +1,1846 @@
+{
+  "definitions": {
+    "oriented_metric": "higher-is-better metrics keep their sign; lower-is-better metrics are negated; zero-is-best metrics use -|value|, so every oriented profile is higher-is-better.",
+    "spearman_rho_method_profile": "Spearman rank correlation across methods between cross-suite mean oriented soundness and utility scores; catches a discordant performance profile.",
+    "median_within_suite_spearman": "median over suites of the within-suite Spearman correlation across methods.",
+    "paired_metric_contrast": "within each suite, metric values across methods are replaced by average percentile ranks; the paired contrast tests oriented soundness rank minus oriented utility rank over all suite x method observations (sign-flip/Wilcoxon, two-sided), with Holm adjustment across the cell's metric pairs. Diagnostic only, no rank.",
+    "tradeoff": "a discordant method pair ranks higher on soundness but lower on utility, or vice versa."
+  },
+  "cells": [
+    {
+      "cell": "C1-obs",
+      "metric_pairs": [
+        {
+          "cell": "C1-obs",
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "n_suites": 18,
+          "n_methods": 4,
+          "n_method_suite_observations": 72,
+          "spearman_rho_method_profile": 0.7999999999999999,
+          "spearman_p_method_profile": 0.2000000000000001,
+          "kendall_tau_method_profile": 0.6666666666666669,
+          "median_within_suite_spearman": 0.8999999999999999,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 1,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.16666666666666666
+          },
+          "paired_metric_contrast": {
+            "n": 72,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.04518372695209484,
+            "ci_high": 0.04518372695209484,
+            "p_raw": 0.8905854118965228,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CDHM": {
+              "oriented_soundness": 0.6525394794013765,
+              "oriented_utility": 0.7679250833061005
+            },
+            "LEAP": {
+              "oriented_soundness": 0.7156529176566335,
+              "oriented_utility": 0.784739116165373
+            },
+            "TDRL": {
+              "oriented_soundness": 0.7102698743343354,
+              "oriented_utility": 0.8382743666569392
+            },
+            "iVAE": {
+              "oriented_soundness": 0.597881823240055,
+              "oriented_utility": 0.675747683768471
+            }
+          }
+        },
+        {
+          "cell": "C1-obs",
+          "soundness_metric": "MCC",
+          "utility_metric": "DCI",
+          "n_suites": 18,
+          "n_methods": 4,
+          "n_method_suite_observations": 72,
+          "spearman_rho_method_profile": 1.0,
+          "spearman_p_method_profile": 0.0,
+          "kendall_tau_method_profile": 1.0,
+          "median_within_suite_spearman": 0.7999999999999999,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 72,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.05309717338775802,
+            "ci_high": 0.05309717338775802,
+            "p_raw": 0.9445318169386654,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CDHM": {
+              "oriented_soundness": 0.6525394794013765,
+              "oriented_utility": 0.3090777112716713
+            },
+            "LEAP": {
+              "oriented_soundness": 0.7156529176566335,
+              "oriented_utility": 0.34686013889306394
+            },
+            "TDRL": {
+              "oriented_soundness": 0.7102698743343354,
+              "oriented_utility": 0.3465668511270936
+            },
+            "iVAE": {
+              "oriented_soundness": 0.597881823240055,
+              "oriented_utility": 0.28285308023902334
+            }
+          }
+        },
+        {
+          "cell": "C1-obs",
+          "soundness_metric": "R2_d",
+          "utility_metric": "R2_lin",
+          "n_suites": 18,
+          "n_methods": 4,
+          "n_method_suite_observations": 72,
+          "spearman_rho_method_profile": 0.7999999999999999,
+          "spearman_p_method_profile": 0.2000000000000001,
+          "kendall_tau_method_profile": 0.6666666666666669,
+          "median_within_suite_spearman": 0.7999999999999999,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 1,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.16666666666666666
+          },
+          "paired_metric_contrast": {
+            "n": 72,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.054004883129497284,
+            "ci_high": 0.054004883129497284,
+            "p_raw": 0.9700088087582979,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CDHM": {
+              "oriented_soundness": 0.513164028289473,
+              "oriented_utility": 0.7679250833061005
+            },
+            "LEAP": {
+              "oriented_soundness": 0.5913106571397843,
+              "oriented_utility": 0.784739116165373
+            },
+            "TDRL": {
+              "oriented_soundness": 0.5656204254614638,
+              "oriented_utility": 0.8382743666569392
+            },
+            "iVAE": {
+              "oriented_soundness": 0.45382696170635867,
+              "oriented_utility": 0.675747683768471
+            }
+          }
+        },
+        {
+          "cell": "C1-obs",
+          "soundness_metric": "MCC",
+          "utility_metric": "MCC_Sp",
+          "n_suites": 18,
+          "n_methods": 4,
+          "n_method_suite_observations": 72,
+          "spearman_rho_method_profile": 1.0,
+          "spearman_p_method_profile": 0.0,
+          "kendall_tau_method_profile": 1.0,
+          "median_within_suite_spearman": 1.0,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 72,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.031179733812369534,
+            "ci_high": 0.031179733812369534,
+            "p_raw": 0.9628924377717183,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CDHM": {
+              "oriented_soundness": 0.6525394794013765,
+              "oriented_utility": 0.6385987624193564
+            },
+            "LEAP": {
+              "oriented_soundness": 0.7156529176566335,
+              "oriented_utility": 0.7044505883792876
+            },
+            "TDRL": {
+              "oriented_soundness": 0.7102698743343354,
+              "oriented_utility": 0.6985873199928336
+            },
+            "iVAE": {
+              "oriented_soundness": 0.597881823240055,
+              "oriented_utility": 0.5817330302336529
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cell": "C1-hid",
+      "metric_pairs": [
+        {
+          "cell": "C1-hid",
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "n_suites": 18,
+          "n_methods": 8,
+          "n_method_suite_observations": 144,
+          "spearman_rho_method_profile": 0.4285714285714286,
+          "spearman_p_method_profile": 0.2894032248467902,
+          "kendall_tau_method_profile": 0.42857142857142855,
+          "median_within_suite_spearman": 0.8095238095238096,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 8,
+            "total_method_pairs": 28,
+            "fraction_discordant": 0.2857142857142857
+          },
+          "paired_metric_contrast": {
+            "n": 144,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.03724969515088677,
+            "ci_high": 0.03724969515088677,
+            "p_raw": 0.7481232768130994,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CtrlNS": {
+              "oriented_soundness": 0.6431143441134028,
+              "oriented_utility": 0.7493943139910697
+            },
+            "DAG-VAE": {
+              "oriented_soundness": 0.6477050047781732,
+              "oriented_utility": 0.7446101645628612
+            },
+            "GCIM": {
+              "oriented_soundness": 0.6585715762443012,
+              "oriented_utility": 0.758696339196629
+            },
+            "LEAP": {
+              "oriented_soundness": 0.7076385339101156,
+              "oriented_utility": 0.739401464164257
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.7416465726163652,
+              "oriented_utility": 0.8424978726440006
+            },
+            "Regime-SSM": {
+              "oriented_soundness": 0.6856146367059813,
+              "oriented_utility": 0.7715664348668523
+            },
+            "TDRL": {
+              "oriented_soundness": 0.7032712396648195,
+              "oriented_utility": 0.831096135907703
+            },
+            "UDA": {
+              "oriented_soundness": 0.6543594873613782,
+              "oriented_utility": 0.7469871357083321
+            }
+          }
+        },
+        {
+          "cell": "C1-hid",
+          "soundness_metric": "MCC",
+          "utility_metric": "DCI",
+          "n_suites": 18,
+          "n_methods": 8,
+          "n_method_suite_observations": 144,
+          "spearman_rho_method_profile": 0.8333333333333335,
+          "spearman_p_method_profile": 0.010175540123456757,
+          "kendall_tau_method_profile": 0.7142857142857142,
+          "median_within_suite_spearman": 0.8214285714285716,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 4,
+            "total_method_pairs": 28,
+            "fraction_discordant": 0.14285714285714285
+          },
+          "paired_metric_contrast": {
+            "n": 144,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.03896141998969316,
+            "ci_high": 0.03896141998969316,
+            "p_raw": 0.85958556289687,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CtrlNS": {
+              "oriented_soundness": 0.6431143441134028,
+              "oriented_utility": 0.3110607338844125
+            },
+            "DAG-VAE": {
+              "oriented_soundness": 0.6477050047781732,
+              "oriented_utility": 0.32208597498800784
+            },
+            "GCIM": {
+              "oriented_soundness": 0.6585715762443012,
+              "oriented_utility": 0.3243092380100724
+            },
+            "LEAP": {
+              "oriented_soundness": 0.7076385339101156,
+              "oriented_utility": 0.3362385150428542
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.7416465726163652,
+              "oriented_utility": 0.3860749900084815
+            },
+            "Regime-SSM": {
+              "oriented_soundness": 0.6856146367059813,
+              "oriented_utility": 0.3474277891841797
+            },
+            "TDRL": {
+              "oriented_soundness": 0.7032712396648195,
+              "oriented_utility": 0.32968113852031117
+            },
+            "UDA": {
+              "oriented_soundness": 0.6543594873613782,
+              "oriented_utility": 0.33201645461060547
+            }
+          }
+        },
+        {
+          "cell": "C1-hid",
+          "soundness_metric": "R2_d",
+          "utility_metric": "R2_lin",
+          "n_suites": 18,
+          "n_methods": 8,
+          "n_method_suite_observations": 144,
+          "spearman_rho_method_profile": 0.4285714285714286,
+          "spearman_p_method_profile": 0.2894032248467902,
+          "kendall_tau_method_profile": 0.42857142857142855,
+          "median_within_suite_spearman": 0.6071428571428572,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 8,
+            "total_method_pairs": 28,
+            "fraction_discordant": 0.2857142857142857
+          },
+          "paired_metric_contrast": {
+            "n": 144,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.046458532338797646,
+            "ci_high": 0.046458532338797646,
+            "p_raw": 0.9805777194197114,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CtrlNS": {
+              "oriented_soundness": 0.5002165425537198,
+              "oriented_utility": 0.7493943139910697
+            },
+            "DAG-VAE": {
+              "oriented_soundness": 0.5104402702292435,
+              "oriented_utility": 0.7446101645628612
+            },
+            "GCIM": {
+              "oriented_soundness": 0.5145851368477343,
+              "oriented_utility": 0.758696339196629
+            },
+            "LEAP": {
+              "oriented_soundness": 0.5880022780401164,
+              "oriented_utility": 0.739401464164257
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.5992054033777148,
+              "oriented_utility": 0.8424978726440006
+            },
+            "Regime-SSM": {
+              "oriented_soundness": 0.5400515348615991,
+              "oriented_utility": 0.7715664348668523
+            },
+            "TDRL": {
+              "oriented_soundness": 0.5580364271602992,
+              "oriented_utility": 0.831096135907703
+            },
+            "UDA": {
+              "oriented_soundness": 0.510556662024,
+              "oriented_utility": 0.7469871357083321
+            }
+          }
+        },
+        {
+          "cell": "C1-hid",
+          "soundness_metric": "MCC",
+          "utility_metric": "MCC_Sp",
+          "n_suites": 18,
+          "n_methods": 8,
+          "n_method_suite_observations": 144,
+          "spearman_rho_method_profile": 1.0,
+          "spearman_p_method_profile": 0.0,
+          "kendall_tau_method_profile": 0.9999999999999998,
+          "median_within_suite_spearman": 1.0,
+          "n_suites_within_suite_spearman": 18,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 28,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 144,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.010890047949609134,
+            "ci_high": 0.010890047949609134,
+            "p_raw": 0.7451419461665256,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CtrlNS": {
+              "oriented_soundness": 0.6431143441134028,
+              "oriented_utility": 0.6276397027697609
+            },
+            "DAG-VAE": {
+              "oriented_soundness": 0.6477050047781732,
+              "oriented_utility": 0.633320194719724
+            },
+            "GCIM": {
+              "oriented_soundness": 0.6585715762443012,
+              "oriented_utility": 0.6427651619842565
+            },
+            "LEAP": {
+              "oriented_soundness": 0.7076385339101156,
+              "oriented_utility": 0.6944140226276263
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.7416465726163652,
+              "oriented_utility": 0.7308165388987429
+            },
+            "Regime-SSM": {
+              "oriented_soundness": 0.6856146367059813,
+              "oriented_utility": 0.6716266809860798
+            },
+            "TDRL": {
+              "oriented_soundness": 0.7032712396648195,
+              "oriented_utility": 0.6921791451665804
+            },
+            "UDA": {
+              "oriented_soundness": 0.6543594873613782,
+              "oriented_utility": 0.6411718756164297
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cell": "C2",
+      "metric_pairs": [
+        {
+          "cell": "C2",
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "n_suites": 13,
+          "n_methods": 3,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": -0.5,
+          "spearman_p_method_profile": 0.6666666666666666,
+          "kendall_tau_method_profile": -0.33333333333333337,
+          "median_within_suite_spearman": 0.5,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 2,
+            "total_method_pairs": 3,
+            "fraction_discordant": 0.6666666666666666
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": 3.7007434154171884e-18,
+            "ci_low": -0.09941388859159167,
+            "ci_high": 0.09941388859159167,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CaRiNG": {
+              "oriented_soundness": 0.5637508993347485,
+              "oriented_utility": 0.5751769552628199
+            },
+            "DCL": {
+              "oriented_soundness": 0.5382215905648011,
+              "oriented_utility": 0.59365326326627
+            },
+            "SNICA": {
+              "oriented_soundness": 0.5266432590782643,
+              "oriented_utility": 0.592878752698501
+            }
+          }
+        },
+        {
+          "cell": "C2",
+          "soundness_metric": "MCC",
+          "utility_metric": "DCI",
+          "n_suites": 13,
+          "n_methods": 3,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": 1.0,
+          "spearman_p_method_profile": 0.0,
+          "kendall_tau_method_profile": 1.0,
+          "median_within_suite_spearman": 0.75,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 3,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": 3.7007434154171884e-18,
+            "ci_low": -0.08801267047944132,
+            "ci_high": 0.08801267047944132,
+            "p_raw": 0.9049455586188591,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CaRiNG": {
+              "oriented_soundness": 0.5637508993347485,
+              "oriented_utility": 0.23992215250584747
+            },
+            "DCL": {
+              "oriented_soundness": 0.5382215905648011,
+              "oriented_utility": 0.2340191162988961
+            },
+            "SNICA": {
+              "oriented_soundness": 0.5266432590782643,
+              "oriented_utility": 0.23347773803465324
+            }
+          }
+        },
+        {
+          "cell": "C2",
+          "soundness_metric": "R2_d",
+          "utility_metric": "R2_lin",
+          "n_suites": 13,
+          "n_methods": 3,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": -1.0,
+          "spearman_p_method_profile": 0.0,
+          "kendall_tau_method_profile": -1.0,
+          "median_within_suite_spearman": 0.5,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 3,
+            "total_method_pairs": 3,
+            "fraction_discordant": 1.0
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": 3.7007434154171884e-18,
+            "ci_low": -0.12010001994111448,
+            "ci_high": 0.12010001994111448,
+            "p_raw": 0.8603729875879891,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CaRiNG": {
+              "oriented_soundness": 0.3390156458371138,
+              "oriented_utility": 0.5751769552628199
+            },
+            "DCL": {
+              "oriented_soundness": 0.3276173899428689,
+              "oriented_utility": 0.59365326326627
+            },
+            "SNICA": {
+              "oriented_soundness": 0.33177349589239463,
+              "oriented_utility": 0.592878752698501
+            }
+          }
+        },
+        {
+          "cell": "C2",
+          "soundness_metric": "MCC",
+          "utility_metric": "MCC_Sp",
+          "n_suites": 13,
+          "n_methods": 3,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": 1.0,
+          "spearman_p_method_profile": 0.0,
+          "kendall_tau_method_profile": 1.0,
+          "median_within_suite_spearman": 1.0,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 3,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.056615692347334434,
+            "ci_high": 0.056615692347334434,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CaRiNG": {
+              "oriented_soundness": 0.5637508993347485,
+              "oriented_utility": 0.5473016165550585
+            },
+            "DCL": {
+              "oriented_soundness": 0.5382215905648011,
+              "oriented_utility": 0.5203234192523202
+            },
+            "SNICA": {
+              "oriented_soundness": 0.5266432590782643,
+              "oriented_utility": 0.5113050603788285
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cell": "C3",
+      "metric_pairs": [
+        {
+          "cell": "C3",
+          "soundness_metric": "SHD",
+          "utility_metric": "MCC",
+          "n_suites": 0,
+          "n_methods": 0,
+          "n_method_suite_observations": 0,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 0,
+            "fraction_discordant": null
+          },
+          "paired_metric_contrast": {
+            "n": 0,
+            "hl_shift": null,
+            "mean_diff": null,
+            "ci_low": null,
+            "ci_high": null,
+            "p_raw": null,
+            "test": null
+          },
+          "method_profiles": {}
+        },
+        {
+          "cell": "C3",
+          "soundness_metric": "SHD",
+          "utility_metric": "F1",
+          "n_suites": 10,
+          "n_methods": 3,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": -0.5,
+          "spearman_p_method_profile": 0.6666666666666666,
+          "kendall_tau_method_profile": -0.33333333333333337,
+          "median_within_suite_spearman": 0.0,
+          "n_suites_within_suite_spearman": 10,
+          "tradeoff": {
+            "discordant_method_pairs": 2,
+            "total_method_pairs": 3,
+            "fraction_discordant": 0.6666666666666666
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": -7.401486830834377e-18,
+            "ci_low": -0.1434140043538106,
+            "ci_high": 0.1434140043538106,
+            "p_raw": 0.9213185385439016,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CaDRe": {
+              "oriented_soundness": -7.390000000000001,
+              "oriented_utility": 0.3602417567195803
+            },
+            "Diff. causal discovery": {
+              "oriented_soundness": -6.889999999999999,
+              "oriented_utility": 0.4789391863325026
+            },
+            "IDOL": {
+              "oriented_soundness": -7.9799999999999995,
+              "oriented_utility": 0.5158627032839832
+            }
+          }
+        },
+        {
+          "cell": "C3",
+          "soundness_metric": "SHD",
+          "utility_metric": "AUPRC",
+          "n_suites": 10,
+          "n_methods": 3,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": -0.5,
+          "spearman_p_method_profile": 0.6666666666666666,
+          "kendall_tau_method_profile": -0.33333333333333337,
+          "median_within_suite_spearman": 0.5,
+          "n_suites_within_suite_spearman": 10,
+          "tradeoff": {
+            "discordant_method_pairs": 2,
+            "total_method_pairs": 3,
+            "fraction_discordant": 0.6666666666666666
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": 3.7007434154171884e-18,
+            "ci_low": -0.125537132812737,
+            "ci_high": 0.125537132812737,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CaDRe": {
+              "oriented_soundness": -7.390000000000001,
+              "oriented_utility": 0.45682352213071364
+            },
+            "Diff. causal discovery": {
+              "oriented_soundness": -6.889999999999999,
+              "oriented_utility": 0.5859952658441306
+            },
+            "IDOL": {
+              "oriented_soundness": -7.9799999999999995,
+              "oriented_utility": 0.5918950482031411
+            }
+          }
+        },
+        {
+          "cell": "C3",
+          "soundness_metric": "SHD",
+          "utility_metric": "R2_lin",
+          "n_suites": 0,
+          "n_methods": 0,
+          "n_method_suite_observations": 0,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 0,
+            "fraction_discordant": null
+          },
+          "paired_metric_contrast": {
+            "n": 0,
+            "hl_shift": null,
+            "mean_diff": null,
+            "ci_low": null,
+            "ci_high": null,
+            "p_raw": null,
+            "test": null
+          },
+          "method_profiles": {}
+        },
+        {
+          "cell": "C3",
+          "soundness_metric": "AUPRC",
+          "utility_metric": "MCC",
+          "n_suites": 0,
+          "n_methods": 0,
+          "n_method_suite_observations": 0,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 0,
+            "fraction_discordant": null
+          },
+          "paired_metric_contrast": {
+            "n": 0,
+            "hl_shift": null,
+            "mean_diff": null,
+            "ci_low": null,
+            "ci_high": null,
+            "p_raw": null,
+            "test": null
+          },
+          "method_profiles": {}
+        },
+        {
+          "cell": "C3",
+          "soundness_metric": "F1",
+          "utility_metric": "MCC",
+          "n_suites": 0,
+          "n_methods": 0,
+          "n_method_suite_observations": 0,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 0,
+            "fraction_discordant": null
+          },
+          "paired_metric_contrast": {
+            "n": 0,
+            "hl_shift": null,
+            "mean_diff": null,
+            "ci_low": null,
+            "ci_high": null,
+            "p_raw": null,
+            "test": null
+          },
+          "method_profiles": {}
+        },
+        {
+          "cell": "C3",
+          "soundness_metric": "Coeff_error",
+          "utility_metric": "MCC",
+          "n_suites": 0,
+          "n_methods": 0,
+          "n_method_suite_observations": 0,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 0,
+            "fraction_discordant": null
+          },
+          "paired_metric_contrast": {
+            "n": 0,
+            "hl_shift": null,
+            "mean_diff": null,
+            "ci_low": null,
+            "ci_high": null,
+            "p_raw": null,
+            "test": null
+          },
+          "method_profiles": {}
+        }
+      ]
+    },
+    {
+      "cell": "C4a",
+      "metric_pairs": [
+        {
+          "cell": "C4a",
+          "soundness_metric": "SHD",
+          "utility_metric": "W2",
+          "n_suites": 0,
+          "n_methods": 0,
+          "n_method_suite_observations": 0,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 0,
+            "fraction_discordant": null
+          },
+          "paired_metric_contrast": {
+            "n": 0,
+            "hl_shift": null,
+            "mean_diff": null,
+            "ci_low": null,
+            "ci_high": null,
+            "p_raw": null,
+            "test": null
+          },
+          "method_profiles": {}
+        }
+      ]
+    },
+    {
+      "cell": "C4b",
+      "metric_pairs": [
+        {
+          "cell": "C4b",
+          "soundness_metric": "SHD",
+          "utility_metric": "F1",
+          "n_suites": 6,
+          "n_methods": 2,
+          "n_method_suite_observations": 12,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 1,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 12,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "Hasan SDE": {
+              "oriented_soundness": -3.8333333333333335,
+              "oriented_utility": 0.8111111111111112
+            },
+            "Latent SDE (Wang)": {
+              "oriented_soundness": -2.233333333333333,
+              "oriented_utility": 0.8341654146220709
+            }
+          }
+        },
+        {
+          "cell": "C4b",
+          "soundness_metric": "SHD",
+          "utility_metric": "AUPRC",
+          "n_suites": 3,
+          "n_methods": 2,
+          "n_method_suite_observations": 6,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 1,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 6,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.331860687982758,
+            "ci_high": 0.331860687982758,
+            "p_raw": 1.0,
+            "test": "paired_sign_flip",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "Hasan SDE": {
+              "oriented_soundness": -7.666666666666667,
+              "oriented_utility": 0.5076427276427277
+            },
+            "Latent SDE (Wang)": {
+              "oriented_soundness": -4.25,
+              "oriented_utility": 0.6756397075147076
+            }
+          }
+        },
+        {
+          "cell": "C4b",
+          "soundness_metric": "SHD",
+          "utility_metric": "Coeff_error",
+          "n_suites": 6,
+          "n_methods": 2,
+          "n_method_suite_observations": 12,
+          "spearman_rho_method_profile": null,
+          "spearman_p_method_profile": null,
+          "kendall_tau_method_profile": null,
+          "median_within_suite_spearman": null,
+          "n_suites_within_suite_spearman": 0,
+          "tradeoff": {
+            "discordant_method_pairs": 0,
+            "total_method_pairs": 1,
+            "fraction_discordant": 0.0
+          },
+          "paired_metric_contrast": {
+            "n": 12,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.20319190873429888,
+            "ci_high": 0.20319190873429888,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "Hasan SDE": {
+              "oriented_soundness": -3.8333333333333335,
+              "oriented_utility": -2.4485356157024705
+            },
+            "Latent SDE (Wang)": {
+              "oriented_soundness": -2.233333333333333,
+              "oriented_utility": -1.0117875084280967
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cell": "C5",
+      "metric_pairs": [
+        {
+          "cell": "C5",
+          "soundness_metric": "MCC",
+          "utility_metric": "Isolation",
+          "n_suites": 6,
+          "n_methods": 4,
+          "n_method_suite_observations": 24,
+          "spearman_rho_method_profile": -0.7999999999999999,
+          "spearman_p_method_profile": 0.2000000000000001,
+          "kendall_tau_method_profile": -0.6666666666666669,
+          "median_within_suite_spearman": -0.19999999999999998,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 5,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.8333333333333334
+          },
+          "paired_metric_contrast": {
+            "n": 24,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.18151542690988204,
+            "ci_high": 0.18151542690988204,
+            "p_raw": 0.9570364262706997,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CITRIS": {
+              "oriented_soundness": 0.3193792128935456,
+              "oriented_utility": -0.5524218456710629
+            },
+            "CITRIS-NF": {
+              "oriented_soundness": 0.3620419592907031,
+              "oriented_utility": -0.5665356874960982
+            },
+            "iCITRIS": {
+              "oriented_soundness": 0.33631693199276924,
+              "oriented_utility": -0.5610807364301161
+            },
+            "iSSM": {
+              "oriented_soundness": 0.19722536449941497,
+              "oriented_utility": -0.5578871033565513
+            }
+          }
+        },
+        {
+          "cell": "C5",
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "n_suites": 6,
+          "n_methods": 4,
+          "n_method_suite_observations": 24,
+          "spearman_rho_method_profile": -0.39999999999999997,
+          "spearman_p_method_profile": 0.6,
+          "kendall_tau_method_profile": -0.3333333333333334,
+          "median_within_suite_spearman": -0.7999999999999999,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 4,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.6666666666666666
+          },
+          "paired_metric_contrast": {
+            "n": 24,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.21790747227608273,
+            "ci_high": 0.21790747227608273,
+            "p_raw": 0.9868218725638007,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CITRIS": {
+              "oriented_soundness": 0.3193792128935456,
+              "oriented_utility": -0.21537852901653465
+            },
+            "CITRIS-NF": {
+              "oriented_soundness": 0.3620419592907031,
+              "oriented_utility": -0.20163133562735344
+            },
+            "iCITRIS": {
+              "oriented_soundness": 0.33631693199276924,
+              "oriented_utility": -0.23318788955023437
+            },
+            "iSSM": {
+              "oriented_soundness": 0.19722536449941497,
+              "oriented_utility": -0.08140553996939705
+            }
+          }
+        },
+        {
+          "cell": "C5",
+          "soundness_metric": "R2_d",
+          "utility_metric": "Isolation",
+          "n_suites": 6,
+          "n_methods": 4,
+          "n_method_suite_observations": 24,
+          "spearman_rho_method_profile": -0.7999999999999999,
+          "spearman_p_method_profile": 0.2000000000000001,
+          "kendall_tau_method_profile": -0.6666666666666669,
+          "median_within_suite_spearman": 0.0,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 5,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.8333333333333334
+          },
+          "paired_metric_contrast": {
+            "n": 24,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.18151542690988204,
+            "ci_high": 0.18151542690988204,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CITRIS": {
+              "oriented_soundness": 0.2155680045794982,
+              "oriented_utility": -0.5524218456710629
+            },
+            "CITRIS-NF": {
+              "oriented_soundness": 0.23223346275015033,
+              "oriented_utility": -0.5665356874960982
+            },
+            "iCITRIS": {
+              "oriented_soundness": 0.2259102400186617,
+              "oriented_utility": -0.5610807364301161
+            },
+            "iSSM": {
+              "oriented_soundness": 0.09161366130073023,
+              "oriented_utility": -0.5578871033565513
+            }
+          }
+        },
+        {
+          "cell": "C5",
+          "soundness_metric": "DCI",
+          "utility_metric": "Isolation",
+          "n_suites": 6,
+          "n_methods": 4,
+          "n_method_suite_observations": 24,
+          "spearman_rho_method_profile": -0.7999999999999999,
+          "spearman_p_method_profile": 0.2000000000000001,
+          "kendall_tau_method_profile": -0.6666666666666669,
+          "median_within_suite_spearman": -0.30000000000000004,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 5,
+            "total_method_pairs": 6,
+            "fraction_discordant": 0.8333333333333334
+          },
+          "paired_metric_contrast": {
+            "n": 24,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.18935420106185058,
+            "ci_high": 0.18935420106185058,
+            "p_raw": 1.0,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CITRIS": {
+              "oriented_soundness": 0.14693543957327881,
+              "oriented_utility": -0.5524218456710629
+            },
+            "CITRIS-NF": {
+              "oriented_soundness": 0.15292989178215893,
+              "oriented_utility": -0.5665356874960982
+            },
+            "iCITRIS": {
+              "oriented_soundness": 0.15085170732887263,
+              "oriented_utility": -0.5610807364301161
+            },
+            "iSSM": {
+              "oriented_soundness": 0.0874793333391638,
+              "oriented_utility": -0.5578871033565513
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cell": "C6",
+      "metric_pairs": [
+        {
+          "cell": "C6",
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "n_suites": 6,
+          "n_methods": 5,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": -0.8999999999999998,
+          "spearman_p_method_profile": 0.03738607346849874,
+          "kendall_tau_method_profile": -0.7999999999999999,
+          "median_within_suite_spearman": -0.75,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 9,
+            "total_method_pairs": 10,
+            "fraction_discordant": 0.9
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": 5.551115123125783e-18,
+            "ci_low": -0.1931582725549899,
+            "ci_high": 0.1931582725549899,
+            "p_raw": 0.8925732546227003,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "LEAP": {
+              "oriented_soundness": 0.032282744216111804,
+              "oriented_utility": -0.04451232689714905
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.13829089682549237,
+              "oriented_utility": -0.06274950076322837
+            },
+            "SlowVAE": {
+              "oriented_soundness": 0.087856567868342,
+              "oriented_utility": -0.06611123104673251
+            },
+            "TDRL": {
+              "oriented_soundness": 0.1726362184310953,
+              "oriented_utility": -0.07791002894462327
+            },
+            "iVAE": {
+              "oriented_soundness": 0.18149620639160272,
+              "oriented_utility": -0.15153388685801827
+            }
+          }
+        },
+        {
+          "cell": "C6",
+          "soundness_metric": "R2_d",
+          "utility_metric": "R2_s",
+          "n_suites": 6,
+          "n_methods": 5,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": -0.6,
+          "spearman_p_method_profile": 0.28475697986529386,
+          "kendall_tau_method_profile": -0.39999999999999997,
+          "median_within_suite_spearman": -0.9999999999999999,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 7,
+            "total_method_pairs": 10,
+            "fraction_discordant": 0.7
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": -3.7007434154171884e-18,
+            "ci_low": -0.20755655656319366,
+            "ci_high": 0.20755655656319366,
+            "p_raw": 0.9073929965212234,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "LEAP": {
+              "oriented_soundness": 0.037972103329010624,
+              "oriented_utility": -0.04451232689714905
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.03490428541718723,
+              "oriented_utility": -0.06274950076322837
+            },
+            "SlowVAE": {
+              "oriented_soundness": 0.023214353862710202,
+              "oriented_utility": -0.06611123104673251
+            },
+            "TDRL": {
+              "oriented_soundness": 0.05312209326766807,
+              "oriented_utility": -0.07791002894462327
+            },
+            "iVAE": {
+              "oriented_soundness": 0.10693936425736127,
+              "oriented_utility": -0.15153388685801827
+            }
+          }
+        },
+        {
+          "cell": "C6",
+          "soundness_metric": "DCI",
+          "utility_metric": "R2_s",
+          "n_suites": 6,
+          "n_methods": 5,
+          "n_method_suite_observations": 30,
+          "spearman_rho_method_profile": 0.0,
+          "spearman_p_method_profile": 1.0,
+          "kendall_tau_method_profile": -0.19999999999999998,
+          "median_within_suite_spearman": -0.3,
+          "n_suites_within_suite_spearman": 6,
+          "tradeoff": {
+            "discordant_method_pairs": 6,
+            "total_method_pairs": 10,
+            "fraction_discordant": 0.6
+          },
+          "paired_metric_contrast": {
+            "n": 30,
+            "hl_shift": 0.0,
+            "mean_diff": -5.551115123125783e-18,
+            "ci_low": -0.17431750100691795,
+            "ci_high": 0.17431750100691795,
+            "p_raw": 0.9633067663464445,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "LEAP": {
+              "oriented_soundness": 0.23665474621586444,
+              "oriented_utility": -0.04451232689714905
+            },
+            "NCTRL": {
+              "oriented_soundness": 0.06623394344504359,
+              "oriented_utility": -0.06274950076322837
+            },
+            "SlowVAE": {
+              "oriented_soundness": 0.0666118336696563,
+              "oriented_utility": -0.06611123104673251
+            },
+            "TDRL": {
+              "oriented_soundness": 0.07007697067100653,
+              "oriented_utility": -0.07791002894462327
+            },
+            "iVAE": {
+              "oriented_soundness": 0.08965942544846245,
+              "oriented_utility": -0.15153388685801827
+            }
+          }
+        }
+      ]
+    },
+    {
+      "cell": "C7-obs",
+      "metric_pairs": [
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": -0.2121212121212121,
+          "spearman_p_method_profile": 0.5563057751029298,
+          "kendall_tau_method_profile": -0.15555555555555553,
+          "median_within_suite_spearman": 0.309090909090909,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 26,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.5777777777777777
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": -0.04999999999999999,
+            "mean_diff": 1.982541115402065e-18,
+            "ci_low": -0.08847473173089634,
+            "ci_high": 0.08847473173089634,
+            "p_raw": 0.557667420871941,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -1.1143974506057326,
+              "oriented_utility": -11.134239299808229
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -1.110538326667784,
+              "oriented_utility": -11.055079688983303
+            },
+            "CRN": {
+              "oriented_soundness": 0.37909752455857265,
+              "oriented_utility": -12.054125970389162
+            },
+            "CTVN": {
+              "oriented_soundness": -1.2324863115219546,
+              "oriented_utility": -10.827821978713784
+            },
+            "CaTSG": {
+              "oriented_soundness": -0.47949910341578156,
+              "oriented_utility": -10.061232315003872
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -0.9454233440048389,
+              "oriented_utility": -8.645334991174085
+            },
+            "EDTS": {
+              "oriented_soundness": 0.4149125023077903,
+              "oriented_utility": -17.647692428742136
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -1.1635541430128615,
+              "oriented_utility": -11.50985588271703
+            },
+            "GANITE": {
+              "oriented_soundness": -0.2776064534841044,
+              "oriented_utility": -9.531228823959825
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -1.0269633210843436,
+              "oriented_utility": -11.702121165394784
+            }
+          }
+        },
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_s",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": 0.28484848484848485,
+          "spearman_p_method_profile": 0.4250381548921453,
+          "kendall_tau_method_profile": 0.24444444444444444,
+          "median_within_suite_spearman": -0.22424242424242422,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 17,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.37777777777777777
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": -1.3877787807814457e-17,
+            "mean_diff": -7.533656238527847e-18,
+            "ci_low": -0.10413228455235483,
+            "ci_high": 0.1041322845523548,
+            "p_raw": 0.7889313650548102,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -1.1143974506057326,
+              "oriented_utility": -0.6524816488181907
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -1.110538326667784,
+              "oriented_utility": -0.7371077360784902
+            },
+            "CRN": {
+              "oriented_soundness": 0.37909752455857265,
+              "oriented_utility": -0.6730143088714353
+            },
+            "CTVN": {
+              "oriented_soundness": -1.2324863115219546,
+              "oriented_utility": -0.7559108078546289
+            },
+            "CaTSG": {
+              "oriented_soundness": -0.47949910341578156,
+              "oriented_utility": -0.6866592925574099
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -0.9454233440048389,
+              "oriented_utility": -0.689431074647499
+            },
+            "EDTS": {
+              "oriented_soundness": 0.4149125023077903,
+              "oriented_utility": -0.6839578232262283
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -1.1635541430128615,
+              "oriented_utility": -0.7317781753505448
+            },
+            "GANITE": {
+              "oriented_soundness": -0.2776064534841044,
+              "oriented_utility": -0.8140699615435941
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -1.0269633210843436,
+              "oriented_utility": -0.8222472204095018
+            }
+          }
+        },
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "Skill",
+          "utility_metric": "Rev",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": 0.4424242424242424,
+          "spearman_p_method_profile": 0.20042268671194216,
+          "kendall_tau_method_profile": 0.28888888888888886,
+          "median_within_suite_spearman": 0.23636363636363633,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 16,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.35555555555555557
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": 0.0,
+            "mean_diff": 0.0,
+            "ci_low": -0.08437510437135952,
+            "ci_high": 0.08437510437135952,
+            "p_raw": 0.795016385323396,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -1.1143974506057326,
+              "oriented_utility": -4.189283141374056
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -1.110538326667784,
+              "oriented_utility": -18.922555178403854
+            },
+            "CRN": {
+              "oriented_soundness": 0.37909752455857265,
+              "oriented_utility": -3.8820016507591526
+            },
+            "CTVN": {
+              "oriented_soundness": -1.2324863115219546,
+              "oriented_utility": -14.954261813419205
+            },
+            "CaTSG": {
+              "oriented_soundness": -0.47949910341578156,
+              "oriented_utility": -0.9682234742279564
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -0.9454233440048389,
+              "oriented_utility": -8.312769795954228
+            },
+            "EDTS": {
+              "oriented_soundness": 0.4149125023077903,
+              "oriented_utility": -5.4225992889808765
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -1.1635541430128615,
+              "oriented_utility": -9.138746580055782
+            },
+            "GANITE": {
+              "oriented_soundness": -0.2776064534841044,
+              "oriented_utility": -9.591649093372482
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -1.0269633210843436,
+              "oriented_utility": -19.077680661209996
+            }
+          }
+        },
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "Skill",
+          "utility_metric": "MMD2_l",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": -0.11515151515151514,
+          "spearman_p_method_profile": 0.7514196523258484,
+          "kendall_tau_method_profile": -0.15555555555555553,
+          "median_within_suite_spearman": 0.34545454545454546,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 26,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.5777777777777777
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": 0.0,
+            "mean_diff": -3.9650822308041304e-19,
+            "ci_low": -0.07985974739871379,
+            "ci_high": 0.07985974739871379,
+            "p_raw": 0.8003990672072748,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -1.1143974506057326,
+              "oriented_utility": -0.44993062700544073
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -1.110538326667784,
+              "oriented_utility": -0.46944575565201896
+            },
+            "CRN": {
+              "oriented_soundness": 0.37909752455857265,
+              "oriented_utility": -0.42319315842219757
+            },
+            "CTVN": {
+              "oriented_soundness": -1.2324863115219546,
+              "oriented_utility": -0.4438187403338296
+            },
+            "CaTSG": {
+              "oriented_soundness": -0.47949910341578156,
+              "oriented_utility": -0.5080434816224234
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -0.9454233440048389,
+              "oriented_utility": -0.4483798137732915
+            },
+            "EDTS": {
+              "oriented_soundness": 0.4149125023077903,
+              "oriented_utility": -0.4205443016120366
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -1.1635541430128615,
+              "oriented_utility": -0.4015637755393982
+            },
+            "GANITE": {
+              "oriented_soundness": -0.2776064534841044,
+              "oriented_utility": -0.5227337658405304
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -1.0269633210843436,
+              "oriented_utility": -0.48155409182821
+            }
+          }
+        },
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "PEHE",
+          "utility_metric": "Rev",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": -0.32121212121212117,
+          "spearman_p_method_profile": 0.3654683104386705,
+          "kendall_tau_method_profile": -0.15555555555555553,
+          "median_within_suite_spearman": 0.2606060606060606,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 26,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.5777777777777777
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": 0.0,
+            "mean_diff": 2.7755575615628915e-18,
+            "ci_low": -0.08388540142891297,
+            "ci_high": 0.08388540142891297,
+            "p_raw": 0.9090045142222807,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -46.530901175311634,
+              "oriented_utility": -4.189283141374056
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -43.163976543716025,
+              "oriented_utility": -18.922555178403854
+            },
+            "CRN": {
+              "oriented_soundness": -59.1858788626335,
+              "oriented_utility": -3.8820016507591526
+            },
+            "CTVN": {
+              "oriented_soundness": -45.01649844816753,
+              "oriented_utility": -14.954261813419205
+            },
+            "CaTSG": {
+              "oriented_soundness": -47.64702238802399,
+              "oriented_utility": -0.9682234742279564
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -77.12128484887737,
+              "oriented_utility": -8.312769795954228
+            },
+            "EDTS": {
+              "oriented_soundness": -66.52591167467514,
+              "oriented_utility": -5.4225992889808765
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -52.006523556794434,
+              "oriented_utility": -9.138746580055782
+            },
+            "GANITE": {
+              "oriented_soundness": -82.10095648967794,
+              "oriented_utility": -9.591649093372482
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -46.98684406855277,
+              "oriented_utility": -19.077680661209996
+            }
+          }
+        },
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "PEHE",
+          "utility_metric": "CF_MAE_l",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": -0.12727272727272726,
+          "spearman_p_method_profile": 0.7260570147627894,
+          "kendall_tau_method_profile": 0.022222222222222223,
+          "median_within_suite_spearman": 0.309090909090909,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 22,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.4888888888888889
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": -1.3877787807814457e-17,
+            "mean_diff": -4.758098676964957e-18,
+            "ci_low": -0.08706655592413347,
+            "ci_high": 0.08706655592413347,
+            "p_raw": 0.9714409805735622,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -46.530901175311634,
+              "oriented_utility": -11.134239299808229
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -43.163976543716025,
+              "oriented_utility": -11.055079688983303
+            },
+            "CRN": {
+              "oriented_soundness": -59.1858788626335,
+              "oriented_utility": -12.054125970389162
+            },
+            "CTVN": {
+              "oriented_soundness": -45.01649844816753,
+              "oriented_utility": -10.827821978713784
+            },
+            "CaTSG": {
+              "oriented_soundness": -47.64702238802399,
+              "oriented_utility": -10.061232315003872
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -77.12128484887737,
+              "oriented_utility": -8.645334991174085
+            },
+            "EDTS": {
+              "oriented_soundness": -66.52591167467514,
+              "oriented_utility": -17.647692428742136
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -52.006523556794434,
+              "oriented_utility": -11.50985588271703
+            },
+            "GANITE": {
+              "oriented_soundness": -82.10095648967794,
+              "oriented_utility": -9.531228823959825
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -46.98684406855277,
+              "oriented_utility": -11.702121165394784
+            }
+          }
+        },
+        {
+          "cell": "C7-obs",
+          "soundness_metric": "epsilon_ATE",
+          "utility_metric": "CF_MBE_l",
+          "n_suites": 7,
+          "n_methods": 10,
+          "n_method_suite_observations": 70,
+          "spearman_rho_method_profile": 0.13939393939393938,
+          "spearman_p_method_profile": 0.7009318849100583,
+          "kendall_tau_method_profile": 0.19999999999999998,
+          "median_within_suite_spearman": 0.32121212121212117,
+          "n_suites_within_suite_spearman": 7,
+          "tradeoff": {
+            "discordant_method_pairs": 18,
+            "total_method_pairs": 45,
+            "fraction_discordant": 0.4
+          },
+          "paired_metric_contrast": {
+            "n": 70,
+            "hl_shift": 0.0,
+            "mean_diff": -2.3790493384824783e-18,
+            "ci_low": -0.0771304829343697,
+            "ci_high": 0.0771304829343697,
+            "p_raw": 0.9598725895913085,
+            "test": "wilcoxon_signed_rank",
+            "p_holm_within_cell": 1.0
+          },
+          "method_profiles": {
+            "CEPAE": {
+              "oriented_soundness": -22.80229918499078,
+              "oriented_utility": -2.422103799693286
+            },
+            "CITE-VAE": {
+              "oriented_soundness": -17.16959923178656,
+              "oriented_utility": -3.474967198180301
+            },
+            "CRN": {
+              "oriented_soundness": -34.57363370550531,
+              "oriented_utility": -8.232775143587164
+            },
+            "CTVN": {
+              "oriented_soundness": -13.959047306240867,
+              "oriented_utility": -1.4975650548934938
+            },
+            "CaTSG": {
+              "oriented_soundness": -30.62411116291104,
+              "oriented_utility": -4.579899110112871
+            },
+            "Causal Transformer": {
+              "oriented_soundness": -64.35448911228617,
+              "oriented_utility": -2.9030629415597238
+            },
+            "EDTS": {
+              "oriented_soundness": -50.5562475008624,
+              "oriented_utility": -14.461324968082563
+            },
+            "Fed-CausalDiff": {
+              "oriented_soundness": -33.12645661483652,
+              "oriented_utility": -5.7524877166242465
+            },
+            "GANITE": {
+              "oriented_soundness": -70.74188521984699,
+              "oriented_utility": -1.0680459075740407
+            },
+            "Wu-IPTW": {
+              "oriented_soundness": -25.495376208081144,
+              "oriented_utility": -6.595953195648534
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

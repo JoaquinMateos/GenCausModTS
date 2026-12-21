@@ -1,0 +1,66 @@
+\begin{table}[!p]
+\centering
+\fontsize{5.5}{6.2}\selectfont
+\setlength{\tabcolsep}{0.6pt}
+\renewcommand{\arraystretch}{0.70}
+\caption{Benchmark inventory for generative causal modelling in time series. The upper panel lists synthetic and semi-synthetic benchmarks; the lower panel lists real and real-derived datasets. \emph{Level} is the highest rung of Pearl's hierarchy the dataset exposes, \emph{GT} the available ground truth, and \emph{Role} whether the dataset supports a soundness metric or only external validity/reference. Soundness is reserved for synthetic or semi-synthetic data with known mechanisms, released potential outcomes or randomised experimental effects; observational data and proxies are external-validity/reference evidence. The per-suite mapping is in the instance register of \autoref{app:instance_register} (\autoref{tab:instance_register}). Only the core temporal and given-mechanism families and the registered Tier-2 expansion suites are protocol targets; static/real rows are literature coverage and are excluded from the benchmark. \emph{Access} is the practical access mode; NP and VAR denote nonparametric and vector-autoregressive families.}
+\label{tab:datasets_inventory}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.06\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} >{\raggedright\arraybackslash}p{0.09\textwidth}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Level} & \textbf{GT} & \textbf{Modality} & \textbf{Role / what it certifies} & \textbf{Access} \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Synthetic and semi-synthetic}} \\
+\addlinespace
+NP and VAR systems~\cite{weiranyaoLearningTemporallyCausal2021, songTemporallyDisentangledRepresentation2023} & L1/L2 & Latents, graph & Synthetic series & Soundness: identifiability under non-stationary shifts & generated \\
+Lorenz-63 / 96 physical SCM~\cite{lorenzDeterministicNonperiodicFlow1963} & L1/L2 & Latents & Chaotic ODE & Soundness: nonlinear temporal identifiability under regime change & generated \\
+CartPole~\cite{songTemporallyDisentangledRepresentation2023} / Pendulum~\cite{sadeghiCausalRepresentationLearning2026} & L1/L2 & Latent state & Control trajectories & Soundness: stability of latents under regime change & simulator \\
+Voronoi (vector)~\cite{lippeCausalRepresentationLearning2023} & L2 & Factors, graph & Particle dynamics & Soundness: instantaneous vs.\ lagged DAG recovery on low-dimensional observations & generated \\
+Temporal Causal3DIdent, 7-shape (real)~\cite{lippeCITRISCausalIdentifiability2022, lippeCausalRepresentationLearning2023} & L2 & Factors, shape & 64$\times$64 rendered video & Soundness: inverting a non-invertible visual mixing map; official Zenodo release, 7 coarse intervention targets & open \\
+Interventional Pong~\cite{lippeCITRISCausalIdentifiability2022} & L2 & Factors, targets & 32$\times$32 rendered video & Soundness: intervention-target recovery in a dynamic scene & open \\
+Causal Pinball~\cite{lippeCausalRepresentationLearning2023} & L2 & Factors, targets & 64$\times$64 rendered video & Soundness: instantaneous and temporal effects in a physical scene & open \\
+Ball-in-Boxes~\cite{lippeCITRISCausalIdentifiability2022} & L2 & Factors, targets & 32$\times$32 rendered video & Soundness: low-dimensional factor recovery under contact dynamics & open \\
+SDE / market simulators~\cite{dennisthummCausalMarketSimulators2025, yuanyuanwangDisentanglingContinuousTimeLatent2026} & L2/L3 & Drift, diffusion & Continuous series & Soundness: parameter and path-wise counterfactual recovery & simulator \\
+DCL switching-linear latent dynamics (C2-S2)~\cite{laizSELFSUPERVISEDCONTRASTIVELEARNING2025} & L1 & Latents, mode sequence & Synthetic switching-linear series & Soundness (executed): switching-linear dynamics under an injective nonlinear mixing map & generator \\
+CaRiNG rank-deficient mixing (C2-S3)~\cite{chenCaRiNGLearningTemporal2024a} & L1 & Latents & Synthetic non-invertible series & Soundness (executed): rank-deficient 3$\to$2 mixing with non-additive noise & generator \\
+Gradient-flow transient SDE (C4-S2)~\cite{vincentguanGradientflowSDEsHave2025} & L1 & Drift, diffusivity & Synthetic continuous paths & Soundness (executed): nonlinear gradient-flow drift observed away from equilibrium & generator \\
+Harmonic oscillators~\cite{yutongxiaCausalTimeSeries2025} & L3 & Full SCM & ODE trajectories & Soundness: exact counterfactuals by re-simulating the environment & simulator \\
+Time-varying-treatment SEM~\cite{bicaEstimatingCounterfactualTreatment2020} & L3 & Full SCM & Synthetic panel & Soundness: exact counterfactuals under time-varying confounding & simulator \\
+Tumour-growth simulator~\cite{bicaEstimatingCounterfactualTreatment2020} & L3 & Outcome model & Fully synthetic clinical simulator & Soundness (executed): time-varying chemo/radio effects under shared-noise counterfactuals; no real patient covariates & simulator \\
+MIMIC-III/IV semi-synthetic longitudinal cohort (C7-S4)~\cite{johnsonMIMICIII2016} & L3 & Simulated outcome on real covariates & Clinical cohort & Soundness (executed): time-varying confounding and sequential treatment policies; calibrated semi-synthetic counterfactuals & credentialed \\
+Nonlinear coupled physiological simulator (C7-S5) & L3 & Full SCM & Multivariate physiological series & Soundness (executed): nonlinear coupled dynamics with observational noise; tests generator robustness beyond linear SEMs and low-dimensional ODEs & simulator \\
+PFST-DSCM spatio-temporal simulator (C7-S6)~\cite{xinwenliuPartiallyFunctionalDynamic2025} & L3 & Full SCM, dynamic hidden confounders & Synthetic spatio-temporal panel & Soundness (executed): functional covariate, spatial heterogeneity and dynamic unmeasured confounding; 8-DGP factorial & simulator \\
+EEG multi-dose cohort (C7-S7)~\cite{norimatsuEncodeDecoderbasedGANEstimating2025} & L3 & Exact simulated counterfactuals & Semi-synthetic physiological trajectory & Soundness (executed): treatment type $\times$ dose, high-dimensional covariates and multi-output outcomes on UCI EEG & simulator + open EEG \\
+Physics/control suite A.7--A.17 (PCL, Kuramoto, Lotka--Volterra, Duffing, FitzHugh--Nagumo, Chua, van der Pol, torque-limited pendulum, mountain-car, VARMA, OU) & L1/L2 & Latents, graph where defined & Synthetic series & Soundness (executed): nonlinear dynamics and parameter/graph recovery & generated \\
+\addlinespace
+\midrule
+\multicolumn{6}{@{}l}{\emph{Real and real-derived}} \\
+\addlinespace
+Human3.6M~\cite{zijianliIdentifiabilityHierarchicalTemporal2025} & L1 & 3D pose (auxiliary) & skeleton MoCap & External validity: hierarchical-motion stress test; pose is not a causal ground truth & registration \\
+HumanEva-I~\cite{zijianliIdentifiabilityHierarchicalTemporal2025} & L1 & 3D pose (auxiliary) & skeleton MoCap & External validity: hierarchical-motion stress test; pose is not a causal ground truth & registration \\
+Exchange rate~\cite{zijianliNonstationaryTimeSeries2024} & L1 & none (proxy) & financial series & External validity & open \\
+Beijing PM2.5~\cite{yutongxiaCausalTimeSeries2025} & L1 & none (proxy) & air-quality series & External validity & open \\
+ETTh1~\cite{zijianliNonstationaryTimeSeries2024} & L1/L2 & partial (graph proxy) & energy series & External validity & open \\
+ETTh2~\cite{zijianliNonstationaryTimeSeries2024} & L1/L2 & partial (graph proxy) & energy series & External validity & open \\
+ETTm1~\cite{zijianliNonstationaryTimeSeries2024} & L1/L2 & partial (graph proxy) & energy series & External validity & open \\
+Jena Climate~\cite{carlremlingerConditionalLossDeep2021} & L1/L2 & partial (physics proxy) & climate series & External validity & open \\
+WeatherBench (ERA5)~\cite{minghaofuLearningGeneralCausal2025} & L1/L2 & partial (physics proxy) & climate field & External validity & open (large) \\
+CESM2 / ClimateBench~\cite{minghaofuLearningGeneralCausal2025} & L1/L2 & partial (simulator proxy) & climate field & External validity & open (large) \\
+Solar (AL)~\cite{laiModelingLongShortTerm2018} & L1/L2 & partial (irradiance proxy) & energy series & External validity & open \\
+Electricity~\cite{zijianliNonstationaryTimeSeries2024} & L1/L2 & partial (grid proxy) & energy series & External validity & open \\
+Traffic (San Francisco)~\cite{zijianliNonstationaryTimeSeries2024} & L1/L2 & partial (road proxy) & sensor panel & External validity & open \\
+SUTD-TrafficQA~\cite{chenCaRiNGLearningTemporal2024a} & L1/L2 & none (proxy) & driving video & External validity & open \\
+Perturb-seq / scPerturb~\cite{larslorchLatentCausalDiffusions2026, wenkangjiangLearningLatentDynamical2026} & L2 & recorded perturbations & single-cell genomics & External validity: unseen-perturbation shift; no full SCM ground truth & open \\
+IHDP~\cite{shalitEstimatingIndividualTreatment2017} & L2/L3 & partial (simulated outcome) & semi-synthetic panel & Literature coverage only (excluded from benchmark) & open \\
+ACIC 2018~\cite{acicDataChallenge2018} & L2/L3 & partial (simulated outcome) & semi-synthetic panel & Literature coverage only (excluded from benchmark) & open (large) \\
+Twins~\cite{yoonGANITEEstimationIndividualized2018} & L2/L3 & partial (simulated outcome) & semi-synthetic panel & Literature coverage only (excluded from benchmark) & open \\
+News~\cite{johanssonLearningRepresentationsCounterfactual2016} & L2/L3 & partial (simulated outcome) & semi-synthetic panel & Literature coverage only (excluded from benchmark) & open \\
+COVID-19 policy panel~\cite{wuCounterfactualGenerativeModels2024} & L2/L3 & none (proxy) & panel data & External validity & open \\
+MIMIC-III / IV~\cite{johnsonMIMICIII2016} & L2/L3 & partial (cohort outcome) & clinical series & External validity & credentialed \\
+MS lesion (ISBI 2015)~\cite{faveroSpatioTemporalConditionalDiffusion2026} & L2/L3 & partial (lesion mask) & medical imaging & External validity & open \\
+Jobs/LaLonde~\cite{lalondeEvaluatingEconometric1986, shalitEstimatingIndividualTreatment2017} & L3 & none (reference ATE) & socio-economic & Literature coverage only (excluded from benchmark) & open \\
+CPS~\cite{lalondeEvaluatingEconometric1986, shalitEstimatingIndividualTreatment2017} & L3 & none (reference ATE) & socio-economic & External validity/reference: optional observational cohort & manual \\
+LaLonde RCT (NSW)~\cite{lalondeEvaluatingEconometric1986, shalitEstimatingIndividualTreatment2017} & L3 & experimental ATE & socio-economic & Literature coverage only (excluded from benchmark) & open \\
+Oregon Health Insurance~\cite{finkelsteinOregonHealth2012} & L3 & experimental ATE & health panel & Literature coverage only (excluded from benchmark) & open \\
+\bottomrule
+\end{tabular*}
+\end{table}

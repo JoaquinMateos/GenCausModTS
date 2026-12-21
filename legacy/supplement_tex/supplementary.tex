@@ -1,0 +1,210 @@
+%%
+%% This is file `acmmanuscript.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% samples.dtx  (with options: `all,proceedings,manuscript')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from acmmanuscript.tex.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file samples.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
+%%
+%%
+%% Commands for TeXCount
+%TC:macro \cite [option:text,text]
+%TC:macro \citep [option:text,text]
+%TC:macro \citet [option:text,text]
+%TC:envir table 0 1
+%TC:envir table 0 1
+%TC:envir tabular [ignore] word
+%TC:envir displaymath 0 word
+%TC:envir math 0 word
+%TC:envir comment 0 0
+%%
+%% The first command in your LaTeX source must be the \documentclass
+%% command.
+%%
+%%
+%%
+
+
+% \documentclass[manuscript,screen,review]{acmart}
+% TODO: When uploading to review, include review in the documentclass preamble
+% ACM CSUR review format: single-column US Letter manuscript.
+% Switch to [acmsmall] only for the final/camera-ready journal layout.
+\documentclass[manuscript,screen,review,natbib=false]{acmart}
+
+% acmart's xkeyval option handling does not mark `natbib=false` as consumed, so
+% LaTeX reports it as an unused global option (harmless); clear the list so the
+% spurious warning is not emitted.
+\makeatletter
+\let\@unusedoptionlist\@empty
+\makeatother
+
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{pdflscape}
+\usepackage{xr}
+\externaldocument{main}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[backend=biber,style=acmnumeric,sortcites=true]{biblatex}
+\addbibresource{bibliography.bib}
+% Give TeX more room to stretch lines in the narrow acmart manuscript columns,
+% which removes most underfull/overfull hbox warnings without changing layout.
+\setlength{\emergencystretch}{3em}
+% Ragged bottom: pages end naturally instead of being vertically stretched,
+% which removes the underfull \vbox warnings produced by float-heavy pages.
+\raggedbottom
+% acmart warns whenever \vspace is used outside a float; the review never uses it
+% for manual spacing, so the hook fires only for tabular row spacing (a false
+% positive). Restore the original definition to silence it.
+\makeatletter
+\let\@vspace\@vspace@orig
+\let\@vspacer\@vspacer@orig
+\renewcommand{\vspace}{\@ifstar\@vspacer@orig\@vspace@orig}
+\makeatother
+
+% Make \paragraph run-in headings bold so the hierarchy is
+% section > subsection > paragraph (the acmart "manuscript" default is italic).
+\makeatletter
+\def\@parfont{\bfseries}
+\makeatother
+
+% Semantic roles for method properties.  These are deliberately distinct from
+% \emph, which marks rhetorical emphasis and terms of art: \assumption marks the
+% identifying assumption/condition, \guarantee the identifiability consequence
+% and \ambiguity the residual ambiguity class.  Restyle once here rather than
+% hand-formatting inline, so the convention stays uniform across the review.
+\newcommand{\assumption}[1]{\textsc{#1}}   % identifying assumption / condition
+\newcommand{\guarantee}[1]{#1}             % reserved (guarantee); unstyled for now
+\newcommand{\ambiguity}[1]{#1}             % reserved (residual ambiguity); unstyled for now
+
+
+%%
+%% \BibTeX command to typeset BibTeX logo in the docs
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
+
+%% Rights management information.  This information is sent to you
+%% when you complete the rights form.  These commands have SAMPLE
+%% values in them; it is your responsibility as an author to replace
+%% the commands and values with those provided to you when you
+%% complete the rights form.
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+\acmYear{2026}
+\acmDOI{XXXXXXX.XXXXXXX}
+%%
+%%  Uncomment \acmBooktitle if the title of the proceedings is different
+%%  from ``Proceedings of ...''!
+%%
+%%\acmBooktitle{Woodstock '18: ACM Symposium on Neural Gaze Detection,
+%%  June 03--05, 2018, Woodstock, NY}
+
+
+%%
+%% Submission ID.
+%% Use this when submitting an article to a sponsored event. You'll
+%% receive a unique submission ID from the organizers
+%% of the event, and this ID should be used as the parameter to this command.
+%%\acmSubmissionID{123-A56-BU3}
+
+%%
+%% For managing citations, it is recommended to use bibliography
+%% files in BibTeX format.
+%%
+%% You can then either use BibTeX with the ACM-Reference-Format style,
+%% or BibLaTeX with the acmnumeric or acmauthoryear sytles, that include
+%% support for advanced citation of software artefact from the
+%% biblatex-software package, also separately available on CTAN.
+%%
+%% Look at the sample-*-biblatex.tex files for templates showcasing
+%% the biblatex styles.
+%%
+%%
+%% The majority of ACM publications use numbered citations and
+%% references.  The command \citestyle{authoryear} switches to the
+%% "author year" style.
+%%
+%% If you are preparing content for an event
+%% sponsored by ACM SIGGRAPH, you must use the "author year" style of
+%% citations and references.
+%% Uncommenting
+%% the next command will enable that style.
+%%\citestyle{acmauthoryear}
+
+
+%%%%%%%%%%%%%
+% Additions of the author to ease the use of autoref
+% acmart defines the definition environment with the shared theorem
+% counter, so \autoref would label a definition as a "Theorem". Give
+% definitions their own counter (same section-based numbering) so that
+% \autoref names them correctly.
+\makeatletter
+\let\definition\relax
+\let\enddefinition\relax
+\newtheorem{definition}{Definition}
+\@addtoreset{definition}{section}
+\renewcommand{\thedefinition}{\thesection.\arabic{definition}}
+\makeatother
+\newcommand{\definitionautorefname}{Definition}
+
+\renewcommand{\sectionautorefname}{Section}
+\renewcommand{\subsectionautorefname}{Section}
+\renewcommand{\subsubsectionautorefname}{Section}
+%%%%%%%%%%%%%
+
+
+%%
+%% end of the preamble, start of the body of the document source.
+\begin{document}
+\title{Supplementary Material for Generative Causal Modelling in Time Series: An Experimental Review and Benchmark}
+\author{Joaquín Mateos}
+\email{joaquin.mateos@uco.es}
+\affiliation{\institution{University of Córdoba}\city{Córdoba}\country{Spain}}
+\author{Antonio R. Moya}
+\email{amoya@uco.es}
+\affiliation{\institution{University of Córdoba}\city{Córdoba}\country{Spain}}
+\author{Sebastián Ventura}
+\email{sventura@uco.es}
+\affiliation{\institution{University of Córdoba}\city{Córdoba}\country{Spain}}
+\renewcommand{\shortauthors}{J. Mateos et al.}
+\ccsdesc[500]{Computing methodologies~Causal reasoning and inference}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\ccsdesc[100]{Mathematics of computing~Time series analysis}
+\keywords{Causal representation learning, time series, generative models, identifiability, counterfactual inference, benchmarking}
+\maketitle
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\setcounter{tocdepth}{2}
+
+\tableofcontents
+\input{supplement/S_frontmatter}
+\clearpage
+\input{supplement/body}
+
+\printbibliography
+\end{document}

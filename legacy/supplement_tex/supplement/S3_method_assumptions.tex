@@ -1,0 +1,37 @@
+\clearpage
+\section{Extended Method Assumptions and Identifiability Guarantees}
+\label{app:details}
+
+This section expands the high-level summaries of the main text. \autoref{app:crl_details} lists the exact assumptions, guarantees and ambiguity classes of the CRL methods; \autoref{app:ctee_details} does the same for the effect estimators; \autoref{app:sanity} states the implementation-validation gate and the metric-applicability conditions.
+
+\subsection{Causal Representation Learning}
+\label{app:crl_details}
+
+\autoref{tab:crl_temporal}--\autoref{tab:crl_structural} expand the compact method summaries, with one table per branch. Guarantees hold only up to the ambiguity class in the last column. Unless a row states otherwise, every method below retains the four shared structural assumptions of \autoref{sec:crl}---\assumption{Latent causal sufficiency}, \assumption{Mutually independent exogenous noise}, an \assumption{injective (or invertible) mixing map}, and \assumption{independent, invariant mechanisms}---together with the branch-specific \assumption{sufficient variability} condition stated there. The \textbf{Key assumptions} column therefore records only the additional conditions, the branch-specific variability condition, or an explicit relaxation of a shared assumption, which is marked as such.
+
+\FloatBarrier
+\input{pic/CRL/table_full}
+
+\subsection{Counterfactual \& Treatment-Effect Estimation}
+\label{app:ctee_details}
+
+\autoref{tab:ctee_adjust}--\autoref{tab:ctee_mechanism} expand the compact method summaries, with one table per branch. ``L1/L2/L3'' denote the level of Pearl's causal hierarchy the method supports. Observed-data identification (II.A--II.C) is understood to rest on the shared conditions of \autoref{sec:ctee}---\assumption{Treatment-version consistency}, \assumption{Sequential ignorability} (or its static counterpart \assumption{unconfoundedness}), \assumption{Positivity} (equivalently \assumption{overlap}) and \assumption{No interference}---whereas the given-mechanism branch (II.D) instead assumes a known structural model; the \textbf{Key assumptions} column records only the additional or explicitly relaxed conditions, and a method that states no formal assumption, or identifies through a latent environment, is marked as such.
+
+\FloatBarrier
+\input{pic/CTEE/table_full}
+
+\subsection{Implementation Validation and Metric Applicability}
+\label{app:sanity}
+
+Each implementation passes a two-stage non-circular gate before it enters a comparative experiment. \emph{Stage 1: structural and mathematical unit tests.} The gate verifies tensor shapes, causal masking and non-anticipativity (zero gradient from future $X_{>t}$ to past $\hat{Z}_t$ or $\hat{Y}_t$), intervention-operator invariance (intervening on $A_t$ changes descendants while leaving non-descendants and abducted noise $\epsilon^f$ unchanged within $10^{-5}$), finite losses and gradients, and exact recovery on a noiseless linear-Gaussian oracle DGP with $d=3$, $D=6$ and an analytical closed-form solution. A bug-free implementation of any valid architecture must pass these checks. \emph{Stage 2: diagnostic calibration, no exclusion.} There is no performance threshold for admission. If a bug-free \textsuperscript{off} or \textsuperscript{ad} implementation has lower MCC or PEHE on the synthetic calibration DGP under the pre-registered budget, it remains in the benchmark and its calibration score is recorded as a diagnostic covariate in \texttt{supplementary\_archive/PROVENANCE.md} and this section. A faithful implementation is never dropped for low performance. These are implementation checks, not comparative results. The validation gate is cleared before any method enters a comparative table: Stage 1 comprises 141 structural and mathematical checks with 0 failures, saved in \texttt{supplementary\_archive/outputs/validation\_gate.json}; Stage 2 comprises 39 short diagnostic-calibration records, all finite and with status \texttt{diagnostic\_record\_no\_exclusion}, using one representative suite per method and recording final training loss. The realised gate output is stored in \texttt{supplementary\_archive/outputs/validation\_gate.json}.
+
+The representation-recovery metrics of \autoref{sec:experiments} are applicable to the current generators: MCC, $R^2_{\text{diag}}$, $R^2_{\text{sep}}$ and the DCI disentanglement score (DCI-D). The other metric families are restricted as follows.
+
+\begin{itemize}
+    \item \textbf{SHD / WSHD.} These require a ground-truth latent graph. The final C3 and C4 blocks report native SHD and AUPRC or coefficient error; a post-hoc SHD fitted from learned latents is a labelled diagnostic and is not a substitute for a native graph output. The final cell record states the edge threshold and the held-out alignment draw. MOSAIC's native module-support matrix is a different object, so its MCC and DCI-D values are proxies and are marked as such.
+    \item \textbf{Triplet distance and discriminator accuracy.} Triplet distance requires multi-dimensional factors and matched interventions; it is defined only for the rendered-image benchmarks that expose those factors. Two-sample discriminator accuracy requires an interventional sampler matched to the target; it is reported only where the release provides one.
+    \item \textbf{$R^2_{\text{diag}}$ and $R^2_{\text{sep}}$.} These are defined for multi-dimensional factors. With scalar factors they reduce to one-to-one regressions and must be read together with MCC.
+    \item \textbf{Metric--method alignment.} CEGEN is defined in observation space and is scored by the conditional $W_2$, not by latent metrics. MOSAIC's guarantee concerns the support of an additive decoder, so support recovery rather than latent correlation is its native object; its MCC and DCI-D are diagnostic.
+\end{itemize}
+
+Reporting several metrics is necessary because they measure different objects. The stored validation gate consists of the Stage 1 structural checks and the Stage 2 diagnostic calibration records described above; it does not include a separate per-suite sufficient-variability table. A suite that does not satisfy a method's assumptions is reported as unavailable for that method, not imputed. The gate output is stored in \texttt{supplementary\_archive/outputs/validation\_gate.json}.

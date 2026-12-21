@@ -1,0 +1,15 @@
+\begin{table}[H]
+  \centering
+  \fontsize{6.4}{7.6}\selectfont
+  \setlength{\tabcolsep}{3.0pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{Level-1 observational controls for C7-obs: PatchTST median [IQR] over seven suite medians (10 seeds each), OOD factual forecast only. Chronos is unavailable (70 structural skipped slots). Per-suite record: \autoref{tab:ps_c7obs_controls}.}\label{tab:exp_c7_observational}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r @{}}
+    \toprule
+    \textbf{Control} & \textbf{OOD MSE$\downarrow$} & \textbf{OOD MAE$\downarrow$} & \textbf{n (valid/slots)} \\
+    \midrule
+    PatchTST \cite{niePatchTSTTimeSeries2023} & $\mathbf{0.070}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.033$, $0.268$]} & $\mathbf{0.173}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.123$, $0.294$]} & 70 \\
+    Chronos (zero-shot) \cite{ansariChronosLearningLanguage2024} & -- & -- & 0/70 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

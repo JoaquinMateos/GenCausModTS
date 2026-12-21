@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}S4 Evaluation Metrics & Axioms — {{ site_title }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow">S4 · Evaluation metrics and axiomatic validation</p>
+  <h1>Evaluation Metrics &amp; Axiomatic Validation</h1>
+  <p class="page-lede">Formal metric definitions and applicability conditions. Mathematical expressions are preserved from the LaTeX source and rendered locally with vendored KaTeX; equation numbers follow the supplementary PDF.</p>
+</section>
+{% if data.s4_caveats %}
+<section class="section-block">
+  <details class="details-card caveat-callout">
+    <summary>Applicability &amp; caveat notes extracted from S4</summary>
+    <div class="caveat-list">
+      {% for caveat in data.s4_caveats %}
+      <p>{{ caveat|safe }}</p>
+      {% endfor %}
+    </div>
+  </details>
+</section>
+{% endif %}
+<section class="prose-card document-body">
+  {{ page_html|safe }}
+</section>
+{% endblock %}

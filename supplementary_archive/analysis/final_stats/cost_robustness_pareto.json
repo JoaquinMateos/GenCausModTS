@@ -1,0 +1,1166 @@
+{
+  "definitions": {
+    "gpu_minutes": "sum of logged device_minutes over complete final rows for the method-cell",
+    "updates": "sum of logged gradient updates over complete final rows for the method-cell",
+    "seed_sd_primary": "median over suites of the per-suite seed-level sample SD of the primary soundness metric",
+    "failure_rates": "execution_failure_rate is the fraction of declared task rows that did not complete (zero in the verified final record); metric_failure_rate_primary is the fraction of complete rows where the primary soundness metric is non-finite/missing.",
+    "pareto": "2-D profiles use the oriented primary soundness and utility profiles; cost panels use gpu_minutes or updates vs soundness. Descriptive only; no cross-cell pooling."
+  },
+  "cells": {
+    "C1-obs": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "R2_lin",
+      "soundness_direction": "higher",
+      "utility_direction": "higher",
+      "methods": {
+        "CDHM": {
+          "n_rows": 180,
+          "gpu_minutes": 74.17107727127926,
+          "train_eval_seconds": 4450.2646362767555,
+          "updates": 180000.0,
+          "mean_device_minutes_per_row": 0.4120615403959959,
+          "mean_updates_per_row": 1000.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.07140102075590771,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.6884787529706955,
+            "iqm": 0.6701598927378655,
+            "iqm_ci95_low": 0.5618316247165204,
+            "iqm_ci95_high": 0.7611309881210327,
+            "mcs_rate": 0.5555555555555556,
+            "oriented": 0.6884787529706955
+          },
+          "utility_profile": {
+            "median": 0.8009395435452461,
+            "iqm": 0.7907238247990608,
+            "iqm_ci95_low": 0.7218168480619788,
+            "iqm_ci95_high": 0.846198552392423,
+            "mcs_rate": 0.3888888888888889,
+            "oriented": 0.8009395435452461
+          }
+        },
+        "LEAP": {
+          "n_rows": 180,
+          "gpu_minutes": 814.2386913827814,
+          "train_eval_seconds": 48854.32148296689,
+          "updates": 285000.0,
+          "mean_device_minutes_per_row": 4.5235482854598965,
+          "mean_updates_per_row": 1583.3333333333333,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.0892378899439944,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.7116424858570098,
+            "iqm": 0.7299400788545609,
+            "iqm_ci95_low": 0.6717381768673658,
+            "iqm_ci95_high": 0.7914217467233539,
+            "mcs_rate": 0.7222222222222222,
+            "oriented": 0.7116424858570098
+          },
+          "utility_profile": {
+            "median": 0.8008732736110687,
+            "iqm": 0.812005858719349,
+            "iqm_ci95_low": 0.7479492964297534,
+            "iqm_ci95_high": 0.8769231245815754,
+            "mcs_rate": 0.4444444444444444,
+            "oriented": 0.8008732736110687
+          }
+        },
+        "TDRL": {
+          "n_rows": 180,
+          "gpu_minutes": 488.23267604630286,
+          "train_eval_seconds": 29293.96056277817,
+          "updates": 270000.0,
+          "mean_device_minutes_per_row": 2.712403755812794,
+          "mean_updates_per_row": 1500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.05991784977133324,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.7103449374437332,
+            "iqm": 0.7171925860643387,
+            "iqm_ci95_low": 0.6336157200187446,
+            "iqm_ci95_high": 0.7940742420554161,
+            "mcs_rate": 0.7777777777777778,
+            "oriented": 0.7103449374437332
+          },
+          "utility_profile": {
+            "median": 0.876896008849144,
+            "iqm": 0.8795512145757675,
+            "iqm_ci95_low": 0.8198049393221735,
+            "iqm_ci95_high": 0.915995069295168,
+            "mcs_rate": 0.7777777777777778,
+            "oriented": 0.876896008849144
+          }
+        },
+        "iVAE": {
+          "n_rows": 180,
+          "gpu_minutes": 41.70363022584158,
+          "train_eval_seconds": 2502.2178135504946,
+          "updates": 105000.0,
+          "mean_device_minutes_per_row": 0.23168683458800876,
+          "mean_updates_per_row": 583.3333333333334,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.0823312893946278,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.5876369342207909,
+            "iqm": 0.5866954173892738,
+            "iqm_ci95_low": 0.5354096809104085,
+            "iqm_ci95_high": 0.6471676898207515,
+            "mcs_rate": 0.6111111111111112,
+            "oriented": 0.5876369342207909
+          },
+          "utility_profile": {
+            "median": 0.6450622852891683,
+            "iqm": 0.655434152111411,
+            "iqm_ci95_low": 0.5785334638934583,
+            "iqm_ci95_high": 0.7677893137820065,
+            "mcs_rate": 0.5555555555555556,
+            "oriented": 0.6450622852891683
+          }
+        }
+      }
+    },
+    "C1-hid": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "R2_lin",
+      "soundness_direction": "higher",
+      "utility_direction": "higher",
+      "methods": {
+        "CtrlNS": {
+          "n_rows": 180,
+          "gpu_minutes": 53.84002913039488,
+          "train_eval_seconds": 3230.401747823693,
+          "updates": 155000.0,
+          "mean_device_minutes_per_row": 0.29911127294663825,
+          "mean_updates_per_row": 861.1111111111111,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.07359632428076504,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.683302928507328,
+            "iqm": 0.6556306955218315,
+            "iqm_ci95_low": 0.5594347149580717,
+            "iqm_ci95_high": 0.7399875688254834,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.683302928507328
+          },
+          "utility_profile": {
+            "median": 0.7756575882434844,
+            "iqm": 0.7627475342154502,
+            "iqm_ci95_low": 0.7120940218120813,
+            "iqm_ci95_high": 0.8058425385281442,
+            "mcs_rate": 0.4444444444444444,
+            "oriented": 0.7756575882434844
+          }
+        },
+        "DAG-VAE": {
+          "n_rows": 180,
+          "gpu_minutes": 52.39719378867885,
+          "train_eval_seconds": 3143.831627320731,
+          "updates": 150000.0,
+          "mean_device_minutes_per_row": 0.29109552104821584,
+          "mean_updates_per_row": 833.3333333333334,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.07596920300072776,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.686591026186943,
+            "iqm": 0.6584537661075592,
+            "iqm_ci95_low": 0.5430472728088497,
+            "iqm_ci95_high": 0.7613504475280642,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.686591026186943
+          },
+          "utility_profile": {
+            "median": 0.7850168377161026,
+            "iqm": 0.7786716720461845,
+            "iqm_ci95_low": 0.6842803299799562,
+            "iqm_ci95_high": 0.8386621510311961,
+            "mcs_rate": 0.5,
+            "oriented": 0.7850168377161026
+          }
+        },
+        "GCIM": {
+          "n_rows": 180,
+          "gpu_minutes": 55.791523392001785,
+          "train_eval_seconds": 3347.4914035201073,
+          "updates": 165000.0,
+          "mean_device_minutes_per_row": 0.3099529077333433,
+          "mean_updates_per_row": 916.6666666666666,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.06875367152034159,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.6804106429219245,
+            "iqm": 0.6681416347622869,
+            "iqm_ci95_low": 0.5635913826078176,
+            "iqm_ci95_high": 0.7648365205675361,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.6804106429219245
+          },
+          "utility_profile": {
+            "median": 0.7872102707624435,
+            "iqm": 0.7838639062643052,
+            "iqm_ci95_low": 0.7194504388719797,
+            "iqm_ci95_high": 0.8349582585543392,
+            "mcs_rate": 0.4444444444444444,
+            "oriented": 0.7872102707624435
+          }
+        },
+        "LEAP": {
+          "n_rows": 180,
+          "gpu_minutes": 681.8583940232561,
+          "train_eval_seconds": 40911.503641395364,
+          "updates": 220000.0,
+          "mean_device_minutes_per_row": 3.7881021890180895,
+          "mean_updates_per_row": 1222.2222222222222,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.06575254693767324,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.7104040771722794,
+            "iqm": 0.72217460334301,
+            "iqm_ci95_low": 0.6371036599427461,
+            "iqm_ci95_high": 0.7934391747191548,
+            "mcs_rate": 0.7777777777777778,
+            "oriented": 0.7104040771722794
+          },
+          "utility_profile": {
+            "median": 0.7658935919404031,
+            "iqm": 0.7631112712621688,
+            "iqm_ci95_low": 0.6544235259890555,
+            "iqm_ci95_high": 0.8476425253003836,
+            "mcs_rate": 0.5,
+            "oriented": 0.7658935919404031
+          }
+        },
+        "NCTRL": {
+          "n_rows": 180,
+          "gpu_minutes": 240.53253017168026,
+          "train_eval_seconds": 14431.951810300816,
+          "updates": 155000.0,
+          "mean_device_minutes_per_row": 1.3362918342871126,
+          "mean_updates_per_row": 861.1111111111111,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.06967735095931415,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.7564325481653214,
+            "iqm": 0.750821818113327,
+            "iqm_ci95_low": 0.682225690022111,
+            "iqm_ci95_high": 0.8197215478271246,
+            "mcs_rate": 0.8333333333333334,
+            "oriented": 0.7564325481653214
+          },
+          "utility_profile": {
+            "median": 0.8772665023803711,
+            "iqm": 0.8785703921318054,
+            "iqm_ci95_low": 0.8223734123855828,
+            "iqm_ci95_high": 0.9167397086918354,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.8772665023803711
+          }
+        },
+        "Regime-SSM": {
+          "n_rows": 180,
+          "gpu_minutes": 53.751290647809704,
+          "train_eval_seconds": 3225.0774388685822,
+          "updates": 150000.0,
+          "mean_device_minutes_per_row": 0.2986182813767206,
+          "mean_updates_per_row": 833.3333333333334,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.07669351508048727,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.6974516063928604,
+            "iqm": 0.704052712917328,
+            "iqm_ci95_low": 0.6103140880689025,
+            "iqm_ci95_high": 0.7902988971322775,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.6974516063928604
+          },
+          "utility_profile": {
+            "median": 0.8092356488108635,
+            "iqm": 0.7963813418149948,
+            "iqm_ci95_low": 0.7331672505885362,
+            "iqm_ci95_high": 0.8356797123998402,
+            "mcs_rate": 0.4444444444444444,
+            "oriented": 0.8092356488108635
+          }
+        },
+        "TDRL": {
+          "n_rows": 180,
+          "gpu_minutes": 414.06835587030895,
+          "train_eval_seconds": 24844.10135221854,
+          "updates": 275000.0,
+          "mean_device_minutes_per_row": 2.3003797548350495,
+          "mean_updates_per_row": 1527.7777777777778,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.06512059941413781,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.7052253872156142,
+            "iqm": 0.7099886330962181,
+            "iqm_ci95_low": 0.6177537937462328,
+            "iqm_ci95_high": 0.7923663193136452,
+            "mcs_rate": 0.7222222222222222,
+            "oriented": 0.7052253872156142
+          },
+          "utility_profile": {
+            "median": 0.8868862122297287,
+            "iqm": 0.8704936575889587,
+            "iqm_ci95_low": 0.8001910382211208,
+            "iqm_ci95_high": 0.9122648249268532,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.8868862122297287
+          }
+        },
+        "UDA": {
+          "n_rows": 180,
+          "gpu_minutes": 64.98579493350893,
+          "train_eval_seconds": 3899.1476960105356,
+          "updates": 160000.0,
+          "mean_device_minutes_per_row": 0.3610321940750496,
+          "mean_updates_per_row": 888.8888888888889,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.06796829192501819,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_lin",
+          "soundness_profile": {
+            "median": 0.6991234391927719,
+            "iqm": 0.6638880464434624,
+            "iqm_ci95_low": 0.5590524521023036,
+            "iqm_ci95_high": 0.7574861210659145,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.6991234391927719
+          },
+          "utility_profile": {
+            "median": 0.785505111515522,
+            "iqm": 0.7769285750389099,
+            "iqm_ci95_low": 0.6984654590412973,
+            "iqm_ci95_high": 0.8316108191385865,
+            "mcs_rate": 0.4444444444444444,
+            "oriented": 0.785505111515522
+          }
+        }
+      }
+    },
+    "C3": {
+      "primary_soundness_metric": "SHD",
+      "primary_utility_metric": "F1",
+      "soundness_direction": "lower",
+      "utility_direction": "higher",
+      "methods": {
+        "CaDRe": {
+          "n_rows": 230,
+          "gpu_minutes": 237.5718512898893,
+          "train_eval_seconds": 14254.311077393359,
+          "updates": 350000.0,
+          "mean_device_minutes_per_row": 1.032921092564736,
+          "mean_updates_per_row": 1521.7391304347825,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.5652173913043478,
+          "seed_sd_primary": 1.6182908019551725,
+          "soundness_metric": "SHD",
+          "utility_metric": "F1",
+          "soundness_profile": {
+            "median": 7.05,
+            "iqm": 7.3,
+            "iqm_ci95_low": 5.349583333333334,
+            "iqm_ci95_high": 9.433749999999998,
+            "mcs_rate": 0.8,
+            "oriented": -7.05
+          },
+          "utility_profile": {
+            "median": 0.33043491690280136,
+            "iqm": 0.32902025174810917,
+            "iqm_ci95_low": 0.2748348602182483,
+            "iqm_ci95_high": 0.44573883115055535,
+            "mcs_rate": 0.8,
+            "oriented": 0.33043491690280136
+          }
+        },
+        "Diff. causal discovery": {
+          "n_rows": 230,
+          "gpu_minutes": 75.07973432547102,
+          "train_eval_seconds": 4504.784059528261,
+          "updates": 265000.0,
+          "mean_device_minutes_per_row": 0.3264336275020479,
+          "mean_updates_per_row": 1152.1739130434783,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.5652173913043478,
+          "seed_sd_primary": 1.5654129062909017,
+          "soundness_metric": "SHD",
+          "utility_metric": "F1",
+          "soundness_profile": {
+            "median": 4.9,
+            "iqm": 5.933333333333334,
+            "iqm_ci95_low": 3.0,
+            "iqm_ci95_high": 10.751249999999994,
+            "mcs_rate": 0.7,
+            "oriented": -4.9
+          },
+          "utility_profile": {
+            "median": 0.5871293858970366,
+            "iqm": 0.5302046450758585,
+            "iqm_ci95_low": 0.30424088044331726,
+            "iqm_ci95_high": 0.6562293422079332,
+            "mcs_rate": 0.9,
+            "oriented": 0.5871293858970366
+          }
+        },
+        "IDOL": {
+          "n_rows": 230,
+          "gpu_minutes": 93.0806508909096,
+          "train_eval_seconds": 5584.839053454576,
+          "updates": 360000.0,
+          "mean_device_minutes_per_row": 0.4046984821343895,
+          "mean_updates_per_row": 1565.2173913043478,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.5652173913043478,
+          "seed_sd_primary": 1.5147146160865783,
+          "soundness_metric": "SHD",
+          "utility_metric": "F1",
+          "soundness_profile": {
+            "median": 5.6,
+            "iqm": 6.916666666666667,
+            "iqm_ci95_low": 3.46625,
+            "iqm_ci95_high": 12.216666666666669,
+            "mcs_rate": 0.5,
+            "oriented": -5.6
+          },
+          "utility_profile": {
+            "median": 0.556913315201938,
+            "iqm": 0.5374275408257525,
+            "iqm_ci95_low": 0.3615257872139324,
+            "iqm_ci95_high": 0.6807505484948092,
+            "mcs_rate": 0.7,
+            "oriented": 0.556913315201938
+          }
+        },
+        "MOSAIC": {
+          "n_rows": 230,
+          "gpu_minutes": 102.64983209693261,
+          "train_eval_seconds": 6158.989925815957,
+          "updates": 210000.0,
+          "mean_device_minutes_per_row": 0.44630361781275046,
+          "mean_updates_per_row": 913.0434782608696,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 1.0,
+          "seed_sd_primary": null,
+          "soundness_metric": "SHD",
+          "utility_metric": "F1",
+          "soundness_profile": null,
+          "utility_profile": null
+        }
+      }
+    },
+    "C5": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "Isolation",
+      "soundness_direction": "higher",
+      "utility_direction": "lower",
+      "methods": {
+        "CITRIS": {
+          "n_rows": 120,
+          "gpu_minutes": 777.928988557503,
+          "train_eval_seconds": 46675.739313450176,
+          "updates": 220000.0,
+          "mean_device_minutes_per_row": 6.482741571312525,
+          "mean_updates_per_row": 1833.3333333333333,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.054532131329279324,
+          "soundness_metric": "MCC",
+          "utility_metric": "Isolation",
+          "soundness_profile": {
+            "median": 0.3048576913774014,
+            "iqm": 0.30140975397080183,
+            "iqm_ci95_low": 0.2238475589081645,
+            "iqm_ci95_high": 0.43632826320827006,
+            "mcs_rate": 0.16666666666666666,
+            "oriented": 0.3048576913774014
+          },
+          "utility_profile": {
+            "median": 0.5501804862819835,
+            "iqm": 0.5495745641572735,
+            "iqm_ci95_low": 0.5261229024248111,
+            "iqm_ci95_high": 0.5776888414086456,
+            "mcs_rate": 1.0,
+            "oriented": -0.5501804862819835
+          }
+        },
+        "CITRIS-NF": {
+          "n_rows": 120,
+          "gpu_minutes": 102.51279497254873,
+          "train_eval_seconds": 6150.767698352924,
+          "updates": 190000.0,
+          "mean_device_minutes_per_row": 0.8542732914379061,
+          "mean_updates_per_row": 1583.3333333333333,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.030684306354498314,
+          "soundness_metric": "MCC",
+          "utility_metric": "Isolation",
+          "soundness_profile": {
+            "median": 0.30906628891825677,
+            "iqm": 0.3164929118007421,
+            "iqm_ci95_low": 0.2671781167387962,
+            "iqm_ci95_high": 0.49284240156412124,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.30906628891825677
+          },
+          "utility_profile": {
+            "median": 0.5543874045541768,
+            "iqm": 0.5591242914753293,
+            "iqm_ci95_low": 0.5436480781677865,
+            "iqm_ci95_high": 0.5976108545967495,
+            "mcs_rate": 1.0,
+            "oriented": -0.5543874045541768
+          }
+        },
+        "iCITRIS": {
+          "n_rows": 120,
+          "gpu_minutes": 631.108718473406,
+          "train_eval_seconds": 37866.52310840436,
+          "updates": 130000.0,
+          "mean_device_minutes_per_row": 5.259239320611717,
+          "mean_updates_per_row": 1083.3333333333333,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.036744856563630954,
+          "soundness_metric": "MCC",
+          "utility_metric": "Isolation",
+          "soundness_profile": {
+            "median": 0.3262363463640213,
+            "iqm": 0.324495448730886,
+            "iqm_ci95_low": 0.2552268303930759,
+            "iqm_ci95_high": 0.42137774601578715,
+            "mcs_rate": 0.5,
+            "oriented": 0.3262363463640213
+          },
+          "utility_profile": {
+            "median": 0.5609785448493734,
+            "iqm": 0.5601005385049695,
+            "iqm_ci95_low": 0.5536224305687697,
+            "iqm_ci95_high": 0.5700852706805397,
+            "mcs_rate": 1.0,
+            "oriented": -0.5609785448493734
+          }
+        },
+        "iSSM": {
+          "n_rows": 120,
+          "gpu_minutes": 105.40560090483244,
+          "train_eval_seconds": 6324.336054289946,
+          "updates": 200000.0,
+          "mean_device_minutes_per_row": 0.8783800075402703,
+          "mean_updates_per_row": 1666.6666666666667,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.012116230915471222,
+          "soundness_metric": "MCC",
+          "utility_metric": "Isolation",
+          "soundness_profile": {
+            "median": 0.15994020663201808,
+            "iqm": 0.14707701541483403,
+            "iqm_ci95_low": 0.056554325253819114,
+            "iqm_ci95_high": 0.3879972979426384,
+            "mcs_rate": 0.16666666666666666,
+            "oriented": 0.15994020663201808
+          },
+          "utility_profile": {
+            "median": 0.5572916614863365,
+            "iqm": 0.5570588054100942,
+            "iqm_ci95_low": 0.5486559498357562,
+            "iqm_ci95_high": 0.5688962267899308,
+            "mcs_rate": 1.0,
+            "oriented": -0.5572916614863365
+          }
+        }
+      }
+    },
+    "C6": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "R2_s",
+      "soundness_direction": "higher",
+      "utility_direction": "lower",
+      "methods": {
+        "LEAP": {
+          "n_rows": 120,
+          "gpu_minutes": 91.35027040879164,
+          "train_eval_seconds": 5481.016224527499,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.7612522534065971,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.0053152887150300625,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "soundness_profile": {
+            "median": 0.024284930038265887,
+            "iqm": 0.023269645555410536,
+            "iqm_ci95_low": 0.01572452120803064,
+            "iqm_ci95_high": 0.05778768514283002,
+            "mcs_rate": 0.5,
+            "oriented": 0.024284930038265887
+          },
+          "utility_profile": {
+            "median": 0.0057862411101630585,
+            "iqm": 0.029639168126398076,
+            "iqm_ci95_low": -0.00727641052755422,
+            "iqm_ci95_high": 0.11117422309260327,
+            "mcs_rate": 0.3333333333333333,
+            "oriented": -0.0057862411101630585
+          }
+        },
+        "NCTRL": {
+          "n_rows": 120,
+          "gpu_minutes": 90.24341697354491,
+          "train_eval_seconds": 5414.605018412694,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.7520284747795409,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.03142929703470147,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "soundness_profile": {
+            "median": 0.13003677781671286,
+            "iqm": 0.13033477449789643,
+            "iqm_ci95_low": 0.10660642618313432,
+            "iqm_ci95_high": 0.1779314897954464,
+            "mcs_rate": 0.5,
+            "oriented": 0.13003677781671286
+          },
+          "utility_profile": {
+            "median": 0.038207461305987775,
+            "iqm": 0.06175563692102836,
+            "iqm_ci95_low": -0.002430475835403432,
+            "iqm_ci95_high": 0.13153911405157048,
+            "mcs_rate": 0.16666666666666666,
+            "oriented": -0.038207461305987775
+          }
+        },
+        "SlowVAE": {
+          "n_rows": 120,
+          "gpu_minutes": 112.02569576424236,
+          "train_eval_seconds": 6721.541745854542,
+          "updates": 200000.0,
+          "mean_device_minutes_per_row": 0.9335474647020197,
+          "mean_updates_per_row": 1666.6666666666667,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.010431970752618046,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "soundness_profile": {
+            "median": 0.06145467907190323,
+            "iqm": 0.07796655711717904,
+            "iqm_ci95_low": 0.03972254544496536,
+            "iqm_ci95_high": 0.14660903615877033,
+            "mcs_rate": 0.5,
+            "oriented": 0.06145467907190323
+          },
+          "utility_profile": {
+            "median": 0.02616969741114475,
+            "iqm": 0.05375158552999512,
+            "iqm_ci95_low": -0.0383184607006258,
+            "iqm_ci95_high": 0.1829005683108282,
+            "mcs_rate": 0.5,
+            "oriented": -0.02616969741114475
+          }
+        },
+        "TDRL": {
+          "n_rows": 120,
+          "gpu_minutes": 147.69714582124337,
+          "train_eval_seconds": 8861.828749274602,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 1.2308095485103614,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.03287338138390332,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "soundness_profile": {
+            "median": 0.13049175310879946,
+            "iqm": 0.15886751897633078,
+            "iqm_ci95_low": 0.11708740759640932,
+            "iqm_ci95_high": 0.2439186294563115,
+            "mcs_rate": 0.6666666666666666,
+            "oriented": 0.13049175310879946
+          },
+          "utility_profile": {
+            "median": 0.0582040714061621,
+            "iqm": 0.07022861656140128,
+            "iqm_ci95_low": 0.02506196227921538,
+            "iqm_ci95_high": 0.13843950799325314,
+            "mcs_rate": 0.0,
+            "oriented": -0.0582040714061621
+          }
+        },
+        "iVAE": {
+          "n_rows": 120,
+          "gpu_minutes": 40.02529522935705,
+          "train_eval_seconds": 2401.517713761423,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.33354412691130875,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.02868854926191051,
+          "soundness_metric": "MCC",
+          "utility_metric": "R2_s",
+          "soundness_profile": {
+            "median": 0.18343403227627275,
+            "iqm": 0.18924176162108777,
+            "iqm_ci95_low": 0.10079167396062985,
+            "iqm_ci95_high": 0.2499142348766327,
+            "mcs_rate": 0.8333333333333334,
+            "oriented": 0.18343403227627275
+          },
+          "utility_profile": {
+            "median": 0.1345664020661868,
+            "iqm": 0.14961060846932306,
+            "iqm_ci95_low": 0.09888934923816294,
+            "iqm_ci95_high": 0.2083145673138161,
+            "mcs_rate": 0.0,
+            "oriented": -0.1345664020661868
+          }
+        }
+      }
+    },
+    "C7-obs": {
+      "primary_soundness_metric": "Skill",
+      "primary_utility_metric": "CF_MAE_l",
+      "soundness_direction": "higher",
+      "utility_direction": "lower",
+      "methods": {
+        "CEPAE": {
+          "n_rows": 70,
+          "gpu_minutes": 8.803918231965508,
+          "train_eval_seconds": 528.2350939179305,
+          "updates": 50000.0,
+          "mean_device_minutes_per_row": 0.1257702604566501,
+          "mean_updates_per_row": 714.2857142857143,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.5293730065322921,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": -0.3901289806002374,
+            "iqm": -0.645569380873507,
+            "iqm_ci95_low": -2.627172985586842,
+            "iqm_ci95_high": 0.07281578214896034,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": -0.3901289806002374
+          },
+          "utility_profile": {
+            "median": 0.885624498128891,
+            "iqm": 1.2219898396730422,
+            "iqm_ci95_low": 0.6965421515405178,
+            "iqm_ci95_high": 29.419897480010984,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.885624498128891
+          }
+        },
+        "CITE-VAE": {
+          "n_rows": 70,
+          "gpu_minutes": 8.84900505557889,
+          "train_eval_seconds": 530.9403033347335,
+          "updates": 35000.0,
+          "mean_device_minutes_per_row": 0.1264143579368413,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.515794763850745,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": -0.23334407385404096,
+            "iqm": -0.647422340579854,
+            "iqm_ci95_low": -2.4369854853013457,
+            "iqm_ci95_high": -0.029918150693405032,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": -0.23334407385404096
+          },
+          "utility_profile": {
+            "median": 0.9000214874744416,
+            "iqm": 1.230312108397484,
+            "iqm_ci95_low": 0.7004560660868884,
+            "iqm_ci95_high": 29.237066858410838,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.9000214874744416
+          }
+        },
+        "CRN": {
+          "n_rows": 70,
+          "gpu_minutes": 37.410530562799735,
+          "train_eval_seconds": 2244.631833767984,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.534436150897139,
+          "mean_updates_per_row": 857.1428571428571,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.1687759702197751,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": 0.47763684795239386,
+            "iqm": 0.3885500624176241,
+            "iqm_ci95_low": -0.024062579170984966,
+            "iqm_ci95_high": 0.7636283353767002,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": 0.47763684795239386
+          },
+          "utility_profile": {
+            "median": 0.7965096056461334,
+            "iqm": 1.1948964095115664,
+            "iqm_ci95_low": 0.6163114365935326,
+            "iqm_ci95_high": 32.14937711000442,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.7965096056461334
+          }
+        },
+        "CTVN": {
+          "n_rows": 70,
+          "gpu_minutes": 9.173576664424036,
+          "train_eval_seconds": 550.4145998654421,
+          "updates": 35000.0,
+          "mean_device_minutes_per_row": 0.13105109520605765,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.46339516153841454,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": -0.16130554597589458,
+            "iqm": -0.6015547961758236,
+            "iqm_ci95_low": -2.886722193212399,
+            "iqm_ci95_high": 0.02589466119276731,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": -0.16130554597589458
+          },
+          "utility_profile": {
+            "median": 0.8951887845993042,
+            "iqm": 1.2454979670047759,
+            "iqm_ci95_low": 0.6896953111886979,
+            "iqm_ci95_high": 28.505141714632508,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.8951887845993042
+          }
+        },
+        "CaTSG": {
+          "n_rows": 70,
+          "gpu_minutes": 11.989190943620633,
+          "train_eval_seconds": 719.351456617238,
+          "updates": 50000.0,
+          "mean_device_minutes_per_row": 0.17127415633743762,
+          "mean_updates_per_row": 714.2857142857143,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.15489702530236862,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": 0.5079312509791067,
+            "iqm": 0.07555872125106715,
+            "iqm_ci95_low": -1.9380469460117702,
+            "iqm_ci95_high": 0.6535697855481764,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": 0.5079312509791067
+          },
+          "utility_profile": {
+            "median": 1.0377751648426057,
+            "iqm": 1.4249520015716552,
+            "iqm_ci95_low": 0.7754240730404854,
+            "iqm_ci95_high": 26.236495307683946,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -1.0377751648426057
+          }
+        },
+        "Causal Transformer": {
+          "n_rows": 70,
+          "gpu_minutes": 8.942688180684733,
+          "train_eval_seconds": 536.561290841084,
+          "updates": 35000.0,
+          "mean_device_minutes_per_row": 0.1277526882954962,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.555379451461279,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": -0.2168365424117163,
+            "iqm": -0.5619465381785039,
+            "iqm_ci95_low": -1.963544399644153,
+            "iqm_ci95_high": -0.17140179969792183,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": -0.2168365424117163
+          },
+          "utility_profile": {
+            "median": 0.9258922934532166,
+            "iqm": 1.2937824881076814,
+            "iqm_ci95_low": 0.7078431239724159,
+            "iqm_ci95_high": 22.423187285661697,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.9258922934532166
+          }
+        },
+        "EDTS": {
+          "n_rows": 70,
+          "gpu_minutes": 44.1737861477149,
+          "train_eval_seconds": 2650.427168862894,
+          "updates": 70000.0,
+          "mean_device_minutes_per_row": 0.6310540878244986,
+          "mean_updates_per_row": 1000.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.1655718582825771,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": 0.47080160954420175,
+            "iqm": 0.41245381319706775,
+            "iqm_ci95_low": 0.07817918580862673,
+            "iqm_ci95_high": 0.7657940428767337,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": 0.47080160954420175
+          },
+          "utility_profile": {
+            "median": 0.7968910932540894,
+            "iqm": 1.1893896484375,
+            "iqm_ci95_low": 0.5824505174160004,
+            "iqm_ci95_high": 47.74392782211304,
+            "mcs_rate": 1.0,
+            "oriented": -0.7968910932540894
+          }
+        },
+        "Fed-CausalDiff": {
+          "n_rows": 70,
+          "gpu_minutes": 7.248564962150219,
+          "train_eval_seconds": 434.9138977290131,
+          "updates": 45000.0,
+          "mean_device_minutes_per_row": 0.10355092803071742,
+          "mean_updates_per_row": 642.8571428571429,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.5068665245649397,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": -0.37377852965664365,
+            "iqm": -0.6003912592257278,
+            "iqm_ci95_low": -2.5513024608783255,
+            "iqm_ci95_high": -0.1060882795093567,
+            "mcs_rate": 1.0,
+            "oriented": -0.37377852965664365
+          },
+          "utility_profile": {
+            "median": 0.9330177545547486,
+            "iqm": 1.1987602841854095,
+            "iqm_ci95_low": 0.6868713417649268,
+            "iqm_ci95_high": 30.54288437780738,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.9330177545547486
+          }
+        },
+        "GANITE": {
+          "n_rows": 70,
+          "gpu_minutes": 17.24438834283501,
+          "train_eval_seconds": 1034.6633005701005,
+          "updates": 85000.0,
+          "mean_device_minutes_per_row": 0.24634840489764298,
+          "mean_updates_per_row": 1214.2857142857142,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.15604854605608653,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": 0.46603890132026715,
+            "iqm": 0.21863648247571596,
+            "iqm_ci95_low": -1.5608617476179003,
+            "iqm_ci95_high": 0.6928446837076531,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": 0.46603890132026715
+          },
+          "utility_profile": {
+            "median": 1.0009880125522614,
+            "iqm": 1.4378416550159454,
+            "iqm_ci95_low": 0.7809238740801812,
+            "iqm_ci95_high": 24.69972609400749,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -1.0009880125522614
+          }
+        },
+        "PatchTST": {
+          "n_rows": 70,
+          "gpu_minutes": 10.481518140621484,
+          "train_eval_seconds": 628.891088437289,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.14973597343744977,
+          "mean_updates_per_row": 857.1428571428571,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 1.0,
+          "seed_sd_primary": null,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": null,
+          "utility_profile": null
+        },
+        "Wu-IPTW": {
+          "n_rows": 70,
+          "gpu_minutes": 11.5390077357064,
+          "train_eval_seconds": 692.340464142384,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.1648429676529486,
+          "mean_updates_per_row": 857.1428571428571,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": 0.0,
+          "seed_sd_primary": 0.4988827707629201,
+          "soundness_metric": "Skill",
+          "utility_metric": "CF_MAE_l",
+          "soundness_profile": {
+            "median": -0.14320488474087095,
+            "iqm": -0.5055417471050639,
+            "iqm_ci95_low": -2.4000048017171034,
+            "iqm_ci95_high": -0.0010727026953814556,
+            "mcs_rate": 0.8571428571428571,
+            "oriented": -0.14320488474087095
+          },
+          "utility_profile": {
+            "median": 0.8995476126670837,
+            "iqm": 1.3242096972465514,
+            "iqm_ci95_low": 0.7425538438558579,
+            "iqm_ci95_high": 30.951496512830257,
+            "mcs_rate": 0.5714285714285714,
+            "oriented": -0.8995476126670837
+          }
+        }
+      }
+    },
+    "C4a": {
+      "primary_soundness_metric": null,
+      "primary_utility_metric": null,
+      "soundness_direction": null,
+      "utility_direction": null,
+      "methods": {
+        "APPEX": {
+          "n_rows": 60,
+          "gpu_minutes": 49.99373436072298,
+          "train_eval_seconds": 2999.624061643379,
+          "updates": 530000.0,
+          "mean_device_minutes_per_row": 0.8332289060120497,
+          "mean_updates_per_row": 8833.333333333334,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": null,
+          "seed_sd_primary": null,
+          "soundness_metric": null,
+          "utility_metric": null,
+          "soundness_profile": null,
+          "utility_profile": null
+        },
+        "CEGEN": {
+          "n_rows": 120,
+          "gpu_minutes": 29.73798855658776,
+          "train_eval_seconds": 1784.2793133952655,
+          "updates": 60000.0,
+          "mean_device_minutes_per_row": 0.24781657130489798,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": null,
+          "seed_sd_primary": null,
+          "soundness_metric": null,
+          "utility_metric": null,
+          "soundness_profile": null,
+          "utility_profile": null
+        },
+        "Gradient-flow SDE": {
+          "n_rows": 60,
+          "gpu_minutes": 3.712574083641327,
+          "train_eval_seconds": 222.7544450184796,
+          "updates": 30000.0,
+          "mean_device_minutes_per_row": 0.06187623472735545,
+          "mean_updates_per_row": 500.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": null,
+          "seed_sd_primary": null,
+          "soundness_metric": null,
+          "utility_metric": null,
+          "soundness_profile": null,
+          "utility_profile": null
+        }
+      }
+    },
+    "C4b": {
+      "primary_soundness_metric": null,
+      "primary_utility_metric": null,
+      "soundness_direction": null,
+      "utility_direction": null,
+      "methods": {
+        "Hasan SDE": {
+          "n_rows": 120,
+          "gpu_minutes": 302.2064626904515,
+          "train_eval_seconds": 18132.38776142709,
+          "updates": 960000.0,
+          "mean_device_minutes_per_row": 2.5183871890870955,
+          "mean_updates_per_row": 8000.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": null,
+          "seed_sd_primary": null,
+          "soundness_metric": null,
+          "utility_metric": null,
+          "soundness_profile": null,
+          "utility_profile": null
+        },
+        "Latent SDE (Wang)": {
+          "n_rows": 120,
+          "gpu_minutes": 73.63343030605465,
+          "train_eval_seconds": 4418.005818363279,
+          "updates": 450000.0,
+          "mean_device_minutes_per_row": 0.6136119192171221,
+          "mean_updates_per_row": 3750.0,
+          "execution_failure_rate": 0.0,
+          "metric_failure_rate_primary": null,
+          "seed_sd_primary": null,
+          "soundness_metric": null,
+          "utility_metric": null,
+          "soundness_profile": null,
+          "utility_profile": null
+        }
+      }
+    }
+  }
+}

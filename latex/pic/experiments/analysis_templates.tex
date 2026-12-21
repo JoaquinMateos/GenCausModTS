@@ -1,0 +1,27 @@
+% =====================================================================
+% Presentation guidance for the final invariant-cell comparison.
+% =====================================================================
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.10}
+  \caption{Guidance for presenting aggregate results. The left column lists the displays that preserve the per-task evidence and the uncertainty; the right column lists displays that hide a failed invariant or manufacture a total order. The guidance applies to every theme.}\label{tab:graphics_guidance}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} p{0.46\textwidth} p{0.46\textwidth} @{}}
+    \toprule
+    \textbf{Use} & \textbf{Avoid} \\
+    \midrule
+    Diverging heatmap of paired effects (methods $\times$ tasks), with CI or significance marks & Mean-rank bars or a single ``overall score'' \\
+    \addlinespace
+    Forest plot of thematic effects with CI and heterogeneity & Critical-difference (CD) diagrams and Nemenyi bars \\
+    \addlinespace
+    Performance-profile curve (fraction of tasks within $\tau$ of the best) & Radar/spider charts with arbitrary axis scaling \\
+    \addlinespace
+    Pareto scatter for metric versus cost or robustness & 3D bars, dual axes, or stacked bars of raw levels \\
+    \addlinespace
+    Small multiples of per-task distributions (strip or violin) & A single bolded winner in a table of means \\
+    \addlinespace
+    Slope/dumbbell plot for parent versus ablated child & A pooled average across tasks of different scales \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

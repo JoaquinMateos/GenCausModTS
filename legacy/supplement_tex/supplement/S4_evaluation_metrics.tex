@@ -1,0 +1,113 @@
+\clearpage
+\section{Evaluation Metrics and Axiomatic Validation}
+\label{app:metrics}
+\label{app:evaluation}
+
+This section gives the formal definitions, formulae and applicability conditions of the metrics summarised in \autoref{sec:experiments}. Metrics are grouped by the causal object they assess, and each subsection states what the metric assumes and when it is undefined.
+
+\subsection{Representation recovery}
+\label{app:metrics_representation}
+
+\paragraph{Mean Correlation Coefficient (MCC)}
+A correlation matrix $\mathbf{C} \in \mathbb{R}^{d\times d}$ is computed component-wise between the true latents $\mathbf{Z}_t$ and the estimated latents $\hat{\mathbf{Z}}_t$ (Pearson for linear, Spearman for monotonic non-linear relations), and the best assignment is found by the Hungarian algorithm:
+\begin{equation}
+    \text{MCC} = \max_{\pi \in \mathcal{P}_d} \frac{1}{d} \sum_{i=1}^{d} \left| \mathbf{C}_{i,\pi(i)} \right| .
+\end{equation}
+Here $\pi$ ranges over the permutations $\mathcal{P}_d$ of the latent indices. MCC is invariant to permutation and monotonic rescaling, so $\text{MCC}\to 1$ is the empirical signature of identifiability up to the transformations the theory guarantees \cite{khemakhemVariationalAutoencodersNonlinear2020, weiranyaoLearningTemporallyCausal2021, songTemporallyDisentangledRepresentation2023, chenCaRiNGLearningTemporal2024a}. It is only as meaningful as the ground-truth latent ordering and can be inflated when several latents are highly correlated.
+
+\paragraph{Coefficient of determination ($R^2_{\text{diag}}$, $R^2_{\text{sep}}$)}
+Designed for multi-dimensional causal factors, where one factor $Y_i$ may legitimately span several latents. For $K$ ground-truth factors, a non-linear regressor predicts each factor $Y_i$ from its assigned latent block, with $R^2_{ij}$ the coefficient of determination of factor $i$ from block $j$:
+\begin{equation}
+    R^2_{\text{diag}} = \frac{1}{K}\sum_{i=1}^{K} R^2_{ii} \;(\to 1), \qquad
+    R^2_{\text{sep}} = \frac{1}{K}\sum_{i=1}^{K} \max_{j\neq i} R^2_{ij} \;(\to 0).
+\end{equation}
+A high $R^2_{\text{diag}}$ with a low $R^2_{\text{sep}}$ certifies that each factor is captured by its own block and not leaked into others \cite{lippeCITRISCausalIdentifiability2022, lippeCausalRepresentationLearning2023}. The regressor is a single pre-specified gradient-boosted model trained on a split and scored on held-out samples; $R^2$ is reported as defined (it may be negative), not clipped at zero, and the protocol never selects the better of two regressors on the evaluation split. With scalar-factor generators the two reduce to a one-to-one regression and must be read together with MCC. The assigned block is selected by rectangular Hungarian matching on absolute Pearson correlations --- the same correlation-based alignment rule used by MCC, computed independently for the $R^2$ matrix; in these cells each matched block is one predicted latent coordinate. By contrast, $R^2_{\text{lin}}$ is a full-vector linear probe and can be high even when individual latent coordinates are entangled.
+
+\paragraph{Linear-probe coefficient of determination ($R^2_{\text{lin}}$)}
+A single linear regression predicts the true latent vector from the estimated latent vector on a fixed 70/30 train--test split; $R^2_{\text{lin}}$ is the mean held-out $R^2$ over target dimensions. It measures linearly decodable factor information and complements the nonlinear block-wise $R^2_{\text{diag}}$; negative values are retained.
+
+\paragraph{DCI disentanglement component (DCI-D)}
+The DCI family separates disentanglement, completeness and informativeness \cite{eastwoodFrameworkQuantitativeEvaluation2018}; the benchmark result tables report only the disentanglement component, labelled DCI-D (stored under the artifact field \texttt{dci}). For each ground-truth factor $Y_i$, a gradient-boosted regressor predicts $Y_i$ from all estimated latents, giving a nonnegative importance matrix $R_{ij}$ with rows summing to one. For each latent column $j$, let $p_{ij}=R_{ij}/\sum_{i'}R_{i'j}$ and let $H_j=-\sum_i p_{ij}\log p_{ij}/\log K_{\text{true}}$ be its normalised entropy over the $K_{\text{true}}$ factors (a zero-total column receives $D_j=0$). Then
+\begin{equation}
+    \mathrm{DCI\text{-}D} = \frac{1}{J}\sum_{j=1}^{J}(1-H_j),
+\end{equation}
+where $J$ is the number of estimated latents. Completeness (row-wise entropy of $\mathbf{R}$) and informativeness (predictive $R^2$ of factors from latents) are not included in the reported scalar and should not be inferred from it. The frozen final protocol runner recorded only the disentanglement score under the artifact field \texttt{dci}; per-run latents are not stored, so completeness and informativeness cannot be reconstructed without re-executing the CRL cells. Reporting them alongside DCI-D remains a useful diagnostic in future work.
+
+\subsection{Structural and intervention recovery}
+\label{app:metrics_structure}
+
+\paragraph{Structural Hamming Distance (SHD) and Weighted SHD (WSHD)}
+The minimum number of edge additions, deletions and reversals needed to transform the estimated latent adjacency matrix $\hat{\mathbf{A}}$ into the ground-truth graph $\mathbf{A}^\ast$ \cite{tsamardinosMaxMinHillClimbingBayesian2006}; a reversal counts as \emph{one} structural edit. WSHD weights each edit by the magnitude of the corresponding edge coefficient, so errors on strong edges cost more than errors on weak ones \cite{minghaofuLearningGeneralCausal2025, shichengfanMOSAICModuleDiscovery2026}. Latents are aligned once with the correlation-based Hungarian assignment of the source protocol, and the metric does not re-optimise the permutation against the ground-truth graph (doing both would make the score optimistic). Because SHD depends on an edge-existence threshold, it is reported together with \emph{edge AUPRC}, the threshold-agnostic average precision obtained by ranking the absolute estimated coefficients against the ground-truth edges. Both require a ground-truth graph and are therefore defined only on synthetic benchmarks. For benchmarks with instantaneous and lagged edges (Voronoi/Causal Pinball), the same-time graph is estimated by sparse regression in the aligned causal order and the two SHD counts are added.
+
+\paragraph{Support size (Support@$k$)}
+For MOSAIC's additive decoder, the observation support is the finite-difference sensitivity of the decoder output to each latent module, thresholded at its mean; Support@$k$ is the mean number of active observation coordinates per latent module. It is MOSAIC's native support diagnostic rather than a latent adjacency, so SHD is not defined for it; because the true support size varies by suite, there is no single oracle constant.
+
+\paragraph{Intervention-isolation distance (the ``Isolation'' column)}
+Tests whether an intervention on factor $C_k$ changes \emph{only} the latents that encode $C_k$. Samples are grouped by intervention target, $d_{\text{self}}$ is the mean absolute change of the matched latent coordinate for that target and $d_{\text{other}}$ the mean absolute change of the remaining coordinates, and the reported distance is $d_{\text{other}}/(d_{\text{self}}+d_{\text{other}})$: near zero when the intervention is faithfully isolated and about $0.5$ when the change is spread uniformly (chance). The metric is reported in the \emph{Isolation} column of Tables~\ref{tab:benchmark_protocol} and~\ref{tab:exp_visual} (and of the C5/C6 native-metric lists); the label ``Triplet'' is not used for it. This is a \emph{derived isolation diagnostic}, not the CITRIS ``triplet'' evaluation, which composes two images in latent space, decodes the composition and scores the decoded factors with a supervised CNN; that protocol requires a rendered-image benchmark and a factor regressor, neither of which exists for the low-dimensional SCMs used here.
+
+\paragraph{Two-sample discriminator separability}
+A classifier is trained to distinguish real interventional samples from model-generated ones under the same intervention; the reported value is the deviation of its accuracy from chance, $|\text{acc}-50\%|$, which is zero when the generator is indistinguishable from the true intervention and hence matches the interventional distribution \cite{lippeCausalRepresentationLearning2023}. It requires an interventional sampler matched to the benchmark targets.
+
+\subsection{Counterfactual and treatment accuracy}
+\label{app:metrics_effect}
+
+\paragraph{Precision in Estimation of Heterogeneous Effect (PEHE)}
+When counterfactual ground truth is available (synthetic or semi-synthetic), PEHE measures individual treatment-effect error over $N$ individuals, where $Y_i(1)$ and $Y_i(0)$ are the potential outcomes of individual $i$ under treatment and control (hats mark estimates):
+\begin{equation}
+    \text{PEHE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\Big(\big(\hat{Y}_i(1)-\hat{Y}_i(0)\big)-\big(Y_i(1)-Y_i(0)\big)\Big)^2 } .
+\end{equation}
+The marginal analogue $\epsilon_{\mathrm{ATE}} = |\widehat{\text{ATE}}-\text{ATE}|$ measures average-effect error, with $\text{ATE}$ the average treatment effect \cite{shalitEstimatingIndividualTreatment2017}. PEHE is strictly stronger, since a model can estimate the average effect correctly while getting every individual effect wrong \cite{bicaEstimatingCounterfactualTreatment2020, melnychukCausalTransformerEstimating2022}.
+
+\paragraph{Policy value and regret}
+For the threshold rule $\pi(\mathbf{x}) = \mathbf{1}\{\hat\tau(\mathbf{x})>0\}$ induced by an estimated effect, define the policy value
+\begin{equation}
+V(\pi)=\mathbb{E}[Y(\pi(\mathbf{X}))] = \frac1N\sum_i[\pi_i Y_i(1)+(1-\pi_i)Y_i(0)],
+\end{equation}
+evaluated with the \emph{noiseless} potential outcomes $\mu_0,\mu_1$ when the benchmark exposes them. The implementation stores $V(\pi)$ under the field name \texttt{policy\_risk}, but $V$ is a level, not a risk. Its direction is task-specific and is stated with the benchmark; the protocol does not impose a single minimisation rule across tasks. Using the noisy factual and counterfactual outcomes instead adds observation noise to the decision rule; the pre-registered implementation will use $\mu_0,\mu_1$. A regret formulation, $R(\pi)=V(\pi^\ast)-V(\pi)$ with $\pi^\ast$ the better of treat-all and no-treatment (or a normalised version), is the appropriate object when the outcome is a cost and the comparison must be invariant to its scale.
+
+\paragraph{Counterfactual MAE and MBE}
+Point-wise counterfactual trajectory accuracy, with $y^{\text{cf}}_i$ the ground-truth counterfactual trajectory and $\hat{y}^{\text{cf}}_i$ its estimate,
+\begin{equation}
+    \text{MAE} = \frac{1}{N}\sum_i\left|\hat{y}^{\text{cf}}_i - y^{\text{cf}}_i\right|, \qquad
+    \text{MBE} = \frac{1}{N}\sum_i\left(\hat{y}^{\text{cf}}_i - y^{\text{cf}}_i\right).
+\end{equation}
+MAE captures magnitude error while MBE exposes systematic directional drift, the more damaging failure in decision-making \cite{tomasgarrigaCEPAEConditionalEntropyPenalized2026}.
+
+\paragraph{Maximum Mean Discrepancy ($\text{MMD}^2$) and Wasserstein distance.}
+Kernel two-sample and optimal-transport distances between generated interventional/counterfactual distributions and the true conditional targets:
+\begin{equation}
+    \text{MMD}^2(P,Q) = \mathbb{E}_{x,x'\sim P}[k(x,x')] - 2\,\mathbb{E}_{x\sim P,\,y\sim Q}[k(x,y)] + \mathbb{E}_{y,y'\sim Q}[k(y,y')] ,
+\end{equation}
+where $k(\cdot,\cdot)$ is a positive-definite RBF kernel \cite{grettonKernelTwoSampleTest2012}. The bandwidth is set by the median heuristic on the pooled squared distances, so the score is invariant to a global rescaling of the trajectories. Wasserstein distances (including causal Wasserstein variants) also respect temporal order and are therefore preferred for path-wise counterfactual probabilities \cite{xinwenliuPartiallyFunctionalDynamic2025, wuCounterfactualGenerativeModels2024, dennisthummCausalMarketSimulators2025}.
+
+\paragraph{Joint Fr\'echet Time Series Distance (J-FTSD)}
+Computes the Fr\'echet distance between the joint embeddings of trajectories and their interventional context, penalising generators that match marginals but break the trajectory--context relationship:
+\begin{equation}
+    \text{J-FTSD} = \|\boldsymbol{\mu}_r - \boldsymbol{\mu}_g\|_2^2 + \operatorname{Tr}\!\left(\boldsymbol{\Sigma}_r + \boldsymbol{\Sigma}_g - 2\big(\boldsymbol{\Sigma}_r^{1/2}\boldsymbol{\Sigma}_g\boldsymbol{\Sigma}_r^{1/2}\big)^{1/2}\right) ,
+\end{equation}
+where $(\boldsymbol{\mu}_r,\boldsymbol{\Sigma}_r)$ and $(\boldsymbol{\mu}_g,\boldsymbol{\Sigma}_g)$ are the means and covariances of the real and generated embeddings \cite{narasimhanTimeWeaverConditional2024, yutongxiaCausalTimeSeries2025}.
+
+\subsection{Axiomatic validation}
+\label{app:metrics_axioms}
+
+Distributional metrics can be passed by a generator that is faithful but not causal. The following structural axioms close that gap \cite{tomasgarrigaCEPAEConditionalEntropyPenalized2026, sadeghiCausalRepresentationLearning2026}:
+\begin{enumerate}
+    \item \emph{Reconstruction fidelity:} generating under the factual condition reproduces the factual trajectory, $x(\epsilon^{f}) = x^{f}$ (with $\epsilon^{f}$ the factual exogenous noise and $x^{f}$ the factual trajectory).
+    \item \emph{Effectiveness:} intervening on a variable to a specific value causes it to take that value (measured against a pseudo-oracle parent).
+    \item \emph{Reversibility:} applying $a\to a'$ and then the reverse intervention $a'\to a$ recovers the original factual state.
+\end{enumerate}
+For C7-obs and C7-graph, the record also stores NRMSE, the root-mean-square counterfactual trajectory error divided by the standard deviation of the true counterfactual trajectories, in addition to the z-scored CF MAE and CF MBE. A model that satisfies reconstruction but violates effectiveness has learned to auto-encode, not to reason; one that satisfies effectiveness but violates reversibility has learned a directional bias it cannot undo. Reporting the three together is the cheapest available defence against mistaking fidelity for causality. The C7-obs and C7-graph templates report reconstruction fidelity and reversibility as separate axiom columns; effectiveness is reported only where the simulator defines a target value that an intervened variable must reach. The columns labelled ATE bias and Sign acc.\ in the CTEE tables are the signed $\widehat{\mathrm{ATE}}-\mathrm{ATE}$ and the fraction of units whose estimated and true ITE signs agree; both are estimation diagnostics, not the structural effectiveness axiom, and are not reported as a substitute for it.
+
+\subsection{Invariance and adjacent-branch metrics}
+\label{app:metrics_adjacent}
+
+\paragraph{Static--dynamic invariance}
+The primary measure is out-of-distribution (OOD) MSE/MAE on held-out environment regimes, complemented by domain-identification accuracy when regimes are latent and by the internal MIG and CDS leakage diagnostics on the inferred factors. The representation should factor into time-invariant causal variables, time-varying causal variables, mechanism-drift variables and domain-specific spurious variables, such that predictions built on the causal factors transfer across domains \cite{heLearningTimeAwareCausal2025, zhaoGenerativeCausalInterpretation2023, changCausalDisentanglementBasedHidden2025, spulerDisentanglingRegionalImpacts2026}. MIG is estimated as the entropy-normalised gap between the highest and second-highest mutual information that any latent carries about each ground-truth factor, with mutual information estimated by a k-nearest-neighbour regressor \cite{chenIsolatingSourcesDisentanglement2018}; CDS is reported as an importance-concentration proxy (the share of each factor's feature importance carried by its single best latent), not as the graph-based Causal Disentanglement Score of the original benchmark. Both are diagnostics of leakage, not of causal validity.
+
+\paragraph{Adjacent branches}
+Each adjacent object is scored against the object it returns. Structural recovery uses path-F1, source accuracy, structural-violation rate and temporal deviation. Decision quality uses cumulative reward, regret, hypervolume and recourse cost, kept separate from causal validity (stability under intervention and stated constraints). Explanation uses attribution faithfulness, intervention efficacy and stability across seeds. These metrics are relative to a classifier, simulator or expert annotation rather than to a ground-truth mechanism, so they are external-validity evidence rather than soundness proofs.
+
+\subsection{Metric-level conventions}
+\label{app:metric_levels}
+
+Each metric is reported with the structure it probes and the causal level it can certify. SHD and AUPRC are structural (Level-2) diagnostics; isolation is a Level-2 intervention-isolation diagnostic. MMD\(^2\) is Level 2 when comparing interventional laws and Level 3 when comparing counterfactual distributions. PEHE and CF MAE/MBE are Level 3 when counterfactual ground truth exists; \(\epsilon_{\mathrm{ATE}}\) is Level 2; policy value is a decision metric; OOD, MIG and CDS are generalisation or leakage diagnostics. In the tables, OOD is held-out-environment error. A metric whose ground truth is absent is not reported, and a proxy is marked.

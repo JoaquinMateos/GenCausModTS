@@ -1,0 +1,106 @@
+
+\begin{table}[p]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Full assumptions, guarantees, and limitations of the observed-data-adjustment (II.A) effect estimators of \autoref{sec:ctee}. ``Status'' is embedded in the guarantee column.}
+  \label{tab:ctee_adjust}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.285\textwidth} >{\raggedright\arraybackslash}p{0.305\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Guarantee (status)} & \textbf{Ambiguity / limits} \\
+    \midrule
+    \textbf{PFD-BDCM} \cite{xinwenliuPartiallyFunctionalDynamic2025} & Bounded conditional-autoregressive (CAR) parameters; partially functional spatio-temporal dynamic DAG (PFST-DDAG); Markovian SCM; identifiable spatio-temporal backdoor set $B_k$; basis error decay; for the bounds: independent noise, bijective $g$, monotone structural equation; denoising diffusion implicit model (DDIM) inversion. & Causal effect preserved as basis grows (Thm~1); error $O(K_n^{-\min(s_c,s_{z0})})$ (Thm~2), with $K_n$ the number of basis functions and $s_c,s_{z0}$ the polynomial decay rates of the basis truncation; noise up to invertible transform (Thm~3); counterfactual error bounds (Thms~4--5). L2--L3. & Requires a known causal graph; fixed basis may be inefficient; counterfactual accuracy bounded by reconstruction. \\
+    \cmidrule(l){1-4}
+    \textbf{GANITE} \cite{yoonGANITEEstimationIndividualized2018} & \assumption{Positivity} (\assumption{overlap}) $0<P(A=1\mid C)<1$; \assumption{unconfoundedness} $Y\perp A\mid C$, with $A$ the treatment, $C$ the covariates and $Y$ the outcome. & Conditional GAN samples potential-outcome distributions and individual treatment effects (ITE, with confidence intervals); no theorem. L3. & Unmeasured confounding assumed away; tuning on estimated PEHE; no counterfactual ground truth. \\
+    \cmidrule(l){1-4}
+    \textbf{\textcite{faveroSpatioTemporalConditionalDiffusion2026}} & None formal: conditional denoising on MRI with a treatment embedding; randomised trial arms (\assumption{unconfoundedness} by design). & None formal; treatment-aware forecasting; ``counterfactuals'' only qualitative. L1. & MS heterogeneity, single observed outcome, label noise; no individual-level quantitative causal analysis. \\
+    \cmidrule(l){1-4}
+    \textbf{\textcite{guoCounterfactualInferenceFramework2026a}} & \assumption{Sequential ignorability} (\assumption{no unmeasured confounding}); \assumption{no interference} (one feature intervened at a time); \assumption{treatment-version consistency}; \assumption{positivity} not stated. & Model-based ACE and temporal ACE with bootstrap CIs; no theorem. L2--L3. & Unmeasured confounders; single-feature replacement captures mediated effects. \\
+    \cmidrule(l){1-4}
+    \textbf{CaPaint} \cite{yifanduanCausalDecipheringInpainting2024} & Front-door SCM $X_C\leftarrow C\rightarrow Y$, $X_C\rightarrow X_C^\ast\rightarrow Y$, with $X_C$ the causal patch, $C$ a confounder, $Y$ the target and $X_C^\ast$ the surrogate/mediator; $X_C$ is the only parent of the surrogate $X_C^\ast$; surrogate preserves graph knowledge; causal/env.\ patches from ranked ViT attention. & Front-door identity asserted, then diffusion inpainting; no theorem (validated as augmentation). L2. & Causal-region selection is unlabelled attention; surrogate property assumed; gains mostly under data scarcity. \\
+    \cmidrule(l){1-4}
+    \textbf{Wu-IPTW} \cite{wuCounterfactualGenerativeModels2024} & \assumption{Treatment-version consistency}, \assumption{positivity}, \assumption{sequential strong ignorability} (\assumption{no unmeasured confounders}); correct specification of the propensity/inverse-probability-weighting (IPW) model. & Counterfactual expectation equals the IPTW-weighted sample average over a pseudo-population (Prop.~1); weighted log-likelihood objective. L2. & Requires correct IPTW; unobserved confounders; \assumption{positivity} at risk for long histories; no double robustness. \\
+    \cmidrule(l){1-4}
+    \textbf{\textcite{singhMatchedSampleSelection2021}} & Attribute correlations confound bias analysis; GAN latent projection preserves semantic attributes. & Matched subsets with balanced attribute distributions across the protected attribute; validated qualitatively and by human annotation; no theorem. L1. & Matching depends on the GAN latent geometry; not a treatment-effect guarantee. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[p]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Full assumptions, guarantees, and limitations of the representation-based (II.B) effect estimators of \autoref{sec:ctee}, covering invariant/balanced and disentangled-factor strategies.}
+  \label{tab:ctee_representation}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.285\textwidth} >{\raggedright\arraybackslash}p{0.305\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Guarantee (status)} & \textbf{Ambiguity / limits} \\
+    \midrule
+    \textbf{CRN} \cite{bicaEstimatingCounterfactualTreatment2020} & \assumption{Sequential strong ignorability} and \assumption{positivity}; domain-adversarial loss against treatment assignment. & Minimax optimum attained iff the learned representation is treatment-invariant (Thm~1); no latent identifiability theorem. L2--L3. & Unmeasured confounding; adversarial balancing can discard outcome-relevant information. \\
+    \cmidrule(l){1-4}
+    \textbf{Causal Transformer} \cite{melnychukCausalTransformerEstimating2022} & \assumption{Sequential ignorability}; three transformer subnetworks; counterfactual domain-confusion loss. & Balanced-representation optimum (Thm~4.1) and g-computation identifiability (Cor.~A.4); no component-wise latent theorem. L2--L3. & Unmeasured confounding; limited \assumption{overlap}; no counterfactual ground truth. \\
+    \cmidrule(l){1-4}
+    \textbf{EDTS} \cite{norimatsuEncodeDecoderbasedGANEstimating2025} & \assumption{Treatment-version consistency}, \assumption{sequential ignorability}, \assumption{sequential overlap}; time-varying confounding modelled by propensity biases; discretised doses. & Minimax optimum attained iff the generator is distributionally invariant across treatment/dosage pairs (Thm~1). L3. & Unstable for large assignment bias; two dose levels; no bias bound. \\
+    \cmidrule(l){1-4}
+    \textbf{CITE-VAE} \cite{wenkangjiangLearningLatentDynamical2026} & Latent split into invariant/responsive; Gaussian exogenous; smooth invertible $g$; additive lagged transitions; environment sufficiency (full-rank, at least $2d_\nu$ environments, with $d_\nu$ the dimension of the perturbation-responsive block), optimal temporal alignment, temporal intervention sufficiency. & Invariant block identifiable up to an affine block transform; responsive block up to affine scaling--permutation (Thm~4.1). L2. & Residual equivalence classes; additivity; assumptions may fail in practice. \\
+    \cmidrule(l){1-4}
+    \textbf{CTVN} \cite{luoGenerativeDisentanglementRobust2026} & \assumption{Treatment-version consistency}, \assumption{sequential overlap}, \assumption{sequential ignorability}; three latent factors (treatment/outcome/confounding) with factorised prior; total-correlation and adversarial separation. & Outcome-relevant factor separation claimed, but no theorem/proof is given. L2--L3. & Hidden confounders and spurious correlations; no formal identification of factors. \\
+    \cmidrule(l){1-4}
+    \textbf{RDCL} \cite{m.qiRobustDisentangledCounterfactual2026} & Static/dynamic latent independence; reconstruction independence; affinity matrix treated as confounder; intervention $=$ edit affinity while holding features constant. & Counterfactual reasoning via an indirect-effect objective; no theorem. L2--L3. & No identification; physical-knowledge noise; sensitive to the number of factors $K$ and to the horizon. \\
+    \cmidrule(l){1-4}
+    \textbf{CFAMG} \cite{wangMitigatingDataImbalance2025} & Entangled causal/non-causal factors; mutual-information independence (tight upper bound); generate by swapping the causal factor. & Improved F1/G-mean/AUC; only an MI upper bound, no causal-recovery theorem. L2. & Indirect causal modelling; limited fine-grained causal relations. \\
+    \cmidrule(l){1-4}
+    \textbf{\textcite{reddyCounterfactualGenerationConfounding2022}} & Causal generative process with observed or unobserved confounders; correlation between generative factors measures confounding; attribute modification preserves class. & Confounding characterised via backdoor adjustment and shown proportional to factor correlation (Props.~3.1--3.2); counterfactual images regularise downstream classifiers; L1--L2. & Confounding quantified only by factor correlation; attribute interventions are approximate. \\
+    \cmidrule(l){1-4}
+    \textbf{CEPAE} \cite{tomasgarrigaCEPAEConditionalEntropyPenalized2026} & Acyclic SCM with \assumption{mutually independent exogenous noise}; no hidden confounders and \assumption{positivity}; entropy penalty drives the encoder variable $Z$ to be independent of the event $C$ ($Z\perp C$). & Abduction--action--prediction counterfactual; satisfies reconstruction, effectiveness and reversibility axioms; no theorem; $Z$ is a proxy for the exogenous noise. L3. & Impossibility result for multidimensional exogenous variables; the conditional adversarial autoencoder baseline (CAAE) fails under confounding. \\
+    \cmidrule(l){1-4}
+    \textbf{CausCell} \cite{gaoCausalDisentanglementSinglecell2025} & Predefined linear-Gaussian DAG adjacency; Gaussian exogenous noise; supervised concept labels; independence of observed/unexplained concepts. & Multi-concept embeddings and controllable counterfactual generation; no theorem. L2. & Relies on a predefined structure; reported disentanglement remains low. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Full assumptions, guarantees, and limitations of the latent-confounder \& environment (II.C) effect estimators of \autoref{sec:ctee}.}
+  \label{tab:ctee_latent}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.285\textwidth} >{\raggedright\arraybackslash}p{0.305\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Guarantee (status)} & \textbf{Ambiguity / limits} \\
+    \midrule
+    \textbf{CaTSG} \cite{yutongxiaCausalTimeSeries2025} & Predefined SCM with latent confounder $E$ affecting the outcome series $X$ and the observed condition $C$; backdoor adjustment blocks $C\leftarrow E\rightarrow X$; finite bank of $K$ environment embeddings; abduction--action--prediction. & Backdoor-adjusted score functions $s_{\text{int}},s_{\text{cf}}$ with CFG training; no theorem (empirical). L1--L3. & Identifiability only up to embedding permutation; finite-$K$ misspecification; breaks under mediators, feedback, time-varying confounding. \\
+    \cmidrule(l){1-4}
+    \textbf{Fed-CausalDiff} \cite{p.liFedCausalDiffDecoupledSynchronization2026} & Latent SCM with invariant causal and site-specific confounding subspaces; additive score decomposition; discrete $\mathrm{do}(A_t)$; \assumption{overlap}/support for doubly-robust estimation. & Federated do-simulation, ATE/PEHE and policy value estimated empirically; no theorem. L2. & No identification proof; privacy/\allowbreak asynchrony/\allowbreak dropouts unaddressed; doubly-robust outputs unverified. \\
+    \cmidrule(l){1-4}
+    \textbf{VGAN-CHG} \cite{x.zhouVariationalGANEnhancedCausal2026} & Potential-outcome ITE; global/regional Bipartite Variational Autoencoder (BVAE) latents separate long-term confounders from short-term effects; causal-graph skeleton pre-specified; doubly-robust consistency. & Conditional GAN with propensity-weighted doubly-robust alignment; no theorem. L2--L3. & Quality depends on the given graph; no identifiability; counterfactuals unobservable. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.15}
+  \caption{Full assumptions, guarantees, and limitations of the given-mechanism \& simulator (II.D) effect estimators of \autoref{sec:ctee}.}
+  \label{tab:ctee_mechanism}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.285\textwidth} >{\raggedright\arraybackslash}p{0.305\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Guarantee (status)} & \textbf{Ambiguity / limits} \\
+    \midrule
+    \textbf{CausalGAN} \cite{kocaogluCausalGANLearningCausal2017} & \assumption{Causal sufficiency} (no hidden confounding); graph given; \assumption{mutually independent exogenous noise}; image as sink; strictly positive joint label distribution. & Class-conditional image sampling (Thms~1--3); causal implicit generative model samples observational and interventional laws (Cor.~1--2). L2. & Needs the true graph (wrong graph $\Rightarrow$ wrong interventions); strict \assumption{positivity} fails on CelebA; mode collapse. \\
+    \cmidrule(l){1-4}
+    \textbf{CGN} \cite{sauerCounterfactualGenerativeNetworks2021} & Known SCM with \assumption{independent, invariant mechanisms} (shape, texture, background); analytic composer mapping mechanisms to images; \assumption{causal sufficiency}. & Counterfactual images by atomic interventions on the prescribed mechanisms; invariant classifier trained on them; no theorem. L2--L3. & Mechanism decomposition is prescribed, not learned; validity rests on the assumed structural model. \\
+    \cmidrule(l){1-4}
+    \textbf{TNCM-VAE} \cite{dennisthummCausalMarketSimulators2025} & Known AR(1)/OU DAG enforced in the decoder; counterfactual consistency requires the model to lie in the assumed SCM class and match the observational law. & Counterfactual consistency inherited from Thm~A.1; L1 distances $0.03$--$0.10$ vs.\ analytical ground truth. L2--L3. & DAG assumed, not learned; reconstruction/fidelity trade-off; synthetic only. \\
+    \cmidrule(l){1-4}
+    \textbf{\textcite{badreDesignIntegratedDriftaware2025}} & Literature-derived causal-graph prior with sparsity pruning; shared drift field; lagged adjacency; structural counterfactual ODE under intervention $u(t)$. & Maximum-a-posteriori (MAP) estimate of a composite energy; counterfactual risk trajectories; no theorem. L2--L3. & Causal edges are literature priors, not proven; single cohort plus simulated multi-omics. \\
+    \cmidrule(l){1-4}
+    \textbf{LCD / CLIPR} \cite{larslorchLatentCausalDiffusions2026} & Stationary equilibrium SDE $d\mathbf{X}=f_q(\mathbf{X})\,dt+\sigma\,d\mathbf{W}$ under measurement noise; perturbations are learned embeddings $\mathbf{e}_q$ conditioning the drift (additive shift in the linearised model); stationary $\mathbf{f}$ is a gradient field; CLIPR needs linear drift and full-row-rank responses. & $\mathbf{A}=\mathbf{V}\mathbf{L}^{+}$ exact under linear drift $+$ full row rank (Thm~1); biases/shift vectors (Cor.~2); otherwise min-norm linear approximation. L2. & Linear approximation of the drift; only combinations of observed perturbations; aggregate snapshots may not identify dependencies. \\
+\bottomrule
+  \end{tabular*}
+\end{table}

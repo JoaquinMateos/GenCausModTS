@@ -1,0 +1,33 @@
+% Pre-registered diagnostic ablations. Not result tables.
+% Each row changes one factor in a parent cell; no row is a primary cell.
+{\setlength{\tabcolsep}{1.8pt}
+\begin{table}[!htbp]
+  \centering
+  \captionsetup{font=scriptsize}
+  \fontsize{6.2}{7.3}\selectfont
+  \renewcommand{\arraystretch}{1.05}
+  \caption{Planned / In Progress Specifications: pre-registered diagnostic ablations. One row is one ablation; it changes one factor in a parent cell while holding that cell's split, seeds, budget, metric estimator and reference rows fixed. AB1--AB8 are diagnostic child cells, not primary cells; none is pooled or ranked with its parent cell. AB6 is a re-scoring audit whose logged-estimator pass is complete and whose remaining sub-checks are \textcolor{red}{[Planned]}; AB1--AB5, AB7 and AB8 are \textcolor{red}{[Planned]}. No ablation result enters a main ranking.}\label{tab:ablations}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.045\textwidth}>{\raggedright\arraybackslash}p{0.085\textwidth}>{\raggedright\arraybackslash}p{0.285\textwidth}>{\raggedright\arraybackslash}p{0.245\textwidth}>{\raggedright\arraybackslash}p{0.190\textwidth}>{\raggedright\arraybackslash}p{0.060\textwidth}@{}}
+    \toprule
+    \multicolumn{6}{@{}p{\textwidth}@{} }{\textbf{Status: diagnostic child cells (excluded from active empirical counts and rankings). AB6: logged-estimator pass complete, remaining sub-checks \textcolor{red}{[Planned]}; AB1--AB5, AB7, AB8: \textcolor{red}{[Planned]}.}}\\
+    \midrule
+    \textbf{ID} & \textbf{Parent cell(s)} & \textbf{Ablation (one factor changed)} & \textbf{Question} & \textbf{Native metrics} & \textbf{State} \\
+    \midrule
+    AB1 & C7-obs, C7-graph, C8 & Full abduction of factual noise versus reset noise (zero or an independent prior sample); same method, split, seeds and budget & Does the generator use the factual exogenous noise, or does it only fit interventional marginals? & PEHE, CF MAE/MBE, MMD$^2$, reconstruction fidelity, reversibility & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB2 & C7-obs & Full treatment sequence versus last-treatment-only versus masked treatment history, where the method accepts each variant & Does performance depend on sequential confounding and long-range treatment effects, or only on the most recent treatment? & PEHE and CF MAE/MBE at $\tau_{\mathrm{short}}$ and $\tau_{\mathrm{long}}$ & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB3 & C8 & Perturb one known edge or coefficient, or replace the true mechanism with one estimated from factual data & How much does the given-mechanism assumption buy, and how gracefully does the method degrade under mechanism misspecification? & MMD$^2$, CF MAE/MBE, PEHE & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB4 & C1-obs, C1-hid, C2, C4 & DGP variants that violate one assumption at a time: stationary instead of non-stationary latents, Gaussian instead of non-Gaussian noise, non-injective instead of injective mixing, coarse observation sampling & Where is the identifiability boundary, and which methods fail first? & MCC, $R^2$, DCI-D, SHD, coefficient error & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB5 & C5 & True $I_t$ versus shuffled or temporally permuted $I_t$ versus withheld $I_t$ where the architecture accepts it & Does the method use the target image, or does it exploit a dataset shortcut? & MCC, $R^2$, DCI-D, isolation & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB6 & all primary cells & Re-score the same outputs with alternative estimators: Pearson versus Spearman MCC, an alternative $R^2$ regressor, a different SHD threshold and a different alignment draw & Do the conclusions survive the estimator choice required by R5? & metric delta and agreement of conclusions & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB7 & C1-hid & Backbone-matched diagnostic: freeze one shared 2-layer MLP encoder/decoder (hidden width 128; $d=d_{\mathrm{suite}}$) across NCTRL, LEAP without $u$ and TDRL without $u$, swapping only the causal embedding/structural loss; keep parent splits, 10 seeds, 240 GPU-min cap, 20-trial/3-seed HPO and convergence certificate fixed & Do paired differences survive when the backbone is matched (native versus matched backbone), and what is the compute cost? & MCC, $R^2$, DCI-D; paired native-vs-matched contrasts; compute cost & \textcolor{red}{[Planned]} \\
+    \cmidrule[0.3pt](l){1-6}
+    AB8 & C1-hid (optional secondary: C3) & Observable-only HPO diagnostic: re-run HPO and checkpoint selection using only the observable proxy $\mathrm{MSE}_{\mathrm{recon}}/\mathrm{Var}(x)$ instead of $1-\mathrm{MCC}$; evaluate MCC, $R^2$ and DCI-D on the test split & How large is the oracle-selection gap when model selection cannot read latent recovery? & MCC, $R^2$, DCI-D; oracle-selection gap & \textcolor{red}{[Planned]} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}}

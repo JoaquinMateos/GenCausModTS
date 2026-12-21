@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+  \centering
+  \fontsize{5.6}{6.6}\selectfont
+  \setlength{\tabcolsep}{1.4pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{C7-obs worst-case auxiliary endpoints over the seven suites (direction-aware maxima; ATE bias closest-to-zero at maximum absolute bias). Descriptive; no pooling.}\label{tab:c7obs_aux}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r r r r r r r @{}}
+    \toprule
+    \textbf{Method} & \textbf{CF MAE$_s$$\downarrow$} & \textbf{CF MAE$_l$$\downarrow$} & \textbf{CF MBE$_s$$\to0$} & \textbf{CF MBE$_l$$\to0$} & \textbf{MMD$^2_s$$\downarrow$} & \textbf{MMD$^2_l$$\downarrow$} & \textbf{Rec.$\downarrow$} & \textbf{ATE bias$\to0$} & \textbf{Rev.$\downarrow$} \\ \\
+    \midrule
+    GANITE$^{\ddagger}$ & $2.234$ & $3.512$ & $-2.2019$ & $-2.7254$ & $4.24e-1$ & $8.18e-1$ & $3.888$ & $6.7580$ & $4.842$ \\
+    Wu-IPTW$^{\dagger}$ & $1.876$ & $6.226$ & $1.8695$ & $2.9928$ & $6.47e-1$ & $8.08e-1$ & $4.594$ & $-2.9337$ & $10.882$ \\
+    CRN & $1.673$ & $6.630$ & $-1.6735$ & $3.1870$ & $4.25e-1$ & $7.21e-1$ & $0.324$ & $3.5729$ & $0.426$ \\
+    Causal Transformer & $1.888$ & $5.568$ & $-1.8884$ & $2.8808$ & $4.33e-1$ & $7.94e-1$ & $3.657$ & $9.1066$ & $3.765$ \\
+    EDTS & $1.673$ & $7.017$ & $-1.6735$ & $3.4096$ & $4.25e-1$ & $7.22e-1$ & $0.323$ & $3.9433$ & $0.385$ \\
+    CEPAE & $1.673$ & $5.717$ & $-1.6735$ & $-2.3229$ & $4.35e-1$ & $8.02e-1$ & $0.508$ & $-17.7983$ & $1.098$ \\
+    CITE-VAE & $1.673$ & $5.837$ & $-1.6735$ & $-2.3075$ & $5.61e-1$ & $8.18e-1$ & $1.651$ & $-9.5268$ & $2.371$ \\
+    CTVN & $1.673$ & $5.503$ & $-1.6734$ & $-2.3116$ & $4.26e-1$ & $8.17e-1$ & $3.337$ & $-13.2062$ & $3.647$ \\
+    CaTSG & $1.662$ & $8.623$ & $-1.6564$ & $3.7085$ & $4.23e-1$ & $7.87e-1$ & $0.249$ & $-17.0961$ & $0.486$ \\
+    Fed-CausalDiff$^{\mathrm{ad}}$ & $1.696$ & $6.182$ & $-1.6959$ & $3.0132$ & $4.26e-1$ & $7.87e-1$ & $4.970$ & $2.8589$ & $4.990$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

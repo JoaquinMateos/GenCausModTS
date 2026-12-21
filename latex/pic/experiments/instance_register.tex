@@ -1,0 +1,64 @@
+% Register: 35 benchmark instances, all temporal.
+% One core row = one benchmark instance in Table 4 and BENCHMARK_PROTOCOL.yaml.
+{\fontsize{6.2}{7.2}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\begin{longtable}{@{}p{0.055\textwidth}p{0.075\textwidth}p{0.245\textwidth}p{0.045\textwidth}p{0.090\textwidth}p{0.330\textwidth}@{}}
+\caption{Instance register. The core register contains exactly 35 benchmark instances, all temporal: 18 shared CRL suites, 4 visual releases, 5 single-object CRL suites, 7 C7 suites and 1 C8 cell. The C4b latent paired-frame SDE suite (I39) is a registered single-primary / ablation-only sub-block; it makes 36 suite rows in the table but is not counted in the 35 core instances. IDs I01--I18 are the 18 shared temporal-suite draws, in order: npvar, npvar\_linear, npvar\_hard, causal3d, cartpole, voronoi, child, lorenz, lorenz96, pcl, kuramoto, lotka\_volterra, duffing, fitzhugh\_nagumo, chua, van\_der\_pol, pendulum and mountain\_car; these are family labels, not 18 disjoint datasets, and C3 is restricted to the shared bijective-mixing subset ($D=d$) of these 18 suites, as in \autoref{tab:benchmark_protocol} and \S\ref{sec:exp_crl}. Every core row maps to the cell register in \autoref{tab:benchmark_protocol}, the cell records in \texttt{supplementary\_archive/BENCHMARK\_PROTOCOL.yaml} and the reporting templates of \S\ref{sec:comparative}. The 30 Tier-2 expansion suites executed in addition to this core register are listed separately in \autoref{tab:expansion_register}.}\label{tab:instance_register}\\
+\toprule
+\textbf{ID} & \textbf{Cell(s)} & \textbf{Instance} & \textbf{n} & \textbf{Status} & \textbf{Mapping / note} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Cell(s)} & \textbf{Instance} & \textbf{n} & \textbf{Status} & \textbf{Mapping / note} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{6}{@{}l}{\textbf{Core benchmark instances (35) plus the C4b registered single-primary / ablation-only sub-block (I39)}}\\
+\addlinespace[1pt]
+\multicolumn{6}{@{}l}{\textbf{CRL: 18 shared temporal suites (C1-obs/C1-hid; C3 on the bijective-mixing subset, $D=d$)}}\\
+I01 & C1-obs/C1-hid/C3 & shared temporal suite 01 & 10 & complete & shared-suite block; C3 on the bijective-mixing subset ($D=d$); source names in inventory \\
+I02 & C1-obs/C1-hid/C3 & shared temporal suite 02 & 10 & complete & shared-suite block \\
+I03 & C1-obs/C1-hid/C3 & shared temporal suite 03 & 10 & complete & shared-suite block \\
+I04 & C1-obs/C1-hid/C3 & shared temporal suite 04 & 10 & complete & shared-suite block \\
+I05 & C1-obs/C1-hid/C3 & shared temporal suite 05 & 10 & complete & shared-suite block \\
+I06 & C1-obs/C1-hid/C3 & shared temporal suite 06 & 10 & complete & shared-suite block \\
+I07 & C1-obs/C1-hid/C3 & shared temporal suite 07 & 10 & complete & shared-suite block \\
+I08 & C1-obs/C1-hid/C3 & shared temporal suite 08 & 10 & complete & shared-suite block \\
+I09 & C1-obs/C1-hid/C3 & shared temporal suite 09 & 10 & complete & shared-suite block \\
+I10 & C1-obs/C1-hid/C3 & shared temporal suite 10 & 10 & complete & shared-suite block \\
+I11 & C1-obs/C1-hid/C3 & shared temporal suite 11 & 10 & complete & shared-suite block \\
+I12 & C1-obs/C1-hid/C3 & shared temporal suite 12 & 10 & complete & shared-suite block \\
+I13 & C1-obs/C1-hid/C3 & shared temporal suite 13 & 10 & complete & shared-suite block \\
+I14 & C1-obs/C1-hid/C3 & shared temporal suite 14 & 10 & complete & shared-suite block \\
+I15 & C1-obs/C1-hid/C3 & shared temporal suite 15 & 10 & complete & shared-suite block \\
+I16 & C1-obs/C1-hid/C3 & shared temporal suite 16 & 10 & complete & shared-suite block \\
+I17 & C1-obs/C1-hid/C3 & shared temporal suite 17 & 10 & complete & shared-suite block \\
+I18 & C1-obs/C1-hid/C3 & shared temporal suite 18 & 10 & complete & shared-suite block \\
+\addlinespace[2pt]
+\multicolumn{6}{@{}l}{\textbf{CRL: 5 core single-object suites (C2/C4a) plus the C4b registered sub-block, and 4 visual releases (C5/C6)}}\\
+I19 & C2 & nonlinear-mixing source-separation suite & 10 & complete & single-object block; 10 seeds per suite \\
+I20 & C4a & linear-Gaussian SDE suite & 20 & complete & C4a observed SDE block \\
+I31 & C2 & DCL switching-linear latent dynamics (SLDS) & 10 & complete & d=6, D=50, K modes; known latents and mixing \\
+I32 & C2 & CaRiNG rank-deficient non-invertible mixing & 10 & complete & d=3$\to$D=2, T=10; rank-deficient mixing \\
+I33 & C4a & transient gradient-flow SDE (five potentials) & 20 & complete & C4a observed SDE block; 2-D, $\sigma^2=0.2$; three coarse marginals \\
+I39 & C4b & latent paired-frame SDE suite & 20 & complete & C4b registered single-primary / ablation-only sub-block; Hasan SDE sole primary method, Latent SDE (Wang) diagnostic; non-ranked and not counted in the 35 core instances \\
+I21 & C5/C6 & Temporal Causal3DIdent (video) & 20 & complete & official release; vector surrogate is not an extra instance \\
+I22 & C5/C6 & Interventional Pong & 20 & complete & official release \\
+I23 & C5/C6 & Causal Pinball & 20 & complete & official release \\
+I24 & C5/C6 & Ball-in-Boxes & 20 & complete & official release \\
+\addlinespace[2pt]
+\multicolumn{6}{@{}l}{\textbf{CTEE temporal: 7 C7 suites}}\\
+I25 & C7-obs & harmonic simulator & 10 & complete & exact counterfactual \\
+I26 & C7-obs & linear-SEM simulator & 10 & complete & exact counterfactual \\
+I27 & C7-obs & tumour-growth simulator & 10 & complete & shared-noise counterfactual; fully synthetic \\
+I28 & C7-obs & MIMIC-III/IV semi-synthetic longitudinal cohort & 10 & complete & time-varying confounding; sequential policies \\
+I29 & C7-obs & nonlinear coupled physiological simulator & 10 & complete & observational noise; nonlinear dynamics \\
+I37 & C7-obs/C7-graph & PFST-DSCM spatio-temporal simulator & 20 & complete & 10 seeds (C7-obs) / 20 seeds (C7-graph) on one canonical DGP configuration; 8-config factorial is an ablation \\
+I38 & C7-obs/C7-graph & EEG semi-synthetic multi-dose cohort & 20 & complete & treatment type $\times$ dose; multi-output outcome; UCI EEG \\
+\addlinespace[2pt]
+\multicolumn{6}{@{}l}{\textbf{CTEE given mechanism: 1 C8 cell}}\\
+I30 & C8 & temporal AR(1)/OU SCM & 20 & complete & known mechanism; TNCM-VAE; LCD diagnostic \\
+\addlinespace[3pt]
+\multicolumn{6}{@{}p{\textwidth}@{}}{\footnotesize Count check: 18 shared $+$ 4 visual $+$ 5 core single-object $+$ 7 C7 $+$ 1 C8 $=35$ core benchmark instances; I39 adds one registered C4b diagnostic sub-block suite, giving 36 registered suite rows without changing the 35 core count. The 18 NP/VAR grid configurations are a separate $3\times2\times3$ design and are not counted. The Causal3DIdent vector surrogate is an observation map of the same factor process, not an additional instance. The tumour simulator is fully synthetic.}\\
+\end{longtable}}

@@ -1,0 +1,20 @@
+\begin{table}[bp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.05}
+  \caption{Backbone archetypes and the causal operations they can support. The archetype column names the combination; the next two columns are properties of the backbone; the last three record what a causal embedding can license and the typical exactness it attains. ``Abduction'' is none, approximate, or exact under the stated conditions; ``Intervention'' is observational conditioning, adjustment, mechanism substitution, or counterfactual re-simulation, as defined in \autoref{sec:backbones}. The levels are the range the archetype can attain; a specific method may attain less, and the per-method assumptions are in \autoref{app:details}. The table separates what the architecture fixes from what the embedding must supply; the archetype labels are short forms of the names used in \autoref{sec:backbones}.}
+  \label{tab:backbones}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}p{0.12\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} @{}}
+    \toprule
+    VAE / flow & explicit likelihood & static, autoregressive, HMM & approx.\ / exact & mechanism / counterfactual & iVAE, Slow Flows, LEAP, CITRIS, TNCM-VAE \\
+    Diffusion & score / noise & autoregressive, continuous & approx.\ / exact & mechanism / counterfactual & PFD-BDCM, CaPaint, CaTSG, LCD/CLIPR \\
+    Neural ODE / SDE & differential & continuous & approx.\ / exact & mechanism / counterfactual & CEGEN, APPEX, Latent SDE \\
+    Implicit GAN & implicit & static, autoregressive & none / approx. & adjustment / mechanism & GANITE, CausalGAN, EDTS \\
+    \textbf{Archetype} & \textbf{Density} & \textbf{Temporal state} & \textbf{Abduction} & \textbf{Intervention} & \textbf{Representative methods} \\
+    HMM / SSM & explicit / parametric & finite-state & approx.\ / exact & adjustment / mechanism & NCTRL, Regime-SSM, iSSM, UDA \\
+    Transformer / attention & implicit / representation & attention / context & approx. & adjustment & Causal Transformer \\
+    Exponential-family attention (emerging) & conditional exponential family & attention / context & approx. & adjustment & EFA \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

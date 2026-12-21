@@ -1,0 +1,4 @@
+Vendored frontend dependencies (pinned, offline-safe)
+- Cytoscape.js 3.30.2: assets/vendor/cytoscape/cytoscape.min.js (MIT)
+- Tabulator 6.3.0: assets/vendor/tabulator/tabulator.min.js and tabulator.min.css (MIT)
+- KaTeX 0.16.11: assets/vendor/katex/katex.min.js, katex.min.css, auto-render.min.js, fonts/ (MIT)

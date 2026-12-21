@@ -1,0 +1,248 @@
+\clearpage
+\section{Benchmark Execution Protocol, Power Analysis, and Pre-Registration}
+\label{app:protocol}
+\label{sec:supp_protocol}
+
+This section specifies the benchmark as a pre-registered protocol: the reproducible implementation, statistical design and hyperparameter-optimisation (HPO) objective (\autoref{app:protocol_details}); the pre-registered hypotheses and failure modes the design is built to detect (\autoref{sec:lessons}); the realized power and minimum detectable effects (\autoref{app:mde_details}); the reporting views and backbone archetypes (\autoref{sec:exp_design}); the extended protocol-cell register, instance inventory and executed dataset accounting (\autoref{app:results_summary}); and the status of the freeze together with the table--artifact concordance (\autoref{app:freeze_status}). The executed results themselves are in \autoref{app:full_results}.
+
+\subsection{Pre-registered execution protocol, reproducible implementation, HPO validation objective, and timing record}
+\label{app:protocol_details}
+\label{app:execution_protocol}
+
+This subsection records the pre-registered implementation, the statistical design and the execution plan behind \autoref{sec:comparative}. It defines the protocol as a specification; the executed-cell results and their per-suite records are in \autoref{app:full_results}.
+
+\subsubsection{Reproducible implementation}
+\label{app:software}
+
+The evaluation is implemented in the open \texttt{gcmts} library, available at \url{https://anonymous.4open.science/r/GenCausModTS-XXXX}. Every reported table is generated from the final code and data tree; the provenance manifest is \texttt{supplementary\_archive/PROVENANCE.md} and the final statistics artifacts are stored under \texttt{supplementary\_archive/analysis/final\_stats/}. Every method is specified solely by its forward map, its objective, and an explicit identifiability statement and ambiguity class. Shared mathematical primitives---TSCM simulation, affine-coupling flows, exponential-family priors, a differentiable acyclicity penalty, Euler--Maruyama integration and the Bures/Wasserstein-$2$ distance---are reused across methods. A method is trained on the synthetic process whose generative assumptions it satisfies and evaluated only with metrics whose ground truth that process exposes (the ground-truth, external-validity and causal-level principles). The cell register in \autoref{tab:benchmark_protocol} records which branches of \autoref{tab:full_classification} are instantiated; all ten protocol cells are populated from completed full-budget runs; C2 and C8 are diagnostic case studies and C9 is non-ranked.
+
+\subsubsection{Statistical protocol}
+\label{app:protocol_stats}
+
+The final comparison follows the invariant-cell protocol of \autoref{sec:exp_common}: one cell per block, with the same task manifest, split, seed schedule, information regime, budget, checkpoint rule, tuning protocol, metric estimator and reference rows. A result table is generated from one cell record, not from a pool of cells. The design uses one non-parametric framework: within-suite paired Wilcoxon/sign-flip tests with Holm correction across method pairs and BCa 95\% intervals (\texttt{supplementary\_archive/analysis/final\_stats/pairwise.csv}); cross-suite median [IQR] over suite mean scores; and across-suite paired Wilcoxon contrasts with Holm adjustment (\texttt{supplementary\_archive/analysis/final\_stats/paired\_suite\_contrasts.json}). C2 and C8 are diagnostic and not ranked. No mean rank or total leaderboard is formed. Practical equivalence uses one criterion: the 95\% BCa interval must lie inside $[-\delta,+\delta]$ for CF MBE, reconstruction fidelity and reversibility. The realized-MDE power analysis is reported in \autoref{app:mde_details}.
+
+The 18 NP/VAR grid is a fixed factorial design; it is reported separately as a mechanism diagnostic without mean ranks, critical-difference bars or a Nemenyi test. Realised paired Wilcoxon contrasts are stored in \texttt{supplementary\_archive/analysis/final\_stats/pairwise.csv} (10{,}805 contrast rows, 1{,}323 with Holm-adjusted $p<0.05$) and summarised in \autoref{tab:cell_paired_contrasts}.
+
+\subsubsection{Budget, checkpoint schedule and HPO validation objective}
+\label{app:budget}
+
+R4 fixes a matched wall-clock cap on the standardized reference device rather than equalizing runtime or epochs. Each cell has a wall-clock cap and an unconstrained update ceiling; the total number of gradient updates and FLOPs per step are logged with the cell record and in the cost--soundness Pareto data. An epoch count is an implementation detail, not the budget: methods may use different numbers of epochs or updates under the same cap, and readers should use the cost--soundness Pareto plots to judge compute efficiency.
+\begin{itemize}
+    \item Standard vector and visual cells C1-obs, C1-hid, C2, C3, C5 and C6: 240 GPU-minutes; validation every 500 updates.
+    \item Continuous-time C4, longitudinal C7-obs/C7-graph and diagnostic C8: 480 GPU-minutes; validation every 500 updates.
+\end{itemize}
+If a diffusion/SDE method fails the convergence certificate at the primary cap, one pre-registered 960-minute saturation check is run as a diagnostic only; it is not used as a ranking run. Pure training time is separated from validation/evaluation inference time, and total gradient updates, FLOPs/step and convergence wall-clock time are logged.
+The visual target-aware cell C5 additionally records the 200/1000/5000-epoch robustness curve as a diagnostic; its main cell does not use the raw 5{,}000-epoch endpoint. Instead, the main cell uses the checkpoint selected on the standardized update/wall-clock validation grid described below. The epoch curve is reported only as a robustness diagnostic in \autoref{app:full_results}.
+
+\paragraph{Cell-level validation objective.}
+HPO is not tuned against a task-specific or backbone-specific loss. For every method $m$ competing in a cell we use the same cell-level validation objective $\widehat{\mathcal L}_m(\lambda;s)$:
+\begin{itemize}
+    \item C1-obs, C1-hid, C2, C5 and C6:
+    $\widehat{\mathcal L}=1-\mathrm{MCC}+0.1\,\mathrm{MSE}_{\mathrm{recon}}/\mathrm{Var}(x)$;
+    \item C3 and C4:
+    $\widehat{\mathcal L}=\mathrm{SHD}/d^2+0.1\,\mathrm{MSE}_{\mathrm{recon}}/\mathrm{Var}(x)$ when the native adjacency exists, with the CRL objective as fallback when the support/coefficient object is unavailable;
+    \item C7-obs, C7-graph and C8:
+    $\widehat{\mathcal L}=\mathrm{MSE}(\hat{x}^{\mathrm{factual}},x)/\mathrm{Var}(x)$;
+    \item observational controls: OOD forecast MSE.
+\end{itemize}
+C1--C6 therefore use an oracle-validated upper bound: the frozen objective is $1-\mathrm{MCC}$ or $\mathrm{SHD}/d^2$, plus $0.1\,\mathrm{MSE}_{\mathrm{recon}}/\mathrm{Var}(x)$. This oracle validates heterogeneous model families on one bounded scale without unbounded ELBO or NLL scales. C7--C8 instead use factual reconstruction MSE only, so no counterfactual error can enter hyperparameter or checkpoint selection and leak the estimand. The normalization is fixed before the search: MCC and DCI-D are bounded in $[0,1]$ and enter as $1-\mathrm{MCC}$; reconstruction MSE is divided by the validation-target variance; structural error is divided by $d^2$; the weight $0.1$ is fixed, not a trial-dependent rescaling.
+
+\paragraph{Factual outcome readout for generative CTEE adapters.}
+A factual-only training objective can be minimised by copying the observed outcome and ignoring the treatment sequence; a diffusion or GAN counterfactual head then receives no gradient that makes it treatment-sensitive. To prevent this failure without reading counterfactual ground truth, every CTEE adapter whose native head does not expose a treatment-conditioned outcome readout is equipped with the same small factual readout. Its inputs are the initial covariates and the treatment history; the observed outcome coordinate is excluded from the features, so the readout cannot copy the target it is trained on. It is trained with the same factual objective as the rest of the cell and never reads \texttt{batch.counterfactual}; at inference it supplies the final outcome coordinate while the native generative head supplies the remaining trajectory. The readout is a protocol component, not a new method, and it is attached identically to the adapters that need it (Wu-IPTW, Causal Transformer, CEPAE, CITE-VAE, Fed-CausalDiff, PFD-BDCM, VGAN-CHG, CTVN and CaTSG). This keeps the comparison about the generative backbone and identification assumptions rather than about which adapter happened to expose a supervised outcome head.
+
+\paragraph{Factual-only tuning objective for CTEE.}
+The C7-obs, C7-graph and C8 objective is \emph{factual} reconstruction MSE only: no counterfactual error term enters hyperparameter selection. The held-out validation split's counterfactual trajectories exist only as simulator ground truth, and selecting $\lambda$ or the checkpoint on them would leak the estimand into model selection and invalidate the Level-3 evaluation of the cell, so the frozen objective cannot read them by construction. The representation-balancing weights (balance, adversarial/critic, treatment-classifier, invariance) are tuned against that same factual objective, matching the source papers' practice: CRN tunes its domain-discrimination trade-off $\lambda$ on a factual validation split, the Causal Transformer selects its domain-confusion weight $\alpha$ with the same factual objective, and EDTS reports hyperparameter tuning on validation data. Because the factual objective is only weakly sensitive to representation balance, the protocol audits balance-weight sensitivity post hoc without re-selection: the cell record logs the frozen objective and the native counterfactual metrics across the balance-weight grid at the selected configuration (an ablation-contrast sensitivity record), and a neighbouring weight whose factual objective lies within the same validation margin is reported as practically equivalent rather than re-selected on a counterfactual metric.
+
+\paragraph{Unified hyperparameter-optimisation form.}
+For method $m$ let $\Lambda_m$ be its frozen hyperparameter space and $S_{\mathrm{tune}}$ the three tuning seeds. HPO selects
+\begin{equation}
+    \lambda_m^\star
+    = \arg\min_{\lambda\in\Lambda_m}
+      \frac{1}{|S_{\mathrm{tune}}|}
+      \sum_{s\in S_{\mathrm{tune}}}
+      \widehat{\mathcal L}_m(\lambda;s),
+    \label{eq:hpo_unified}
+\end{equation}
+where the mean of the frozen cell objective is taken over the three tuning seeds. The minimiser $\lambda_m^\star$ trains every cell; in C5 the simplest configuration tied with the minimum validation score is selected instead, with complexity ordered by smaller learning rate and stronger regularization (weight decay), matching the implemented tie-breaker; the latent dimension $d=d_{\mathrm{cell}}$ is fixed by the cell and is not a tie-breaker axis, because it is excluded from the search space to preserve the returned object and its ambiguity class. The search is run separately for each method--suite pair; the selected configuration is then reused for all evaluation seeds of that suite. The search budget is identical for every method and every cell: 20 trials, each evaluated on the three tuning seeds, with the test split never read.
+
+Checkpoint selection is a separate operation, run after hyperparameter selection: the chosen configuration is retrained on the three tuning seeds for the full cell budget, and along the standardized update/wall-clock grid $\mathcal T_m$ of that run (validation every 500 updates on the shared schedule) the protocol keeps the earliest checkpoint within one standard error of the best validation score that also satisfies the convergence certificate. Neither rule is applied to raw epoch counts. The C5 200/1000/5000-epoch curve is a diagnostic that checks robustness to the update budget; it does not replace the standardized checkpoint rule.
+
+\paragraph{HPO horizon and sampler invariance.}
+The HPO horizon is
+\begin{equation}
+    u_{\mathrm{HPO}}
+    = \max\!\left(500,\ \min\!\left(1250,\ \mathrm{round}(0.125\,u_{\mathrm{full}})\right)\right),
+    \label{eq:hpo_horizon}
+\end{equation}
+where $u_{\mathrm{full}}$ is the \emph{nominal full-training update budget} of the cell's budget policy, frozen before the run and mirrored in \texttt{hpo\_design.update\_horizon.full\_update\_budgets} of \texttt{supplementary\_archive/BENCHMARK\_PROTOCOL.yaml} and in the runner (\texttt{CELL\_FULL\_UPDATES}): $u_{\mathrm{full}}=4{,}000$ updates for the standard 240-GPU-minute epoch-based cells (C1-obs, C1-hid, C2, C3, C5, C6), $u_{\mathrm{full}}=2{,}000$ updates for the longitudinal 480-GPU-minute cells (C7-obs, C7-graph) and $u_{\mathrm{full}}=10{,}000$ steps for the step-based continuous-time and given-mechanism cells (C4, C8). Equation~\eqref{eq:hpo_horizon} therefore yields 500 updates for every epoch-based and longitudinal cell---the standard cells sit at the floor, and the longitudinal cells are raised to the 500-update floor because $12.5\%$ of $2{,}000$ is 250---and 1{,}250 updates for C4 and C8 ($12.5\%$ of $10{,}000$). The wall-clock cap remains the R4 budget: the update ceiling of the training run is unconstrained and the realised total is logged in the cost--soundness Pareto data, so the $12.5\%$ fraction fixes only the HPO trial horizon relative to the nominal update budget, not the training budget itself. This proportional horizon prevents a fixed absolute budget from penalising slow-converging diffusion/SDE models relative to their 240/480 GPU-minute training budgets; the HPO fraction of the nominal full budget is constant, and backbone-normalized warmup schedules are used within the trial.
+
+Sampler invariance is part of R4: every method in a given protocol cell uses the exact same sampler, either all random search or all Bayesian/TPE; samplers are never mixed across competitors in one cell. Random search \cite{bergstraRandomSearchHyperParameter2012} is the default because it is strong, embarrassingly parallel and does not need a surrogate. When trials are expensive, the same objective can be optimised with Bayesian optimisation \cite{snoekPracticalBayesianOptimization2012} through a TPE or GP sampler, as implemented by Optuna \cite{akibaOptunaNextGeneration2019}; the sampler is recorded with the cell and frozen before the trial budget is fixed \cite{bischlHyperparameterOptimizationFoundations2021}. This follows the source papers' practice---Causal Transformer \cite{melnychukCausalTransformerEstimating2022} and EDTS \cite{norimatsuEncodeDecoderbasedGANEstimating2025} use random/grid search over method-specific ranges, and LEAP \cite{weiranyaoLearningTemporallyCausal2021} reports grid sweeps over $\beta$ and $\gamma$---but replaces their heterogeneous ranges and budgets with one cell-level objective, one trial budget and one selection rule.
+
+\begin{table}[!htbp]
+  \centering
+  \fontsize{6.0}{7.0}\selectfont
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.03}
+  \caption*{Exact HPO search space $\Lambda_m$ (mirrored in \texttt{hpo\_design.search\_space} of \texttt{supplementary\_archive/BENCHMARK\_PROTOCOL.yaml}; an unnumbered specification table). The common axes apply to every method; the family and method axes are added for the listed rows, and the grids of the method-specific axes centre on each adapter's default, which is anchored to the source paper's reported values. All grids are categorical and frozen before the run. An axis a method's adapter does not expose is recorded as \emph{n/a} in that row's trial log and does not enter the row's effective search (for example the ELBO axes are \emph{n/a} for the non-variational rows and for adapters, such as the MOSAIC and LEAP/TDRL/NCTRL vendor cores, that fix their past/future KL weights internally). The latent dimension, diffusion-step count, PatchTST patch length/stride and hidden width are fixed by the cell/backbone, not tuned, so the returned object and ambiguity class stay comparable across methods.}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.175\textwidth} >{\raggedright\arraybackslash}p{0.185\textwidth} >{\raggedright\arraybackslash}p{0.325\textwidth} >{\raggedright\arraybackslash}p{0.255\textwidth} @{}}
+    \toprule
+    \textbf{Axis} & \textbf{Applies to} & \textbf{Distribution / grid} & \textbf{Note} \\
+    \midrule
+    Learning rate & all & categorical $\{10^{-4},3\times10^{-4},10^{-3},3\times10^{-3}\}$ & log-spaced grid \\
+    Batch size & all & categorical $\{32,64,128\}$ & fixed per trial \\
+    Weight decay & all & categorical $\{0,10^{-5},10^{-4}\}$ & Adam \\
+    Gradient clip & all & categorical $\{0.5,1.0\}$ & global norm \\
+    KL weight $\beta$ & CRL (ELBO) & categorical $\{0.1,0.5,1.0,2.0\}$ & $\beta$ in the ELBO; \emph{n/a} for non-variational rows \\
+    Prior scale & CRL (ELBO) & categorical $\{0.5,1.0,2.0\}$ & latent-prior scale; ELBO-specific \\
+    Sparsity penalty & IDOL, CaDRe,\newline APPEX & categorical $\{10^{-3},10^{-2},10^{-1}\}$ & IDOL gradient sparsity; CaDRe $\alpha$; APPEX drift $L_1$ \\
+    DAG/acyclicity penalty & IDOL, CaDRe & categorical $\{10^{-5},10^{-4},10^{-3}\}$ & CaDRe $\beta$; IDOL transition sparsity \\
+    Balance weight & EDTS & categorical $\{0.01,0.1,0.5\}$ & propensity/representation balance \\
+    Adversarial/critic weight & CRN, GANITE,\newline VGAN-CHG & categorical $\{0.1,0.5,1.0\}$ & adversarial or critic term \\
+    Guidance scale $\omega$ & CaTSG & categorical $\{0.1,0.5,1.0\}$ & diffusion guidance \\
+    Treatment-classifier weight & CTVN & categorical $\{0.01,0.1,0.5\}$ & balancing classifier term \\
+    Invariance weight & CITE-VAE & categorical $\{0.01,0.1,0.5\}$ & counterfactual-invariance regulariser \\
+    Step size $\Delta t$ & APPEX, Gradient-flow SDE,\newline CEGEN, Hasan SDE & categorical $\{0.05,0.1,0.2\}$ & Euler/transition step \\
+    Diffusion floor & APPEX, Gradient-flow SDE,\newline CEGEN & categorical $\{10^{-4},10^{-3},10^{-2}\}$ & numerical diffusion \\
+    Isometry weight & Hasan SDE & categorical $\{10^{-3},10^{-2},10^{-1}\}$ & permutation-isometry penalty \\
+    Localisation regions $n_r$ & CEGEN & categorical $\{2,4,8\}$ & localisation mesh of the Deep Euler scheme \\
+    Latent dimension & fixed & $d=d_{\mathrm{cell}}$ & not tuned; preserves object identity \\
+    Diffusion steps & fixed & 8 in the shared protocol & method default otherwise \\
+    Patch length / stride & fixed & method defaults & changing it changes the embedding \\
+    Hidden width & fixed & method/backbone defaults & not tuned \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+A convergence certificate is stored with the cell record. It requires (a) relative validation-loss change below $10^{-3}$ over the last three patience windows and (b) stabilization of the moving-average gradient norm. A method that reaches the update or wall-clock ceiling without the certificate is reported as \emph{non-convergent (budget-capped)} in the per-cell result tables and cost--soundness Pareto plots, not silently scored at an unconverged checkpoint.
+
+\subsubsection{Reproducibility checklist}
+\label{app:checklist}
+
+\begin{itemize}
+    \item \textbf{Code.} The released implementation; each method cites its BibTeX key and states its identifiability assumptions and ambiguity class. The released implementation and provenance manifest accompany the submission.
+    \item \textbf{Data.} Synthetic generators with fixed seeds; the latent variables, mechanisms, mixing map and graph are regenerated identically for every method. The semi-synthetic MIMIC-III/IV cohort is derived under a frozen, credentialed extraction protocol; the nonlinear physiological simulator is generated from a frozen parameter file.
+    \item \textbf{Metrics.} Implemented in a registry indexed by the causal level the method claims; only metrics with available ground truth are computed under the same three principles. Formal definitions are in \autoref{app:metrics}. Native and proxy status is recorded per cell.
+    \item \textbf{Statistics.} Twenty seeds per suite or release for C4, C5, C6, C7-graph and C8; ten seeds per suite for C1-obs, C1-hid, C3 and C7-obs; C2 is diagnostic with 10 seeds per suite. The assigned test, multiplicity policy and MDE are fixed in \autoref{sec:exp_stats_design}. No rank is reported for any cell until R1--R6 are verified.
+    \item \textbf{Hardware and timing.} The final run used an NVIDIA RTX 2080 Ti (11 GB; GPU 1) on \texttt{gpu\_210}, PyTorch 2.15.0+cu132, CUDA 13.2 and Python 3.14.10, without mixed precision. Across the 6{,}240 complete rows, logged compute time totals 385{,}052 s (6{,}417.5 device-minutes): 355{,}821.9 s training, 28{,}473.9 s evaluation and 756.5 s build time. These are summed row-level timings from the final protocol records, not wall-clock stage times. Reconstructed stage wall-clock is 112{,}151 s (31.15 h) for C6, 53.1 h for C5 (2026-12-08 19:23 to 2026-12-11 00:27 CET) and 2{,}963.9 s (49.4 min) for C2; the Tier A/Tier B wall-clock fields in \texttt{parallel\_summary.json} were reset on resume and are not used. The timing record is \texttt{supplementary\_archive/analysis/final\_stats/timing\_summary.json}.
+    \item \textbf{Release record.} The release archive, environment lock and data manifest accompany the submission. The optional CPS panel (the CFRNet file is not publicly mirrored and cannot be redistributed) and the ACM template metadata are the only items outside the release.
+\end{itemize}
+
+\subsection{Pre-registered hypotheses and diagnostic failure modes}
+\label{sec:lessons}
+
+The literature audit of \autoref{sec:crl}--\autoref{sec:datasets} and the protocol of \autoref{sec:experiments} yield seven pre-registered hypotheses. Each hypothesis states the diagnostic failure mode that the final benchmark is designed to detect, so that a negative or uninformative outcome is interpretable rather than post hoc.
+
+\begin{enumerate}
+    \item \textbf{H1: identifiability and usefulness are separate axes.} Representation quality and downstream utility are expected to select different profiles, so a single average score would hide the trade-off. \emph{Diagnostic failure mode:} a report that ranks methods by one composite score without a paired soundness--utility profile. The test is a paired contrast between the native soundness metric and the utility metric within C1-obs, C1-hid and C2--C6.
+    \item \textbf{H2: the mechanism selects the profile.} The CRL profile is expected to change with the process, and the C7-obs effect profile is expected to differ across its seven temporal suites. \emph{Diagnostic failure mode:} a single pooled profile across mechanisms or panels, or a method recommendation that ignores the returned object. The test is the Tier A median [IQR] of suite-level normalised scores in C1-obs, C1-hid, C3 and C7-obs; suites are never pooled across cells.
+    \item \textbf{H3: protocol choices must be documented.} Different replication, masking and tuning protocols can change the apparent profile; without a frozen cell, a comparison confounds method and protocol. \emph{Diagnostic failure mode:} a table that mixes information regimes, budgets or checkpoint rules. The test is the ablation contrasts of \autoref{tab:ablations} and the R4 budget audit of \autoref{tab:benchmark_protocol}.
+    \item \textbf{H4: reconstruction is not counterfactual validity.} A generator can reconstruct a factual trajectory while failing the interventional or counterfactual query. \emph{Diagnostic failure mode:} a low reconstruction or distributional error reported as evidence of a valid effect, or a final-outcome PEHE compared directly with a trajectory CF MAE. The test is the joint report of PEHE, $\epsilon_{\mathrm{ATE}}$, CF MAE/MBE at both horizons and the three structural axioms in \autoref{tab:exp_ctee_summary}, with the practical-equivalence criterion on CF MBE, reconstruction fidelity and reversibility in C7-obs, C7-graph and the C8 diagnostic case.
+    \item \textbf{H5: a proxy can improve without delivering its guarantee.} An invariance, disentanglement or domain-identification score may improve while the OOD error or the causal effect does not. \emph{Diagnostic failure mode:} a proxy reported as a soundness certificate, or a single-DGP result generalised to a multi-DGP claim. The test is the C3/C4 native structural metrics together with the MIG/CDS leakage diagnostics.
+    \item \textbf{H6: simple baselines are competitive.} Ridge, nearest-neighbour, persistence/AR(1), no-effect and oracle-mean references can match or beat a deep generative method on some panels. \emph{Diagnostic failure mode:} a benchmark that omits the common reference rows or reports only a deep-method comparison. The test is the paired contrast against the declared common reference on the same draw in every cell, with the reference rows printed in \autoref{tab:exp_ctee_summary}.
+    \item \textbf{H7: ground truth bounds the claim.} Adjacent branches have one protocol per object, and their headline numbers are coverage evidence rather than an ordering; without ground truth, a metric is a diagnostic, not soundness evidence. \emph{Diagnostic failure mode:} a cross-object rank or a soundness claim built from a proxy. The test is the per-object literature coverage discussion in \autoref{sec:adjacent}; no experimental ranking is formed.
+\end{enumerate}
+
+The hypotheses argue for a reporting standard rather than a leaderboard: pair every soundness metric with a utility metric, pin the data and protocol, state the ambiguity class and the assumption status, and say which causal object each number certifies. The final benchmark protocol in \autoref{tab:benchmark_protocol} is the execution plan for the rankable cells; the results and claims of this manuscript are limited to the executed cells reported in \autoref{sec:comparative}.
+
+\subsection{Realized power and Minimum Detectable Effect (MDE) analysis}
+\label{app:mde_details}
+
+The contrast family, test, effect sizes and seed schedule are fixed before execution and are not enlarged after seeing results. The minimum detectable effect is verified by simulation at $80\%$ power with two-sided $\alpha=0.05$; unless a metric has a natural unit it is expressed in within-pair SDs on the reported scale:
+\begin{itemize}
+    \item C1-obs, C1-hid and C2: MCC $0.05$, $R^2$ $0.05$, DCI-D $0.05$ (absolute).
+    \item C3 and C4: SHD $1$ edge, AUPRC or coefficient error $0.05$ (absolute).
+    \item C5 and C6: MCC, $R^2$, DCI-D and isolation $0.05$ (absolute).
+    \item C7-obs and C7-graph: final PEHE $0.10$ SD at $\tau_{\mathrm{long}}$, skill $0.05$ (absolute), $\epsilon_{\mathrm{ATE}}$ $0.05$ SD, CF MAE $0.10$ SD at each horizon, CF MBE $0.05$ SD at each horizon, MMD$^2$ $0.05$ (normalised), reconstruction fidelity and reversibility $0.05$ (absolute), effectiveness $0.05$ (absolute, where defined).
+    \item C8 diagnostic: MMD$^2$ $0.05$ (normalised), CF MAE $0.10$ SD, PEHE $0.10$ SD and CF MBE $0.05$ SD at $\tau_{\mathrm{long}}$, reconstruction fidelity and reversibility $0.05$ (absolute), reported descriptively only.
+\end{itemize}
+C9 is a pre-registered external-validity block listed under Planned / Future-Work Specifications: it was not executed and is excluded from active empirical counts and rankings, has no rank or test, and its design is retained in \autoref{app:planned_protocol}. The pre-registered target MDEs are the values listed above and are mirrored in \texttt{src/gcmts/benchmark/mde.py}. A realized-MDE power simulation using \texttt{simulate\_power} with the primary two-sided paired sign-flip test at the actual paired-seed counts gives an 80\%-power MDE of 1.03 within-pair SD at $n=10$ and 0.66 within-pair SD at $n=20$ ($\alpha=0.05$, 500 simulations; \texttt{supplementary\_archive/analysis/final\_stats/mde\_power.json}). That artifact records each cell/metric's registered target, realized MDE and observed median paired SD used to express metric-unit targets on the SD scale: 37 of 57 cell-metric pairs have a realized MDE above their pre-registered target and are reported as underpowered for that target. A suite-level power audit applies the same pre-registered targets and \texttt{simulate\_power} at each contrast's shared-suite count; summary counts and per-contrast flags are stored in \texttt{mde\_power.json} and \texttt{paired\_suite\_contrasts.json}.
+
+\subsection{Reporting views, presentation guidance, and backbone archetypes}
+\label{sec:exp_design}
+
+The final tables use six complementary views. Per-cell result tables report each declared method's median [IQR] on every native metric within one cell. Paired-contrast forest plots show method differences and 95\% intervals on shared suites. Performance-profile curves show how often each method is within a small tolerance of the best suite score. Thematic syntheses combine per-cell evidence for a theme without pooling raw scores. Ablation contrasts compare a parent cell with a diagnostic child cell that changes one factor. Cost--soundness Pareto plots relate primary soundness to compute cost. Raw scores are never pooled across cells because cells differ in the returned object, data-generating process, information set, metric scale and budget. The cell register in \autoref{tab:benchmark_protocol} supplies the cell definitions; \autoref{tab:graphics_guidance} records the presentation conventions that preserve the per-task evidence. The executed cells are populated in \autoref{app:full_results}; their archive-indexed per-suite records are pointed to by \autoref{app:per_suite}, and their paired contrasts are in \autoref{app:paired}.
+
+\FloatBarrier
+\input{pic/experiments/analysis_templates}
+\FloatBarrier
+
+\phantomsection
+\label{app:backbones_table}
+Table~\ref{tab:backbones} summarises the backbone archetypes, the causal operations they can support and the typical exactness they attain. The archetype labels follow the main-text discussion in \autoref{sec:backbones}; per-method assumptions remain in \autoref{app:details}.
+
+\FloatBarrier
+\input{pic/backbones/table}
+
+\subsection{Extended registers, instance inventory, and executed dataset accounting}
+\label{app:results_summary}
+
+This subsection retains the full protocol-cell register and the registers and inventories that support the main-text empirical synthesis: the extended protocol-cell register, the 35-instance core register, the Tier-2 expansion suites, the dataset inventory and the executed dataset accounting.
+
+\subsubsection{Extended protocol-cell register}
+\label{app:protocol_full_register}
+
+\autoref{tab:benchmark_protocol_full} retains the full protocol-cell register, with the DGP, split, seed and audit detail behind the compact main-text register of \autoref{tab:benchmark_protocol}.
+
+\FloatBarrier
+\input{pic/experiments/benchmark_protocol_full}
+
+\subsubsection{Core instance register: 35 benchmark instances}
+\label{app:instance_register}
+
+\autoref{tab:instance_register} is the one-to-one core register. It contains \textbf{35 benchmark instances (all temporal)}: 18 shared temporal CRL suites, 4 visual releases, 5 single-object CRL suites, 7 C7 suites and 1 C8 given-mechanism cell. The 18 NP/VAR grid configurations are a separate $3\times2\times3$ design and are not counted. The 30 Tier-2 expansion suites and the complete per-suite result tables are indexed by \autoref{app:expansion_suites} and \autoref{app:per_suite}, respectively.
+
+\FloatBarrier
+\input{pic/experiments/instance_register}
+
+\subsubsection{Tier-2 expansion suites}
+\label{app:expansion_suites}
+
+The core 35-instance register is in \autoref{app:instance_register}. The merged protocol additionally executes 30 Tier-2 expansion suites outside that core register. \autoref{tab:expansion_register} lists those datasets and their final complete-row counts (32 suite--cell rows, because two visual suites serve both C5 and C6).
+
+\FloatBarrier
+\input{pic/experiments/expansion_register}
+
+\subsubsection{Dataset inventory}
+\label{app:inventory}
+
+\autoref{tab:datasets_inventory} lists the full set of datasets discussed in the main text, including their causal level, available ground truth, modality, role and access mode. The inventory is broader than the 35-instance register because it includes literature sources not instantiated as benchmark cells.
+
+\FloatBarrier
+\input{pic/experiments/dataset_inventory}
+
+\subsubsection{Executed dataset accounting}
+\label{app:executed_datasets}
+
+\autoref{tab:executed_dataset_accounting} reconciles the executed register with the final row counts. The core register, the registered C4b sub-block and the Tier-2 expansion suites give 66 unique executed suite IDs: 64 simulated/synthetic suites, 2 semi-synthetic suites (MIMIC-III/IV and EEG) and no real-world observational datasets. Classic control and physics suites such as CartPole, Pendulum and MountainCar are simulated environments, not empirical real-world data; real-world datasets enter only the planned C9 external-validity block and the literature inventory of \autoref{tab:datasets_inventory}.
+
+\FloatBarrier
+\input{pic/experiments/executed_dataset_accounting}
+
+\subsection{Status of the freeze, execution coverage, and table--artifact concordance}
+\label{app:freeze_status}
+\label{app:bound_status}
+\label{app:concordance}
+\label{app:concordance_index}
+
+The submission freeze is pre-registered. The protocol fixes the object and ambiguity class, the DGP and split, the information set, the budget, the metric estimator and the declared method set for every cell. The executed cells are C1-obs (720 complete rows; 4 methods $\times$ 18 suites $\times$ 10 seeds), C1-hid (1440; 8 $\times$ 18 $\times$ 10), C2 (310; 3 methods over 13 suites, 31 of 39 method--suite cells), C3 (920; 4 methods $\times$ 23 suites, native graph metrics on 10 suites), C4 (480; 5 methods over 12 suites), C5 (480; 4 methods $\times$ 6 suites $\times$ 20 seeds), C6 (600; 5 methods $\times$ 6 suites $\times$ 20 seeds), C7-obs (770 complete rows; 10 main methods plus the PatchTST control, 7 suites; 70 declared-unavailable Chronos rows), C7-graph (480; 4 methods $\times$ 6 suites $\times$ 20 seeds) and C8 (40; 2 methods $\times$ 20 seeds). The final deduplicated record contains 6,310 task rows: 6,240 complete and 70 declared-unavailable Chronos rows skipped, with no failed row; strict aggregation over the expanded register returns \texttt{coverage\_errors=[]}. C2 and C8 are diagnostic blocks and are not ranked. A row enters a result table only after its declared method set is executed and R1--R6 are verified.
+
+The executed records carry several explicit caveats. C7-obs has nine uncertified Wu-IPTW rows (five linear-SEM, three PFST and one tumour); CRN and EDTS are the only methods whose cross-suite median Skill and IQR lie above zero, and PEHE remains per suite. C3 native graph metrics cover 10 of 23 suites; the other 13 suites carry representation probes only. C4 AUPRC is reported only where finite (for example APPEX 57/60 and Gradient-flow 40/60). C7-graph is reported per suite and is never pooled; the cardiovascular, metapopulation and structural proxies have negative Skill for all methods, while the original suites and the tumour proxy are the exceptions. C2 retains the \texttt{dcl\_slds} and DCL seed-1 outliers, and its rank-deficient and square-nonstationary blocks are never pooled. The pre-registered external-validity block C9, diagnostic ablations AB1--AB8 and the planned anytime budget-response diagnostic are grouped under Planned / Future-Work Specifications in \autoref{app:planned_protocol}, excluded from active empirical counts and rankings.
+
+Execution coverage is summarised in \autoref{tab:coverage_summary}.
+
+\FloatBarrier
+\input{pic/experiments/coverage_summary}
+
+All detailed result tables and statistical proofs are retained in \autoref{app:full_results} and the registers in \autoref{app:results_summary}, generated from saved final artifacts without manual transcription:
+\begin{itemize}
+  \item the main-text per-cell result tables report median [IQR] across suite scores, and \autoref{tab:exp_ctee_graph} reports the per-suite Skill record for the non-rankable C7-graph block ($M=1$);
+  \item \autoref{tab:exp_c4a} and \autoref{tab:exp_c4b} give the C4a/C4b per-suite summaries (the C2 diagnostic table is \autoref{tab:exp_c2} in the main text), and \autoref{tab:ps_c7obs_controls} the per-suite PatchTST control;
+  \item \autoref{tab:archive_index} indexes the offloaded per-suite tables (former Tables~S49--S64) and the supporting JSON/CSV artifacts in the digital archive;
+  \item \autoref{tab:cell_paired_contrasts} reports the complete all-pairs contrasts with HL 95\% intervals, raw $p$ and one Holm-adjusted $p$ column; \autoref{fig:paired_forests} plots the identical HL values;
+  \item \autoref{fig:performance_profiles} gives the performance-profile curves and \autoref{fig:cost_robustness} the cost--soundness Pareto data;
+  \item \autoref{tab:ablations} and \autoref{tab:exp_external_validity} record the planned or in-progress status of AB1--AB8 and C9;
+  \item \autoref{tab:datasets_inventory} reports the full benchmark dataset inventory;
+  \item \autoref{tab:exp_ctee_mechanism} reports the full transposed C8 diagnostic record and \autoref{tab:exp_c7_observational} the PatchTST/Chronos observational controls.
+\end{itemize}
+
+The main result tables, the C5/C6 summary, the C7-obs summaries and control record, and the C2/C4 summaries are generated by \texttt{scripts/make\_final\_tables.py} and \texttt{scripts/make\_lean\_appendix.py}, with median-CI overlap markings and the separation audit from \texttt{scripts/make\_median\_ci.py}, from \texttt{supplementary\_archive/analysis/final\_stats/} (\texttt{per\_suite\_stats.json}, \texttt{tier\_a\_summary.json}, \texttt{pairwise.csv}, \texttt{paired\_suite\_contrasts.json}, \texttt{median\_ci.json}, \texttt{reference\_baselines.json}, and \texttt{c7\_controls\_summary.json}); the C7-graph Skill table and archive index are generated by \texttt{scripts/make\_lean\_appendix.py} from \texttt{per\_suite\_stats.json}. Raw per-suite tables are generated by \texttt{scripts/make\_per\_suite\_final.py} directly into \texttt{supplementary\_archive/tables/per\_suite\_results.tex}. The paired-contrast table is backed by the complete multi-suite contrast artifact \texttt{paired\_suite\_contrasts.json} and by the 10{,}805 within-suite seed-level rows with BCa intervals in \texttt{pairwise.csv}; the extended contrasts, H1 diagnostics, performance profiles, cost/Pareto data and power audit are generated by \texttt{scripts/extended\_stats.py} and \texttt{scripts/make\_extended\_figures.py}. Protocol and audit records are in \texttt{supplementary\_archive/BENCHMARK\_PROTOCOL.yaml}, \texttt{audit.json} and \texttt{coverage.csv}.

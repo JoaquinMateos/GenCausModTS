@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}S1 Literature Search & Screening — {{ site_title }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow">S1 · Literature search, screening and eligibility</p>
+  <h1>Literature Search &amp; Screening Methodology</h1>
+  <p class="page-lede">PRISMA-style screening outcomes (Table S1), eligibility criteria and reason codes (Table S2), and the verbatim database query strings SRCH-01–SRCH-04 with one-click copy buttons.</p>
+</section>
+<section class="prose-card document-body">
+  {{ page_html|safe }}
+</section>
+{% endblock %}

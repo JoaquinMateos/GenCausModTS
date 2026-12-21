@@ -1,0 +1,51 @@
+
+\begin{table}[!htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.0}
+  \setlength{\emergencystretch}{2.5em}
+  \caption{Object-returned taxonomy of generative causal modelling for time series. Methods are classified by the primary causal object they return; shaded rows are paradigms and the third level refines a branch only where at least two answers exist. The generative backbone is an implementation layer, not a category. Cross-links follow the primary-object rule: CaDRe and GCIM are listed under CRL and linked to III.B; SYNC and UDA are listed under I.B and linked to III.A; DEAR is cross-listed in the CTEE summary. Details are in \autoref{app:taxonomy} and \autoref{app:details}; adjacent branches are in \autoref{sec:adjacent}.}
+  \label{tab:full_classification}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.20\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\tiny\raggedright\arraybackslash}p{0.22\textwidth} @{}}
+    \toprule
+    \textbf{Branch} & \textbf{Sub-branch} & \textbf{Object returned} & \textbf{Representative work} \\
+    \midrule
+    \rowcolor{black!7}\multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{I.\ \ Causal Representation Learning}\quad\emph{returns a latent causal model, or the observed-process law when only that law is identified}---the variables $\mathbf{Z}_{1:T}$ and their mechanisms, or the observed drift/diffusion and graph, up to a stated ambiguity class} \\
+    \addlinespace[12pt]
+    \textbf{I.A\quad Temporal structure} & I.A.1\quad Discrete transition laws & Latent variables, sources \& mechanisms & \cite{laizSELFSUPERVISEDCONTRASTIVELEARNING2025, hermannihalvaDisentanglingIdentifiableFeatures2021, klindtNonlinearDisentanglementNatural2021, chenCaRiNGLearningTemporal2024a, edouardpineauTimeSeriesSource2020} \\
+     & I.A.2\quad Continuous-time path laws & Observed drift/volatility or latent SDE coefficients \& graph & \cite{carlremlingerConditionalLossDeep2021, vincentguanIdentifyingDriftDiffusion2024, vincentguanGradientflowSDEsHave2025, a.hasanIdentifyingLatentStochastic2022a} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{I.B\quad Non-stationarity \& environment shift} & I.B.1\quad Regime \& environment variables (observed or inferred) & Latent variables, regimes \& mechanisms & \cite{weiranyaoLearningTemporallyCausal2021, yaoTemporallyDisentangledRepresentation2022, songTemporallyDisentangledRepresentation2023, songCausalTemporalRepresentation2024, zijianliNonstationaryTimeSeries2024, prakulsunilhiremathLearningNonlinearRegime2026, zhaoGenerativeCausalInterpretation2023, yuanyuanwangDisentanglingContinuousTimeLatent2026} \\
+     & I.B.2\quad Invariant vs.\ specific factorisation & Factored latent model & \cite{heLearningTimeAwareCausal2025, spulerDisentanglingRegionalImpacts2026} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{I.C\quad Observed auxiliary variables} & I.C.1\quad Environment \& domain labels, indices & Conditionally factorial latents & \cite{khemakhemVariationalAutoencodersNonlinear2020, hyvarinenNonlinearICAUsing2019, changCausalDisentanglementBasedHidden2025} \\
+     & I.C.2\quad Partial labels \& multiple views & Disentangled \& hierarchical latents & \cite{shenWeaklySupervisedDisentangled2022, zijianliIdentifiabilityHierarchicalTemporal2025} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{I.D\quad Recorded interventions} & I.D.1\quad Known \& perfect targets & Minimal causal variables (CITRIS); block-identifiable neural latents (iSSM) & \cite{lippeCITRISCausalIdentifiability2022, nejatbakhshIdentifyingNeuralDynamics2025} \\
+     & I.D.2\quad Imperfect or unknown targets & Instantaneous DAG; factors up to permutation \& component-wise transform & \cite{lippeCausalRepresentationLearning2023, kugelgenNonparametricIdentifiabilityCausal2023} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{I.E\quad Structural \& functional constraints} & --- & Latent models under mechanism sparsity, hierarchy, additivity, graph faithfulness, missingness or partial disentanglement & \cite{liIdentificationTemporallyCausal2026, lachapelleNonparametricPartialDisentanglement2026, prashantDifferentiableCausalDiscovery2024, shichengfanMOSAICModuleDiscovery2026, minghaofuLearningGeneralCausal2025, ruichucaiCausalViewTime2025} \\
+    \midrule
+    \rowcolor{black!7}\multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{II.\ \ Counterfactual \& Treatment-Effect Estimation}\quad\emph{returns an effect}---an interventional or counterfactual distribution, or a (conditional) treatment effect} \\
+    \addlinespace[12pt]
+    \textbf{II.A\quad Observed-data adjustment} & II.A.1\quad Conditioning on observed variables & Interventional \& counterfactual laws & \cite{xinwenliuPartiallyFunctionalDynamic2025, yoonGANITEEstimationIndividualized2018, faveroSpatioTemporalConditionalDiffusion2026, guoCounterfactualInferenceFramework2026a, yifanduanCausalDecipheringInpainting2024} \\
+     & II.A.2\quad Re-weighting \& matching & Pseudo-population distribution & \cite{wuCounterfactualGenerativeModels2024, singhMatchedSampleSelection2021} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{II.B\quad Representation-based identification} & II.B.1\quad Invariant \& balanced representations & Individual or average effects & \cite{norimatsuEncodeDecoderbasedGANEstimating2025, wenkangjiangLearningLatentDynamical2026} \\
+     & II.B.2\quad Disentangled causal factors & Counterfactual samples \& effects & \cite{luoGenerativeDisentanglementRobust2026, m.qiRobustDisentangledCounterfactual2026, wangMitigatingDataImbalance2025, reddyCounterfactualGenerationConfounding2022, tomasgarrigaCEPAEConditionalEntropyPenalized2026, gaoCausalDisentanglementSinglecell2025} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{II.C\quad Latent-confounder \& environment models} & --- & Counterfactual distributions \& individualised effects under inferred confounding & \cite{yutongxiaCausalTimeSeries2025, p.liFedCausalDiffDecoupledSynchronization2026, x.zhouVariationalGANEnhancedCausal2026} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{II.D\quad Given structural mechanisms \& simulators} & --- & Interventional laws, effects \& counterfactual trajectories & \cite{kocaogluCausalGANLearningCausal2017, sauerCounterfactualGenerativeNetworks2021, dennisthummCausalMarketSimulators2025, badreDesignIntegratedDriftaware2025, larslorchLatentCausalDiffusions2026}; CNF (compact CGN) \\
+    \midrule
+    \rowcolor{black!7}\multicolumn{4}{@{}p{\textwidth}@{}}{\textbf{III.\ \ Adjacent Branches}\quad\emph{return a decision, a structure, or an explanation}---neither a latent model nor an effect; grouped as a macro-category} \\
+    \addlinespace[12pt]
+    \textbf{III.A\quad Decision-making} & --- & Policy, plan or recourse trajectory & \cite{xuemingyanLacaDMLatentCausal2025, fengAdaDiffuserLatentAwareAdaptive2026, gumucioAlgorithmicRecourseSequential2026, caoCausalawareDeepReinforcement2026, yangCausalReinforcementLearning2025a} \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{III.B\quad Structure discovery}\newline\emph{(generative members only)} & --- & Graph, root cause \& propagation path & \cite{zhuGBTPLGraphConstrainedGenerative2026a, rahmatk.adesunkanmiRootCauseAnalysis2025}; RCA-VAE (compact VAE surrogate) \\
+    \cmidrule[0.3pt](l){1-4}
+    \textbf{III.C\quad Explanation \& attribution} & --- & Attribution under intervention; interpretable factors & \cite{j.m.lopezalcarazExplainingTimeSeries2025, beckerExplainableNeuralNetwork2026, wangERCIExplainableExperience2025, wangCIERExperienceReplayCausal2024} \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

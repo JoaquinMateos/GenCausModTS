@@ -1,0 +1,26 @@
+% Accounting of executed unique suite identifiers and complete rows.
+\begin{table}[!htbp]
+  \centering
+  \fontsize{6.4}{7.4}\selectfont
+  \setlength{\tabcolsep}{2.5pt}
+  \renewcommand{\arraystretch}{1.05}
+  \caption{Executed dataset accounting for the final result set. Counts are unique suite identifiers and complete final rows; shared suites are counted once. The 35-instance core register, the registered C4b single-primary sub-block I39 and the 30 Tier-2 expansion suites give 66 unique suite IDs: 64 simulated/synthetic, 2 semi-synthetic and 0 real-world observational, with 6,240 complete rows. The real-world C9 external-validity block is \textcolor{red}{[Planned]} and excluded from these executed counts; the broader literature inventory in \autoref{tab:datasets_inventory} is not an executed-dataset count.}\label{tab:executed_dataset_accounting}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.255\textwidth} r r r r r@{}}
+    \toprule
+    \textbf{Executed block} & \textbf{Unique suite IDs} & \textbf{Simulated / synthetic} & \textbf{Semi-synthetic} & \textbf{Real-world observational} & \textbf{Complete rows} \\
+    \midrule
+    C1-obs / C1-hid (18 shared suites) & 18 & 18 & 0 & 0 & 2,160 \\
+    C3 (18 shared + 5 C3-only suites) & 5$^{a}$ & 5 & 0 & 0 & 920 \\
+    C2 (source separation, diagnostic) & 13 & 13 & 0 & 0 & 310 \\
+    C4a / C4b (observed and latent SDEs) & 12 & 12 & 0 & 0 & 480 \\
+    C5 / C6 (visual releases and proxies) & 6 & 6 & 0 & 0 & 1,080 \\
+    C7-obs / C7-graph (temporal CTEE) & 11$^{b}$ & 9 & 2 & 0 & 1,250 \\
+    C8 (given-mechanism diagnostic) & 1 & 1 & 0 & 0 & 40 \\
+    \midrule
+    \textbf{Total executed} & \textbf{66} & \textbf{64} & \textbf{2} & \textbf{0} & \textbf{6,240} \\
+    \midrule
+    \multicolumn{6}{@{}p{\textwidth}@{}}{\footnotesize $^{a}$C3 uses the same 18 shared suites as C1-obs/C1-hid plus five C3-only graph suites; only the five additional suites are counted in the unique total. $^{b}$The 11 C7 suites are seven C7-obs suites plus four additional C7-graph suites; PFST-DSCM and EEG are shared by both cells.}\\
+    \multicolumn{6}{@{}p{\textwidth}@{}}{\footnotesize Simulated/synthetic includes classic control and physics simulators (for example CartPole, Pendulum, MountainCar and Lorenz), generated protocol suites, the four official rendered video releases and the two visual proxies. These are simulator environments, not empirical observations from deployed real-world systems. The two semi-synthetic suites are MIMIC-III/IV and EEG as classified in the protocol.}\\
+    \multicolumn{6}{@{}p{\textwidth}@{}}{\footnotesize Excluded: C9 external validity (scPerturb, ETTh1, WeatherBench; \textcolor{red}{[Planned]}), diagnostic ablations AB1--AB8 (AB6 logged-estimator pass complete; remaining sub-checks \textcolor{red}{[Planned]}; AB1--AB5, AB7, AB8 \textcolor{red}{[Planned]}), the anytime budget-response curves (\textcolor{red}{[Planned]}), the separate $3\times2\times3$ NP/VAR grid configurations, and 70 declared-unavailable Chronos slots.}\\
+  \end{tabular*}
+\end{table}

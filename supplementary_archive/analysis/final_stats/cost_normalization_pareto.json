@@ -1,0 +1,480 @@
+{
+  "definitions": {
+    "total_flops": "sum over complete final rows of flops_per_step * updates for the method-cell",
+    "total_updates": "sum over complete final rows of logged gradient updates for the method-cell",
+    "gpu_minutes": "sum of logged device_minutes over complete final rows for the method-cell",
+    "coverage": "k/M methods logged; methods with any missing flops_per_step are excluded from the FLOPs plot, never imputed",
+    "scope": "six Tier-A rankable multi-suite cells (C1-obs, C1-hid, C3, C5, C6, C7-obs); C4a/C4b excluded",
+    "plot_rule": "descriptive within-cell 2-D Pareto scatter; no cross-cell pooling; not a rank"
+  },
+  "cells": {
+    "C1-obs": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "R2_lin",
+      "soundness_direction": "higher",
+      "methods_total": 4,
+      "methods": {
+        "CDHM": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 233585121280000.0,
+          "total_updates": 180000.0,
+          "gpu_minutes": 74.17107727127926,
+          "soundness_median": 0.6884787529706955,
+          "soundness_metric": "MCC"
+        },
+        "LEAP": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 3162980515840000.0,
+          "total_updates": 285000.0,
+          "gpu_minutes": 814.2386913827814,
+          "soundness_median": 0.7116424858570098,
+          "soundness_metric": "MCC"
+        },
+        "TDRL": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 2316753960960000.0,
+          "total_updates": 270000.0,
+          "gpu_minutes": 488.23267604630286,
+          "soundness_median": 0.7103449374437332,
+          "soundness_metric": "MCC"
+        },
+        "iVAE": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 109793280000000.0,
+          "total_updates": 105000.0,
+          "gpu_minutes": 41.70363022584158,
+          "soundness_median": 0.5876369342207909,
+          "soundness_metric": "MCC"
+        }
+      },
+      "flops_logged_methods": 4,
+      "flops_coverage": "4/4 methods logged",
+      "updates_logged_methods": 4,
+      "updates_coverage": "4/4 methods logged"
+    },
+    "C1-hid": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "R2_lin",
+      "soundness_direction": "higher",
+      "methods_total": 8,
+      "methods": {
+        "CtrlNS": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 205711790080000.0,
+          "total_updates": 155000.0,
+          "gpu_minutes": 53.84002913039488,
+          "soundness_median": 0.683302928507328,
+          "soundness_metric": "MCC"
+        },
+        "DAG-VAE": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 130925183160000.0,
+          "total_updates": 150000.0,
+          "gpu_minutes": 52.39719378867885,
+          "soundness_median": 0.686591026186943,
+          "soundness_metric": "MCC"
+        },
+        "GCIM": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 166180945920000.0,
+          "total_updates": 165000.0,
+          "gpu_minutes": 55.791523392001785,
+          "soundness_median": 0.6804106429219245,
+          "soundness_metric": "MCC"
+        },
+        "LEAP": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 2432326369280000.0,
+          "total_updates": 220000.0,
+          "gpu_minutes": 681.8583940232561,
+          "soundness_median": 0.7104040771722794,
+          "soundness_metric": "MCC"
+        },
+        "NCTRL": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 174,
+          "flops_logged": false,
+          "updates_logged": true,
+          "total_flops": null,
+          "total_updates": 155000.0,
+          "gpu_minutes": 240.53253017168026,
+          "soundness_median": 0.7564325481653214,
+          "soundness_metric": "MCC"
+        },
+        "Regime-SSM": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 253545041920000.0,
+          "total_updates": 150000.0,
+          "gpu_minutes": 53.751290647809704,
+          "soundness_median": 0.6974516063928604,
+          "soundness_metric": "MCC"
+        },
+        "TDRL": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 2355685621760000.0,
+          "total_updates": 275000.0,
+          "gpu_minutes": 414.06835587030895,
+          "soundness_median": 0.7052253872156142,
+          "soundness_metric": "MCC"
+        },
+        "UDA": {
+          "n_rows": 180,
+          "rows_with_flops_logged": 180,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 212906713600000.0,
+          "total_updates": 160000.0,
+          "gpu_minutes": 64.98579493350893,
+          "soundness_median": 0.6991234391927719,
+          "soundness_metric": "MCC"
+        }
+      },
+      "flops_logged_methods": 7,
+      "flops_coverage": "7/8 methods logged",
+      "updates_logged_methods": 8,
+      "updates_coverage": "8/8 methods logged"
+    },
+    "C3": {
+      "primary_soundness_metric": "SHD",
+      "primary_utility_metric": "F1",
+      "soundness_direction": "lower",
+      "methods_total": 4,
+      "methods": {
+        "CaDRe": {
+          "n_rows": 230,
+          "rows_with_flops_logged": 230,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 1498400561740000.0,
+          "total_updates": 350000.0,
+          "gpu_minutes": 237.5718512898893,
+          "soundness_median": 7.05,
+          "soundness_metric": "SHD"
+        },
+        "Diff. causal discovery": {
+          "n_rows": 230,
+          "rows_with_flops_logged": 230,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 233488907760000.0,
+          "total_updates": 265000.0,
+          "gpu_minutes": 75.07973432547102,
+          "soundness_median": 4.9,
+          "soundness_metric": "SHD"
+        },
+        "IDOL": {
+          "n_rows": 230,
+          "rows_with_flops_logged": 230,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 317434440820000.0,
+          "total_updates": 360000.0,
+          "gpu_minutes": 93.0806508909096,
+          "soundness_median": 5.6,
+          "soundness_metric": "SHD"
+        },
+        "MOSAIC": {
+          "n_rows": 230,
+          "rows_with_flops_logged": 0,
+          "flops_logged": false,
+          "updates_logged": true,
+          "total_flops": null,
+          "total_updates": 210000.0,
+          "gpu_minutes": 102.64983209693261,
+          "soundness_median": null,
+          "soundness_metric": "SHD"
+        }
+      },
+      "flops_logged_methods": 3,
+      "flops_coverage": "3/4 methods logged",
+      "updates_logged_methods": 4,
+      "updates_coverage": "4/4 methods logged"
+    },
+    "C5": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "Isolation",
+      "soundness_direction": "higher",
+      "methods_total": 4,
+      "methods": {
+        "CITRIS": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 80,
+          "flops_logged": false,
+          "updates_logged": true,
+          "total_flops": null,
+          "total_updates": 220000.0,
+          "gpu_minutes": 777.928988557503,
+          "soundness_median": 0.3048576913774014,
+          "soundness_metric": "MCC"
+        },
+        "CITRIS-NF": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 2094708817920000.0,
+          "total_updates": 190000.0,
+          "gpu_minutes": 102.51279497254873,
+          "soundness_median": 0.30906628891825677,
+          "soundness_metric": "MCC"
+        },
+        "iCITRIS": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 80,
+          "flops_logged": false,
+          "updates_logged": true,
+          "total_flops": null,
+          "total_updates": 130000.0,
+          "gpu_minutes": 631.108718473406,
+          "soundness_median": 0.3262363463640213,
+          "soundness_metric": "MCC"
+        },
+        "iSSM": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 2.362562814464e+16,
+          "total_updates": 200000.0,
+          "gpu_minutes": 105.40560090483244,
+          "soundness_median": 0.15994020663201808,
+          "soundness_metric": "MCC"
+        }
+      },
+      "flops_logged_methods": 2,
+      "flops_coverage": "2/4 methods logged",
+      "updates_logged_methods": 4,
+      "updates_coverage": "4/4 methods logged"
+    },
+    "C6": {
+      "primary_soundness_metric": "MCC",
+      "primary_utility_metric": "R2_s",
+      "soundness_direction": "higher",
+      "methods_total": 5,
+      "methods": {
+        "LEAP": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 8625406320640000.0,
+          "total_updates": 60000.0,
+          "gpu_minutes": 91.35027040879164,
+          "soundness_median": 0.024284930038265887,
+          "soundness_metric": "MCC"
+        },
+        "NCTRL": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 3.11027695616e+16,
+          "total_updates": 60000.0,
+          "gpu_minutes": 90.24341697354491,
+          "soundness_median": 0.13003677781671286,
+          "soundness_metric": "MCC"
+        },
+        "SlowVAE": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 4.04518404096e+16,
+          "total_updates": 200000.0,
+          "gpu_minutes": 112.02569576424236,
+          "soundness_median": 0.06145467907190323,
+          "soundness_metric": "MCC"
+        },
+        "TDRL": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 1.026799435776e+16,
+          "total_updates": 60000.0,
+          "gpu_minutes": 147.69714582124337,
+          "soundness_median": 0.13049175310879946,
+          "soundness_metric": "MCC"
+        },
+        "iVAE": {
+          "n_rows": 120,
+          "rows_with_flops_logged": 120,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 4990343086080000.0,
+          "total_updates": 60000.0,
+          "gpu_minutes": 40.02529522935705,
+          "soundness_median": 0.18343403227627275,
+          "soundness_metric": "MCC"
+        }
+      },
+      "flops_logged_methods": 5,
+      "flops_coverage": "5/5 methods logged",
+      "updates_logged_methods": 5,
+      "updates_coverage": "5/5 methods logged"
+    },
+    "C7-obs": {
+      "primary_soundness_metric": "Skill",
+      "primary_utility_metric": "CF_MAE_l",
+      "soundness_direction": "higher",
+      "methods_total": 11,
+      "methods": {
+        "CEPAE": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 51005685760000.0,
+          "total_updates": 50000.0,
+          "gpu_minutes": 8.803918231965508,
+          "soundness_median": -0.3901289806002374,
+          "soundness_metric": "Skill"
+        },
+        "CITE-VAE": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 86071377920000.0,
+          "total_updates": 35000.0,
+          "gpu_minutes": 8.84900505557889,
+          "soundness_median": -0.23334407385404096,
+          "soundness_metric": "Skill"
+        },
+        "CRN": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 178875596800000.0,
+          "total_updates": 60000.0,
+          "gpu_minutes": 37.410530562799735,
+          "soundness_median": 0.47763684795239386,
+          "soundness_metric": "Skill"
+        },
+        "CTVN": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 74962713600000.0,
+          "total_updates": 35000.0,
+          "gpu_minutes": 9.173576664424036,
+          "soundness_median": -0.16130554597589458,
+          "soundness_metric": "Skill"
+        },
+        "CaTSG": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 23511367680000.0,
+          "total_updates": 50000.0,
+          "gpu_minutes": 11.989190943620633,
+          "soundness_median": 0.5079312509791067,
+          "soundness_metric": "Skill"
+        },
+        "Causal Transformer": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 75054612480000.0,
+          "total_updates": 35000.0,
+          "gpu_minutes": 8.942688180684733,
+          "soundness_median": -0.2168365424117163,
+          "soundness_metric": "Skill"
+        },
+        "EDTS": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 238810890240000.0,
+          "total_updates": 70000.0,
+          "gpu_minutes": 44.1737861477149,
+          "soundness_median": 0.47080160954420175,
+          "soundness_metric": "Skill"
+        },
+        "Fed-CausalDiff": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 22731489280000.0,
+          "total_updates": 45000.0,
+          "gpu_minutes": 7.248564962150219,
+          "soundness_median": -0.37377852965664365,
+          "soundness_metric": "Skill"
+        },
+        "GANITE": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 279749591040000.0,
+          "total_updates": 85000.0,
+          "gpu_minutes": 17.24438834283501,
+          "soundness_median": 0.46603890132026715,
+          "soundness_metric": "Skill"
+        },
+        "PatchTST": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 36372152320000.0,
+          "total_updates": 60000.0,
+          "gpu_minutes": 10.481518140621484,
+          "soundness_median": null,
+          "soundness_metric": "Skill"
+        },
+        "Wu-IPTW": {
+          "n_rows": 70,
+          "rows_with_flops_logged": 70,
+          "flops_logged": true,
+          "updates_logged": true,
+          "total_flops": 100168499200000.0,
+          "total_updates": 60000.0,
+          "gpu_minutes": 11.5390077357064,
+          "soundness_median": -0.14320488474087095,
+          "soundness_metric": "Skill"
+        }
+      },
+      "flops_logged_methods": 11,
+      "flops_coverage": "11/11 methods logged",
+      "updates_logged_methods": 11,
+      "updates_coverage": "11/11 methods logged"
+    }
+  }
+}

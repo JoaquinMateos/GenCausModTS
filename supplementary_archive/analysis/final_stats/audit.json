@@ -1,0 +1,6381 @@
+{
+  "cells": {
+    "C1-obs": {
+      "rows": 720,
+      "methods": [
+        "CDHM",
+        "LEAP",
+        "TDRL",
+        "iVAE"
+      ],
+      "suites": [
+        "cartpole",
+        "causal3d",
+        "child",
+        "chua",
+        "duffing",
+        "fitzhugh_nagumo",
+        "kuramoto",
+        "lorenz",
+        "lorenz96",
+        "lotka_volterra",
+        "mountain_car",
+        "npvar",
+        "npvar_hard",
+        "npvar_linear",
+        "pcl",
+        "pendulum",
+        "van_der_pol",
+        "voronoi"
+      ],
+      "seed_checks": [
+        {
+          "suite": "cartpole",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        }
+      ]
+    },
+    "C1-hid": {
+      "rows": 1440,
+      "methods": [
+        "CtrlNS",
+        "DAG-VAE",
+        "GCIM",
+        "LEAP",
+        "NCTRL",
+        "Regime-SSM",
+        "TDRL",
+        "UDA"
+      ],
+      "suites": [
+        "cartpole",
+        "causal3d",
+        "child",
+        "chua",
+        "duffing",
+        "fitzhugh_nagumo",
+        "kuramoto",
+        "lorenz",
+        "lorenz96",
+        "lotka_volterra",
+        "mountain_car",
+        "npvar",
+        "npvar_hard",
+        "npvar_linear",
+        "pcl",
+        "pendulum",
+        "van_der_pol",
+        "voronoi"
+      ],
+      "seed_checks": [
+        {
+          "suite": "cartpole",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "dci",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "mcc",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "mcc_spearman",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "r2_diag",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "r2_linear",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "r2_sep",
+          "methods": 8,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        }
+      ]
+    },
+    "C2": {
+      "rows": 310,
+      "methods": [
+        "CaRiNG",
+        "DCL",
+        "SNICA"
+      ],
+      "suites": [
+        "caring_rank_deficient",
+        "dcl_slds",
+        "nonlinear_mixing_suite",
+        "rank_deficient_hetero",
+        "rank_deficient_linear",
+        "rank_deficient_masked",
+        "rank_deficient_nonlinear",
+        "rank_deficient_overcomplete",
+        "square_nonstationary_ar1",
+        "square_nonstationary_heavy",
+        "square_nonstationary_hetero",
+        "square_nonstationary_sparse",
+        "square_nonstationary_switch"
+      ],
+      "seed_checks": [
+        {
+          "suite": "caring_rank_deficient",
+          "metric": "dci",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "caring_rank_deficient",
+          "metric": "mcc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "caring_rank_deficient",
+          "metric": "mcc_spearman",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "caring_rank_deficient",
+          "metric": "r2_diag",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "caring_rank_deficient",
+          "metric": "r2_linear",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "dcl_slds",
+          "metric": "dci",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "dcl_slds",
+          "metric": "mcc",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "dcl_slds",
+          "metric": "mcc_spearman",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "dcl_slds",
+          "metric": "r2_diag",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "dcl_slds",
+          "metric": "r2_linear",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_mixing_suite",
+          "metric": "dci",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_mixing_suite",
+          "metric": "mcc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_mixing_suite",
+          "metric": "mcc_spearman",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_mixing_suite",
+          "metric": "r2_diag",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_mixing_suite",
+          "metric": "r2_linear",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_hetero",
+          "metric": "dci",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_hetero",
+          "metric": "mcc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_hetero",
+          "metric": "mcc_spearman",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_hetero",
+          "metric": "r2_diag",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_hetero",
+          "metric": "r2_linear",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_linear",
+          "metric": "dci",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_linear",
+          "metric": "mcc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_linear",
+          "metric": "mcc_spearman",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_linear",
+          "metric": "r2_diag",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_linear",
+          "metric": "r2_linear",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_masked",
+          "metric": "dci",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_masked",
+          "metric": "mcc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_masked",
+          "metric": "mcc_spearman",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_masked",
+          "metric": "r2_diag",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_masked",
+          "metric": "r2_linear",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_nonlinear",
+          "metric": "dci",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_nonlinear",
+          "metric": "mcc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_nonlinear",
+          "metric": "mcc_spearman",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_nonlinear",
+          "metric": "r2_diag",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_nonlinear",
+          "metric": "r2_linear",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_overcomplete",
+          "metric": "dci",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_overcomplete",
+          "metric": "mcc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_overcomplete",
+          "metric": "mcc_spearman",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_overcomplete",
+          "metric": "r2_diag",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "rank_deficient_overcomplete",
+          "metric": "r2_linear",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_ar1",
+          "metric": "dci",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_ar1",
+          "metric": "mcc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_ar1",
+          "metric": "mcc_spearman",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_ar1",
+          "metric": "r2_diag",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_ar1",
+          "metric": "r2_linear",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_heavy",
+          "metric": "dci",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_heavy",
+          "metric": "mcc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_heavy",
+          "metric": "mcc_spearman",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_heavy",
+          "metric": "r2_diag",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_heavy",
+          "metric": "r2_linear",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_hetero",
+          "metric": "dci",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_hetero",
+          "metric": "mcc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_hetero",
+          "metric": "mcc_spearman",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_hetero",
+          "metric": "r2_diag",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_hetero",
+          "metric": "r2_linear",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_sparse",
+          "metric": "dci",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_sparse",
+          "metric": "mcc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_sparse",
+          "metric": "mcc_spearman",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_sparse",
+          "metric": "r2_diag",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_sparse",
+          "metric": "r2_linear",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_switch",
+          "metric": "dci",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_switch",
+          "metric": "mcc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_switch",
+          "metric": "mcc_spearman",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_switch",
+          "metric": "r2_diag",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_nonstationary_switch",
+          "metric": "r2_linear",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        }
+      ]
+    },
+    "C3": {
+      "rows": 920,
+      "methods": [
+        "CaDRe",
+        "Diff. causal discovery",
+        "IDOL",
+        "MOSAIC"
+      ],
+      "suites": [
+        "cartpole",
+        "causal3d",
+        "child",
+        "chua",
+        "duffing",
+        "fhn_ring6",
+        "fitzhugh_nagumo",
+        "kuramoto",
+        "lorenz",
+        "lorenz96",
+        "lorenz96_ring6",
+        "lotka_volterra",
+        "mountain_car",
+        "npvar",
+        "npvar_hard",
+        "npvar_linear",
+        "pcl",
+        "pendulum",
+        "square_scm_d4",
+        "square_scm_d5",
+        "square_scm_d6",
+        "van_der_pol",
+        "voronoi"
+      ],
+      "seed_checks": [
+        {
+          "suite": "cartpole",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "cartpole",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "causal3d",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "child",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "chua",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "duffing",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fhn_ring6",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fhn_ring6",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fhn_ring6",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fhn_ring6",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fhn_ring6",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fhn_ring6",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "fitzhugh_nagumo",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "kuramoto",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96_ring6",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96_ring6",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96_ring6",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96_ring6",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96_ring6",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lorenz96_ring6",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "lotka_volterra",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "mountain_car",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_hard",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "npvar_linear",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pcl",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pendulum",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d4",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d4",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d4",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d4",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d4",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d4",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d5",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d5",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d5",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d5",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d5",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d5",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d6",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d6",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d6",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d6",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d6",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "square_scm_d6",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "mcc_spearman",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_linear",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "van_der_pol",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "auprc",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "coefficient_error",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "edge_f1",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "shd",
+          "methods": 3,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "support_at_k",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "voronoi",
+          "metric": "support_density",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        }
+      ]
+    },
+    "C4a": {
+      "rows": 240,
+      "methods": [
+        "APPEX",
+        "CEGEN",
+        "Gradient-flow SDE"
+      ],
+      "suites": [
+        "gradient_flow_double_well_2d",
+        "gradient_flow_mexican_hat",
+        "gradient_flow_transient",
+        "linear_gaussian_sde_rotated",
+        "linear_gaussian_sde_sparse",
+        "linear_gaussian_sde_suite"
+      ],
+      "seed_checks": [
+        {
+          "suite": "gradient_flow_double_well_2d",
+          "metric": "auprc",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_double_well_2d",
+          "metric": "coefficient_error",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_double_well_2d",
+          "metric": "edge_f1",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_double_well_2d",
+          "metric": "shd",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_double_well_2d",
+          "metric": "w2",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_mexican_hat",
+          "metric": "coefficient_error",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_mexican_hat",
+          "metric": "edge_f1",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_mexican_hat",
+          "metric": "shd",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_mexican_hat",
+          "metric": "w2",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_transient",
+          "metric": "auprc",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_transient",
+          "metric": "coefficient_error",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_transient",
+          "metric": "edge_f1",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_transient",
+          "metric": "shd",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "gradient_flow_transient",
+          "metric": "w2",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_rotated",
+          "metric": "auprc",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_rotated",
+          "metric": "coefficient_error",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_rotated",
+          "metric": "edge_f1",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_rotated",
+          "metric": "shd",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_rotated",
+          "metric": "w2",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_sparse",
+          "metric": "auprc",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_sparse",
+          "metric": "coefficient_error",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_sparse",
+          "metric": "edge_f1",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_sparse",
+          "metric": "shd",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_sparse",
+          "metric": "w2",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_suite",
+          "metric": "auprc",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 17,
+          "n_shared_all": 17
+        },
+        {
+          "suite": "linear_gaussian_sde_suite",
+          "metric": "coefficient_error",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_suite",
+          "metric": "edge_f1",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_suite",
+          "metric": "shd",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "linear_gaussian_sde_suite",
+          "metric": "w2",
+          "methods": 1,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        }
+      ]
+    },
+    "C4b": {
+      "rows": 240,
+      "methods": [
+        "Hasan SDE",
+        "Latent SDE (Wang)"
+      ],
+      "suites": [
+        "duffing_latent_sde",
+        "fitzhugh_nagumo_latent_sde",
+        "hasan_latent_sde",
+        "lorenz_latent_sde",
+        "lotka_volterra_latent_sde",
+        "van_der_pol_latent_sde"
+      ],
+      "seed_checks": [
+        {
+          "suite": "duffing_latent_sde",
+          "metric": "coefficient_error",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "duffing_latent_sde",
+          "metric": "edge_f1",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "duffing_latent_sde",
+          "metric": "shd",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "fitzhugh_nagumo_latent_sde",
+          "metric": "coefficient_error",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "fitzhugh_nagumo_latent_sde",
+          "metric": "edge_f1",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "fitzhugh_nagumo_latent_sde",
+          "metric": "shd",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "hasan_latent_sde",
+          "metric": "auprc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "hasan_latent_sde",
+          "metric": "coefficient_error",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "hasan_latent_sde",
+          "metric": "edge_f1",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "hasan_latent_sde",
+          "metric": "shd",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lorenz_latent_sde",
+          "metric": "auprc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lorenz_latent_sde",
+          "metric": "coefficient_error",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lorenz_latent_sde",
+          "metric": "edge_f1",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lorenz_latent_sde",
+          "metric": "shd",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lotka_volterra_latent_sde",
+          "metric": "auprc",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lotka_volterra_latent_sde",
+          "metric": "coefficient_error",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lotka_volterra_latent_sde",
+          "metric": "edge_f1",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "lotka_volterra_latent_sde",
+          "metric": "shd",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "van_der_pol_latent_sde",
+          "metric": "coefficient_error",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "van_der_pol_latent_sde",
+          "metric": "edge_f1",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "van_der_pol_latent_sde",
+          "metric": "shd",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        }
+      ]
+    },
+    "C7-obs": {
+      "rows": 770,
+      "methods": [
+        "CEPAE",
+        "CITE-VAE",
+        "CRN",
+        "CTVN",
+        "CaTSG",
+        "Causal Transformer",
+        "EDTS",
+        "Fed-CausalDiff",
+        "GANITE",
+        "PatchTST",
+        "Wu-IPTW"
+      ],
+      "suites": [
+        "MIMIC_III_IV_semi_synthetic",
+        "eeg_semi_synthetic_multidose",
+        "harmonic",
+        "linear_SEM",
+        "nonlinear_coupled_physiological",
+        "pfst_dscm_spatiotemporal",
+        "tumour_growth"
+      ],
+      "seed_checks": [
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "MIMIC_III_IV_semi_synthetic",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "harmonic",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "linear_SEM",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "nonlinear_coupled_physiological",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "cf_mae_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "cf_mae_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "cf_mbe_abs_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "cf_mbe_abs_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "cf_mbe_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "cf_mbe_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "eate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "effectiveness",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "effectiveness_ok",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "epsilon_ate",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "mmd2_long",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "mmd2_short",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "nrmse",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "pehe",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "reconstruction_fidelity",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "reversibility",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        },
+        {
+          "suite": "tumour_growth",
+          "metric": "skill",
+          "methods": 10,
+          "aligned": true,
+          "n_union": 10,
+          "n_shared_all": 10
+        }
+      ]
+    },
+    "C7-graph": {
+      "rows": 480,
+      "methods": [
+        "CTVN (graph-conditioned)",
+        "CaTSG (graph-conditioned)",
+        "PFD-BDCM",
+        "VGAN-CHG"
+      ],
+      "suites": [
+        "cardiovascular_graph_proxy",
+        "eeg_semi_synthetic_multidose",
+        "metapopulation_sir_graph",
+        "pfst_dscm_spatiotemporal",
+        "structural_graph_proxy",
+        "tumour_graph_proxy"
+      ],
+      "seed_checks": [
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "cf_mae_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "cf_mae_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "cf_mbe_abs_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "cf_mbe_abs_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "cf_mbe_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "cf_mbe_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "eate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "effectiveness",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "effectiveness_ok",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "epsilon_ate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "mmd2_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "mmd2_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "nrmse",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "pehe",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "reconstruction_fidelity",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "reversibility",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "cardiovascular_graph_proxy",
+          "metric": "skill",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mae_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mae_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_abs_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_abs_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "cf_mbe_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "eate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "effectiveness",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "effectiveness_ok",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "epsilon_ate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "mmd2_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "mmd2_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "nrmse",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "pehe",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "reconstruction_fidelity",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "reversibility",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "eeg_semi_synthetic_multidose",
+          "metric": "skill",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "cf_mae_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "cf_mae_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "cf_mbe_abs_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "cf_mbe_abs_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "cf_mbe_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "cf_mbe_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "eate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "effectiveness",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "effectiveness_ok",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "epsilon_ate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "mmd2_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "mmd2_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "nrmse",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "pehe",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "reconstruction_fidelity",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "reversibility",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "metapopulation_sir_graph",
+          "metric": "skill",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mae_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mae_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_abs_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_abs_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "cf_mbe_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "eate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "effectiveness",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "effectiveness_ok",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "epsilon_ate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "mmd2_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "mmd2_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "nrmse",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "pehe",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "reconstruction_fidelity",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "reversibility",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "pfst_dscm_spatiotemporal",
+          "metric": "skill",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "cf_mae_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "cf_mae_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "cf_mbe_abs_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "cf_mbe_abs_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "cf_mbe_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "cf_mbe_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "eate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "effectiveness",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "effectiveness_ok",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "epsilon_ate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "mmd2_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "mmd2_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "nrmse",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "pehe",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "reconstruction_fidelity",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "reversibility",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "structural_graph_proxy",
+          "metric": "skill",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "cf_mae_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "cf_mae_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "cf_mbe_abs_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "cf_mbe_abs_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "cf_mbe_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "cf_mbe_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "eate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "effectiveness",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "effectiveness_ok",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "epsilon_ate",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "mmd2_long",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "mmd2_short",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "nrmse",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "pehe",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "reconstruction_fidelity",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "reversibility",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "tumour_graph_proxy",
+          "metric": "skill",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        }
+      ]
+    },
+    "C8": {
+      "rows": 40,
+      "methods": [
+        "LCD",
+        "TNCM-VAE"
+      ],
+      "suites": [
+        "temporal_AR1_OU_SCM"
+      ],
+      "seed_checks": [
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "cf_mae_long",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "cf_mae_short",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "cf_mbe_abs_long",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "cf_mbe_abs_short",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "cf_mbe_long",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "cf_mbe_short",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "eate",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "effectiveness",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "effectiveness_ok",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "epsilon_ate",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "mmd2_long",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "mmd2_short",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "nrmse",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "pehe",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "reconstruction_fidelity",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "reversibility",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "temporal_AR1_OU_SCM",
+          "metric": "skill",
+          "methods": 2,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        }
+      ]
+    },
+    "C5": {
+      "rows": 480,
+      "methods": [
+        "CITRIS",
+        "CITRIS-NF",
+        "iCITRIS",
+        "iSSM"
+      ],
+      "suites": [
+        "Ball_in_Boxes",
+        "Causal3DIdent_surrogate",
+        "Causal3DIdent_video",
+        "Causal_Pinball",
+        "Interventional_Pong",
+        "interventional_visual_proxy"
+      ],
+      "seed_checks": [
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "isolation",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "isolation",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "isolation",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "isolation",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "isolation",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "dci",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "isolation",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "mcc",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "r2_diag",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "r2_sep",
+          "methods": 4,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        }
+      ]
+    },
+    "C6": {
+      "rows": 600,
+      "methods": [
+        "LEAP",
+        "NCTRL",
+        "SlowVAE",
+        "TDRL",
+        "iVAE"
+      ],
+      "suites": [
+        "Ball_in_Boxes",
+        "Causal3DIdent_surrogate",
+        "Causal3DIdent_video",
+        "Causal_Pinball",
+        "Interventional_Pong",
+        "interventional_visual_proxy"
+      ],
+      "seed_checks": [
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "dci",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "mcc",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "r2_diag",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Ball_in_Boxes",
+          "metric": "r2_sep",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "dci",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "mcc",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "r2_diag",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_surrogate",
+          "metric": "r2_sep",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "dci",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "mcc",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "r2_diag",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal3DIdent_video",
+          "metric": "r2_sep",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "dci",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "mcc",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "r2_diag",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Causal_Pinball",
+          "metric": "r2_sep",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "dci",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "mcc",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "r2_diag",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "Interventional_Pong",
+          "metric": "r2_sep",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "dci",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "mcc",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "r2_diag",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        },
+        {
+          "suite": "interventional_visual_proxy",
+          "metric": "r2_sep",
+          "methods": 5,
+          "aligned": true,
+          "n_union": 20,
+          "n_shared_all": 20
+        }
+      ]
+    }
+  },
+  "unavailable": [],
+  "tier_a": [
+    "C1-hid",
+    "C1-obs",
+    "C3",
+    "C4a",
+    "C4b",
+    "C5",
+    "C6",
+    "C7-graph",
+    "C7-obs"
+  ],
+  "tier_b": [],
+  "baselines": {
+    "C1-obs": "LEAP",
+    "C1-hid": "NCTRL",
+    "C2": "DCL",
+    "C3": "CaDRe",
+    "C4a": "APPEX",
+    "C4b": "Hasan SDE",
+    "C7-obs": "EDTS",
+    "C7-graph": "PFD-BDCM",
+    "C8": "TNCM-VAE"
+  },
+  "pairwise_absent": [
+    "C4a"
+  ],
+  "pairwise_absent_reason": {
+    "C4a": "APPEX and Gradient-flow SDE operate on disjoint suite supports and CEGEN is the sole W2 method, so no shared-suite shared-metric pair exists"
+  }
+}

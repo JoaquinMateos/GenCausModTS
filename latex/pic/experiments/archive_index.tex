@@ -1,0 +1,44 @@
+{\fontsize{6.0}{7.0}\selectfont
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.235\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\caption{Data and per-suite archive index. Raw per-suite tables (former Tables S49--S64) are retained in the digital archive and are not rendered in this PDF; every statistical proof remains in the complete paired-contrast table and the diagnostic figures.}\label{tab:archive_index}\\
+\toprule
+\textbf{Archive resource} & \textbf{Contents} & \textbf{Suite-split caveats / use} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Archive resource} & \textbf{Contents} & \textbf{Suite-split caveats / use} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{tables/}\allowbreak \texttt{per\_\allowbreak suite\_\allowbreak results.tex} & Complete per-suite tables (median [IQR], finite counts) for all executed methods/cells & C1-obs, C1-hid, C2, C3 (10 native graph suites + 13 disjoint probe suites), C4a (disjoint APPEX/Gradient-flow supports), C4b ($M=1$), C5, C6, C7-obs (7 suites; 9 uncertified Wu-IPTW rows included), C7-graph (6 suites incl. 4 proxies). Not rendered in this PDF. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{tables/}\allowbreak \texttt{c7obs\_\allowbreak aux.tex} & C7-obs direction-aware worst-case auxiliary endpoints over the seven suites & Descriptive stress summary; no observation-level pooling. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{per\_\allowbreak suite\_\allowbreak stats.json} & Machine-readable cell -> suite -> metric -> method summaries & Source for all per-suite tables and the median-CI bootstrap. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{pairwise.csv} & 10{,}805 within-suite seed-level paired contrast rows (HL shift, P(improvement), BCa CI, Holm p) & Within-suite inference only; suites are never pooled at observation level. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{paired\_\allowbreak suite\_\allowbreak contrasts.json} & Complete all-pairs across-suite contrasts (HL + bootstrap CI, raw and Holm-adjusted p, practical equivalence) & Includes C4b single-primary and C8 descriptive; C4a has no shared-suite pair. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{h1\_\allowbreak soundness\_\allowbreak utility\_\allowbreak contrasts.json} & H1 soundness-vs-utility paired rank contrasts and correlation/trade-off diagnostics & Diagnostic; no single composite score or cross-cell rank. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{performance\_\allowbreak profiles.json} & Performance-profile curves (tau = 5, 10, 20\%) for the six Tier-A rankable cells & Normalised within-suite profile summaries, not ranks. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{cost\_\allowbreak robustness\_\allowbreak pareto.json} & Cost--soundness Pareto data: GPU-minutes, updates, seed SD, failure rates and soundness/utility profiles per method-cell & 2-D Pareto data only; hardware differs across cells and is never pooled. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{cost\_\allowbreak normalization\_\allowbreak pareto.json} & Companion cost-normalization Pareto data: total FLOPs (FLOPs/step x updates), total gradient updates and logged coverage & Plots only methods with complete logged FLOPs; descriptive only; never pooled across cells. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{ab6\_\allowbreak rescoring\_\allowbreak audit.json} & AB6 logged-estimator re-scoring audit (Pearson vs Spearman MCC, linear vs nonlinear $R^2$) & Logged-estimator pass complete; SHD-threshold, alternative-regressor and CTEE-estimator sub-checks planned. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{mde\_\allowbreak power.json} & Pre-registered MDE power audit (seed-level cell audit + suite-level contrast flags) & 80\% power, alpha=0.05; underpowered flags never alter rankability. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{median\_\allowbreak ci.json}, \texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{tier\_\allowbreak a\_\allowbreak summary.json} & Bootstrap median CIs and the separation audit behind the ns flags & Main-text tables are generated from these files. \\
+\midrule
+\texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{audit.json}, \texttt{supplementary\_\allowbreak archive/}\allowbreak \texttt{analysis/}\allowbreak \texttt{final\_\allowbreak stats/}\allowbreak \texttt{coverage.csv} & Coverage verification (6,240 complete rows; 70 declared-unavailable Chronos rows; 0 failures; 0 coverage errors) & 66 executed unique suite identifiers; no real-world observational panel executed. \\
+\midrule
+\end{longtable}
+}
+\FloatBarrier

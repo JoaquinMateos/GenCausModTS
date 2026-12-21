@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}Taxonomy Graph — {{ site_title }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow">S2 / S3 · Interactive taxonomy explorer</p>
+  <h1>Taxonomy Graph</h1>
+  <p class="page-lede">Explore the object-returned taxonomy from paradigm to branch, sub-family/property, and individual method. Click a method node (or a row in the fallback table) to inspect its assumptions, identifiability guarantees, ambiguity class, placement rationale, Pearl causal level, CT support and validation-gate status.</p>
+  <div class="hero-actions compact">
+    <a class="button" href="s2.html">Open S2 taxonomy audit</a>
+    <a class="button" href="s3.html">Open S3 full assumptions tables</a>
+    <a class="button" href="results.html">Open S6 Results Explorer</a>
+  </div>
+</section>
+
+<section class="taxonomy-shell" aria-label="Taxonomy graph and filters">
+  <aside class="graph-controls">
+    <h2>Search &amp; filter</h2>
+    <label class="field-label" for="tax-search">Search methods</label>
+    <input id="tax-search" type="search" placeholder="e.g. NCTRL, sparsity, leakage…" autocomplete="off">
+
+    <fieldset class="filter-group">
+      <legend>Paradigm</legend>
+      <label><input type="checkbox" class="tax-paradigm" value="Causal Representation Learning" checked> Causal Representation Learning</label>
+      <label><input type="checkbox" class="tax-paradigm" value="Counterfactual &amp; Treatment-Effect Estimation" checked> Counterfactual &amp; Treatment-Effect Estimation</label>
+      <label><input type="checkbox" class="tax-paradigm" value="Observational controls (Level 1)" checked> Observational controls (Level 1)</label>
+    </fieldset>
+
+    <label class="field-label" for="tax-branch">Branch</label>
+    <select id="tax-branch">
+      <option value="">All branches</option>
+      <option value="I.A">I.A Temporal structure</option>
+      <option value="I.B">I.B Non-stationarity &amp; shift</option>
+      <option value="I.C">I.C Observed auxiliary variables</option>
+      <option value="I.D">I.D Recorded interventions</option>
+      <option value="I.E">I.E Structural &amp; functional constraints</option>
+      <option value="II.A">II.A Observed-data adjustment</option>
+      <option value="II.B">II.B Representation-based identification</option>
+      <option value="II.C">II.C Latent-confounder &amp; environment models</option>
+      <option value="II.D">II.D Given structural mechanisms &amp; simulators</option>
+      <option value="OBS">Observational controls</option>
+    </select>
+
+    <label class="field-label" for="tax-assumption">Assumption / property</label>
+    <select id="tax-assumption">
+      <option value="">Any assumption</option>
+      <option value="Injective/invertible mixing">Injective/invertible mixing</option>
+      <option value="Sufficient variability">Sufficient variability</option>
+      <option value="Independent exogenous noise">Independent exogenous noise</option>
+      <option value="Causal sufficiency">Causal sufficiency</option>
+      <option value="Mechanism sparsity">Mechanism sparsity</option>
+      <option value="Functional faithfulness">Functional faithfulness</option>
+      <option value="Sequential ignorability">Sequential ignorability</option>
+      <option value="Positivity/overlap">Positivity/overlap</option>
+      <option value="Treatment-version consistency">Treatment-version consistency</option>
+      <option value="No interference">No interference</option>
+      <option value="Known structure/mechanism">Known structure/mechanism</option>
+      <option value="Additive/additive-noise structure">Additive/additive-noise structure</option>
+    </select>
+
+    <label class="field-label" for="tax-level">Pearl causal ladder level</label>
+    <select id="tax-level">
+      <option value="">Any level</option>
+      <option value="L1">L1 Association</option>
+      <option value="L2">L2 Intervention</option>
+      <option value="L3">L3 Counterfactual</option>
+    </select>
+
+    <label class="checkbox-row"><input type="checkbox" id="tax-ct"> Continuous-time (CT) only</label>
+    <button type="button" class="button small" id="tax-reset">Reset filters</button>
+
+    <div class="legend">
+      <h3>Legend</h3>
+      <p><span class="legend-dot paradigm-dot"></span> Paradigm</p>
+      <p><span class="legend-dot branch-dot"></span> Branch</p>
+      <p><span class="legend-dot sub-dot"></span> Sub-family / property</p>
+      <p><span class="legend-dot method-dot"></span> Method (click to inspect)</p>
+    </div>
+    <p class="muted small" id="tax-count" aria-live="polite"></p>
+  </aside>
+
+  <div class="graph-panel">
+    <div class="graph-toolbar">
+      <span class="muted small">Pan: drag · Zoom: wheel/pinch · Select a method node to open details</span>
+      <button type="button" class="button small" id="tax-fit">Fit graph</button>
+    </div>
+    <div id="cy" class="cy" role="img" aria-label="Interactive taxonomy graph. A searchable table fallback is provided below."></div>
+  </div>
+
+  <aside id="method-drawer" class="method-drawer" aria-label="Method details" hidden>
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow" id="drawer-kicker">Method details</p>
+        <h2 id="drawer-title">Method</h2>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Close method details">×</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+</section>
+
+<section class="section-block" id="method-table-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Accessible fallback view</p>
+      <h2>Searchable method table</h2>
+    </div>
+    <p class="section-lede">The same extracted metadata as the graph, available without JavaScript interaction or for quick scanning. Click a method name to open its details panel.</p>
+  </div>
+  <div class="table-tools">
+    <label class="field-label" for="method-table-search">Filter table</label>
+    <input id="method-table-search" type="search" placeholder="Filter by method, branch, assumption or notes…" autocomplete="off">
+  </div>
+  <div class="table-scroll tall">
+    <table class="data-table method-table" id="method-table">
+      <thead>
+        <tr>
+          <th>Method</th><th>Paradigm</th><th>Branch</th><th>Sub-family / property</th>
+          <th>Pearl</th><th>CT</th><th>Role / cells</th><th>Assumptions (short)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in data.methods %}
+        <tr data-method-id="{{ m.id }}" data-search="{{ (m.name ~ ' ' ~ m.paradigm ~ ' ' ~ m.branch_label ~ ' ' ~ (m.subbranch_label or '') ~ ' ' ~ m.assumptions ~ ' ' ~ m.guarantee ~ ' ' ~ (m.notes or ''))|lower }}">
+          <td><button type="button" class="link-button method-open" data-method-id="{{ m.id }}">{{ m.name }}</button></td>
+          <td>{{ m.paradigm }}</td>
+          <td>{% if m.branch %}{{ m.branch }} {{ m.branch_label }}{% endif %}</td>
+          <td>{{ m.subbranch_label or '' }}</td>
+          <td>{{ ', '.join(m.pearl_levels) if m.pearl_levels else '—' }}</td>
+          <td>{% if m.ct %}CT{% else %}—{% endif %}</td>
+          <td>{% if m.registry %}{{ m.role or '' }}{% if m.cells %}<br><span class="muted small">{{ m.cells|join(', ') }}</span>{% endif %}{% endif %}</td>
+          <td class="clamp">{{ m.assumptions }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section-block">
+  <details class="details-card">
+    <summary>Main-text taxonomy classification table (for context)</summary>
+    <div class="table-block">{{ classification_html|safe }}</div>
+  </details>
+</section>
+
+<script id="taxonomy-graph-data" type="application/json">{{ data.taxonomy.graph|tojson }}</script>
+<script id="methods-data" type="application/json">{{ data.methods|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="assets/vendor/cytoscape/cytoscape.min.js"></script>
+<script src="assets/taxonomy.js"></script>
+{% endblock %}

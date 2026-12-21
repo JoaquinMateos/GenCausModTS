@@ -1,0 +1,72 @@
+\begin{table}[!htbp]
+  \centering
+  \fontsize{5.9}{7.0}\selectfont
+  \setlength{\tabcolsep}{1.5pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{C4a observed SDEs, two matched-support sub-blocks (20 seeds/suite). APPEX and Gradient-flow SDE have disjoint supports; CEGEN is a diagnostic $W_2$ row. AUPRC finite for APPEX 57/60 (missing seeds 0, 6, 8 of linear\_gaussian\_sde\_suite) and Gradient-flow SDE 40/60 (all 20 seeds of gradient\_flow\_mexican\_hat). No paired contrast. $^{\mathrm{ns}}$No Holm-significant separation (underpowered) for all metric columns.}\label{tab:exp_c4a}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r @{}}
+    \toprule
+    \multicolumn{4}{@{}l}{\textbf{(a) Linear-Gaussian suites}}\\ \textbf{Method} & \textbf{linear\_gaussian\_sde\_rotated} & \textbf{linear\_gaussian\_sde\_sparse} & \textbf{linear\_gaussian\_sde\_suite} \\
+    \midrule
+    APPEX & $2.00$\,{\fontsize{4.96}{5.85}\selectfont[$ 1.00$, $2.25$]} & $0.00$\,{\fontsize{4.96}{5.85}\selectfont[$ 0.00$, $0.00$]} & $2.00$\,{\fontsize{4.96}{5.85}\selectfont[$ 1.00$, $3.00$]} \\
+    \addlinespace[1.5pt]
+    CEGEN & $3.23e-4$\,{\fontsize{4.96}{5.85}\selectfont[$ 2.38e-4$, $4.89e-4$]} & $1.39e-4$\,{\fontsize{4.96}{5.85}\selectfont[$ 9.09e-5$, $2.97e-4$]} & $1.09e+0$\,{\fontsize{4.96}{5.85}\selectfont[$ 8.27e-1$, $1.34e+0$]} \\
+    \midrule
+    Oracle true SDE & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] \\
+    Oracle true SDE & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{0.45em}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r @{}}
+    \toprule
+    \multicolumn{4}{@{}l}{\textbf{(b) Gradient-flow suites}}\\ \textbf{Method} & \textbf{gradient\_flow\_double\_well\_2d} & \textbf{gradient\_flow\_mexican\_hat} & \textbf{gradient\_flow\_transient} \\
+    \midrule
+    Gradient-flow SDE & $2.00$\,{\fontsize{4.96}{5.85}\selectfont[$ 2.00$, $2.00$]} & $0.00$\,{\fontsize{4.96}{5.85}\selectfont[$ 0.00$, $0.00$]} & $6.00$\,{\fontsize{4.96}{5.85}\selectfont[$ 6.00$, $6.00$]} \\
+    \addlinespace[1.5pt]
+    CEGEN & $3.89e-5$\,{\fontsize{4.96}{5.85}\selectfont[$ 2.64e-5$, $4.71e-5$]} & $1.84e-3$\,{\fontsize{4.96}{5.85}\selectfont[$ 1.66e-3$, $4.83e-3$]} & $3.66e-4$\,{\fontsize{4.96}{5.85}\selectfont[$ 2.64e-4$, $5.05e-4$]} \\
+    \midrule
+    Oracle true SDE & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] \\
+    Oracle true SDE & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \fontsize{5.6}{6.6}\selectfont
+  \setlength{\tabcolsep}{0.7pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{C4b latent SDEs, per-suite median [IQR] for SHD (20 seeds). $M=1$ primary Hasan SDE; Latent SDE (Wang) diagnostic. $^{\mathrm{ns}}$No Holm-significant separation (underpowered) for: SHD.}\label{tab:exp_c4b}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r r r r @{}}
+    \toprule
+    \textbf{Method} & \textbf{duffing\_latent\_sde} & \textbf{fitzhugh\_nagumo\_latent\_sde} & \textbf{hasan\_latent\_sde} & \textbf{lorenz\_latent\_sde} & \textbf{lotka\_volterra\_latent\_sde} & \textbf{van\_der\_pol\_latent\_sde} \\
+    \midrule
+    Hasan SDE & $0.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 0.00$, $0.00$]} & $0.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 0.00$, $0.00$]} & $12.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 12.00$, $12.00$]} & $3.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 3.00$, $3.00$]} & $8.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 8.00$, $8.00$]} & $0.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 0.00$, $0.00$]} \\
+    \addlinespace[1.5pt]
+    Latent SDE (Wang) & $0.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 0.00$, $0.00$]} & $0.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 0.00$, $1.00$]} & $4.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 3.00$, $6.00$]} & $3.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 3.00$, $3.00$]} & $5.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 4.00$, $6.00$]} & $0.00$\,{\fontsize{4.7}{5.55}\selectfont[$ 0.00$, $0.00$]} \\
+    \midrule
+    Oracle true SDE & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] & $0$ [$0$, $0$] \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \fontsize{6.4}{7.6}\selectfont
+  \setlength{\tabcolsep}{2.0pt}
+  \renewcommand{\arraystretch}{1.04}
+  \caption{Per-suite PatchTST control for C7-obs: median [IQR] over 10 seeds, OOD factual forecast. Chronos unavailable (70 structural skipped slots).}\label{tab:ps_c7obs_controls}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l l r r r @{}}
+    \toprule
+    \textbf{Suite} & \textbf{Method} & \textbf{OOD MSE$\downarrow$} & \textbf{OOD MAE$\downarrow$} & \textbf{n} \\ \\
+    \midrule
+    MIMIC\_III\_IV\_semi\_synthetic & PatchTST & $\mathbf{0.081}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.069$, $0.090$]} & $\mathbf{0.205}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.184$, $0.210$]} & 10 \\
+    eeg\_semi\_synthetic\_multidose & PatchTST & $\mathbf{0.029}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.028$, $0.030$]} & $\mathbf{0.113}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.108$, $0.114$]} & 10 \\
+    harmonic & PatchTST & $\mathbf{0.036}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.029$, $0.042$]} & $\mathbf{0.133}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.124$, $0.149$]} & 10 \\
+    linear\_SEM & PatchTST & $\mathbf{0.553}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.529$, $0.592$]} & $\mathbf{0.615}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.600$, $0.646$]} & 10 \\
+    nonlinear\_coupled\_physiological & PatchTST & $\mathbf{0.030}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.025$, $0.084$]} & $\mathbf{0.099}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.091$, $0.187$]} & 10 \\
+    pfst\_dscm\_spatiotemporal & PatchTST & $\mathbf{0.070}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.030$, $0.147$]} & $\mathbf{0.173}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.111$, $0.237$]} & 10 \\
+    tumour\_growth & PatchTST & $\mathbf{0.455}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.432$, $0.467$]} & $\mathbf{0.383}$\,{\fontsize{5.38}{6.35}\selectfont[$ 0.375$, $0.395$]} & 10 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

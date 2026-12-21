@@ -1,0 +1,305 @@
+{
+  "cell": "C7-obs",
+  "method": "Wu-IPTW",
+  "uncertified_rows": [
+    {
+      "suite": "linear_SEM",
+      "seed": 1
+    },
+    {
+      "suite": "linear_SEM",
+      "seed": 2
+    },
+    {
+      "suite": "linear_SEM",
+      "seed": 5
+    },
+    {
+      "suite": "linear_SEM",
+      "seed": 7
+    },
+    {
+      "suite": "linear_SEM",
+      "seed": 9
+    },
+    {
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 4
+    },
+    {
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 5
+    },
+    {
+      "suite": "pfst_dscm_spatiotemporal",
+      "seed": 8
+    },
+    {
+      "suite": "tumour_growth",
+      "seed": 0
+    }
+  ],
+  "n_uncertified_rows": 9,
+  "reason": "loss did not decrease over the first 10% window",
+  "metrics": {
+    "pehe": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.83228220641613,
+        "iqr_low": 0.7351227700710297,
+        "iqr_high": 4.75653278529644
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.9024880588054657,
+        "iqr_low": 0.7351227700710297,
+        "iqr_high": 4.745710783203443
+      }
+    },
+    "skill": {
+      "full": {
+        "n_suites": 7,
+        "median": -0.14320488474087095,
+        "iqr_low": -1.1718478672627377,
+        "iqr_high": -0.02040405812948659
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": -0.14320488474087095,
+        "iqr_low": -1.3818621660368682,
+        "iqr_high": -0.0567554440145784
+      }
+    },
+    "epsilon_ate": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.7993905246257782,
+        "iqr_low": 0.628715137206018,
+        "iqr_high": 2.7461905480449786
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.871147058904171,
+        "iqr_low": 0.628715137206018,
+        "iqr_high": 2.742123104479914
+      }
+    },
+    "cf_mae_short": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.5796634048223496,
+        "iqr_low": 0.5364505052566528,
+        "iqr_high": 1.1780841112136842
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.5322269558906555,
+        "iqr_low": 0.5053739394460406,
+        "iqr_high": 1.1199947595596313
+      }
+    },
+    "cf_mae_long": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.8995476126670837,
+        "iqr_low": 0.8289693802595138,
+        "iqr_high": 2.031781056523323
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.9156420111656189,
+        "iqr_low": 0.8289693802595138,
+        "iqr_high": 2.026068585117658
+      }
+    },
+    "cf_mbe_short": {
+      "full": {
+        "n_suites": 7,
+        "median": -0.006001180410385132,
+        "iqr_low": -0.536447574198246,
+        "iqr_high": 0.30604351131478325
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": -0.14468218088150026,
+        "iqr_low": -0.536447574198246,
+        "iqr_high": 0.2312978701981982
+      }
+    },
+    "cf_mbe_long": {
+      "full": {
+        "n_suites": 7,
+        "median": -0.031459885835647586,
+        "iqr_low": -0.8287675827741623,
+        "iqr_high": 0.8172144137322903
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": -0.7724060535430908,
+        "iqr_low": -1.6342211653788885,
+        "iqr_high": -0.1411724679172039
+      }
+    },
+    "mmd2_short": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.2516952633857727,
+        "iqr_low": 0.08297165334224701,
+        "iqr_high": 0.36350382268428805
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.2516952633857727,
+        "iqr_low": 0.08227209155521696,
+        "iqr_high": 0.3566379755735397
+      }
+    },
+    "mmd2_long": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.6550356388092041,
+        "iqr_low": 0.19992458522319795,
+        "iqr_high": 0.7394488543272018
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.7077703714370728,
+        "iqr_low": 0.24847928351826137,
+        "iqr_high": 0.7394488543272018
+      }
+    },
+    "reconstruction_fidelity": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.4379007458686829,
+        "iqr_low": 0.22091780081391332,
+        "iqr_high": 0.7045422226190567
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.4379007458686829,
+        "iqr_low": 0.22091780081391332,
+        "iqr_high": 0.7051784902811051
+      }
+    },
+    "effectiveness": {
+      "full": {
+        "n_suites": 7,
+        "median": -0.03721478879451752,
+        "iqr_low": -0.628715137206018,
+        "iqr_high": 1.2549561077612452
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": -0.47607781887054446,
+        "iqr_low": -1.8691307707217575,
+        "iqr_high": -0.1484306249767542
+      }
+    },
+    "effectiveness_ok": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.74296875,
+        "iqr_low": 0.51015625,
+        "iqr_high": 0.82890625
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.71171875,
+        "iqr_low": 0.51015625,
+        "iqr_high": 0.8245814732142858
+      }
+    },
+    "reversibility": {
+      "full": {
+        "n_suites": 7,
+        "median": 0.4609469473361969,
+        "iqr_low": 0.23811581656336783,
+        "iqr_high": 0.7461814343929292
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 0.4609469473361969,
+        "iqr_low": 0.23811581656336783,
+        "iqr_high": 0.7477326750755311
+      }
+    },
+    "nrmse": {
+      "full": {
+        "n_suites": 7,
+        "median": 2.4398297385334997,
+        "iqr_low": 1.3529017204665512,
+        "iqr_high": 2.8018328878506322
+      },
+      "sensitivity_excluding_uncertified": {
+        "n_suites": 7,
+        "median": 2.4398297385334997,
+        "iqr_low": 1.5127503805861255,
+        "iqr_high": 2.8263192397558115
+      }
+    }
+  },
+  "paired_contrasts_vs_EDTS": {
+    "pehe": {
+      "full": {
+        "n": 7,
+        "delta": -19.53906760612237,
+        "wilcoxon_p": 0.296875
+      },
+      "sensitivity_excluding_uncertified": {
+        "n": 7,
+        "delta": -57.62694989314214,
+        "wilcoxon_p": 0.296875
+      }
+    },
+    "skill": {
+      "full": {
+        "n": 7,
+        "delta": -1.441875823392134,
+        "wilcoxon_p": 0.015625
+      },
+      "sensitivity_excluding_uncertified": {
+        "n": 7,
+        "delta": -1.5122660190090544,
+        "wilcoxon_p": 0.015625
+      }
+    },
+    "epsilon_ate": {
+      "full": {
+        "n": 7,
+        "delta": -25.06087129278125,
+        "wilcoxon_p": 0.296875
+      },
+      "sensitivity_excluding_uncertified": {
+        "n": 7,
+        "delta": -44.27704988270018,
+        "wilcoxon_p": 0.296875
+      }
+    },
+    "cf_mae_long": {
+      "full": {
+        "n": 7,
+        "delta": -5.945571263347354,
+        "wilcoxon_p": 0.296875
+      },
+      "sensitivity_excluding_uncertified": {
+        "n": 7,
+        "delta": -14.741806046614032,
+        "wilcoxon_p": 0.296875
+      }
+    },
+    "mmd2_long": {
+      "full": {
+        "n": 7,
+        "delta": 0.06100979021617344,
+        "wilcoxon_p": 0.015625
+      },
+      "sensitivity_excluding_uncertified": {
+        "n": 7,
+        "delta": 0.0824160943901728,
+        "wilcoxon_p": 0.015625
+      }
+    }
+  },
+  "note": "Full summaries include all 70 Wu-IPTW complete rows in suite means, medians and Wilcoxon tests; the sensitivity summaries exclude only the nine rows whose convergence certificate is false."
+}

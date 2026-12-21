@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_title }}{% endblock %}</title>
+  <meta name="description" content="Supplementary Material for {{ site_title }} — interactive taxonomy, protocol, metrics and empirical results explorer.">
+  <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/vendor/tabulator/tabulator.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="page-{{ active }}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-link">
+          <span class="brand-kicker">GenCausModTS · Supplementary Material</span>
+          <span class="brand-title">{{ site_title }}</span>
+        </a>
+      </div>
+      <nav class="site-nav" aria-label="Supplementary sections">
+        <a href="index.html" class="{% if active == 'home' %}active{% endif %}">Home</a>
+        <a href="s1.html" class="{% if active == 's1' %}active{% endif %}">S1 Literature</a>
+        <a href="s2.html" class="{% if active == 's2' %}active{% endif %}">S2 Taxonomy</a>
+        <a href="taxonomy.html" class="{% if active == 'taxonomy' %}active{% endif %}">Taxonomy Graph</a>
+        <a href="s3.html" class="{% if active == 's3' %}active{% endif %}">S3 Assumptions</a>
+        <a href="s4.html" class="{% if active == 's4' %}active{% endif %}">S4 Metrics</a>
+        <a href="s5.html" class="{% if active == 's5' %}active{% endif %}">S5 Protocol</a>
+        <a href="results.html" class="{% if active == 'results' %}active{% endif %}">S6 Results</a>
+        <a href="assets/supplementary.pdf" class="nav-pdf" download>PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-title">{{ site_title }}</p>
+        <p class="footer-authors">
+          {% for author in data.authors %}{{ author.name }}{% if not loop.last %}, {% endif %}{% endfor %}
+          {% if data.affiliations %} · {{ data.affiliations|join('; ') }}{% endif %}
+        </p>
+        <p class="footer-links">
+          <a href="{{ repo_url }}" target="_blank" rel="noopener">GitHub repository</a>
+          <span aria-hidden="true">·</span>
+          <a href="assets/supplementary.pdf" download>Download supplementary.pdf</a>
+          <span aria-hidden="true">·</span>
+          <a href="archive/MANIFEST.json">Archive manifest</a>
+          <span aria-hidden="true">·</span>
+          <a href="archive/BENCHMARK_PROTOCOL.yaml">Protocol YAML</a>
+          <span aria-hidden="true">·</span>
+          <a href="archive/PROVENANCE.md">Provenance</a>
+        </p>
+      </div>
+      <p class="footer-note">Static site generated from the frozen supplementary archive and LaTeX sources; all external JS/CSS dependencies are vendored locally.</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/katex/katex.min.js"></script>
+  <script src="assets/vendor/katex/auto-render.min.js"></script>
+  <script src="assets/katex_macros.js"></script>
+  <script src="assets/site.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,134 @@
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.08}
+  \caption{Full assumptions, identifiability guarantees, and residual ambiguities of the temporal-structure (I.A) Identifiable CRL methods of \autoref{sec:crl}. ``CT'' marks a continuous-time setting. Guarantees hold only up to the ambiguity class in the last column.}
+  \label{tab:crl_temporal}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Identifiability consequence} & \textbf{Residual ambiguity} \\
+    \midrule
+    \textbf{Slow Flows} \cite{edouardpineauTimeSeriesSource2020} & Volume-preserving temporal-difference flow layer $\Delta\mathbf{Z}_t=\mathbf{Z}_t-\mathbf{Z}_{t-1}$; isotropic Gaussian prior $\Delta\mathbf{Z}_t\sim\mathcal{N}(\mathbf{0},\mathbf{I})$; exact maximum-likelihood estimation. & Provable identification of non-linear time-series latent sources; residual mixing is linear and can be resolved by standard linear ICA. & Linear demixing $\mathbf{S}_t=\mathbf{M}f_\phi^{-1}(\mathbf{X}_t)$, with $f_\phi$ the invertible flow and $\mathbf{M}$ the demixing matrix (then resolved by ICA). \\
+    \cmidrule(l){1-4}
+    \textbf{SSL / DCL} \cite{laizSELFSUPERVISEDCONTRASTIVELEARNING2025} & Non-linear observation model with temporal structure only; contrastive self-supervision. & Non-linear system identification: recovers linear, switching-linear, and non-linear latent dynamics from temporal structure alone. & Affine transform $h(g(\mathbf{X}))=\mathbf{L}\mathbf{X}+\mathbf{b}$ with $\mathbf{L}=\mathbf{Q}\Sigma_\epsilon^{-1/2}$. \\
+    \cmidrule(l){1-4}
+    \textbf{SNICA} \cite{hermannihalvaDisentanglingIdentifiableFeatures2021} & Structured nonlinear ICA; observation noise of unknown distribution; sources exhibit non-stationarity and autocorrelation. & Identifiability of structured latent sources when the noise process is unknown. & Permutation $+$ component-wise invertible transform. \\
+    \cmidrule(l){1-4}
+    \textbf{CaRiNG} \cite{chenCaRiNGLearningTemporal2024a} & \assumption{Non-invertible mixing} $g$ (relaxing the \assumption{injective (or invertible) mixing map}); a time lag whose nonlinear map recovers the lost information; conditional independence with a sufficient-variability condition ($2n$ distinct values). & Latents identifiable up to permutation and component-wise transform despite non-invertible $g$ (Thm~1); latent causal relations identifiable. & Only up to permutation/\allowbreak component-wise transform; $g$ itself not identifiable; no instantaneous effects or latent confounders. \\
+    \cmidrule(l){1-4}
+    \textbf{CEGEN / Deep Euler} \cite{carlremlingerConditionalLossDeep2021} & Observed It\^o process approximated by a Deep Euler scheme; Gaussian conditional transitions; state-space partition into localisation regions $(I_k)_{k=1}^K$. CT. & Drift and volatility of the observed process estimated with error controlled by the conditional $W_2^2$ loss and the localisation mesh (Prop.~4.1); closed form via the Bures metric. & Drift/\allowbreak volatility error bound (no latent mixing). \\
+    \cmidrule(l){1-4}
+    \textbf{APPEX} \cite{vincentguanIdentifyingDriftDiffusion2024} & Linear SDE $d\mathbf{X}=\mathbf{A}_{\mathrm{lin}}\mathbf{X}\,dt+\mathbf{G}\,d\mathbf{W}$, with $\mathbf{A}_{\mathrm{lin}}$ the drift matrix, $\mathbf{G}$ the diffusion matrix and $\mathbf{W}$ a Wiener process; initial distribution $p(\mathbf{x}_0)$ lacks \assumption{auto-rotational invariance} (ARI). CT. (relaxes \assumption{Latent causal sufficiency} and \assumption{Mutually independent exogenous noise}) & Full identification of drift and of $H=\mathbf{G}\mathbf{G}^\top$ from temporal marginals when $\mathbf{X}_0$ is non-ARI (Thm~5); generic identifiability otherwise (Thm~6). & Identified diffusion is $H=\mathbf{G}\mathbf{G}^\top$; ARI initial laws only generic. \\
+    \cmidrule(l){1-4}
+    \textbf{Gradient-flow SDE} \cite{vincentguanGradientflowSDEsHave2025} & Potential-driven (gradient-flow) dynamics \assumption{observed away from equilibrium}. CT. & Drift and Brownian diffusivity are \emph{jointly} identifiable from temporal marginals if and only if the process is \assumption{observed away from equilibrium}. & Joint drift $+$ diffusivity identifiable away from equilibrium. \\
+    \cmidrule(l){1-4}
+    \textbf{Hasan latent SDE} \cite{a.hasanIdentifyingLatentStochastic2022a} & Conditional VAE trained under an Euler--Maruyama approximation; latent-variable identifiability conditions. CT. & Recovers both the SDE coefficients and the latent variables from high-dimensional time series. & Isometry. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{0.98}
+  \caption{Full assumptions, identifiability guarantees, and residual ambiguities of the non-stationarity \& environment-shift (I.B) Identifiable CRL methods of \autoref{sec:crl}, including the static--dynamic disentanglement sub-branch. ``CT'' marks a continuous-time setting. Guarantees hold only up to the ambiguity class in the last column.}
+  \label{tab:crl_shift}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Identifiability consequence} & \textbf{Residual ambiguity} \\
+    \midrule
+    \textbf{LEAP} \cite{weiranyaoLearningTemporallyCausal2021} & L-TSCM with strictly time-lagged effects; \assumption{injective (or invertible) mixing map} (deterministic and bijective); non-singular mechanisms; non-stationary domain index $\mathbf{U}_t$; \assumption{linear independence} of $\nabla_{\mathbf{Z}_{t-p:t-1}}\log p(Z_{i,t}\mid\mathbf{Z}_{t-p:t-1},\mathbf{U}_t)$ across regimes. & The only representation consistent with \emph{all} environments is the true one, so latents are identifiable without labels at inference time. & Permutation $+$ component-wise invertible transform. \\
+    \cmidrule(l){1-4}
+    \textbf{TDRL} \cite{yaoTemporallyDisentangledRepresentation2022} & Multi-domain sequences; observed domain index $u_r$; latent factorisation $\mathbf{Z}_t=(\mathbf{Z}_t^{\text{fix}},\mathbf{Z}_t^{\text{chg}},\mathbf{Z}_t^{\text{obs}})$; modular transition-level and observation-level shifts. (relaxes \assumption{independent, invariant mechanisms}) & Non-parametric component-wise identifiability of stationary, transition-shifted, and observation-shifted latents given the domain index; only the change factors are learned. & Permutation $+$ component-wise invertible transform; domain index observed. \\
+    \cmidrule(l){1-4}
+    \textbf{NCTRL} \cite{songTemporallyDisentangledRepresentation2023} & Non-stationary regime contexts completely unobserved; latent regimes follow an autoregressive hidden Markov module. (relaxes \assumption{independent, invariant mechanisms}) & Component-wise identifiability purely from observational sequences; regime shifts are inferred rather than given. & Permutation $+$ component-wise invertible transform. \\
+    \cmidrule(l){1-4}
+    \textbf{CtrlNS} \cite{songCausalTemporalRepresentation2024} & \assumption{Mechanism sparsity} and conditional independence of non-stationary latent dynamics; no explicit domain labels. & Identifies non-stationary latent dynamics with neither observed regimes nor intervention targets. & Permutation $+$ component-wise invertible transform. \\
+    \cmidrule(l){1-4}
+    \textbf{UDA} \cite{zijianliNonstationaryTimeSeries2024} & \assumption{injective (or invertible) mixing map}; stationary latents with delayed relations; non-stationary latents driven by a first-order Markov environment; \assumption{sufficient variability}; the number of environments $E$ is known and transitions are full-rank. (relaxes \assumption{independent, invariant mechanisms}) & Block-wise identifiability of stationary/non-stationary blocks (Thm~3.1); environment up to label swapping (Lemma~3.2); component-wise identifiability via nonlinear ICA (Lemma~3.3). & Up to permutation/\allowbreak component-wise transform; environment up to label swapping; the number of environments $E$ must be known; high-frequency data. \\
+    \cmidrule(l){1-4}
+    \textbf{Regime-SSM} \cite{prakulsunilhiremathLearningNonlinearRegime2026} & Emission separation; transition regularity (bounded log-odds, ergodic covariate); true transition log-odds in the reproducing-kernel Hilbert space (RKHS); irreducible chain; known $K$. & Generic identifiability of the parameters up to state-label permutation (Prop.~1). & Generic and up to permutation; estimator consistency only a heuristic; assumes correct $K$. \\
+    \cmidrule(l){1-4}
+    \textbf{SYNC} \cite{heLearningTimeAwareCausal2025} & Time-aware SCM with no further unobserved factors; global Markov $+$ faithfulness; static/dynamic causal and spurious factors plus a drift factor. (relaxes \assumption{independent, invariant mechanisms}) & The optimal predictor depends only on $(\mathbf{Z}_{\text{stc}},\mathbf{Z}_{\text{dyc},t},\mathbf{Z}_{\mathrm{dr},t})$ (Thm~2); spurious factors excluded; L2. & Separation, not component-wise identifiability; relies on Gumbel-softmax maskers; drift factor must be modelled. \\
+    \cmidrule(l){1-4}
+    \textbf{DAG-VAE} \cite{spulerDisentanglingRegionalImpacts2026} & Physics-informed DAG prior over latent climate fields; sparse latent graph; no domain index. & Disentangles region-specific responses to joint teleconnection drivers; identifiability inherited from structural results (external, no own theorem); L2--L3. & Only up to permutation/\allowbreak component-wise transform; linear latent model; no time lags. \\
+    \cmidrule(l){1-4}
+    \textbf{GCIM} \cite{zhaoGenerativeCausalInterpretation2023} & \assumption{injective (or invertible) mixing map} $g$ and invertible transitions $f_k$; \assumption{mutually independent exogenous noise}; \assumption{sufficient variability} with $R\geq 2K+1$ domains; parents decompose into intra- and inter-node graphs. & Component-wise identifiability of descriptors and causal matrices up to permutation and component-wise transform (Thm~1); L2. & Only up to permutation/\allowbreak component-wise transform; needs invertible transitions and $R\geq 2K+1$ domains. \\
+    \cmidrule(l){1-4}
+    \textbf{Latent SDE (Wang)} \cite{yuanyuanwangDisentanglingContinuousTimeLatent2026} & Autonomous additive-noise SDE with shared drift $\mathbf{f}$ and environment-specific constant diffusion $\mathbf{G}^{(e)}$ (\autoref{eq:additive_noise_sde}); two environments with distinct variance ratios; \assumption{injective (or invertible) mixing map} $g$ (a smooth diffeomorphism). CT. & Environment-induced diffusion shifts break the non-linear mixing ambiguity; recovers latent coordinates and the drift-Jacobian causal graph. & Permutation $+$ scaling (and a possible constant shift). \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.08}
+  \caption{Full assumptions, identifiability guarantees, and residual ambiguities of the observed-auxiliary-variable (I.C) Identifiable CRL methods of \autoref{sec:crl}. Guarantees hold only up to the ambiguity class in the last column.}
+  \label{tab:crl_auxiliary}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Identifiability consequence} & \textbf{Residual ambiguity} \\
+    \midrule
+    \textbf{iVAE} \cite{khemakhemVariationalAutoencodersNonlinear2020} & Observed auxiliary variable $\mathbf{U}$; factorised exponential-family conditional prior $p(\mathbf{Z}\mid\mathbf{U})=\prod_i p(Z_i\mid\mathbf{U})$; \assumption{sufficient variability} of $\mathbf{U}$ across regimes. & Latent factors recovered from static, i.i.d.\ data; temporal structure not required. & Invertible linear transform of the sufficient statistics (perm.\ $+$ cw for scalar statistics). \\
+    \cmidrule(l){1-4}
+    \textbf{DEAR} \cite{shenWeaklySupervisedDisentangled2022} & SCM prior $Z=f((\mathbf{I}-\mathbf{A}^\top)^{-1}h(\boldsymbol{\epsilon}))$, with $\mathbf{I}$ the identity, $\mathbf{A}$ the adjacency, $h$ an element-wise non-linearity and $\boldsymbol{\epsilon}$ the exogenous noise; weak factor labels; known super-graph/ordering; infinite encoder/generator capacity. (relaxes \assumption{Latent causal sufficiency} and \assumption{injective (or invertible) mixing map}) & Population-level disentanglement up to component-wise one-to-one encoder maps $g_i$ (Prop.~5); interventional generation enabled by the invertible $f$; estimator consistency (Thm~8); L1--L2. & Up to component-wise encoder functions; labels and super-graph assumed. \\
+    \cmidrule(l){1-4}
+    \textbf{CDHM} \cite{changCausalDisentanglementBasedHidden2025} & Sequential SCM with causal Markov condition; fault-relevant factor domain-invariant, fault-irrelevant domain-sensitive; domain/fault labels and MMD available. & Cross-domain disentanglement of fault-relevant vs.\ irrelevant representations; no theorem. & No formal identifiability; relies on domain guidance. \\
+    \cmidrule(l){1-4}
+    \textbf{CHiLD} \cite{zijianliIdentifiabilityHierarchicalTemporal2025} & Multi-layer latent temporal dynamics with cross-level causal influences; three \assumption{conditionally independent observations}/views. (relaxes \assumption{injective (or invertible) mixing map}) & The joint distribution of hierarchical latents is recoverable from the \assumption{conditionally independent views}. & Permutation $+$ component-wise invertible transform. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.08}
+  \caption{Full assumptions, identifiability guarantees, and residual ambiguities of the recorded-intervention (I.D) Identifiable CRL methods of \autoref{sec:crl}. Guarantees hold only up to the ambiguity class in the last column.}
+  \label{tab:crl_intervention}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Identifiability consequence} & \textbf{Residual ambiguity} \\
+    \midrule
+    \textbf{CITRIS} \cite{lippeCITRISCausalIdentifiability2022} & \assumption{injective (or invertible) mixing map} (an autoencoder $g_\theta$); \assumption{known binary intervention targets} $I_{t+1}$; assignment $\psi$; minimisation of information in intervention-independent latents $\hat{\mathbf{Z}}_{\psi_0}$. & Recovers the minimal causal variables $s_i^{\text{var}}(Z_i)$ (intervention-sensitive components). & Invertible element-wise transform of minimal causal variables. \\
+    \cmidrule(l){1-4}
+    \textbf{iCITRIS} \cite{lippeCausalRepresentationLearning2023} & Instantaneous effects $Z_{t+1,i}\to Z_{t+1,j}$; \assumption{partially-perfect interventions} that remove instantaneous parent dependencies under intervention. & Recovery of the minimal causal variables up to invertible transforms and of the temporal and instantaneous causal graph $\mathcal{G}$. & Invertible transforms of the minimal variables; graph recovered. \\
+    \cmidrule(l){1-4}
+    \textbf{K\"ugelgen non-param.} \cite{kugelgenNonparametricIdentifiabilityCausal2023} & Unknown interventions; for $K$ variables, at least one pair of distinct \assumption{perfect interventional domains per node} (two variables suffice with one \assumption{perfect intervention per node}); genericity; general non-linear mixtures. & Non-parametric identifiability of causal variables without fixed parametric noise or mixing forms. & Permutation $+$ component-wise invertible transform. \\
+    \cmidrule(l){1-4}
+    \textbf{iSSM} \cite{nejatbakhshIdentifyingNeuralDynamics2025} & Interventional state-space model with recurrent encoder and latent dynamics; intervention-conditioned transitions; diverse interventions (Assumption~3.5). (relaxes \assumption{Mutually independent exogenous noise}) & Block identifiability from one intervention up to permutation and coordinate-wise scaling/shifting; full identifiability under sufficiently diverse interventions (Cor.~3.6). & Permutation and scaling/shifting (block-wise); full ID needs intervention diversity. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.08}
+  \caption{Full assumptions, identifiability guarantees, and residual ambiguities of the structural \& functional-constraint (I.E) Identifiable CRL methods of \autoref{sec:crl}. Guarantees hold only up to the ambiguity class in the last column.}
+  \label{tab:crl_structural}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+    \toprule
+    \textbf{Method} & \textbf{Key assumptions} & \textbf{Identifiability consequence} & \textbf{Residual ambiguity} \\
+    \midrule
+    \textbf{IDOL} \cite{liIdentificationTemporallyCausal2026} & \assumption{Sparse latent process} with a sufficient-variability condition (2n+|M| values), so instantaneous edges $Z_{i,t}\to Z_{j,t}$ are identifiable; transition-sparsity constraint. Low-frequency sampling is the motivating setting, not the formal assumption. & Identifiability of latents in the presence of instantaneous edges, but only within an equivalence class rather than a single graph. & Markov equivalence class. \\
+    \cmidrule(l){1-4}
+    \textbf{Mechanism sparsity} \cite{lachapelleNonparametricPartialDisentanglement2026} & Mechanism-sparsity regularisation; multi-node interventions with unknown targets; graphical criterion for full disentanglement. & Recovers latent factors up to \emph{consistency} (an equivalence relation permitting partial disentanglement); yields full disentanglement when the graphical criterion holds. & Consistency: partial disentanglement. \\
+    \cmidrule(l){1-4}
+    \textbf{Diff.\ causal discovery} \cite{prashantDifferentiableCausalDiscovery2024} & Non-linear latent hierarchical SCM; block upper-triangular latent adjacency (acyclicity by construction); ELBO objective with an $\ell_1$ penalty on gate parameters. (relaxes \assumption{injective (or invertible) mixing map}) & Identifiability of the latent hierarchical adjacency up to permutation of the latent variables (Thm~3); no latent-value identifiability guarantee. & Latent graph up to latent permutation. \\
+    \cmidrule(l){1-4}
+    \textbf{MOSAIC} \cite{shichengfanMOSAICModuleDiscovery2026} & Sparse additive temporal decoder $\hat{X}_i=\sum_{j=1}^d g_{ij}(Z_j)$; smooth mixing functions; regime-conditioned temporal observations. & The ANOVA main-effect supports $\mathbf{A}_{ij}=\mathbb{I}(X_i\text{ depends on }Z_j)$ are uniquely identifiable, giving interpretable modules. & Permutation of latent coordinates / module supports. \\
+    \cmidrule(l){1-4}
+    \textbf{CaDRe} \cite{minghaofuLearningGeneralCausal2025} & Distribution Markov and faithful to a DAG; contextual variability; latent drift; \assumption{functional faithfulness} (adjacency $=$ support of the Jacobian); \assumption{sparse latent transitions}. (relaxes \assumption{injective (or invertible) mixing map}) & Invertible latent map $\hat Z_t=h_z(Z_t)$ (Thm~3.2), component-wise under \assumption{sparse latent transitions} (Thm~3.6); observed graph $\mathbf{J}_g=\mathbf{I}-\mathbf{D}_m\mathbf{J}_m^{-1}$, where $\mathbf{J}_g$ is the observed-variable Jacobian, $\mathbf{J}_m$ the mixing Jacobian and $\mathbf{D}_m$ its diagonal part, with $\mathrm{supp}(\mathbf{J}_{\hat g})=\mathrm{supp}(\mathbf{J}_g)$, $\mathrm{supp}$ being the support (non-zero pattern) (Thm~3.6). & Component-wise identifiability needs sparsity; otherwise block/distribution-level; observed graph varies with $\mathbf{Z}_t$. \\
+    \cmidrule(l){1-4}
+    \textbf{DMM} \cite{ruichucaiCausalViewTime2025} & Missing-at-random and missing-not-at-random mechanisms formalised by \assumption{structural m-graphs}; flow-based variational inference. & Joint identifiability of the temporal latents $\mathbf{Z}_t$ and the missing-cause factors $\mathbf{m}_t$. & Permutation $+$ component-wise invertible transform. \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

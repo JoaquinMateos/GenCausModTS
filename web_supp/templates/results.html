@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}S6 Empirical Results Explorer — {{ site_title }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <p class="eyebrow">S6 · Empirical results explorer</p>
+  <h1>Empirical Results Explorer</h1>
+  <p class="page-lede">Complete all-pairs across-suite paired contrasts loaded directly from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Filter by cell, metric, method A/B or significance, and export the filtered rows to CSV. Cross-suite summaries use median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
+  <div class="summary-grid three">
+    <article class="stat-card"><p class="stat-label">Multi-suite contrasts</p><p class="stat-value">{{ contrast_summary.multi_suite }}</p></article>
+    <article class="stat-card"><p class="stat-label">C8 descriptive contrasts</p><p class="stat-value">{{ contrast_summary.c8 }}</p></article>
+    <article class="stat-card"><p class="stat-label">Holm-significant (all pairs)</p><p class="stat-value">{{ contrast_summary.significant_all }} <span class="muted small">/ {{ contrast_summary.multi_suite }}</span></p></article>
+  </div>
+</section>
+
+<section class="section-block explorer-shell" id="contrasts">
+  <div class="explorer-controls" aria-label="Results filters">
+    <div class="control-grid">
+      <div>
+        <label class="field-label" for="filter-cell">Cell</label>
+        <select id="filter-cell"><option value="">All cells</option></select>
+      </div>
+      <div>
+        <label class="field-label" for="filter-metric">Metric</label>
+        <select id="filter-metric"><option value="">All metrics</option></select>
+      </div>
+      <div>
+        <label class="field-label" for="filter-method-any">Contains method (A or B)</label>
+        <select id="filter-method-any"><option value="">Any method</option></select>
+      </div>
+      <div>
+        <label class="field-label" for="filter-method-a">Method A</label>
+        <select id="filter-method-a"><option value="">Any method A</option></select>
+      </div>
+      <div>
+        <label class="field-label" for="filter-method-b">Method B</label>
+        <select id="filter-method-b"><option value="">Any method B</option></select>
+      </div>
+      <div class="filter-checks">
+        <label class="checkbox-row"><input type="checkbox" id="filter-significant"> Significant only (p<sub>Holm</sub> <span id="sig-threshold">0.05</span>)</label>
+        <label class="checkbox-row"><input type="checkbox" id="filter-underpowered"> Underpowered-MDE rows only</label>
+      </div>
+    </div>
+    <div class="explorer-actions">
+      <button type="button" class="button small" id="filter-reset">Reset filters</button>
+      <button type="button" class="button primary small" id="export-csv">Export filtered CSV</button>
+      <span class="muted small" id="results-count" aria-live="polite">Loading contrasts…</span>
+    </div>
+  </div>
+  <div id="contrasts-table" class="contrasts-table" aria-label="Filtered paired contrasts table"></div>
+  <p class="muted small methodological-note">Statistical power is limited: many method pairs share only a few suites, so a non-significant adjusted p value does not establish equivalence. The pre-registered MDE audit is archived in <a href="archive/analysis/final_stats/mde_power.json"><code>mde_power.json</code></a>.</p>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Archive resources</p>
+      <h2>Result artifacts &amp; protocol documents</h2>
+    </div>
+    <p class="section-lede">Every file is served read-only from the checksummed archive copy under <code>archive/</code>.</p>
+  </div>
+  <div class="resource-grid">
+    <a class="resource-card" href="archive/analysis/final_stats/paired_suite_contrasts.json"><strong>paired_suite_contrasts.json</strong><span>Across-suite paired contrasts (JSON)</span></a>
+    <a class="resource-card" href="archive/analysis/final_stats/pairwise.csv"><strong>pairwise.csv</strong><span>Within-suite seed-level paired contrasts</span></a>
+    <a class="resource-card" href="archive/analysis/final_stats/per_suite_stats.json"><strong>per_suite_stats.json</strong><span>Per-suite summaries</span></a>
+    <a class="resource-card" href="archive/analysis/final_stats/median_ci.json"><strong>median_ci.json</strong><span>Median CIs &amp; separation audit</span></a>
+    <a class="resource-card" href="archive/analysis/final_stats/cost_robustness_pareto.json"><strong>cost_robustness_pareto.json</strong><span>Cost–soundness Pareto data (GPU-minutes)</span></a>
+    <a class="resource-card" href="archive/analysis/final_stats/cost_normalization_pareto.json"><strong>cost_normalization_pareto.json</strong><span>Total FLOPs and gradient updates (Phase 1)</span></a>
+    <a class="resource-card" href="archive/analysis/final_stats/ab6_rescoring_audit.json"><strong>ab6_rescoring_audit.json</strong><span>AB6 logged-estimator re-scoring audit</span></a>
+    <a class="resource-card" href="archive/BENCHMARK_PROTOCOL.yaml"><strong>BENCHMARK_PROTOCOL.yaml</strong><span>Protocol register &amp; post-freeze audits</span></a>
+    <a class="resource-card" href="archive/PROVENANCE.md"><strong>PROVENANCE.md</strong><span>Provenance, validation &amp; audits</span></a>
+    <a class="resource-card" href="archive/MANIFEST.json"><strong>MANIFEST.json</strong><span>SHA-256 archive manifest</span></a>
+  </div>
+</section>
+
+<section class="section-block">
+  <details class="details-card">
+    <summary>Supporting S6 tables (C4 summaries, controls, C8 diagnostic, archive index, ablations, C9)</summary>
+    <div class="support-tables">
+      {% for key, html_table in support_tables.items() %}
+      <div class="support-table-block">
+        <h3>{{ key.replace('_', ' ')|title }}</h3>
+        {{ html_table|safe }}
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  <details class="details-card">
+    <summary>S6 narrative &amp; protocol notes</summary>
+    <div class="document-body">{{ s6_html|safe }}</div>
+  </details>
+</section>
+
+<script id="contrasts-config" type="application/json">{{ {"dataUrl": "archive/analysis/final_stats/paired_suite_contrasts.json", "significanceThreshold": 0.05}|tojson }}</script>
+{% endblock %}
+{% block scripts %}
+<script src="assets/vendor/tabulator/tabulator.min.js"></script>
+<script src="assets/results.js"></script>
+{% endblock %}

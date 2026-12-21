@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+  \centering
+  \fontsize{6.4}{7.4}\selectfont
+  \setlength{\tabcolsep}{3pt}
+  \renewcommand{\arraystretch}{1.05}
+  \caption{Execution coverage of the appendix result set. ``Aligned'' means every method that contributes to a metric block shares the same seed set. All ten protocol cells are complete; the strict whole-register aggregate contains 6,240 complete rows out of 6,310 task slots (70 declared-unavailable Chronos rows skipped) and reports no coverage errors.}\label{tab:coverage_summary}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r r r l l @{}}
+    \toprule
+    \textbf{Cell} & \textbf{Methods} & \textbf{Suites} & \textbf{Complete rows} & \textbf{Seed aligned} & \textbf{Note} \\
+    \midrule
+    C1-obs & 4 & 18 & 720 & yes & full CRL block \\
+    C1-hid & 8 & 18 & 1440 & yes & full CRL block \\
+    C2 & 3 & 13 & 310 & yes & 31/39 method--suite cells \\
+    C3 & 4 & 23 & 920 & yes & graph metrics on 10/23 \\
+    C4a & 3 & 6 & 240 & yes & observed SDEs \\
+    C4b & 2 & 6 & 240 & yes & latent SDEs \\
+    C5 & 4 & 6 & 480 & yes & 4 official + 2 added visual suites \\
+    C6 & 5 & 6 & 600 & yes & 4 official + 2 added; target-free \\
+    C7-obs & 11 & 7 & 770 & yes & includes PatchTST; 70 Chronos skipped \\
+    C7-graph & 4 & 6 & 480 & yes & 2 original + 4 proxy \\
+    C8 & 2 & 1 & 40 & yes & diagnostic case study \\
+    \midrule
+    \textbf{Total} & -- & -- & \textbf{6240} & -- & 70 skipped; 0 failed \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

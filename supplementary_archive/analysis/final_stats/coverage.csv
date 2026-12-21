@@ -1,0 +1,3847 @@
+cell,suite,metric,method,n_valid,n_total
+C1-obs,cartpole,DCI,CDHM,10,10
+C1-obs,cartpole,DCI,LEAP,10,10
+C1-obs,cartpole,DCI,TDRL,10,10
+C1-obs,cartpole,DCI,iVAE,10,10
+C1-obs,cartpole,MCC,CDHM,10,10
+C1-obs,cartpole,MCC,LEAP,10,10
+C1-obs,cartpole,MCC,TDRL,10,10
+C1-obs,cartpole,MCC,iVAE,10,10
+C1-obs,cartpole,MCC_Sp,CDHM,10,10
+C1-obs,cartpole,MCC_Sp,LEAP,10,10
+C1-obs,cartpole,MCC_Sp,TDRL,10,10
+C1-obs,cartpole,MCC_Sp,iVAE,10,10
+C1-obs,cartpole,R2_d,CDHM,10,10
+C1-obs,cartpole,R2_d,LEAP,10,10
+C1-obs,cartpole,R2_d,TDRL,10,10
+C1-obs,cartpole,R2_d,iVAE,10,10
+C1-obs,cartpole,R2_lin,CDHM,10,10
+C1-obs,cartpole,R2_lin,LEAP,10,10
+C1-obs,cartpole,R2_lin,TDRL,10,10
+C1-obs,cartpole,R2_lin,iVAE,10,10
+C1-obs,cartpole,R2_s,CDHM,10,10
+C1-obs,cartpole,R2_s,LEAP,10,10
+C1-obs,cartpole,R2_s,TDRL,10,10
+C1-obs,cartpole,R2_s,iVAE,10,10
+C1-obs,causal3d,DCI,CDHM,10,10
+C1-obs,causal3d,DCI,LEAP,10,10
+C1-obs,causal3d,DCI,TDRL,10,10
+C1-obs,causal3d,DCI,iVAE,10,10
+C1-obs,causal3d,MCC,CDHM,10,10
+C1-obs,causal3d,MCC,LEAP,10,10
+C1-obs,causal3d,MCC,TDRL,10,10
+C1-obs,causal3d,MCC,iVAE,10,10
+C1-obs,causal3d,MCC_Sp,CDHM,10,10
+C1-obs,causal3d,MCC_Sp,LEAP,10,10
+C1-obs,causal3d,MCC_Sp,TDRL,10,10
+C1-obs,causal3d,MCC_Sp,iVAE,10,10
+C1-obs,causal3d,R2_d,CDHM,10,10
+C1-obs,causal3d,R2_d,LEAP,10,10
+C1-obs,causal3d,R2_d,TDRL,10,10
+C1-obs,causal3d,R2_d,iVAE,10,10
+C1-obs,causal3d,R2_lin,CDHM,10,10
+C1-obs,causal3d,R2_lin,LEAP,10,10
+C1-obs,causal3d,R2_lin,TDRL,10,10
+C1-obs,causal3d,R2_lin,iVAE,10,10
+C1-obs,causal3d,R2_s,CDHM,10,10
+C1-obs,causal3d,R2_s,LEAP,10,10
+C1-obs,causal3d,R2_s,TDRL,10,10
+C1-obs,causal3d,R2_s,iVAE,10,10
+C1-obs,child,DCI,CDHM,10,10
+C1-obs,child,DCI,LEAP,10,10
+C1-obs,child,DCI,TDRL,10,10
+C1-obs,child,DCI,iVAE,10,10
+C1-obs,child,MCC,CDHM,10,10
+C1-obs,child,MCC,LEAP,10,10
+C1-obs,child,MCC,TDRL,10,10
+C1-obs,child,MCC,iVAE,10,10
+C1-obs,child,MCC_Sp,CDHM,10,10
+C1-obs,child,MCC_Sp,LEAP,10,10
+C1-obs,child,MCC_Sp,TDRL,10,10
+C1-obs,child,MCC_Sp,iVAE,10,10
+C1-obs,child,R2_d,CDHM,10,10
+C1-obs,child,R2_d,LEAP,10,10
+C1-obs,child,R2_d,TDRL,10,10
+C1-obs,child,R2_d,iVAE,10,10
+C1-obs,child,R2_lin,CDHM,10,10
+C1-obs,child,R2_lin,LEAP,10,10
+C1-obs,child,R2_lin,TDRL,10,10
+C1-obs,child,R2_lin,iVAE,10,10
+C1-obs,child,R2_s,CDHM,10,10
+C1-obs,child,R2_s,LEAP,10,10
+C1-obs,child,R2_s,TDRL,10,10
+C1-obs,child,R2_s,iVAE,10,10
+C1-obs,chua,DCI,CDHM,10,10
+C1-obs,chua,DCI,LEAP,10,10
+C1-obs,chua,DCI,TDRL,10,10
+C1-obs,chua,DCI,iVAE,10,10
+C1-obs,chua,MCC,CDHM,10,10
+C1-obs,chua,MCC,LEAP,10,10
+C1-obs,chua,MCC,TDRL,10,10
+C1-obs,chua,MCC,iVAE,10,10
+C1-obs,chua,MCC_Sp,CDHM,10,10
+C1-obs,chua,MCC_Sp,LEAP,10,10
+C1-obs,chua,MCC_Sp,TDRL,10,10
+C1-obs,chua,MCC_Sp,iVAE,10,10
+C1-obs,chua,R2_d,CDHM,10,10
+C1-obs,chua,R2_d,LEAP,10,10
+C1-obs,chua,R2_d,TDRL,10,10
+C1-obs,chua,R2_d,iVAE,10,10
+C1-obs,chua,R2_lin,CDHM,10,10
+C1-obs,chua,R2_lin,LEAP,10,10
+C1-obs,chua,R2_lin,TDRL,10,10
+C1-obs,chua,R2_lin,iVAE,10,10
+C1-obs,chua,R2_s,CDHM,10,10
+C1-obs,chua,R2_s,LEAP,10,10
+C1-obs,chua,R2_s,TDRL,10,10
+C1-obs,chua,R2_s,iVAE,10,10
+C1-obs,duffing,DCI,CDHM,10,10
+C1-obs,duffing,DCI,LEAP,10,10
+C1-obs,duffing,DCI,TDRL,10,10
+C1-obs,duffing,DCI,iVAE,10,10
+C1-obs,duffing,MCC,CDHM,10,10
+C1-obs,duffing,MCC,LEAP,10,10
+C1-obs,duffing,MCC,TDRL,10,10
+C1-obs,duffing,MCC,iVAE,10,10
+C1-obs,duffing,MCC_Sp,CDHM,10,10
+C1-obs,duffing,MCC_Sp,LEAP,10,10
+C1-obs,duffing,MCC_Sp,TDRL,10,10
+C1-obs,duffing,MCC_Sp,iVAE,10,10
+C1-obs,duffing,R2_d,CDHM,10,10
+C1-obs,duffing,R2_d,LEAP,10,10
+C1-obs,duffing,R2_d,TDRL,10,10
+C1-obs,duffing,R2_d,iVAE,10,10
+C1-obs,duffing,R2_lin,CDHM,10,10
+C1-obs,duffing,R2_lin,LEAP,10,10
+C1-obs,duffing,R2_lin,TDRL,10,10
+C1-obs,duffing,R2_lin,iVAE,10,10
+C1-obs,duffing,R2_s,CDHM,10,10
+C1-obs,duffing,R2_s,LEAP,10,10
+C1-obs,duffing,R2_s,TDRL,10,10
+C1-obs,duffing,R2_s,iVAE,10,10
+C1-obs,fitzhugh_nagumo,DCI,CDHM,10,10
+C1-obs,fitzhugh_nagumo,DCI,LEAP,10,10
+C1-obs,fitzhugh_nagumo,DCI,TDRL,10,10
+C1-obs,fitzhugh_nagumo,DCI,iVAE,10,10
+C1-obs,fitzhugh_nagumo,MCC,CDHM,10,10
+C1-obs,fitzhugh_nagumo,MCC,LEAP,10,10
+C1-obs,fitzhugh_nagumo,MCC,TDRL,10,10
+C1-obs,fitzhugh_nagumo,MCC,iVAE,10,10
+C1-obs,fitzhugh_nagumo,MCC_Sp,CDHM,10,10
+C1-obs,fitzhugh_nagumo,MCC_Sp,LEAP,10,10
+C1-obs,fitzhugh_nagumo,MCC_Sp,TDRL,10,10
+C1-obs,fitzhugh_nagumo,MCC_Sp,iVAE,10,10
+C1-obs,fitzhugh_nagumo,R2_d,CDHM,10,10
+C1-obs,fitzhugh_nagumo,R2_d,LEAP,10,10
+C1-obs,fitzhugh_nagumo,R2_d,TDRL,10,10
+C1-obs,fitzhugh_nagumo,R2_d,iVAE,10,10
+C1-obs,fitzhugh_nagumo,R2_lin,CDHM,10,10
+C1-obs,fitzhugh_nagumo,R2_lin,LEAP,10,10
+C1-obs,fitzhugh_nagumo,R2_lin,TDRL,10,10
+C1-obs,fitzhugh_nagumo,R2_lin,iVAE,10,10
+C1-obs,fitzhugh_nagumo,R2_s,CDHM,10,10
+C1-obs,fitzhugh_nagumo,R2_s,LEAP,10,10
+C1-obs,fitzhugh_nagumo,R2_s,TDRL,10,10
+C1-obs,fitzhugh_nagumo,R2_s,iVAE,10,10
+C1-obs,kuramoto,DCI,CDHM,10,10
+C1-obs,kuramoto,DCI,LEAP,10,10
+C1-obs,kuramoto,DCI,TDRL,10,10
+C1-obs,kuramoto,DCI,iVAE,10,10
+C1-obs,kuramoto,MCC,CDHM,10,10
+C1-obs,kuramoto,MCC,LEAP,10,10
+C1-obs,kuramoto,MCC,TDRL,10,10
+C1-obs,kuramoto,MCC,iVAE,10,10
+C1-obs,kuramoto,MCC_Sp,CDHM,10,10
+C1-obs,kuramoto,MCC_Sp,LEAP,10,10
+C1-obs,kuramoto,MCC_Sp,TDRL,10,10
+C1-obs,kuramoto,MCC_Sp,iVAE,10,10
+C1-obs,kuramoto,R2_d,CDHM,10,10
+C1-obs,kuramoto,R2_d,LEAP,10,10
+C1-obs,kuramoto,R2_d,TDRL,10,10
+C1-obs,kuramoto,R2_d,iVAE,10,10
+C1-obs,kuramoto,R2_lin,CDHM,10,10
+C1-obs,kuramoto,R2_lin,LEAP,10,10
+C1-obs,kuramoto,R2_lin,TDRL,10,10
+C1-obs,kuramoto,R2_lin,iVAE,10,10
+C1-obs,kuramoto,R2_s,CDHM,10,10
+C1-obs,kuramoto,R2_s,LEAP,10,10
+C1-obs,kuramoto,R2_s,TDRL,10,10
+C1-obs,kuramoto,R2_s,iVAE,10,10
+C1-obs,lorenz,DCI,CDHM,10,10
+C1-obs,lorenz,DCI,LEAP,10,10
+C1-obs,lorenz,DCI,TDRL,10,10
+C1-obs,lorenz,DCI,iVAE,10,10
+C1-obs,lorenz,MCC,CDHM,10,10
+C1-obs,lorenz,MCC,LEAP,10,10
+C1-obs,lorenz,MCC,TDRL,10,10
+C1-obs,lorenz,MCC,iVAE,10,10
+C1-obs,lorenz,MCC_Sp,CDHM,10,10
+C1-obs,lorenz,MCC_Sp,LEAP,10,10
+C1-obs,lorenz,MCC_Sp,TDRL,10,10
+C1-obs,lorenz,MCC_Sp,iVAE,10,10
+C1-obs,lorenz,R2_d,CDHM,10,10
+C1-obs,lorenz,R2_d,LEAP,10,10
+C1-obs,lorenz,R2_d,TDRL,10,10
+C1-obs,lorenz,R2_d,iVAE,10,10
+C1-obs,lorenz,R2_lin,CDHM,10,10
+C1-obs,lorenz,R2_lin,LEAP,10,10
+C1-obs,lorenz,R2_lin,TDRL,10,10
+C1-obs,lorenz,R2_lin,iVAE,10,10
+C1-obs,lorenz,R2_s,CDHM,10,10
+C1-obs,lorenz,R2_s,LEAP,10,10
+C1-obs,lorenz,R2_s,TDRL,10,10
+C1-obs,lorenz,R2_s,iVAE,10,10
+C1-obs,lorenz96,DCI,CDHM,10,10
+C1-obs,lorenz96,DCI,LEAP,10,10
+C1-obs,lorenz96,DCI,TDRL,10,10
+C1-obs,lorenz96,DCI,iVAE,10,10
+C1-obs,lorenz96,MCC,CDHM,10,10
+C1-obs,lorenz96,MCC,LEAP,10,10
+C1-obs,lorenz96,MCC,TDRL,10,10
+C1-obs,lorenz96,MCC,iVAE,10,10
+C1-obs,lorenz96,MCC_Sp,CDHM,10,10
+C1-obs,lorenz96,MCC_Sp,LEAP,10,10
+C1-obs,lorenz96,MCC_Sp,TDRL,10,10
+C1-obs,lorenz96,MCC_Sp,iVAE,10,10
+C1-obs,lorenz96,R2_d,CDHM,10,10
+C1-obs,lorenz96,R2_d,LEAP,10,10
+C1-obs,lorenz96,R2_d,TDRL,10,10
+C1-obs,lorenz96,R2_d,iVAE,10,10
+C1-obs,lorenz96,R2_lin,CDHM,10,10
+C1-obs,lorenz96,R2_lin,LEAP,10,10
+C1-obs,lorenz96,R2_lin,TDRL,10,10
+C1-obs,lorenz96,R2_lin,iVAE,10,10
+C1-obs,lorenz96,R2_s,CDHM,10,10
+C1-obs,lorenz96,R2_s,LEAP,10,10
+C1-obs,lorenz96,R2_s,TDRL,10,10
+C1-obs,lorenz96,R2_s,iVAE,10,10
+C1-obs,lotka_volterra,DCI,CDHM,10,10
+C1-obs,lotka_volterra,DCI,LEAP,10,10
+C1-obs,lotka_volterra,DCI,TDRL,10,10
+C1-obs,lotka_volterra,DCI,iVAE,10,10
+C1-obs,lotka_volterra,MCC,CDHM,10,10
+C1-obs,lotka_volterra,MCC,LEAP,10,10
+C1-obs,lotka_volterra,MCC,TDRL,10,10
+C1-obs,lotka_volterra,MCC,iVAE,10,10
+C1-obs,lotka_volterra,MCC_Sp,CDHM,10,10
+C1-obs,lotka_volterra,MCC_Sp,LEAP,10,10
+C1-obs,lotka_volterra,MCC_Sp,TDRL,10,10
+C1-obs,lotka_volterra,MCC_Sp,iVAE,10,10
+C1-obs,lotka_volterra,R2_d,CDHM,10,10
+C1-obs,lotka_volterra,R2_d,LEAP,10,10
+C1-obs,lotka_volterra,R2_d,TDRL,10,10
+C1-obs,lotka_volterra,R2_d,iVAE,10,10
+C1-obs,lotka_volterra,R2_lin,CDHM,10,10
+C1-obs,lotka_volterra,R2_lin,LEAP,10,10
+C1-obs,lotka_volterra,R2_lin,TDRL,10,10
+C1-obs,lotka_volterra,R2_lin,iVAE,10,10
+C1-obs,lotka_volterra,R2_s,CDHM,10,10
+C1-obs,lotka_volterra,R2_s,LEAP,10,10
+C1-obs,lotka_volterra,R2_s,TDRL,10,10
+C1-obs,lotka_volterra,R2_s,iVAE,10,10
+C1-obs,mountain_car,DCI,CDHM,10,10
+C1-obs,mountain_car,DCI,LEAP,10,10
+C1-obs,mountain_car,DCI,TDRL,10,10
+C1-obs,mountain_car,DCI,iVAE,10,10
+C1-obs,mountain_car,MCC,CDHM,10,10
+C1-obs,mountain_car,MCC,LEAP,10,10
+C1-obs,mountain_car,MCC,TDRL,10,10
+C1-obs,mountain_car,MCC,iVAE,10,10
+C1-obs,mountain_car,MCC_Sp,CDHM,10,10
+C1-obs,mountain_car,MCC_Sp,LEAP,10,10
+C1-obs,mountain_car,MCC_Sp,TDRL,10,10
+C1-obs,mountain_car,MCC_Sp,iVAE,10,10
+C1-obs,mountain_car,R2_d,CDHM,10,10
+C1-obs,mountain_car,R2_d,LEAP,10,10
+C1-obs,mountain_car,R2_d,TDRL,10,10
+C1-obs,mountain_car,R2_d,iVAE,10,10
+C1-obs,mountain_car,R2_lin,CDHM,10,10
+C1-obs,mountain_car,R2_lin,LEAP,10,10
+C1-obs,mountain_car,R2_lin,TDRL,10,10
+C1-obs,mountain_car,R2_lin,iVAE,10,10
+C1-obs,mountain_car,R2_s,CDHM,10,10
+C1-obs,mountain_car,R2_s,LEAP,10,10
+C1-obs,mountain_car,R2_s,TDRL,10,10
+C1-obs,mountain_car,R2_s,iVAE,10,10
+C1-obs,npvar,DCI,CDHM,10,10
+C1-obs,npvar,DCI,LEAP,10,10
+C1-obs,npvar,DCI,TDRL,10,10
+C1-obs,npvar,DCI,iVAE,10,10
+C1-obs,npvar,MCC,CDHM,10,10
+C1-obs,npvar,MCC,LEAP,10,10
+C1-obs,npvar,MCC,TDRL,10,10
+C1-obs,npvar,MCC,iVAE,10,10
+C1-obs,npvar,MCC_Sp,CDHM,10,10
+C1-obs,npvar,MCC_Sp,LEAP,10,10
+C1-obs,npvar,MCC_Sp,TDRL,10,10
+C1-obs,npvar,MCC_Sp,iVAE,10,10
+C1-obs,npvar,R2_d,CDHM,10,10
+C1-obs,npvar,R2_d,LEAP,10,10
+C1-obs,npvar,R2_d,TDRL,10,10
+C1-obs,npvar,R2_d,iVAE,10,10
+C1-obs,npvar,R2_lin,CDHM,10,10
+C1-obs,npvar,R2_lin,LEAP,10,10
+C1-obs,npvar,R2_lin,TDRL,10,10
+C1-obs,npvar,R2_lin,iVAE,10,10
+C1-obs,npvar,R2_s,CDHM,10,10
+C1-obs,npvar,R2_s,LEAP,10,10
+C1-obs,npvar,R2_s,TDRL,10,10
+C1-obs,npvar,R2_s,iVAE,10,10
+C1-obs,npvar_hard,DCI,CDHM,10,10
+C1-obs,npvar_hard,DCI,LEAP,10,10
+C1-obs,npvar_hard,DCI,TDRL,10,10
+C1-obs,npvar_hard,DCI,iVAE,10,10
+C1-obs,npvar_hard,MCC,CDHM,10,10
+C1-obs,npvar_hard,MCC,LEAP,10,10
+C1-obs,npvar_hard,MCC,TDRL,10,10
+C1-obs,npvar_hard,MCC,iVAE,10,10
+C1-obs,npvar_hard,MCC_Sp,CDHM,10,10
+C1-obs,npvar_hard,MCC_Sp,LEAP,10,10
+C1-obs,npvar_hard,MCC_Sp,TDRL,10,10
+C1-obs,npvar_hard,MCC_Sp,iVAE,10,10
+C1-obs,npvar_hard,R2_d,CDHM,10,10
+C1-obs,npvar_hard,R2_d,LEAP,10,10
+C1-obs,npvar_hard,R2_d,TDRL,10,10
+C1-obs,npvar_hard,R2_d,iVAE,10,10
+C1-obs,npvar_hard,R2_lin,CDHM,10,10
+C1-obs,npvar_hard,R2_lin,LEAP,10,10
+C1-obs,npvar_hard,R2_lin,TDRL,10,10
+C1-obs,npvar_hard,R2_lin,iVAE,10,10
+C1-obs,npvar_hard,R2_s,CDHM,10,10
+C1-obs,npvar_hard,R2_s,LEAP,10,10
+C1-obs,npvar_hard,R2_s,TDRL,10,10
+C1-obs,npvar_hard,R2_s,iVAE,10,10
+C1-obs,npvar_linear,DCI,CDHM,10,10
+C1-obs,npvar_linear,DCI,LEAP,10,10
+C1-obs,npvar_linear,DCI,TDRL,10,10
+C1-obs,npvar_linear,DCI,iVAE,10,10
+C1-obs,npvar_linear,MCC,CDHM,10,10
+C1-obs,npvar_linear,MCC,LEAP,10,10
+C1-obs,npvar_linear,MCC,TDRL,10,10
+C1-obs,npvar_linear,MCC,iVAE,10,10
+C1-obs,npvar_linear,MCC_Sp,CDHM,10,10
+C1-obs,npvar_linear,MCC_Sp,LEAP,10,10
+C1-obs,npvar_linear,MCC_Sp,TDRL,10,10
+C1-obs,npvar_linear,MCC_Sp,iVAE,10,10
+C1-obs,npvar_linear,R2_d,CDHM,10,10
+C1-obs,npvar_linear,R2_d,LEAP,10,10
+C1-obs,npvar_linear,R2_d,TDRL,10,10
+C1-obs,npvar_linear,R2_d,iVAE,10,10
+C1-obs,npvar_linear,R2_lin,CDHM,10,10
+C1-obs,npvar_linear,R2_lin,LEAP,10,10
+C1-obs,npvar_linear,R2_lin,TDRL,10,10
+C1-obs,npvar_linear,R2_lin,iVAE,10,10
+C1-obs,npvar_linear,R2_s,CDHM,10,10
+C1-obs,npvar_linear,R2_s,LEAP,10,10
+C1-obs,npvar_linear,R2_s,TDRL,10,10
+C1-obs,npvar_linear,R2_s,iVAE,10,10
+C1-obs,pcl,DCI,CDHM,10,10
+C1-obs,pcl,DCI,LEAP,10,10
+C1-obs,pcl,DCI,TDRL,10,10
+C1-obs,pcl,DCI,iVAE,10,10
+C1-obs,pcl,MCC,CDHM,10,10
+C1-obs,pcl,MCC,LEAP,10,10
+C1-obs,pcl,MCC,TDRL,10,10
+C1-obs,pcl,MCC,iVAE,10,10
+C1-obs,pcl,MCC_Sp,CDHM,10,10
+C1-obs,pcl,MCC_Sp,LEAP,10,10
+C1-obs,pcl,MCC_Sp,TDRL,10,10
+C1-obs,pcl,MCC_Sp,iVAE,10,10
+C1-obs,pcl,R2_d,CDHM,10,10
+C1-obs,pcl,R2_d,LEAP,10,10
+C1-obs,pcl,R2_d,TDRL,10,10
+C1-obs,pcl,R2_d,iVAE,10,10
+C1-obs,pcl,R2_lin,CDHM,10,10
+C1-obs,pcl,R2_lin,LEAP,10,10
+C1-obs,pcl,R2_lin,TDRL,10,10
+C1-obs,pcl,R2_lin,iVAE,10,10
+C1-obs,pcl,R2_s,CDHM,10,10
+C1-obs,pcl,R2_s,LEAP,10,10
+C1-obs,pcl,R2_s,TDRL,10,10
+C1-obs,pcl,R2_s,iVAE,10,10
+C1-obs,pendulum,DCI,CDHM,10,10
+C1-obs,pendulum,DCI,LEAP,10,10
+C1-obs,pendulum,DCI,TDRL,10,10
+C1-obs,pendulum,DCI,iVAE,10,10
+C1-obs,pendulum,MCC,CDHM,10,10
+C1-obs,pendulum,MCC,LEAP,10,10
+C1-obs,pendulum,MCC,TDRL,10,10
+C1-obs,pendulum,MCC,iVAE,10,10
+C1-obs,pendulum,MCC_Sp,CDHM,10,10
+C1-obs,pendulum,MCC_Sp,LEAP,10,10
+C1-obs,pendulum,MCC_Sp,TDRL,10,10
+C1-obs,pendulum,MCC_Sp,iVAE,10,10
+C1-obs,pendulum,R2_d,CDHM,10,10
+C1-obs,pendulum,R2_d,LEAP,10,10
+C1-obs,pendulum,R2_d,TDRL,10,10
+C1-obs,pendulum,R2_d,iVAE,10,10
+C1-obs,pendulum,R2_lin,CDHM,10,10
+C1-obs,pendulum,R2_lin,LEAP,10,10
+C1-obs,pendulum,R2_lin,TDRL,10,10
+C1-obs,pendulum,R2_lin,iVAE,10,10
+C1-obs,pendulum,R2_s,CDHM,10,10
+C1-obs,pendulum,R2_s,LEAP,10,10
+C1-obs,pendulum,R2_s,TDRL,10,10
+C1-obs,pendulum,R2_s,iVAE,10,10
+C1-obs,van_der_pol,DCI,CDHM,10,10
+C1-obs,van_der_pol,DCI,LEAP,10,10
+C1-obs,van_der_pol,DCI,TDRL,10,10
+C1-obs,van_der_pol,DCI,iVAE,10,10
+C1-obs,van_der_pol,MCC,CDHM,10,10
+C1-obs,van_der_pol,MCC,LEAP,10,10
+C1-obs,van_der_pol,MCC,TDRL,10,10
+C1-obs,van_der_pol,MCC,iVAE,10,10
+C1-obs,van_der_pol,MCC_Sp,CDHM,10,10
+C1-obs,van_der_pol,MCC_Sp,LEAP,10,10
+C1-obs,van_der_pol,MCC_Sp,TDRL,10,10
+C1-obs,van_der_pol,MCC_Sp,iVAE,10,10
+C1-obs,van_der_pol,R2_d,CDHM,10,10
+C1-obs,van_der_pol,R2_d,LEAP,10,10
+C1-obs,van_der_pol,R2_d,TDRL,10,10
+C1-obs,van_der_pol,R2_d,iVAE,10,10
+C1-obs,van_der_pol,R2_lin,CDHM,10,10
+C1-obs,van_der_pol,R2_lin,LEAP,10,10
+C1-obs,van_der_pol,R2_lin,TDRL,10,10
+C1-obs,van_der_pol,R2_lin,iVAE,10,10
+C1-obs,van_der_pol,R2_s,CDHM,10,10
+C1-obs,van_der_pol,R2_s,LEAP,10,10
+C1-obs,van_der_pol,R2_s,TDRL,10,10
+C1-obs,van_der_pol,R2_s,iVAE,10,10
+C1-obs,voronoi,DCI,CDHM,10,10
+C1-obs,voronoi,DCI,LEAP,10,10
+C1-obs,voronoi,DCI,TDRL,10,10
+C1-obs,voronoi,DCI,iVAE,10,10
+C1-obs,voronoi,MCC,CDHM,10,10
+C1-obs,voronoi,MCC,LEAP,10,10
+C1-obs,voronoi,MCC,TDRL,10,10
+C1-obs,voronoi,MCC,iVAE,10,10
+C1-obs,voronoi,MCC_Sp,CDHM,10,10
+C1-obs,voronoi,MCC_Sp,LEAP,10,10
+C1-obs,voronoi,MCC_Sp,TDRL,10,10
+C1-obs,voronoi,MCC_Sp,iVAE,10,10
+C1-obs,voronoi,R2_d,CDHM,10,10
+C1-obs,voronoi,R2_d,LEAP,10,10
+C1-obs,voronoi,R2_d,TDRL,10,10
+C1-obs,voronoi,R2_d,iVAE,10,10
+C1-obs,voronoi,R2_lin,CDHM,10,10
+C1-obs,voronoi,R2_lin,LEAP,10,10
+C1-obs,voronoi,R2_lin,TDRL,10,10
+C1-obs,voronoi,R2_lin,iVAE,10,10
+C1-obs,voronoi,R2_s,CDHM,10,10
+C1-obs,voronoi,R2_s,LEAP,10,10
+C1-obs,voronoi,R2_s,TDRL,10,10
+C1-obs,voronoi,R2_s,iVAE,10,10
+C1-hid,cartpole,DCI,CtrlNS,10,10
+C1-hid,cartpole,DCI,DAG-VAE,10,10
+C1-hid,cartpole,DCI,GCIM,10,10
+C1-hid,cartpole,DCI,LEAP,10,10
+C1-hid,cartpole,DCI,NCTRL,10,10
+C1-hid,cartpole,DCI,Regime-SSM,10,10
+C1-hid,cartpole,DCI,TDRL,10,10
+C1-hid,cartpole,DCI,UDA,10,10
+C1-hid,cartpole,MCC,CtrlNS,10,10
+C1-hid,cartpole,MCC,DAG-VAE,10,10
+C1-hid,cartpole,MCC,GCIM,10,10
+C1-hid,cartpole,MCC,LEAP,10,10
+C1-hid,cartpole,MCC,NCTRL,10,10
+C1-hid,cartpole,MCC,Regime-SSM,10,10
+C1-hid,cartpole,MCC,TDRL,10,10
+C1-hid,cartpole,MCC,UDA,10,10
+C1-hid,cartpole,MCC_Sp,CtrlNS,10,10
+C1-hid,cartpole,MCC_Sp,DAG-VAE,10,10
+C1-hid,cartpole,MCC_Sp,GCIM,10,10
+C1-hid,cartpole,MCC_Sp,LEAP,10,10
+C1-hid,cartpole,MCC_Sp,NCTRL,10,10
+C1-hid,cartpole,MCC_Sp,Regime-SSM,10,10
+C1-hid,cartpole,MCC_Sp,TDRL,10,10
+C1-hid,cartpole,MCC_Sp,UDA,10,10
+C1-hid,cartpole,R2_d,CtrlNS,10,10
+C1-hid,cartpole,R2_d,DAG-VAE,10,10
+C1-hid,cartpole,R2_d,GCIM,10,10
+C1-hid,cartpole,R2_d,LEAP,10,10
+C1-hid,cartpole,R2_d,NCTRL,10,10
+C1-hid,cartpole,R2_d,Regime-SSM,10,10
+C1-hid,cartpole,R2_d,TDRL,10,10
+C1-hid,cartpole,R2_d,UDA,10,10
+C1-hid,cartpole,R2_lin,CtrlNS,10,10
+C1-hid,cartpole,R2_lin,DAG-VAE,10,10
+C1-hid,cartpole,R2_lin,GCIM,10,10
+C1-hid,cartpole,R2_lin,LEAP,10,10
+C1-hid,cartpole,R2_lin,NCTRL,10,10
+C1-hid,cartpole,R2_lin,Regime-SSM,10,10
+C1-hid,cartpole,R2_lin,TDRL,10,10
+C1-hid,cartpole,R2_lin,UDA,10,10
+C1-hid,cartpole,R2_s,CtrlNS,10,10
+C1-hid,cartpole,R2_s,DAG-VAE,10,10
+C1-hid,cartpole,R2_s,GCIM,10,10
+C1-hid,cartpole,R2_s,LEAP,10,10
+C1-hid,cartpole,R2_s,NCTRL,10,10
+C1-hid,cartpole,R2_s,Regime-SSM,10,10
+C1-hid,cartpole,R2_s,TDRL,10,10
+C1-hid,cartpole,R2_s,UDA,10,10
+C1-hid,causal3d,DCI,CtrlNS,10,10
+C1-hid,causal3d,DCI,DAG-VAE,10,10
+C1-hid,causal3d,DCI,GCIM,10,10
+C1-hid,causal3d,DCI,LEAP,10,10
+C1-hid,causal3d,DCI,NCTRL,10,10
+C1-hid,causal3d,DCI,Regime-SSM,10,10
+C1-hid,causal3d,DCI,TDRL,10,10
+C1-hid,causal3d,DCI,UDA,10,10
+C1-hid,causal3d,MCC,CtrlNS,10,10
+C1-hid,causal3d,MCC,DAG-VAE,10,10
+C1-hid,causal3d,MCC,GCIM,10,10
+C1-hid,causal3d,MCC,LEAP,10,10
+C1-hid,causal3d,MCC,NCTRL,10,10
+C1-hid,causal3d,MCC,Regime-SSM,10,10
+C1-hid,causal3d,MCC,TDRL,10,10
+C1-hid,causal3d,MCC,UDA,10,10
+C1-hid,causal3d,MCC_Sp,CtrlNS,10,10
+C1-hid,causal3d,MCC_Sp,DAG-VAE,10,10
+C1-hid,causal3d,MCC_Sp,GCIM,10,10
+C1-hid,causal3d,MCC_Sp,LEAP,10,10
+C1-hid,causal3d,MCC_Sp,NCTRL,10,10
+C1-hid,causal3d,MCC_Sp,Regime-SSM,10,10
+C1-hid,causal3d,MCC_Sp,TDRL,10,10
+C1-hid,causal3d,MCC_Sp,UDA,10,10
+C1-hid,causal3d,R2_d,CtrlNS,10,10
+C1-hid,causal3d,R2_d,DAG-VAE,10,10
+C1-hid,causal3d,R2_d,GCIM,10,10
+C1-hid,causal3d,R2_d,LEAP,10,10
+C1-hid,causal3d,R2_d,NCTRL,10,10
+C1-hid,causal3d,R2_d,Regime-SSM,10,10
+C1-hid,causal3d,R2_d,TDRL,10,10
+C1-hid,causal3d,R2_d,UDA,10,10
+C1-hid,causal3d,R2_lin,CtrlNS,10,10
+C1-hid,causal3d,R2_lin,DAG-VAE,10,10
+C1-hid,causal3d,R2_lin,GCIM,10,10
+C1-hid,causal3d,R2_lin,LEAP,10,10
+C1-hid,causal3d,R2_lin,NCTRL,10,10
+C1-hid,causal3d,R2_lin,Regime-SSM,10,10
+C1-hid,causal3d,R2_lin,TDRL,10,10
+C1-hid,causal3d,R2_lin,UDA,10,10
+C1-hid,causal3d,R2_s,CtrlNS,10,10
+C1-hid,causal3d,R2_s,DAG-VAE,10,10
+C1-hid,causal3d,R2_s,GCIM,10,10
+C1-hid,causal3d,R2_s,LEAP,10,10
+C1-hid,causal3d,R2_s,NCTRL,10,10
+C1-hid,causal3d,R2_s,Regime-SSM,10,10
+C1-hid,causal3d,R2_s,TDRL,10,10
+C1-hid,causal3d,R2_s,UDA,10,10
+C1-hid,child,DCI,CtrlNS,10,10
+C1-hid,child,DCI,DAG-VAE,10,10
+C1-hid,child,DCI,GCIM,10,10
+C1-hid,child,DCI,LEAP,10,10
+C1-hid,child,DCI,NCTRL,10,10
+C1-hid,child,DCI,Regime-SSM,10,10
+C1-hid,child,DCI,TDRL,10,10
+C1-hid,child,DCI,UDA,10,10
+C1-hid,child,MCC,CtrlNS,10,10
+C1-hid,child,MCC,DAG-VAE,10,10
+C1-hid,child,MCC,GCIM,10,10
+C1-hid,child,MCC,LEAP,10,10
+C1-hid,child,MCC,NCTRL,10,10
+C1-hid,child,MCC,Regime-SSM,10,10
+C1-hid,child,MCC,TDRL,10,10
+C1-hid,child,MCC,UDA,10,10
+C1-hid,child,MCC_Sp,CtrlNS,10,10
+C1-hid,child,MCC_Sp,DAG-VAE,10,10
+C1-hid,child,MCC_Sp,GCIM,10,10
+C1-hid,child,MCC_Sp,LEAP,10,10
+C1-hid,child,MCC_Sp,NCTRL,10,10
+C1-hid,child,MCC_Sp,Regime-SSM,10,10
+C1-hid,child,MCC_Sp,TDRL,10,10
+C1-hid,child,MCC_Sp,UDA,10,10
+C1-hid,child,R2_d,CtrlNS,10,10
+C1-hid,child,R2_d,DAG-VAE,10,10
+C1-hid,child,R2_d,GCIM,10,10
+C1-hid,child,R2_d,LEAP,10,10
+C1-hid,child,R2_d,NCTRL,10,10
+C1-hid,child,R2_d,Regime-SSM,10,10
+C1-hid,child,R2_d,TDRL,10,10
+C1-hid,child,R2_d,UDA,10,10
+C1-hid,child,R2_lin,CtrlNS,10,10
+C1-hid,child,R2_lin,DAG-VAE,10,10
+C1-hid,child,R2_lin,GCIM,10,10
+C1-hid,child,R2_lin,LEAP,10,10
+C1-hid,child,R2_lin,NCTRL,10,10
+C1-hid,child,R2_lin,Regime-SSM,10,10
+C1-hid,child,R2_lin,TDRL,10,10
+C1-hid,child,R2_lin,UDA,10,10
+C1-hid,child,R2_s,CtrlNS,10,10
+C1-hid,child,R2_s,DAG-VAE,10,10
+C1-hid,child,R2_s,GCIM,10,10
+C1-hid,child,R2_s,LEAP,10,10
+C1-hid,child,R2_s,NCTRL,10,10
+C1-hid,child,R2_s,Regime-SSM,10,10
+C1-hid,child,R2_s,TDRL,10,10
+C1-hid,child,R2_s,UDA,10,10
+C1-hid,chua,DCI,CtrlNS,10,10
+C1-hid,chua,DCI,DAG-VAE,10,10
+C1-hid,chua,DCI,GCIM,10,10
+C1-hid,chua,DCI,LEAP,10,10
+C1-hid,chua,DCI,NCTRL,10,10
+C1-hid,chua,DCI,Regime-SSM,10,10
+C1-hid,chua,DCI,TDRL,10,10
+C1-hid,chua,DCI,UDA,10,10
+C1-hid,chua,MCC,CtrlNS,10,10
+C1-hid,chua,MCC,DAG-VAE,10,10
+C1-hid,chua,MCC,GCIM,10,10
+C1-hid,chua,MCC,LEAP,10,10
+C1-hid,chua,MCC,NCTRL,10,10
+C1-hid,chua,MCC,Regime-SSM,10,10
+C1-hid,chua,MCC,TDRL,10,10
+C1-hid,chua,MCC,UDA,10,10
+C1-hid,chua,MCC_Sp,CtrlNS,10,10
+C1-hid,chua,MCC_Sp,DAG-VAE,10,10
+C1-hid,chua,MCC_Sp,GCIM,10,10
+C1-hid,chua,MCC_Sp,LEAP,10,10
+C1-hid,chua,MCC_Sp,NCTRL,10,10
+C1-hid,chua,MCC_Sp,Regime-SSM,10,10
+C1-hid,chua,MCC_Sp,TDRL,10,10
+C1-hid,chua,MCC_Sp,UDA,10,10
+C1-hid,chua,R2_d,CtrlNS,10,10
+C1-hid,chua,R2_d,DAG-VAE,10,10
+C1-hid,chua,R2_d,GCIM,10,10
+C1-hid,chua,R2_d,LEAP,10,10
+C1-hid,chua,R2_d,NCTRL,10,10
+C1-hid,chua,R2_d,Regime-SSM,10,10
+C1-hid,chua,R2_d,TDRL,10,10
+C1-hid,chua,R2_d,UDA,10,10
+C1-hid,chua,R2_lin,CtrlNS,10,10
+C1-hid,chua,R2_lin,DAG-VAE,10,10
+C1-hid,chua,R2_lin,GCIM,10,10
+C1-hid,chua,R2_lin,LEAP,10,10
+C1-hid,chua,R2_lin,NCTRL,10,10
+C1-hid,chua,R2_lin,Regime-SSM,10,10
+C1-hid,chua,R2_lin,TDRL,10,10
+C1-hid,chua,R2_lin,UDA,10,10
+C1-hid,chua,R2_s,CtrlNS,10,10
+C1-hid,chua,R2_s,DAG-VAE,10,10
+C1-hid,chua,R2_s,GCIM,10,10
+C1-hid,chua,R2_s,LEAP,10,10
+C1-hid,chua,R2_s,NCTRL,10,10
+C1-hid,chua,R2_s,Regime-SSM,10,10
+C1-hid,chua,R2_s,TDRL,10,10
+C1-hid,chua,R2_s,UDA,10,10
+C1-hid,duffing,DCI,CtrlNS,10,10
+C1-hid,duffing,DCI,DAG-VAE,10,10
+C1-hid,duffing,DCI,GCIM,10,10
+C1-hid,duffing,DCI,LEAP,10,10
+C1-hid,duffing,DCI,NCTRL,10,10
+C1-hid,duffing,DCI,Regime-SSM,10,10
+C1-hid,duffing,DCI,TDRL,10,10
+C1-hid,duffing,DCI,UDA,10,10
+C1-hid,duffing,MCC,CtrlNS,10,10
+C1-hid,duffing,MCC,DAG-VAE,10,10
+C1-hid,duffing,MCC,GCIM,10,10
+C1-hid,duffing,MCC,LEAP,10,10
+C1-hid,duffing,MCC,NCTRL,10,10
+C1-hid,duffing,MCC,Regime-SSM,10,10
+C1-hid,duffing,MCC,TDRL,10,10
+C1-hid,duffing,MCC,UDA,10,10
+C1-hid,duffing,MCC_Sp,CtrlNS,10,10
+C1-hid,duffing,MCC_Sp,DAG-VAE,10,10
+C1-hid,duffing,MCC_Sp,GCIM,10,10
+C1-hid,duffing,MCC_Sp,LEAP,10,10
+C1-hid,duffing,MCC_Sp,NCTRL,10,10
+C1-hid,duffing,MCC_Sp,Regime-SSM,10,10
+C1-hid,duffing,MCC_Sp,TDRL,10,10
+C1-hid,duffing,MCC_Sp,UDA,10,10
+C1-hid,duffing,R2_d,CtrlNS,10,10
+C1-hid,duffing,R2_d,DAG-VAE,10,10
+C1-hid,duffing,R2_d,GCIM,10,10
+C1-hid,duffing,R2_d,LEAP,10,10
+C1-hid,duffing,R2_d,NCTRL,10,10
+C1-hid,duffing,R2_d,Regime-SSM,10,10
+C1-hid,duffing,R2_d,TDRL,10,10
+C1-hid,duffing,R2_d,UDA,10,10
+C1-hid,duffing,R2_lin,CtrlNS,10,10
+C1-hid,duffing,R2_lin,DAG-VAE,10,10
+C1-hid,duffing,R2_lin,GCIM,10,10
+C1-hid,duffing,R2_lin,LEAP,10,10
+C1-hid,duffing,R2_lin,NCTRL,10,10
+C1-hid,duffing,R2_lin,Regime-SSM,10,10
+C1-hid,duffing,R2_lin,TDRL,10,10
+C1-hid,duffing,R2_lin,UDA,10,10
+C1-hid,duffing,R2_s,CtrlNS,10,10
+C1-hid,duffing,R2_s,DAG-VAE,10,10
+C1-hid,duffing,R2_s,GCIM,10,10
+C1-hid,duffing,R2_s,LEAP,10,10
+C1-hid,duffing,R2_s,NCTRL,10,10
+C1-hid,duffing,R2_s,Regime-SSM,10,10
+C1-hid,duffing,R2_s,TDRL,10,10
+C1-hid,duffing,R2_s,UDA,10,10
+C1-hid,fitzhugh_nagumo,DCI,CtrlNS,10,10
+C1-hid,fitzhugh_nagumo,DCI,DAG-VAE,10,10
+C1-hid,fitzhugh_nagumo,DCI,GCIM,10,10
+C1-hid,fitzhugh_nagumo,DCI,LEAP,10,10
+C1-hid,fitzhugh_nagumo,DCI,NCTRL,10,10
+C1-hid,fitzhugh_nagumo,DCI,Regime-SSM,10,10
+C1-hid,fitzhugh_nagumo,DCI,TDRL,10,10
+C1-hid,fitzhugh_nagumo,DCI,UDA,10,10
+C1-hid,fitzhugh_nagumo,MCC,CtrlNS,10,10
+C1-hid,fitzhugh_nagumo,MCC,DAG-VAE,10,10
+C1-hid,fitzhugh_nagumo,MCC,GCIM,10,10
+C1-hid,fitzhugh_nagumo,MCC,LEAP,10,10
+C1-hid,fitzhugh_nagumo,MCC,NCTRL,10,10
+C1-hid,fitzhugh_nagumo,MCC,Regime-SSM,10,10
+C1-hid,fitzhugh_nagumo,MCC,TDRL,10,10
+C1-hid,fitzhugh_nagumo,MCC,UDA,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,CtrlNS,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,DAG-VAE,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,GCIM,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,LEAP,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,NCTRL,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,Regime-SSM,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,TDRL,10,10
+C1-hid,fitzhugh_nagumo,MCC_Sp,UDA,10,10
+C1-hid,fitzhugh_nagumo,R2_d,CtrlNS,10,10
+C1-hid,fitzhugh_nagumo,R2_d,DAG-VAE,10,10
+C1-hid,fitzhugh_nagumo,R2_d,GCIM,10,10
+C1-hid,fitzhugh_nagumo,R2_d,LEAP,10,10
+C1-hid,fitzhugh_nagumo,R2_d,NCTRL,10,10
+C1-hid,fitzhugh_nagumo,R2_d,Regime-SSM,10,10
+C1-hid,fitzhugh_nagumo,R2_d,TDRL,10,10
+C1-hid,fitzhugh_nagumo,R2_d,UDA,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,CtrlNS,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,DAG-VAE,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,GCIM,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,LEAP,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,NCTRL,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,Regime-SSM,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,TDRL,10,10
+C1-hid,fitzhugh_nagumo,R2_lin,UDA,10,10
+C1-hid,fitzhugh_nagumo,R2_s,CtrlNS,10,10
+C1-hid,fitzhugh_nagumo,R2_s,DAG-VAE,10,10
+C1-hid,fitzhugh_nagumo,R2_s,GCIM,10,10
+C1-hid,fitzhugh_nagumo,R2_s,LEAP,10,10
+C1-hid,fitzhugh_nagumo,R2_s,NCTRL,10,10
+C1-hid,fitzhugh_nagumo,R2_s,Regime-SSM,10,10
+C1-hid,fitzhugh_nagumo,R2_s,TDRL,10,10
+C1-hid,fitzhugh_nagumo,R2_s,UDA,10,10
+C1-hid,kuramoto,DCI,CtrlNS,10,10
+C1-hid,kuramoto,DCI,DAG-VAE,10,10
+C1-hid,kuramoto,DCI,GCIM,10,10
+C1-hid,kuramoto,DCI,LEAP,10,10
+C1-hid,kuramoto,DCI,NCTRL,10,10
+C1-hid,kuramoto,DCI,Regime-SSM,10,10
+C1-hid,kuramoto,DCI,TDRL,10,10
+C1-hid,kuramoto,DCI,UDA,10,10
+C1-hid,kuramoto,MCC,CtrlNS,10,10
+C1-hid,kuramoto,MCC,DAG-VAE,10,10
+C1-hid,kuramoto,MCC,GCIM,10,10
+C1-hid,kuramoto,MCC,LEAP,10,10
+C1-hid,kuramoto,MCC,NCTRL,10,10
+C1-hid,kuramoto,MCC,Regime-SSM,10,10
+C1-hid,kuramoto,MCC,TDRL,10,10
+C1-hid,kuramoto,MCC,UDA,10,10
+C1-hid,kuramoto,MCC_Sp,CtrlNS,10,10
+C1-hid,kuramoto,MCC_Sp,DAG-VAE,10,10
+C1-hid,kuramoto,MCC_Sp,GCIM,10,10
+C1-hid,kuramoto,MCC_Sp,LEAP,10,10
+C1-hid,kuramoto,MCC_Sp,NCTRL,10,10
+C1-hid,kuramoto,MCC_Sp,Regime-SSM,10,10
+C1-hid,kuramoto,MCC_Sp,TDRL,10,10
+C1-hid,kuramoto,MCC_Sp,UDA,10,10
+C1-hid,kuramoto,R2_d,CtrlNS,10,10
+C1-hid,kuramoto,R2_d,DAG-VAE,10,10
+C1-hid,kuramoto,R2_d,GCIM,10,10
+C1-hid,kuramoto,R2_d,LEAP,10,10
+C1-hid,kuramoto,R2_d,NCTRL,10,10
+C1-hid,kuramoto,R2_d,Regime-SSM,10,10
+C1-hid,kuramoto,R2_d,TDRL,10,10
+C1-hid,kuramoto,R2_d,UDA,10,10
+C1-hid,kuramoto,R2_lin,CtrlNS,10,10
+C1-hid,kuramoto,R2_lin,DAG-VAE,10,10
+C1-hid,kuramoto,R2_lin,GCIM,10,10
+C1-hid,kuramoto,R2_lin,LEAP,10,10
+C1-hid,kuramoto,R2_lin,NCTRL,10,10
+C1-hid,kuramoto,R2_lin,Regime-SSM,10,10
+C1-hid,kuramoto,R2_lin,TDRL,10,10
+C1-hid,kuramoto,R2_lin,UDA,10,10
+C1-hid,kuramoto,R2_s,CtrlNS,10,10
+C1-hid,kuramoto,R2_s,DAG-VAE,10,10
+C1-hid,kuramoto,R2_s,GCIM,10,10
+C1-hid,kuramoto,R2_s,LEAP,10,10
+C1-hid,kuramoto,R2_s,NCTRL,10,10
+C1-hid,kuramoto,R2_s,Regime-SSM,10,10
+C1-hid,kuramoto,R2_s,TDRL,10,10
+C1-hid,kuramoto,R2_s,UDA,10,10
+C1-hid,lorenz,DCI,CtrlNS,10,10
+C1-hid,lorenz,DCI,DAG-VAE,10,10
+C1-hid,lorenz,DCI,GCIM,10,10
+C1-hid,lorenz,DCI,LEAP,10,10
+C1-hid,lorenz,DCI,NCTRL,10,10
+C1-hid,lorenz,DCI,Regime-SSM,10,10
+C1-hid,lorenz,DCI,TDRL,10,10
+C1-hid,lorenz,DCI,UDA,10,10
+C1-hid,lorenz,MCC,CtrlNS,10,10
+C1-hid,lorenz,MCC,DAG-VAE,10,10
+C1-hid,lorenz,MCC,GCIM,10,10
+C1-hid,lorenz,MCC,LEAP,10,10
+C1-hid,lorenz,MCC,NCTRL,10,10
+C1-hid,lorenz,MCC,Regime-SSM,10,10
+C1-hid,lorenz,MCC,TDRL,10,10
+C1-hid,lorenz,MCC,UDA,10,10
+C1-hid,lorenz,MCC_Sp,CtrlNS,10,10
+C1-hid,lorenz,MCC_Sp,DAG-VAE,10,10
+C1-hid,lorenz,MCC_Sp,GCIM,10,10
+C1-hid,lorenz,MCC_Sp,LEAP,10,10
+C1-hid,lorenz,MCC_Sp,NCTRL,10,10
+C1-hid,lorenz,MCC_Sp,Regime-SSM,10,10
+C1-hid,lorenz,MCC_Sp,TDRL,10,10
+C1-hid,lorenz,MCC_Sp,UDA,10,10
+C1-hid,lorenz,R2_d,CtrlNS,10,10
+C1-hid,lorenz,R2_d,DAG-VAE,10,10
+C1-hid,lorenz,R2_d,GCIM,10,10
+C1-hid,lorenz,R2_d,LEAP,10,10
+C1-hid,lorenz,R2_d,NCTRL,10,10
+C1-hid,lorenz,R2_d,Regime-SSM,10,10
+C1-hid,lorenz,R2_d,TDRL,10,10
+C1-hid,lorenz,R2_d,UDA,10,10
+C1-hid,lorenz,R2_lin,CtrlNS,10,10
+C1-hid,lorenz,R2_lin,DAG-VAE,10,10
+C1-hid,lorenz,R2_lin,GCIM,10,10
+C1-hid,lorenz,R2_lin,LEAP,10,10
+C1-hid,lorenz,R2_lin,NCTRL,10,10
+C1-hid,lorenz,R2_lin,Regime-SSM,10,10
+C1-hid,lorenz,R2_lin,TDRL,10,10
+C1-hid,lorenz,R2_lin,UDA,10,10
+C1-hid,lorenz,R2_s,CtrlNS,10,10
+C1-hid,lorenz,R2_s,DAG-VAE,10,10
+C1-hid,lorenz,R2_s,GCIM,10,10
+C1-hid,lorenz,R2_s,LEAP,10,10
+C1-hid,lorenz,R2_s,NCTRL,10,10
+C1-hid,lorenz,R2_s,Regime-SSM,10,10
+C1-hid,lorenz,R2_s,TDRL,10,10
+C1-hid,lorenz,R2_s,UDA,10,10
+C1-hid,lorenz96,DCI,CtrlNS,10,10
+C1-hid,lorenz96,DCI,DAG-VAE,10,10
+C1-hid,lorenz96,DCI,GCIM,10,10
+C1-hid,lorenz96,DCI,LEAP,10,10
+C1-hid,lorenz96,DCI,NCTRL,10,10
+C1-hid,lorenz96,DCI,Regime-SSM,10,10
+C1-hid,lorenz96,DCI,TDRL,10,10
+C1-hid,lorenz96,DCI,UDA,10,10
+C1-hid,lorenz96,MCC,CtrlNS,10,10
+C1-hid,lorenz96,MCC,DAG-VAE,10,10
+C1-hid,lorenz96,MCC,GCIM,10,10
+C1-hid,lorenz96,MCC,LEAP,10,10
+C1-hid,lorenz96,MCC,NCTRL,10,10
+C1-hid,lorenz96,MCC,Regime-SSM,10,10
+C1-hid,lorenz96,MCC,TDRL,10,10
+C1-hid,lorenz96,MCC,UDA,10,10
+C1-hid,lorenz96,MCC_Sp,CtrlNS,10,10
+C1-hid,lorenz96,MCC_Sp,DAG-VAE,10,10
+C1-hid,lorenz96,MCC_Sp,GCIM,10,10
+C1-hid,lorenz96,MCC_Sp,LEAP,10,10
+C1-hid,lorenz96,MCC_Sp,NCTRL,10,10
+C1-hid,lorenz96,MCC_Sp,Regime-SSM,10,10
+C1-hid,lorenz96,MCC_Sp,TDRL,10,10
+C1-hid,lorenz96,MCC_Sp,UDA,10,10
+C1-hid,lorenz96,R2_d,CtrlNS,10,10
+C1-hid,lorenz96,R2_d,DAG-VAE,10,10
+C1-hid,lorenz96,R2_d,GCIM,10,10
+C1-hid,lorenz96,R2_d,LEAP,10,10
+C1-hid,lorenz96,R2_d,NCTRL,10,10
+C1-hid,lorenz96,R2_d,Regime-SSM,10,10
+C1-hid,lorenz96,R2_d,TDRL,10,10
+C1-hid,lorenz96,R2_d,UDA,10,10
+C1-hid,lorenz96,R2_lin,CtrlNS,10,10
+C1-hid,lorenz96,R2_lin,DAG-VAE,10,10
+C1-hid,lorenz96,R2_lin,GCIM,10,10
+C1-hid,lorenz96,R2_lin,LEAP,10,10
+C1-hid,lorenz96,R2_lin,NCTRL,10,10
+C1-hid,lorenz96,R2_lin,Regime-SSM,10,10
+C1-hid,lorenz96,R2_lin,TDRL,10,10
+C1-hid,lorenz96,R2_lin,UDA,10,10
+C1-hid,lorenz96,R2_s,CtrlNS,10,10
+C1-hid,lorenz96,R2_s,DAG-VAE,10,10
+C1-hid,lorenz96,R2_s,GCIM,10,10
+C1-hid,lorenz96,R2_s,LEAP,10,10
+C1-hid,lorenz96,R2_s,NCTRL,10,10
+C1-hid,lorenz96,R2_s,Regime-SSM,10,10
+C1-hid,lorenz96,R2_s,TDRL,10,10
+C1-hid,lorenz96,R2_s,UDA,10,10
+C1-hid,lotka_volterra,DCI,CtrlNS,10,10
+C1-hid,lotka_volterra,DCI,DAG-VAE,10,10
+C1-hid,lotka_volterra,DCI,GCIM,10,10
+C1-hid,lotka_volterra,DCI,LEAP,10,10
+C1-hid,lotka_volterra,DCI,NCTRL,10,10
+C1-hid,lotka_volterra,DCI,Regime-SSM,10,10
+C1-hid,lotka_volterra,DCI,TDRL,10,10
+C1-hid,lotka_volterra,DCI,UDA,10,10
+C1-hid,lotka_volterra,MCC,CtrlNS,10,10
+C1-hid,lotka_volterra,MCC,DAG-VAE,10,10
+C1-hid,lotka_volterra,MCC,GCIM,10,10
+C1-hid,lotka_volterra,MCC,LEAP,10,10
+C1-hid,lotka_volterra,MCC,NCTRL,10,10
+C1-hid,lotka_volterra,MCC,Regime-SSM,10,10
+C1-hid,lotka_volterra,MCC,TDRL,10,10
+C1-hid,lotka_volterra,MCC,UDA,10,10
+C1-hid,lotka_volterra,MCC_Sp,CtrlNS,10,10
+C1-hid,lotka_volterra,MCC_Sp,DAG-VAE,10,10
+C1-hid,lotka_volterra,MCC_Sp,GCIM,10,10
+C1-hid,lotka_volterra,MCC_Sp,LEAP,10,10
+C1-hid,lotka_volterra,MCC_Sp,NCTRL,10,10
+C1-hid,lotka_volterra,MCC_Sp,Regime-SSM,10,10
+C1-hid,lotka_volterra,MCC_Sp,TDRL,10,10
+C1-hid,lotka_volterra,MCC_Sp,UDA,10,10
+C1-hid,lotka_volterra,R2_d,CtrlNS,10,10
+C1-hid,lotka_volterra,R2_d,DAG-VAE,10,10
+C1-hid,lotka_volterra,R2_d,GCIM,10,10
+C1-hid,lotka_volterra,R2_d,LEAP,10,10
+C1-hid,lotka_volterra,R2_d,NCTRL,10,10
+C1-hid,lotka_volterra,R2_d,Regime-SSM,10,10
+C1-hid,lotka_volterra,R2_d,TDRL,10,10
+C1-hid,lotka_volterra,R2_d,UDA,10,10
+C1-hid,lotka_volterra,R2_lin,CtrlNS,10,10
+C1-hid,lotka_volterra,R2_lin,DAG-VAE,10,10
+C1-hid,lotka_volterra,R2_lin,GCIM,10,10
+C1-hid,lotka_volterra,R2_lin,LEAP,10,10
+C1-hid,lotka_volterra,R2_lin,NCTRL,10,10
+C1-hid,lotka_volterra,R2_lin,Regime-SSM,10,10
+C1-hid,lotka_volterra,R2_lin,TDRL,10,10
+C1-hid,lotka_volterra,R2_lin,UDA,10,10
+C1-hid,lotka_volterra,R2_s,CtrlNS,10,10
+C1-hid,lotka_volterra,R2_s,DAG-VAE,10,10
+C1-hid,lotka_volterra,R2_s,GCIM,10,10
+C1-hid,lotka_volterra,R2_s,LEAP,10,10
+C1-hid,lotka_volterra,R2_s,NCTRL,10,10
+C1-hid,lotka_volterra,R2_s,Regime-SSM,10,10
+C1-hid,lotka_volterra,R2_s,TDRL,10,10
+C1-hid,lotka_volterra,R2_s,UDA,10,10
+C1-hid,mountain_car,DCI,CtrlNS,10,10
+C1-hid,mountain_car,DCI,DAG-VAE,10,10
+C1-hid,mountain_car,DCI,GCIM,10,10
+C1-hid,mountain_car,DCI,LEAP,10,10
+C1-hid,mountain_car,DCI,NCTRL,10,10
+C1-hid,mountain_car,DCI,Regime-SSM,10,10
+C1-hid,mountain_car,DCI,TDRL,10,10
+C1-hid,mountain_car,DCI,UDA,10,10
+C1-hid,mountain_car,MCC,CtrlNS,10,10
+C1-hid,mountain_car,MCC,DAG-VAE,10,10
+C1-hid,mountain_car,MCC,GCIM,10,10
+C1-hid,mountain_car,MCC,LEAP,10,10
+C1-hid,mountain_car,MCC,NCTRL,10,10
+C1-hid,mountain_car,MCC,Regime-SSM,10,10
+C1-hid,mountain_car,MCC,TDRL,10,10
+C1-hid,mountain_car,MCC,UDA,10,10
+C1-hid,mountain_car,MCC_Sp,CtrlNS,10,10
+C1-hid,mountain_car,MCC_Sp,DAG-VAE,10,10
+C1-hid,mountain_car,MCC_Sp,GCIM,10,10
+C1-hid,mountain_car,MCC_Sp,LEAP,10,10
+C1-hid,mountain_car,MCC_Sp,NCTRL,10,10
+C1-hid,mountain_car,MCC_Sp,Regime-SSM,10,10
+C1-hid,mountain_car,MCC_Sp,TDRL,10,10
+C1-hid,mountain_car,MCC_Sp,UDA,10,10
+C1-hid,mountain_car,R2_d,CtrlNS,10,10
+C1-hid,mountain_car,R2_d,DAG-VAE,10,10
+C1-hid,mountain_car,R2_d,GCIM,10,10
+C1-hid,mountain_car,R2_d,LEAP,10,10
+C1-hid,mountain_car,R2_d,NCTRL,10,10
+C1-hid,mountain_car,R2_d,Regime-SSM,10,10
+C1-hid,mountain_car,R2_d,TDRL,10,10
+C1-hid,mountain_car,R2_d,UDA,10,10
+C1-hid,mountain_car,R2_lin,CtrlNS,10,10
+C1-hid,mountain_car,R2_lin,DAG-VAE,10,10
+C1-hid,mountain_car,R2_lin,GCIM,10,10
+C1-hid,mountain_car,R2_lin,LEAP,10,10
+C1-hid,mountain_car,R2_lin,NCTRL,10,10
+C1-hid,mountain_car,R2_lin,Regime-SSM,10,10
+C1-hid,mountain_car,R2_lin,TDRL,10,10
+C1-hid,mountain_car,R2_lin,UDA,10,10
+C1-hid,mountain_car,R2_s,CtrlNS,10,10
+C1-hid,mountain_car,R2_s,DAG-VAE,10,10
+C1-hid,mountain_car,R2_s,GCIM,10,10
+C1-hid,mountain_car,R2_s,LEAP,10,10
+C1-hid,mountain_car,R2_s,NCTRL,10,10
+C1-hid,mountain_car,R2_s,Regime-SSM,10,10
+C1-hid,mountain_car,R2_s,TDRL,10,10
+C1-hid,mountain_car,R2_s,UDA,10,10
+C1-hid,npvar,DCI,CtrlNS,10,10
+C1-hid,npvar,DCI,DAG-VAE,10,10
+C1-hid,npvar,DCI,GCIM,10,10
+C1-hid,npvar,DCI,LEAP,10,10
+C1-hid,npvar,DCI,NCTRL,10,10
+C1-hid,npvar,DCI,Regime-SSM,10,10
+C1-hid,npvar,DCI,TDRL,10,10
+C1-hid,npvar,DCI,UDA,10,10
+C1-hid,npvar,MCC,CtrlNS,10,10
+C1-hid,npvar,MCC,DAG-VAE,10,10
+C1-hid,npvar,MCC,GCIM,10,10
+C1-hid,npvar,MCC,LEAP,10,10
+C1-hid,npvar,MCC,NCTRL,10,10
+C1-hid,npvar,MCC,Regime-SSM,10,10
+C1-hid,npvar,MCC,TDRL,10,10
+C1-hid,npvar,MCC,UDA,10,10
+C1-hid,npvar,MCC_Sp,CtrlNS,10,10
+C1-hid,npvar,MCC_Sp,DAG-VAE,10,10
+C1-hid,npvar,MCC_Sp,GCIM,10,10
+C1-hid,npvar,MCC_Sp,LEAP,10,10
+C1-hid,npvar,MCC_Sp,NCTRL,10,10
+C1-hid,npvar,MCC_Sp,Regime-SSM,10,10
+C1-hid,npvar,MCC_Sp,TDRL,10,10
+C1-hid,npvar,MCC_Sp,UDA,10,10
+C1-hid,npvar,R2_d,CtrlNS,10,10
+C1-hid,npvar,R2_d,DAG-VAE,10,10
+C1-hid,npvar,R2_d,GCIM,10,10
+C1-hid,npvar,R2_d,LEAP,10,10
+C1-hid,npvar,R2_d,NCTRL,10,10
+C1-hid,npvar,R2_d,Regime-SSM,10,10
+C1-hid,npvar,R2_d,TDRL,10,10
+C1-hid,npvar,R2_d,UDA,10,10
+C1-hid,npvar,R2_lin,CtrlNS,10,10
+C1-hid,npvar,R2_lin,DAG-VAE,10,10
+C1-hid,npvar,R2_lin,GCIM,10,10
+C1-hid,npvar,R2_lin,LEAP,10,10
+C1-hid,npvar,R2_lin,NCTRL,10,10
+C1-hid,npvar,R2_lin,Regime-SSM,10,10
+C1-hid,npvar,R2_lin,TDRL,10,10
+C1-hid,npvar,R2_lin,UDA,10,10
+C1-hid,npvar,R2_s,CtrlNS,10,10
+C1-hid,npvar,R2_s,DAG-VAE,10,10
+C1-hid,npvar,R2_s,GCIM,10,10
+C1-hid,npvar,R2_s,LEAP,10,10
+C1-hid,npvar,R2_s,NCTRL,10,10
+C1-hid,npvar,R2_s,Regime-SSM,10,10
+C1-hid,npvar,R2_s,TDRL,10,10
+C1-hid,npvar,R2_s,UDA,10,10
+C1-hid,npvar_hard,DCI,CtrlNS,10,10
+C1-hid,npvar_hard,DCI,DAG-VAE,10,10
+C1-hid,npvar_hard,DCI,GCIM,10,10
+C1-hid,npvar_hard,DCI,LEAP,10,10
+C1-hid,npvar_hard,DCI,NCTRL,10,10
+C1-hid,npvar_hard,DCI,Regime-SSM,10,10
+C1-hid,npvar_hard,DCI,TDRL,10,10
+C1-hid,npvar_hard,DCI,UDA,10,10
+C1-hid,npvar_hard,MCC,CtrlNS,10,10
+C1-hid,npvar_hard,MCC,DAG-VAE,10,10
+C1-hid,npvar_hard,MCC,GCIM,10,10
+C1-hid,npvar_hard,MCC,LEAP,10,10
+C1-hid,npvar_hard,MCC,NCTRL,10,10
+C1-hid,npvar_hard,MCC,Regime-SSM,10,10
+C1-hid,npvar_hard,MCC,TDRL,10,10
+C1-hid,npvar_hard,MCC,UDA,10,10
+C1-hid,npvar_hard,MCC_Sp,CtrlNS,10,10
+C1-hid,npvar_hard,MCC_Sp,DAG-VAE,10,10
+C1-hid,npvar_hard,MCC_Sp,GCIM,10,10
+C1-hid,npvar_hard,MCC_Sp,LEAP,10,10
+C1-hid,npvar_hard,MCC_Sp,NCTRL,10,10
+C1-hid,npvar_hard,MCC_Sp,Regime-SSM,10,10
+C1-hid,npvar_hard,MCC_Sp,TDRL,10,10
+C1-hid,npvar_hard,MCC_Sp,UDA,10,10
+C1-hid,npvar_hard,R2_d,CtrlNS,10,10
+C1-hid,npvar_hard,R2_d,DAG-VAE,10,10
+C1-hid,npvar_hard,R2_d,GCIM,10,10
+C1-hid,npvar_hard,R2_d,LEAP,10,10
+C1-hid,npvar_hard,R2_d,NCTRL,10,10
+C1-hid,npvar_hard,R2_d,Regime-SSM,10,10
+C1-hid,npvar_hard,R2_d,TDRL,10,10
+C1-hid,npvar_hard,R2_d,UDA,10,10
+C1-hid,npvar_hard,R2_lin,CtrlNS,10,10
+C1-hid,npvar_hard,R2_lin,DAG-VAE,10,10
+C1-hid,npvar_hard,R2_lin,GCIM,10,10
+C1-hid,npvar_hard,R2_lin,LEAP,10,10
+C1-hid,npvar_hard,R2_lin,NCTRL,10,10
+C1-hid,npvar_hard,R2_lin,Regime-SSM,10,10
+C1-hid,npvar_hard,R2_lin,TDRL,10,10
+C1-hid,npvar_hard,R2_lin,UDA,10,10
+C1-hid,npvar_hard,R2_s,CtrlNS,10,10
+C1-hid,npvar_hard,R2_s,DAG-VAE,10,10
+C1-hid,npvar_hard,R2_s,GCIM,10,10
+C1-hid,npvar_hard,R2_s,LEAP,10,10
+C1-hid,npvar_hard,R2_s,NCTRL,10,10
+C1-hid,npvar_hard,R2_s,Regime-SSM,10,10
+C1-hid,npvar_hard,R2_s,TDRL,10,10
+C1-hid,npvar_hard,R2_s,UDA,10,10
+C1-hid,npvar_linear,DCI,CtrlNS,10,10
+C1-hid,npvar_linear,DCI,DAG-VAE,10,10
+C1-hid,npvar_linear,DCI,GCIM,10,10
+C1-hid,npvar_linear,DCI,LEAP,10,10
+C1-hid,npvar_linear,DCI,NCTRL,10,10
+C1-hid,npvar_linear,DCI,Regime-SSM,10,10
+C1-hid,npvar_linear,DCI,TDRL,10,10
+C1-hid,npvar_linear,DCI,UDA,10,10
+C1-hid,npvar_linear,MCC,CtrlNS,10,10
+C1-hid,npvar_linear,MCC,DAG-VAE,10,10
+C1-hid,npvar_linear,MCC,GCIM,10,10
+C1-hid,npvar_linear,MCC,LEAP,10,10
+C1-hid,npvar_linear,MCC,NCTRL,10,10
+C1-hid,npvar_linear,MCC,Regime-SSM,10,10
+C1-hid,npvar_linear,MCC,TDRL,10,10
+C1-hid,npvar_linear,MCC,UDA,10,10
+C1-hid,npvar_linear,MCC_Sp,CtrlNS,10,10
+C1-hid,npvar_linear,MCC_Sp,DAG-VAE,10,10
+C1-hid,npvar_linear,MCC_Sp,GCIM,10,10
+C1-hid,npvar_linear,MCC_Sp,LEAP,10,10
+C1-hid,npvar_linear,MCC_Sp,NCTRL,10,10
+C1-hid,npvar_linear,MCC_Sp,Regime-SSM,10,10
+C1-hid,npvar_linear,MCC_Sp,TDRL,10,10
+C1-hid,npvar_linear,MCC_Sp,UDA,10,10
+C1-hid,npvar_linear,R2_d,CtrlNS,10,10
+C1-hid,npvar_linear,R2_d,DAG-VAE,10,10
+C1-hid,npvar_linear,R2_d,GCIM,10,10
+C1-hid,npvar_linear,R2_d,LEAP,10,10
+C1-hid,npvar_linear,R2_d,NCTRL,10,10
+C1-hid,npvar_linear,R2_d,Regime-SSM,10,10
+C1-hid,npvar_linear,R2_d,TDRL,10,10
+C1-hid,npvar_linear,R2_d,UDA,10,10
+C1-hid,npvar_linear,R2_lin,CtrlNS,10,10
+C1-hid,npvar_linear,R2_lin,DAG-VAE,10,10
+C1-hid,npvar_linear,R2_lin,GCIM,10,10
+C1-hid,npvar_linear,R2_lin,LEAP,10,10
+C1-hid,npvar_linear,R2_lin,NCTRL,10,10
+C1-hid,npvar_linear,R2_lin,Regime-SSM,10,10
+C1-hid,npvar_linear,R2_lin,TDRL,10,10
+C1-hid,npvar_linear,R2_lin,UDA,10,10
+C1-hid,npvar_linear,R2_s,CtrlNS,10,10
+C1-hid,npvar_linear,R2_s,DAG-VAE,10,10
+C1-hid,npvar_linear,R2_s,GCIM,10,10
+C1-hid,npvar_linear,R2_s,LEAP,10,10
+C1-hid,npvar_linear,R2_s,NCTRL,10,10
+C1-hid,npvar_linear,R2_s,Regime-SSM,10,10
+C1-hid,npvar_linear,R2_s,TDRL,10,10
+C1-hid,npvar_linear,R2_s,UDA,10,10
+C1-hid,pcl,DCI,CtrlNS,10,10
+C1-hid,pcl,DCI,DAG-VAE,10,10
+C1-hid,pcl,DCI,GCIM,10,10
+C1-hid,pcl,DCI,LEAP,10,10
+C1-hid,pcl,DCI,NCTRL,10,10
+C1-hid,pcl,DCI,Regime-SSM,10,10
+C1-hid,pcl,DCI,TDRL,10,10
+C1-hid,pcl,DCI,UDA,10,10
+C1-hid,pcl,MCC,CtrlNS,10,10
+C1-hid,pcl,MCC,DAG-VAE,10,10
+C1-hid,pcl,MCC,GCIM,10,10
+C1-hid,pcl,MCC,LEAP,10,10
+C1-hid,pcl,MCC,NCTRL,10,10
+C1-hid,pcl,MCC,Regime-SSM,10,10
+C1-hid,pcl,MCC,TDRL,10,10
+C1-hid,pcl,MCC,UDA,10,10
+C1-hid,pcl,MCC_Sp,CtrlNS,10,10
+C1-hid,pcl,MCC_Sp,DAG-VAE,10,10
+C1-hid,pcl,MCC_Sp,GCIM,10,10
+C1-hid,pcl,MCC_Sp,LEAP,10,10
+C1-hid,pcl,MCC_Sp,NCTRL,10,10
+C1-hid,pcl,MCC_Sp,Regime-SSM,10,10
+C1-hid,pcl,MCC_Sp,TDRL,10,10
+C1-hid,pcl,MCC_Sp,UDA,10,10
+C1-hid,pcl,R2_d,CtrlNS,10,10
+C1-hid,pcl,R2_d,DAG-VAE,10,10
+C1-hid,pcl,R2_d,GCIM,10,10
+C1-hid,pcl,R2_d,LEAP,10,10
+C1-hid,pcl,R2_d,NCTRL,10,10
+C1-hid,pcl,R2_d,Regime-SSM,10,10
+C1-hid,pcl,R2_d,TDRL,10,10
+C1-hid,pcl,R2_d,UDA,10,10
+C1-hid,pcl,R2_lin,CtrlNS,10,10
+C1-hid,pcl,R2_lin,DAG-VAE,10,10
+C1-hid,pcl,R2_lin,GCIM,10,10
+C1-hid,pcl,R2_lin,LEAP,10,10
+C1-hid,pcl,R2_lin,NCTRL,10,10
+C1-hid,pcl,R2_lin,Regime-SSM,10,10
+C1-hid,pcl,R2_lin,TDRL,10,10
+C1-hid,pcl,R2_lin,UDA,10,10
+C1-hid,pcl,R2_s,CtrlNS,10,10
+C1-hid,pcl,R2_s,DAG-VAE,10,10
+C1-hid,pcl,R2_s,GCIM,10,10
+C1-hid,pcl,R2_s,LEAP,10,10
+C1-hid,pcl,R2_s,NCTRL,10,10
+C1-hid,pcl,R2_s,Regime-SSM,10,10
+C1-hid,pcl,R2_s,TDRL,10,10
+C1-hid,pcl,R2_s,UDA,10,10
+C1-hid,pendulum,DCI,CtrlNS,10,10
+C1-hid,pendulum,DCI,DAG-VAE,10,10
+C1-hid,pendulum,DCI,GCIM,10,10
+C1-hid,pendulum,DCI,LEAP,10,10
+C1-hid,pendulum,DCI,NCTRL,10,10
+C1-hid,pendulum,DCI,Regime-SSM,10,10
+C1-hid,pendulum,DCI,TDRL,10,10
+C1-hid,pendulum,DCI,UDA,10,10
+C1-hid,pendulum,MCC,CtrlNS,10,10
+C1-hid,pendulum,MCC,DAG-VAE,10,10
+C1-hid,pendulum,MCC,GCIM,10,10
+C1-hid,pendulum,MCC,LEAP,10,10
+C1-hid,pendulum,MCC,NCTRL,10,10
+C1-hid,pendulum,MCC,Regime-SSM,10,10
+C1-hid,pendulum,MCC,TDRL,10,10
+C1-hid,pendulum,MCC,UDA,10,10
+C1-hid,pendulum,MCC_Sp,CtrlNS,10,10
+C1-hid,pendulum,MCC_Sp,DAG-VAE,10,10
+C1-hid,pendulum,MCC_Sp,GCIM,10,10
+C1-hid,pendulum,MCC_Sp,LEAP,10,10
+C1-hid,pendulum,MCC_Sp,NCTRL,10,10
+C1-hid,pendulum,MCC_Sp,Regime-SSM,10,10
+C1-hid,pendulum,MCC_Sp,TDRL,10,10
+C1-hid,pendulum,MCC_Sp,UDA,10,10
+C1-hid,pendulum,R2_d,CtrlNS,10,10
+C1-hid,pendulum,R2_d,DAG-VAE,10,10
+C1-hid,pendulum,R2_d,GCIM,10,10
+C1-hid,pendulum,R2_d,LEAP,10,10
+C1-hid,pendulum,R2_d,NCTRL,10,10
+C1-hid,pendulum,R2_d,Regime-SSM,10,10
+C1-hid,pendulum,R2_d,TDRL,10,10
+C1-hid,pendulum,R2_d,UDA,10,10
+C1-hid,pendulum,R2_lin,CtrlNS,10,10
+C1-hid,pendulum,R2_lin,DAG-VAE,10,10
+C1-hid,pendulum,R2_lin,GCIM,10,10
+C1-hid,pendulum,R2_lin,LEAP,10,10
+C1-hid,pendulum,R2_lin,NCTRL,10,10
+C1-hid,pendulum,R2_lin,Regime-SSM,10,10
+C1-hid,pendulum,R2_lin,TDRL,10,10
+C1-hid,pendulum,R2_lin,UDA,10,10
+C1-hid,pendulum,R2_s,CtrlNS,10,10
+C1-hid,pendulum,R2_s,DAG-VAE,10,10
+C1-hid,pendulum,R2_s,GCIM,10,10
+C1-hid,pendulum,R2_s,LEAP,10,10
+C1-hid,pendulum,R2_s,NCTRL,10,10
+C1-hid,pendulum,R2_s,Regime-SSM,10,10
+C1-hid,pendulum,R2_s,TDRL,10,10
+C1-hid,pendulum,R2_s,UDA,10,10
+C1-hid,van_der_pol,DCI,CtrlNS,10,10
+C1-hid,van_der_pol,DCI,DAG-VAE,10,10
+C1-hid,van_der_pol,DCI,GCIM,10,10
+C1-hid,van_der_pol,DCI,LEAP,10,10
+C1-hid,van_der_pol,DCI,NCTRL,10,10
+C1-hid,van_der_pol,DCI,Regime-SSM,10,10
+C1-hid,van_der_pol,DCI,TDRL,10,10
+C1-hid,van_der_pol,DCI,UDA,10,10
+C1-hid,van_der_pol,MCC,CtrlNS,10,10
+C1-hid,van_der_pol,MCC,DAG-VAE,10,10
+C1-hid,van_der_pol,MCC,GCIM,10,10
+C1-hid,van_der_pol,MCC,LEAP,10,10
+C1-hid,van_der_pol,MCC,NCTRL,10,10
+C1-hid,van_der_pol,MCC,Regime-SSM,10,10
+C1-hid,van_der_pol,MCC,TDRL,10,10
+C1-hid,van_der_pol,MCC,UDA,10,10
+C1-hid,van_der_pol,MCC_Sp,CtrlNS,10,10
+C1-hid,van_der_pol,MCC_Sp,DAG-VAE,10,10
+C1-hid,van_der_pol,MCC_Sp,GCIM,10,10
+C1-hid,van_der_pol,MCC_Sp,LEAP,10,10
+C1-hid,van_der_pol,MCC_Sp,NCTRL,10,10
+C1-hid,van_der_pol,MCC_Sp,Regime-SSM,10,10
+C1-hid,van_der_pol,MCC_Sp,TDRL,10,10
+C1-hid,van_der_pol,MCC_Sp,UDA,10,10
+C1-hid,van_der_pol,R2_d,CtrlNS,10,10
+C1-hid,van_der_pol,R2_d,DAG-VAE,10,10
+C1-hid,van_der_pol,R2_d,GCIM,10,10
+C1-hid,van_der_pol,R2_d,LEAP,10,10
+C1-hid,van_der_pol,R2_d,NCTRL,10,10
+C1-hid,van_der_pol,R2_d,Regime-SSM,10,10
+C1-hid,van_der_pol,R2_d,TDRL,10,10
+C1-hid,van_der_pol,R2_d,UDA,10,10
+C1-hid,van_der_pol,R2_lin,CtrlNS,10,10
+C1-hid,van_der_pol,R2_lin,DAG-VAE,10,10
+C1-hid,van_der_pol,R2_lin,GCIM,10,10
+C1-hid,van_der_pol,R2_lin,LEAP,10,10
+C1-hid,van_der_pol,R2_lin,NCTRL,10,10
+C1-hid,van_der_pol,R2_lin,Regime-SSM,10,10
+C1-hid,van_der_pol,R2_lin,TDRL,10,10
+C1-hid,van_der_pol,R2_lin,UDA,10,10
+C1-hid,van_der_pol,R2_s,CtrlNS,10,10
+C1-hid,van_der_pol,R2_s,DAG-VAE,10,10
+C1-hid,van_der_pol,R2_s,GCIM,10,10
+C1-hid,van_der_pol,R2_s,LEAP,10,10
+C1-hid,van_der_pol,R2_s,NCTRL,10,10
+C1-hid,van_der_pol,R2_s,Regime-SSM,10,10
+C1-hid,van_der_pol,R2_s,TDRL,10,10
+C1-hid,van_der_pol,R2_s,UDA,10,10
+C1-hid,voronoi,DCI,CtrlNS,10,10
+C1-hid,voronoi,DCI,DAG-VAE,10,10
+C1-hid,voronoi,DCI,GCIM,10,10
+C1-hid,voronoi,DCI,LEAP,10,10
+C1-hid,voronoi,DCI,NCTRL,10,10
+C1-hid,voronoi,DCI,Regime-SSM,10,10
+C1-hid,voronoi,DCI,TDRL,10,10
+C1-hid,voronoi,DCI,UDA,10,10
+C1-hid,voronoi,MCC,CtrlNS,10,10
+C1-hid,voronoi,MCC,DAG-VAE,10,10
+C1-hid,voronoi,MCC,GCIM,10,10
+C1-hid,voronoi,MCC,LEAP,10,10
+C1-hid,voronoi,MCC,NCTRL,10,10
+C1-hid,voronoi,MCC,Regime-SSM,10,10
+C1-hid,voronoi,MCC,TDRL,10,10
+C1-hid,voronoi,MCC,UDA,10,10
+C1-hid,voronoi,MCC_Sp,CtrlNS,10,10
+C1-hid,voronoi,MCC_Sp,DAG-VAE,10,10
+C1-hid,voronoi,MCC_Sp,GCIM,10,10
+C1-hid,voronoi,MCC_Sp,LEAP,10,10
+C1-hid,voronoi,MCC_Sp,NCTRL,10,10
+C1-hid,voronoi,MCC_Sp,Regime-SSM,10,10
+C1-hid,voronoi,MCC_Sp,TDRL,10,10
+C1-hid,voronoi,MCC_Sp,UDA,10,10
+C1-hid,voronoi,R2_d,CtrlNS,10,10
+C1-hid,voronoi,R2_d,DAG-VAE,10,10
+C1-hid,voronoi,R2_d,GCIM,10,10
+C1-hid,voronoi,R2_d,LEAP,10,10
+C1-hid,voronoi,R2_d,NCTRL,10,10
+C1-hid,voronoi,R2_d,Regime-SSM,10,10
+C1-hid,voronoi,R2_d,TDRL,10,10
+C1-hid,voronoi,R2_d,UDA,10,10
+C1-hid,voronoi,R2_lin,CtrlNS,10,10
+C1-hid,voronoi,R2_lin,DAG-VAE,10,10
+C1-hid,voronoi,R2_lin,GCIM,10,10
+C1-hid,voronoi,R2_lin,LEAP,10,10
+C1-hid,voronoi,R2_lin,NCTRL,10,10
+C1-hid,voronoi,R2_lin,Regime-SSM,10,10
+C1-hid,voronoi,R2_lin,TDRL,10,10
+C1-hid,voronoi,R2_lin,UDA,10,10
+C1-hid,voronoi,R2_s,CtrlNS,10,10
+C1-hid,voronoi,R2_s,DAG-VAE,10,10
+C1-hid,voronoi,R2_s,GCIM,10,10
+C1-hid,voronoi,R2_s,LEAP,10,10
+C1-hid,voronoi,R2_s,NCTRL,10,10
+C1-hid,voronoi,R2_s,Regime-SSM,10,10
+C1-hid,voronoi,R2_s,TDRL,10,10
+C1-hid,voronoi,R2_s,UDA,10,10
+C2,caring_rank_deficient,DCI,CaRiNG,10,10
+C2,caring_rank_deficient,DCI,DCL,10,10
+C2,caring_rank_deficient,DCI,SNICA,10,10
+C2,caring_rank_deficient,MCC,CaRiNG,10,10
+C2,caring_rank_deficient,MCC,DCL,10,10
+C2,caring_rank_deficient,MCC,SNICA,10,10
+C2,caring_rank_deficient,MCC_Sp,CaRiNG,10,10
+C2,caring_rank_deficient,MCC_Sp,DCL,10,10
+C2,caring_rank_deficient,MCC_Sp,SNICA,10,10
+C2,caring_rank_deficient,R2_d,CaRiNG,10,10
+C2,caring_rank_deficient,R2_d,DCL,10,10
+C2,caring_rank_deficient,R2_d,SNICA,10,10
+C2,caring_rank_deficient,R2_lin,CaRiNG,10,10
+C2,caring_rank_deficient,R2_lin,DCL,10,10
+C2,caring_rank_deficient,R2_lin,SNICA,10,10
+C2,dcl_slds,DCI,DCL,10,10
+C2,dcl_slds,MCC,DCL,10,10
+C2,dcl_slds,MCC_Sp,DCL,10,10
+C2,dcl_slds,R2_d,DCL,10,10
+C2,dcl_slds,R2_lin,DCL,10,10
+C2,nonlinear_mixing_suite,DCI,DCL,10,10
+C2,nonlinear_mixing_suite,DCI,SNICA,10,10
+C2,nonlinear_mixing_suite,MCC,DCL,10,10
+C2,nonlinear_mixing_suite,MCC,SNICA,10,10
+C2,nonlinear_mixing_suite,MCC_Sp,DCL,10,10
+C2,nonlinear_mixing_suite,MCC_Sp,SNICA,10,10
+C2,nonlinear_mixing_suite,R2_d,DCL,10,10
+C2,nonlinear_mixing_suite,R2_d,SNICA,10,10
+C2,nonlinear_mixing_suite,R2_lin,DCL,10,10
+C2,nonlinear_mixing_suite,R2_lin,SNICA,10,10
+C2,rank_deficient_hetero,DCI,CaRiNG,10,10
+C2,rank_deficient_hetero,DCI,DCL,10,10
+C2,rank_deficient_hetero,DCI,SNICA,10,10
+C2,rank_deficient_hetero,MCC,CaRiNG,10,10
+C2,rank_deficient_hetero,MCC,DCL,10,10
+C2,rank_deficient_hetero,MCC,SNICA,10,10
+C2,rank_deficient_hetero,MCC_Sp,CaRiNG,10,10
+C2,rank_deficient_hetero,MCC_Sp,DCL,10,10
+C2,rank_deficient_hetero,MCC_Sp,SNICA,10,10
+C2,rank_deficient_hetero,R2_d,CaRiNG,10,10
+C2,rank_deficient_hetero,R2_d,DCL,10,10
+C2,rank_deficient_hetero,R2_d,SNICA,10,10
+C2,rank_deficient_hetero,R2_lin,CaRiNG,10,10
+C2,rank_deficient_hetero,R2_lin,DCL,10,10
+C2,rank_deficient_hetero,R2_lin,SNICA,10,10
+C2,rank_deficient_linear,DCI,CaRiNG,10,10
+C2,rank_deficient_linear,DCI,DCL,10,10
+C2,rank_deficient_linear,DCI,SNICA,10,10
+C2,rank_deficient_linear,MCC,CaRiNG,10,10
+C2,rank_deficient_linear,MCC,DCL,10,10
+C2,rank_deficient_linear,MCC,SNICA,10,10
+C2,rank_deficient_linear,MCC_Sp,CaRiNG,10,10
+C2,rank_deficient_linear,MCC_Sp,DCL,10,10
+C2,rank_deficient_linear,MCC_Sp,SNICA,10,10
+C2,rank_deficient_linear,R2_d,CaRiNG,10,10
+C2,rank_deficient_linear,R2_d,DCL,10,10
+C2,rank_deficient_linear,R2_d,SNICA,10,10
+C2,rank_deficient_linear,R2_lin,CaRiNG,10,10
+C2,rank_deficient_linear,R2_lin,DCL,10,10
+C2,rank_deficient_linear,R2_lin,SNICA,10,10
+C2,rank_deficient_masked,DCI,CaRiNG,10,10
+C2,rank_deficient_masked,DCI,DCL,10,10
+C2,rank_deficient_masked,DCI,SNICA,10,10
+C2,rank_deficient_masked,MCC,CaRiNG,10,10
+C2,rank_deficient_masked,MCC,DCL,10,10
+C2,rank_deficient_masked,MCC,SNICA,10,10
+C2,rank_deficient_masked,MCC_Sp,CaRiNG,10,10
+C2,rank_deficient_masked,MCC_Sp,DCL,10,10
+C2,rank_deficient_masked,MCC_Sp,SNICA,10,10
+C2,rank_deficient_masked,R2_d,CaRiNG,10,10
+C2,rank_deficient_masked,R2_d,DCL,10,10
+C2,rank_deficient_masked,R2_d,SNICA,10,10
+C2,rank_deficient_masked,R2_lin,CaRiNG,10,10
+C2,rank_deficient_masked,R2_lin,DCL,10,10
+C2,rank_deficient_masked,R2_lin,SNICA,10,10
+C2,rank_deficient_nonlinear,DCI,CaRiNG,10,10
+C2,rank_deficient_nonlinear,DCI,DCL,10,10
+C2,rank_deficient_nonlinear,DCI,SNICA,10,10
+C2,rank_deficient_nonlinear,MCC,CaRiNG,10,10
+C2,rank_deficient_nonlinear,MCC,DCL,10,10
+C2,rank_deficient_nonlinear,MCC,SNICA,10,10
+C2,rank_deficient_nonlinear,MCC_Sp,CaRiNG,10,10
+C2,rank_deficient_nonlinear,MCC_Sp,DCL,10,10
+C2,rank_deficient_nonlinear,MCC_Sp,SNICA,10,10
+C2,rank_deficient_nonlinear,R2_d,CaRiNG,10,10
+C2,rank_deficient_nonlinear,R2_d,DCL,10,10
+C2,rank_deficient_nonlinear,R2_d,SNICA,10,10
+C2,rank_deficient_nonlinear,R2_lin,CaRiNG,10,10
+C2,rank_deficient_nonlinear,R2_lin,DCL,10,10
+C2,rank_deficient_nonlinear,R2_lin,SNICA,10,10
+C2,rank_deficient_overcomplete,DCI,CaRiNG,10,10
+C2,rank_deficient_overcomplete,DCI,DCL,10,10
+C2,rank_deficient_overcomplete,DCI,SNICA,10,10
+C2,rank_deficient_overcomplete,MCC,CaRiNG,10,10
+C2,rank_deficient_overcomplete,MCC,DCL,10,10
+C2,rank_deficient_overcomplete,MCC,SNICA,10,10
+C2,rank_deficient_overcomplete,MCC_Sp,CaRiNG,10,10
+C2,rank_deficient_overcomplete,MCC_Sp,DCL,10,10
+C2,rank_deficient_overcomplete,MCC_Sp,SNICA,10,10
+C2,rank_deficient_overcomplete,R2_d,CaRiNG,10,10
+C2,rank_deficient_overcomplete,R2_d,DCL,10,10
+C2,rank_deficient_overcomplete,R2_d,SNICA,10,10
+C2,rank_deficient_overcomplete,R2_lin,CaRiNG,10,10
+C2,rank_deficient_overcomplete,R2_lin,DCL,10,10
+C2,rank_deficient_overcomplete,R2_lin,SNICA,10,10
+C2,square_nonstationary_ar1,DCI,DCL,10,10
+C2,square_nonstationary_ar1,DCI,SNICA,10,10
+C2,square_nonstationary_ar1,MCC,DCL,10,10
+C2,square_nonstationary_ar1,MCC,SNICA,10,10
+C2,square_nonstationary_ar1,MCC_Sp,DCL,10,10
+C2,square_nonstationary_ar1,MCC_Sp,SNICA,10,10
+C2,square_nonstationary_ar1,R2_d,DCL,10,10
+C2,square_nonstationary_ar1,R2_d,SNICA,10,10
+C2,square_nonstationary_ar1,R2_lin,DCL,10,10
+C2,square_nonstationary_ar1,R2_lin,SNICA,10,10
+C2,square_nonstationary_heavy,DCI,DCL,10,10
+C2,square_nonstationary_heavy,DCI,SNICA,10,10
+C2,square_nonstationary_heavy,MCC,DCL,10,10
+C2,square_nonstationary_heavy,MCC,SNICA,10,10
+C2,square_nonstationary_heavy,MCC_Sp,DCL,10,10
+C2,square_nonstationary_heavy,MCC_Sp,SNICA,10,10
+C2,square_nonstationary_heavy,R2_d,DCL,10,10
+C2,square_nonstationary_heavy,R2_d,SNICA,10,10
+C2,square_nonstationary_heavy,R2_lin,DCL,10,10
+C2,square_nonstationary_heavy,R2_lin,SNICA,10,10
+C2,square_nonstationary_hetero,DCI,DCL,10,10
+C2,square_nonstationary_hetero,DCI,SNICA,10,10
+C2,square_nonstationary_hetero,MCC,DCL,10,10
+C2,square_nonstationary_hetero,MCC,SNICA,10,10
+C2,square_nonstationary_hetero,MCC_Sp,DCL,10,10
+C2,square_nonstationary_hetero,MCC_Sp,SNICA,10,10
+C2,square_nonstationary_hetero,R2_d,DCL,10,10
+C2,square_nonstationary_hetero,R2_d,SNICA,10,10
+C2,square_nonstationary_hetero,R2_lin,DCL,10,10
+C2,square_nonstationary_hetero,R2_lin,SNICA,10,10
+C2,square_nonstationary_sparse,DCI,DCL,10,10
+C2,square_nonstationary_sparse,DCI,SNICA,10,10
+C2,square_nonstationary_sparse,MCC,DCL,10,10
+C2,square_nonstationary_sparse,MCC,SNICA,10,10
+C2,square_nonstationary_sparse,MCC_Sp,DCL,10,10
+C2,square_nonstationary_sparse,MCC_Sp,SNICA,10,10
+C2,square_nonstationary_sparse,R2_d,DCL,10,10
+C2,square_nonstationary_sparse,R2_d,SNICA,10,10
+C2,square_nonstationary_sparse,R2_lin,DCL,10,10
+C2,square_nonstationary_sparse,R2_lin,SNICA,10,10
+C2,square_nonstationary_switch,DCI,DCL,10,10
+C2,square_nonstationary_switch,DCI,SNICA,10,10
+C2,square_nonstationary_switch,MCC,DCL,10,10
+C2,square_nonstationary_switch,MCC,SNICA,10,10
+C2,square_nonstationary_switch,MCC_Sp,DCL,10,10
+C2,square_nonstationary_switch,MCC_Sp,SNICA,10,10
+C2,square_nonstationary_switch,R2_d,DCL,10,10
+C2,square_nonstationary_switch,R2_d,SNICA,10,10
+C2,square_nonstationary_switch,R2_lin,DCL,10,10
+C2,square_nonstationary_switch,R2_lin,SNICA,10,10
+C3,cartpole,DCI,CaDRe,10,10
+C3,cartpole,DCI,Diff. causal discovery,10,10
+C3,cartpole,DCI,IDOL,10,10
+C3,cartpole,DCI,MOSAIC,10,10
+C3,cartpole,MCC,CaDRe,10,10
+C3,cartpole,MCC,Diff. causal discovery,10,10
+C3,cartpole,MCC,IDOL,10,10
+C3,cartpole,MCC,MOSAIC,10,10
+C3,cartpole,MCC_Sp,CaDRe,10,10
+C3,cartpole,MCC_Sp,Diff. causal discovery,10,10
+C3,cartpole,MCC_Sp,IDOL,10,10
+C3,cartpole,MCC_Sp,MOSAIC,10,10
+C3,cartpole,R2_d,CaDRe,10,10
+C3,cartpole,R2_d,Diff. causal discovery,10,10
+C3,cartpole,R2_d,IDOL,10,10
+C3,cartpole,R2_d,MOSAIC,10,10
+C3,cartpole,R2_lin,CaDRe,10,10
+C3,cartpole,R2_lin,Diff. causal discovery,10,10
+C3,cartpole,R2_lin,IDOL,10,10
+C3,cartpole,R2_lin,MOSAIC,10,10
+C3,cartpole,R2_s,CaDRe,10,10
+C3,cartpole,R2_s,Diff. causal discovery,10,10
+C3,cartpole,R2_s,IDOL,10,10
+C3,cartpole,R2_s,MOSAIC,10,10
+C3,causal3d,AUPRC,CaDRe,10,10
+C3,causal3d,AUPRC,Diff. causal discovery,10,10
+C3,causal3d,AUPRC,IDOL,10,10
+C3,causal3d,Coeff_error,CaDRe,10,10
+C3,causal3d,Coeff_error,Diff. causal discovery,10,10
+C3,causal3d,Coeff_error,IDOL,10,10
+C3,causal3d,F1,CaDRe,10,10
+C3,causal3d,F1,Diff. causal discovery,10,10
+C3,causal3d,F1,IDOL,10,10
+C3,causal3d,SHD,CaDRe,10,10
+C3,causal3d,SHD,Diff. causal discovery,10,10
+C3,causal3d,SHD,IDOL,10,10
+C3,causal3d,Support@k,MOSAIC,10,10
+C3,causal3d,Support_density,MOSAIC,10,10
+C3,child,DCI,CaDRe,10,10
+C3,child,DCI,Diff. causal discovery,10,10
+C3,child,DCI,IDOL,10,10
+C3,child,DCI,MOSAIC,10,10
+C3,child,MCC,CaDRe,10,10
+C3,child,MCC,Diff. causal discovery,10,10
+C3,child,MCC,IDOL,10,10
+C3,child,MCC,MOSAIC,10,10
+C3,child,MCC_Sp,CaDRe,10,10
+C3,child,MCC_Sp,Diff. causal discovery,10,10
+C3,child,MCC_Sp,IDOL,10,10
+C3,child,MCC_Sp,MOSAIC,10,10
+C3,child,R2_d,CaDRe,10,10
+C3,child,R2_d,Diff. causal discovery,10,10
+C3,child,R2_d,IDOL,10,10
+C3,child,R2_d,MOSAIC,10,10
+C3,child,R2_lin,CaDRe,10,10
+C3,child,R2_lin,Diff. causal discovery,10,10
+C3,child,R2_lin,IDOL,10,10
+C3,child,R2_lin,MOSAIC,10,10
+C3,child,R2_s,CaDRe,10,10
+C3,child,R2_s,Diff. causal discovery,10,10
+C3,child,R2_s,IDOL,10,10
+C3,child,R2_s,MOSAIC,10,10
+C3,chua,DCI,CaDRe,10,10
+C3,chua,DCI,Diff. causal discovery,10,10
+C3,chua,DCI,IDOL,10,10
+C3,chua,DCI,MOSAIC,10,10
+C3,chua,MCC,CaDRe,10,10
+C3,chua,MCC,Diff. causal discovery,10,10
+C3,chua,MCC,IDOL,10,10
+C3,chua,MCC,MOSAIC,10,10
+C3,chua,MCC_Sp,CaDRe,10,10
+C3,chua,MCC_Sp,Diff. causal discovery,10,10
+C3,chua,MCC_Sp,IDOL,10,10
+C3,chua,MCC_Sp,MOSAIC,10,10
+C3,chua,R2_d,CaDRe,10,10
+C3,chua,R2_d,Diff. causal discovery,10,10
+C3,chua,R2_d,IDOL,10,10
+C3,chua,R2_d,MOSAIC,10,10
+C3,chua,R2_lin,CaDRe,10,10
+C3,chua,R2_lin,Diff. causal discovery,10,10
+C3,chua,R2_lin,IDOL,10,10
+C3,chua,R2_lin,MOSAIC,10,10
+C3,chua,R2_s,CaDRe,10,10
+C3,chua,R2_s,Diff. causal discovery,10,10
+C3,chua,R2_s,IDOL,10,10
+C3,chua,R2_s,MOSAIC,10,10
+C3,duffing,DCI,CaDRe,10,10
+C3,duffing,DCI,Diff. causal discovery,10,10
+C3,duffing,DCI,IDOL,10,10
+C3,duffing,DCI,MOSAIC,10,10
+C3,duffing,MCC,CaDRe,10,10
+C3,duffing,MCC,Diff. causal discovery,10,10
+C3,duffing,MCC,IDOL,10,10
+C3,duffing,MCC,MOSAIC,10,10
+C3,duffing,MCC_Sp,CaDRe,10,10
+C3,duffing,MCC_Sp,Diff. causal discovery,10,10
+C3,duffing,MCC_Sp,IDOL,10,10
+C3,duffing,MCC_Sp,MOSAIC,10,10
+C3,duffing,R2_d,CaDRe,10,10
+C3,duffing,R2_d,Diff. causal discovery,10,10
+C3,duffing,R2_d,IDOL,10,10
+C3,duffing,R2_d,MOSAIC,10,10
+C3,duffing,R2_lin,CaDRe,10,10
+C3,duffing,R2_lin,Diff. causal discovery,10,10
+C3,duffing,R2_lin,IDOL,10,10
+C3,duffing,R2_lin,MOSAIC,10,10
+C3,duffing,R2_s,CaDRe,10,10
+C3,duffing,R2_s,Diff. causal discovery,10,10
+C3,duffing,R2_s,IDOL,10,10
+C3,duffing,R2_s,MOSAIC,10,10
+C3,fhn_ring6,AUPRC,CaDRe,10,10
+C3,fhn_ring6,AUPRC,Diff. causal discovery,10,10
+C3,fhn_ring6,AUPRC,IDOL,10,10
+C3,fhn_ring6,Coeff_error,CaDRe,10,10
+C3,fhn_ring6,Coeff_error,Diff. causal discovery,10,10
+C3,fhn_ring6,Coeff_error,IDOL,10,10
+C3,fhn_ring6,F1,CaDRe,10,10
+C3,fhn_ring6,F1,Diff. causal discovery,10,10
+C3,fhn_ring6,F1,IDOL,10,10
+C3,fhn_ring6,SHD,CaDRe,10,10
+C3,fhn_ring6,SHD,Diff. causal discovery,10,10
+C3,fhn_ring6,SHD,IDOL,10,10
+C3,fhn_ring6,Support@k,MOSAIC,10,10
+C3,fhn_ring6,Support_density,MOSAIC,10,10
+C3,fitzhugh_nagumo,DCI,CaDRe,10,10
+C3,fitzhugh_nagumo,DCI,Diff. causal discovery,10,10
+C3,fitzhugh_nagumo,DCI,IDOL,10,10
+C3,fitzhugh_nagumo,DCI,MOSAIC,10,10
+C3,fitzhugh_nagumo,MCC,CaDRe,10,10
+C3,fitzhugh_nagumo,MCC,Diff. causal discovery,10,10
+C3,fitzhugh_nagumo,MCC,IDOL,10,10
+C3,fitzhugh_nagumo,MCC,MOSAIC,10,10
+C3,fitzhugh_nagumo,MCC_Sp,CaDRe,10,10
+C3,fitzhugh_nagumo,MCC_Sp,Diff. causal discovery,10,10
+C3,fitzhugh_nagumo,MCC_Sp,IDOL,10,10
+C3,fitzhugh_nagumo,MCC_Sp,MOSAIC,10,10
+C3,fitzhugh_nagumo,R2_d,CaDRe,10,10
+C3,fitzhugh_nagumo,R2_d,Diff. causal discovery,10,10
+C3,fitzhugh_nagumo,R2_d,IDOL,10,10
+C3,fitzhugh_nagumo,R2_d,MOSAIC,10,10
+C3,fitzhugh_nagumo,R2_lin,CaDRe,10,10
+C3,fitzhugh_nagumo,R2_lin,Diff. causal discovery,10,10
+C3,fitzhugh_nagumo,R2_lin,IDOL,10,10
+C3,fitzhugh_nagumo,R2_lin,MOSAIC,10,10
+C3,fitzhugh_nagumo,R2_s,CaDRe,10,10
+C3,fitzhugh_nagumo,R2_s,Diff. causal discovery,10,10
+C3,fitzhugh_nagumo,R2_s,IDOL,10,10
+C3,fitzhugh_nagumo,R2_s,MOSAIC,10,10
+C3,kuramoto,DCI,CaDRe,10,10
+C3,kuramoto,DCI,Diff. causal discovery,10,10
+C3,kuramoto,DCI,IDOL,10,10
+C3,kuramoto,DCI,MOSAIC,10,10
+C3,kuramoto,MCC,CaDRe,10,10
+C3,kuramoto,MCC,Diff. causal discovery,10,10
+C3,kuramoto,MCC,IDOL,10,10
+C3,kuramoto,MCC,MOSAIC,10,10
+C3,kuramoto,MCC_Sp,CaDRe,10,10
+C3,kuramoto,MCC_Sp,Diff. causal discovery,10,10
+C3,kuramoto,MCC_Sp,IDOL,10,10
+C3,kuramoto,MCC_Sp,MOSAIC,10,10
+C3,kuramoto,R2_d,CaDRe,10,10
+C3,kuramoto,R2_d,Diff. causal discovery,10,10
+C3,kuramoto,R2_d,IDOL,10,10
+C3,kuramoto,R2_d,MOSAIC,10,10
+C3,kuramoto,R2_lin,CaDRe,10,10
+C3,kuramoto,R2_lin,Diff. causal discovery,10,10
+C3,kuramoto,R2_lin,IDOL,10,10
+C3,kuramoto,R2_lin,MOSAIC,10,10
+C3,kuramoto,R2_s,CaDRe,10,10
+C3,kuramoto,R2_s,Diff. causal discovery,10,10
+C3,kuramoto,R2_s,IDOL,10,10
+C3,kuramoto,R2_s,MOSAIC,10,10
+C3,lorenz,DCI,CaDRe,10,10
+C3,lorenz,DCI,Diff. causal discovery,10,10
+C3,lorenz,DCI,IDOL,10,10
+C3,lorenz,DCI,MOSAIC,10,10
+C3,lorenz,MCC,CaDRe,10,10
+C3,lorenz,MCC,Diff. causal discovery,10,10
+C3,lorenz,MCC,IDOL,10,10
+C3,lorenz,MCC,MOSAIC,10,10
+C3,lorenz,MCC_Sp,CaDRe,10,10
+C3,lorenz,MCC_Sp,Diff. causal discovery,10,10
+C3,lorenz,MCC_Sp,IDOL,10,10
+C3,lorenz,MCC_Sp,MOSAIC,10,10
+C3,lorenz,R2_d,CaDRe,10,10
+C3,lorenz,R2_d,Diff. causal discovery,10,10
+C3,lorenz,R2_d,IDOL,10,10
+C3,lorenz,R2_d,MOSAIC,10,10
+C3,lorenz,R2_lin,CaDRe,10,10
+C3,lorenz,R2_lin,Diff. causal discovery,10,10
+C3,lorenz,R2_lin,IDOL,10,10
+C3,lorenz,R2_lin,MOSAIC,10,10
+C3,lorenz,R2_s,CaDRe,10,10
+C3,lorenz,R2_s,Diff. causal discovery,10,10
+C3,lorenz,R2_s,IDOL,10,10
+C3,lorenz,R2_s,MOSAIC,10,10
+C3,lorenz96,DCI,CaDRe,10,10
+C3,lorenz96,DCI,Diff. causal discovery,10,10
+C3,lorenz96,DCI,IDOL,10,10
+C3,lorenz96,DCI,MOSAIC,10,10
+C3,lorenz96,MCC,CaDRe,10,10
+C3,lorenz96,MCC,Diff. causal discovery,10,10
+C3,lorenz96,MCC,IDOL,10,10
+C3,lorenz96,MCC,MOSAIC,10,10
+C3,lorenz96,MCC_Sp,CaDRe,10,10
+C3,lorenz96,MCC_Sp,Diff. causal discovery,10,10
+C3,lorenz96,MCC_Sp,IDOL,10,10
+C3,lorenz96,MCC_Sp,MOSAIC,10,10
+C3,lorenz96,R2_d,CaDRe,10,10
+C3,lorenz96,R2_d,Diff. causal discovery,10,10
+C3,lorenz96,R2_d,IDOL,10,10
+C3,lorenz96,R2_d,MOSAIC,10,10
+C3,lorenz96,R2_lin,CaDRe,10,10
+C3,lorenz96,R2_lin,Diff. causal discovery,10,10
+C3,lorenz96,R2_lin,IDOL,10,10
+C3,lorenz96,R2_lin,MOSAIC,10,10
+C3,lorenz96,R2_s,CaDRe,10,10
+C3,lorenz96,R2_s,Diff. causal discovery,10,10
+C3,lorenz96,R2_s,IDOL,10,10
+C3,lorenz96,R2_s,MOSAIC,10,10
+C3,lorenz96_ring6,AUPRC,CaDRe,10,10
+C3,lorenz96_ring6,AUPRC,Diff. causal discovery,10,10
+C3,lorenz96_ring6,AUPRC,IDOL,10,10
+C3,lorenz96_ring6,Coeff_error,CaDRe,10,10
+C3,lorenz96_ring6,Coeff_error,Diff. causal discovery,10,10
+C3,lorenz96_ring6,Coeff_error,IDOL,10,10
+C3,lorenz96_ring6,F1,CaDRe,10,10
+C3,lorenz96_ring6,F1,Diff. causal discovery,10,10
+C3,lorenz96_ring6,F1,IDOL,10,10
+C3,lorenz96_ring6,SHD,CaDRe,10,10
+C3,lorenz96_ring6,SHD,Diff. causal discovery,10,10
+C3,lorenz96_ring6,SHD,IDOL,10,10
+C3,lorenz96_ring6,Support@k,MOSAIC,10,10
+C3,lorenz96_ring6,Support_density,MOSAIC,10,10
+C3,lotka_volterra,DCI,CaDRe,10,10
+C3,lotka_volterra,DCI,Diff. causal discovery,10,10
+C3,lotka_volterra,DCI,IDOL,10,10
+C3,lotka_volterra,DCI,MOSAIC,10,10
+C3,lotka_volterra,MCC,CaDRe,10,10
+C3,lotka_volterra,MCC,Diff. causal discovery,10,10
+C3,lotka_volterra,MCC,IDOL,10,10
+C3,lotka_volterra,MCC,MOSAIC,10,10
+C3,lotka_volterra,MCC_Sp,CaDRe,10,10
+C3,lotka_volterra,MCC_Sp,Diff. causal discovery,10,10
+C3,lotka_volterra,MCC_Sp,IDOL,10,10
+C3,lotka_volterra,MCC_Sp,MOSAIC,10,10
+C3,lotka_volterra,R2_d,CaDRe,10,10
+C3,lotka_volterra,R2_d,Diff. causal discovery,10,10
+C3,lotka_volterra,R2_d,IDOL,10,10
+C3,lotka_volterra,R2_d,MOSAIC,10,10
+C3,lotka_volterra,R2_lin,CaDRe,10,10
+C3,lotka_volterra,R2_lin,Diff. causal discovery,10,10
+C3,lotka_volterra,R2_lin,IDOL,10,10
+C3,lotka_volterra,R2_lin,MOSAIC,10,10
+C3,lotka_volterra,R2_s,CaDRe,10,10
+C3,lotka_volterra,R2_s,Diff. causal discovery,10,10
+C3,lotka_volterra,R2_s,IDOL,10,10
+C3,lotka_volterra,R2_s,MOSAIC,10,10
+C3,mountain_car,DCI,CaDRe,10,10
+C3,mountain_car,DCI,Diff. causal discovery,10,10
+C3,mountain_car,DCI,IDOL,10,10
+C3,mountain_car,DCI,MOSAIC,10,10
+C3,mountain_car,MCC,CaDRe,10,10
+C3,mountain_car,MCC,Diff. causal discovery,10,10
+C3,mountain_car,MCC,IDOL,10,10
+C3,mountain_car,MCC,MOSAIC,10,10
+C3,mountain_car,MCC_Sp,CaDRe,10,10
+C3,mountain_car,MCC_Sp,Diff. causal discovery,10,10
+C3,mountain_car,MCC_Sp,IDOL,10,10
+C3,mountain_car,MCC_Sp,MOSAIC,10,10
+C3,mountain_car,R2_d,CaDRe,10,10
+C3,mountain_car,R2_d,Diff. causal discovery,10,10
+C3,mountain_car,R2_d,IDOL,10,10
+C3,mountain_car,R2_d,MOSAIC,10,10
+C3,mountain_car,R2_lin,CaDRe,10,10
+C3,mountain_car,R2_lin,Diff. causal discovery,10,10
+C3,mountain_car,R2_lin,IDOL,10,10
+C3,mountain_car,R2_lin,MOSAIC,10,10
+C3,mountain_car,R2_s,CaDRe,10,10
+C3,mountain_car,R2_s,Diff. causal discovery,10,10
+C3,mountain_car,R2_s,IDOL,10,10
+C3,mountain_car,R2_s,MOSAIC,10,10
+C3,npvar,AUPRC,CaDRe,10,10
+C3,npvar,AUPRC,Diff. causal discovery,10,10
+C3,npvar,AUPRC,IDOL,10,10
+C3,npvar,Coeff_error,CaDRe,10,10
+C3,npvar,Coeff_error,Diff. causal discovery,10,10
+C3,npvar,Coeff_error,IDOL,10,10
+C3,npvar,F1,CaDRe,10,10
+C3,npvar,F1,Diff. causal discovery,10,10
+C3,npvar,F1,IDOL,10,10
+C3,npvar,SHD,CaDRe,10,10
+C3,npvar,SHD,Diff. causal discovery,10,10
+C3,npvar,SHD,IDOL,10,10
+C3,npvar,Support@k,MOSAIC,10,10
+C3,npvar,Support_density,MOSAIC,10,10
+C3,npvar_hard,AUPRC,CaDRe,10,10
+C3,npvar_hard,AUPRC,Diff. causal discovery,10,10
+C3,npvar_hard,AUPRC,IDOL,10,10
+C3,npvar_hard,Coeff_error,CaDRe,10,10
+C3,npvar_hard,Coeff_error,Diff. causal discovery,10,10
+C3,npvar_hard,Coeff_error,IDOL,10,10
+C3,npvar_hard,F1,CaDRe,10,10
+C3,npvar_hard,F1,Diff. causal discovery,10,10
+C3,npvar_hard,F1,IDOL,10,10
+C3,npvar_hard,SHD,CaDRe,10,10
+C3,npvar_hard,SHD,Diff. causal discovery,10,10
+C3,npvar_hard,SHD,IDOL,10,10
+C3,npvar_hard,Support@k,MOSAIC,10,10
+C3,npvar_hard,Support_density,MOSAIC,10,10
+C3,npvar_linear,AUPRC,CaDRe,10,10
+C3,npvar_linear,AUPRC,Diff. causal discovery,10,10
+C3,npvar_linear,AUPRC,IDOL,10,10
+C3,npvar_linear,Coeff_error,CaDRe,10,10
+C3,npvar_linear,Coeff_error,Diff. causal discovery,10,10
+C3,npvar_linear,Coeff_error,IDOL,10,10
+C3,npvar_linear,F1,CaDRe,10,10
+C3,npvar_linear,F1,Diff. causal discovery,10,10
+C3,npvar_linear,F1,IDOL,10,10
+C3,npvar_linear,SHD,CaDRe,10,10
+C3,npvar_linear,SHD,Diff. causal discovery,10,10
+C3,npvar_linear,SHD,IDOL,10,10
+C3,npvar_linear,Support@k,MOSAIC,10,10
+C3,npvar_linear,Support_density,MOSAIC,10,10
+C3,pcl,DCI,CaDRe,10,10
+C3,pcl,DCI,Diff. causal discovery,10,10
+C3,pcl,DCI,IDOL,10,10
+C3,pcl,DCI,MOSAIC,10,10
+C3,pcl,MCC,CaDRe,10,10
+C3,pcl,MCC,Diff. causal discovery,10,10
+C3,pcl,MCC,IDOL,10,10
+C3,pcl,MCC,MOSAIC,10,10
+C3,pcl,MCC_Sp,CaDRe,10,10
+C3,pcl,MCC_Sp,Diff. causal discovery,10,10
+C3,pcl,MCC_Sp,IDOL,10,10
+C3,pcl,MCC_Sp,MOSAIC,10,10
+C3,pcl,R2_d,CaDRe,10,10
+C3,pcl,R2_d,Diff. causal discovery,10,10
+C3,pcl,R2_d,IDOL,10,10
+C3,pcl,R2_d,MOSAIC,10,10
+C3,pcl,R2_lin,CaDRe,10,10
+C3,pcl,R2_lin,Diff. causal discovery,10,10
+C3,pcl,R2_lin,IDOL,10,10
+C3,pcl,R2_lin,MOSAIC,10,10
+C3,pcl,R2_s,CaDRe,10,10
+C3,pcl,R2_s,Diff. causal discovery,10,10
+C3,pcl,R2_s,IDOL,10,10
+C3,pcl,R2_s,MOSAIC,10,10
+C3,pendulum,DCI,CaDRe,10,10
+C3,pendulum,DCI,Diff. causal discovery,10,10
+C3,pendulum,DCI,IDOL,10,10
+C3,pendulum,DCI,MOSAIC,10,10
+C3,pendulum,MCC,CaDRe,10,10
+C3,pendulum,MCC,Diff. causal discovery,10,10
+C3,pendulum,MCC,IDOL,10,10
+C3,pendulum,MCC,MOSAIC,10,10
+C3,pendulum,MCC_Sp,CaDRe,10,10
+C3,pendulum,MCC_Sp,Diff. causal discovery,10,10
+C3,pendulum,MCC_Sp,IDOL,10,10
+C3,pendulum,MCC_Sp,MOSAIC,10,10
+C3,pendulum,R2_d,CaDRe,10,10
+C3,pendulum,R2_d,Diff. causal discovery,10,10
+C3,pendulum,R2_d,IDOL,10,10
+C3,pendulum,R2_d,MOSAIC,10,10
+C3,pendulum,R2_lin,CaDRe,10,10
+C3,pendulum,R2_lin,Diff. causal discovery,10,10
+C3,pendulum,R2_lin,IDOL,10,10
+C3,pendulum,R2_lin,MOSAIC,10,10
+C3,pendulum,R2_s,CaDRe,10,10
+C3,pendulum,R2_s,Diff. causal discovery,10,10
+C3,pendulum,R2_s,IDOL,10,10
+C3,pendulum,R2_s,MOSAIC,10,10
+C3,square_scm_d4,AUPRC,CaDRe,10,10
+C3,square_scm_d4,AUPRC,Diff. causal discovery,10,10
+C3,square_scm_d4,AUPRC,IDOL,10,10
+C3,square_scm_d4,Coeff_error,CaDRe,10,10
+C3,square_scm_d4,Coeff_error,Diff. causal discovery,10,10
+C3,square_scm_d4,Coeff_error,IDOL,10,10
+C3,square_scm_d4,F1,CaDRe,10,10
+C3,square_scm_d4,F1,Diff. causal discovery,10,10
+C3,square_scm_d4,F1,IDOL,10,10
+C3,square_scm_d4,SHD,CaDRe,10,10
+C3,square_scm_d4,SHD,Diff. causal discovery,10,10
+C3,square_scm_d4,SHD,IDOL,10,10
+C3,square_scm_d4,Support@k,MOSAIC,10,10
+C3,square_scm_d4,Support_density,MOSAIC,10,10
+C3,square_scm_d5,AUPRC,CaDRe,10,10
+C3,square_scm_d5,AUPRC,Diff. causal discovery,10,10
+C3,square_scm_d5,AUPRC,IDOL,10,10
+C3,square_scm_d5,Coeff_error,CaDRe,10,10
+C3,square_scm_d5,Coeff_error,Diff. causal discovery,10,10
+C3,square_scm_d5,Coeff_error,IDOL,10,10
+C3,square_scm_d5,F1,CaDRe,10,10
+C3,square_scm_d5,F1,Diff. causal discovery,10,10
+C3,square_scm_d5,F1,IDOL,10,10
+C3,square_scm_d5,SHD,CaDRe,10,10
+C3,square_scm_d5,SHD,Diff. causal discovery,10,10
+C3,square_scm_d5,SHD,IDOL,10,10
+C3,square_scm_d5,Support@k,MOSAIC,10,10
+C3,square_scm_d5,Support_density,MOSAIC,10,10
+C3,square_scm_d6,AUPRC,CaDRe,10,10
+C3,square_scm_d6,AUPRC,Diff. causal discovery,10,10
+C3,square_scm_d6,AUPRC,IDOL,10,10
+C3,square_scm_d6,Coeff_error,CaDRe,10,10
+C3,square_scm_d6,Coeff_error,Diff. causal discovery,10,10
+C3,square_scm_d6,Coeff_error,IDOL,10,10
+C3,square_scm_d6,F1,CaDRe,10,10
+C3,square_scm_d6,F1,Diff. causal discovery,10,10
+C3,square_scm_d6,F1,IDOL,10,10
+C3,square_scm_d6,SHD,CaDRe,10,10
+C3,square_scm_d6,SHD,Diff. causal discovery,10,10
+C3,square_scm_d6,SHD,IDOL,10,10
+C3,square_scm_d6,Support@k,MOSAIC,10,10
+C3,square_scm_d6,Support_density,MOSAIC,10,10
+C3,van_der_pol,DCI,CaDRe,10,10
+C3,van_der_pol,DCI,Diff. causal discovery,10,10
+C3,van_der_pol,DCI,IDOL,10,10
+C3,van_der_pol,DCI,MOSAIC,10,10
+C3,van_der_pol,MCC,CaDRe,10,10
+C3,van_der_pol,MCC,Diff. causal discovery,10,10
+C3,van_der_pol,MCC,IDOL,10,10
+C3,van_der_pol,MCC,MOSAIC,10,10
+C3,van_der_pol,MCC_Sp,CaDRe,10,10
+C3,van_der_pol,MCC_Sp,Diff. causal discovery,10,10
+C3,van_der_pol,MCC_Sp,IDOL,10,10
+C3,van_der_pol,MCC_Sp,MOSAIC,10,10
+C3,van_der_pol,R2_d,CaDRe,10,10
+C3,van_der_pol,R2_d,Diff. causal discovery,10,10
+C3,van_der_pol,R2_d,IDOL,10,10
+C3,van_der_pol,R2_d,MOSAIC,10,10
+C3,van_der_pol,R2_lin,CaDRe,10,10
+C3,van_der_pol,R2_lin,Diff. causal discovery,10,10
+C3,van_der_pol,R2_lin,IDOL,10,10
+C3,van_der_pol,R2_lin,MOSAIC,10,10
+C3,van_der_pol,R2_s,CaDRe,10,10
+C3,van_der_pol,R2_s,Diff. causal discovery,10,10
+C3,van_der_pol,R2_s,IDOL,10,10
+C3,van_der_pol,R2_s,MOSAIC,10,10
+C3,voronoi,AUPRC,CaDRe,10,10
+C3,voronoi,AUPRC,Diff. causal discovery,10,10
+C3,voronoi,AUPRC,IDOL,10,10
+C3,voronoi,Coeff_error,CaDRe,10,10
+C3,voronoi,Coeff_error,Diff. causal discovery,10,10
+C3,voronoi,Coeff_error,IDOL,10,10
+C3,voronoi,F1,CaDRe,10,10
+C3,voronoi,F1,Diff. causal discovery,10,10
+C3,voronoi,F1,IDOL,10,10
+C3,voronoi,SHD,CaDRe,10,10
+C3,voronoi,SHD,Diff. causal discovery,10,10
+C3,voronoi,SHD,IDOL,10,10
+C3,voronoi,Support@k,MOSAIC,10,10
+C3,voronoi,Support_density,MOSAIC,10,10
+C4a,gradient_flow_double_well_2d,AUPRC,Gradient-flow SDE,20,20
+C4a,gradient_flow_double_well_2d,Coeff_error,Gradient-flow SDE,20,20
+C4a,gradient_flow_double_well_2d,F1,Gradient-flow SDE,20,20
+C4a,gradient_flow_double_well_2d,SHD,Gradient-flow SDE,20,20
+C4a,gradient_flow_double_well_2d,W2,CEGEN,20,20
+C4a,gradient_flow_mexican_hat,Coeff_error,Gradient-flow SDE,20,20
+C4a,gradient_flow_mexican_hat,F1,Gradient-flow SDE,20,20
+C4a,gradient_flow_mexican_hat,SHD,Gradient-flow SDE,20,20
+C4a,gradient_flow_mexican_hat,W2,CEGEN,20,20
+C4a,gradient_flow_transient,AUPRC,Gradient-flow SDE,20,20
+C4a,gradient_flow_transient,Coeff_error,Gradient-flow SDE,20,20
+C4a,gradient_flow_transient,F1,Gradient-flow SDE,20,20
+C4a,gradient_flow_transient,SHD,Gradient-flow SDE,20,20
+C4a,gradient_flow_transient,W2,CEGEN,20,20
+C4a,linear_gaussian_sde_rotated,AUPRC,APPEX,20,20
+C4a,linear_gaussian_sde_rotated,Coeff_error,APPEX,20,20
+C4a,linear_gaussian_sde_rotated,F1,APPEX,20,20
+C4a,linear_gaussian_sde_rotated,SHD,APPEX,20,20
+C4a,linear_gaussian_sde_rotated,W2,CEGEN,20,20
+C4a,linear_gaussian_sde_sparse,AUPRC,APPEX,20,20
+C4a,linear_gaussian_sde_sparse,Coeff_error,APPEX,20,20
+C4a,linear_gaussian_sde_sparse,F1,APPEX,20,20
+C4a,linear_gaussian_sde_sparse,SHD,APPEX,20,20
+C4a,linear_gaussian_sde_sparse,W2,CEGEN,20,20
+C4a,linear_gaussian_sde_suite,AUPRC,APPEX,17,20
+C4a,linear_gaussian_sde_suite,Coeff_error,APPEX,20,20
+C4a,linear_gaussian_sde_suite,F1,APPEX,20,20
+C4a,linear_gaussian_sde_suite,SHD,APPEX,20,20
+C4a,linear_gaussian_sde_suite,W2,CEGEN,20,20
+C4b,duffing_latent_sde,Coeff_error,Hasan SDE,20,20
+C4b,duffing_latent_sde,Coeff_error,Latent SDE (Wang),20,20
+C4b,duffing_latent_sde,F1,Hasan SDE,20,20
+C4b,duffing_latent_sde,F1,Latent SDE (Wang),20,20
+C4b,duffing_latent_sde,SHD,Hasan SDE,20,20
+C4b,duffing_latent_sde,SHD,Latent SDE (Wang),20,20
+C4b,fitzhugh_nagumo_latent_sde,Coeff_error,Hasan SDE,20,20
+C4b,fitzhugh_nagumo_latent_sde,Coeff_error,Latent SDE (Wang),20,20
+C4b,fitzhugh_nagumo_latent_sde,F1,Hasan SDE,20,20
+C4b,fitzhugh_nagumo_latent_sde,F1,Latent SDE (Wang),20,20
+C4b,fitzhugh_nagumo_latent_sde,SHD,Hasan SDE,20,20
+C4b,fitzhugh_nagumo_latent_sde,SHD,Latent SDE (Wang),20,20
+C4b,hasan_latent_sde,AUPRC,Hasan SDE,20,20
+C4b,hasan_latent_sde,AUPRC,Latent SDE (Wang),20,20
+C4b,hasan_latent_sde,Coeff_error,Hasan SDE,20,20
+C4b,hasan_latent_sde,Coeff_error,Latent SDE (Wang),20,20
+C4b,hasan_latent_sde,F1,Hasan SDE,20,20
+C4b,hasan_latent_sde,F1,Latent SDE (Wang),20,20
+C4b,hasan_latent_sde,SHD,Hasan SDE,20,20
+C4b,hasan_latent_sde,SHD,Latent SDE (Wang),20,20
+C4b,lorenz_latent_sde,AUPRC,Hasan SDE,20,20
+C4b,lorenz_latent_sde,AUPRC,Latent SDE (Wang),20,20
+C4b,lorenz_latent_sde,Coeff_error,Hasan SDE,20,20
+C4b,lorenz_latent_sde,Coeff_error,Latent SDE (Wang),20,20
+C4b,lorenz_latent_sde,F1,Hasan SDE,20,20
+C4b,lorenz_latent_sde,F1,Latent SDE (Wang),20,20
+C4b,lorenz_latent_sde,SHD,Hasan SDE,20,20
+C4b,lorenz_latent_sde,SHD,Latent SDE (Wang),20,20
+C4b,lotka_volterra_latent_sde,AUPRC,Hasan SDE,20,20
+C4b,lotka_volterra_latent_sde,AUPRC,Latent SDE (Wang),20,20
+C4b,lotka_volterra_latent_sde,Coeff_error,Hasan SDE,20,20
+C4b,lotka_volterra_latent_sde,Coeff_error,Latent SDE (Wang),20,20
+C4b,lotka_volterra_latent_sde,F1,Hasan SDE,20,20
+C4b,lotka_volterra_latent_sde,F1,Latent SDE (Wang),20,20
+C4b,lotka_volterra_latent_sde,SHD,Hasan SDE,20,20
+C4b,lotka_volterra_latent_sde,SHD,Latent SDE (Wang),20,20
+C4b,van_der_pol_latent_sde,Coeff_error,Hasan SDE,20,20
+C4b,van_der_pol_latent_sde,Coeff_error,Latent SDE (Wang),20,20
+C4b,van_der_pol_latent_sde,F1,Hasan SDE,20,20
+C4b,van_der_pol_latent_sde,F1,Latent SDE (Wang),20,20
+C4b,van_der_pol_latent_sde,SHD,Hasan SDE,20,20
+C4b,van_der_pol_latent_sde,SHD,Latent SDE (Wang),20,20
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,EATE,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Effect_ok,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_l,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,MMD2_s,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,NRMSE,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,PEHE,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rec,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Rev,Wu-IPTW,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,CEPAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,CITE-VAE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,CRN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,CTVN,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,CaTSG,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,Causal Transformer,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,EDTS,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,Fed-CausalDiff,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,GANITE,10,10
+C7-obs,MIMIC_III_IV_semi_synthetic,Skill,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,EATE,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Effect_ok,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_l,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,MMD2_s,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,NRMSE,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,PEHE,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rec,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Rev,Wu-IPTW,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,CEPAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,CITE-VAE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,CRN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,CTVN,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,CaTSG,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,Causal Transformer,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,EDTS,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,Fed-CausalDiff,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,GANITE,10,10
+C7-obs,eeg_semi_synthetic_multidose,Skill,Wu-IPTW,10,10
+C7-obs,harmonic,CF_MAE_l,CEPAE,10,10
+C7-obs,harmonic,CF_MAE_l,CITE-VAE,10,10
+C7-obs,harmonic,CF_MAE_l,CRN,10,10
+C7-obs,harmonic,CF_MAE_l,CTVN,10,10
+C7-obs,harmonic,CF_MAE_l,CaTSG,10,10
+C7-obs,harmonic,CF_MAE_l,Causal Transformer,10,10
+C7-obs,harmonic,CF_MAE_l,EDTS,10,10
+C7-obs,harmonic,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,harmonic,CF_MAE_l,GANITE,10,10
+C7-obs,harmonic,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,harmonic,CF_MAE_s,CEPAE,10,10
+C7-obs,harmonic,CF_MAE_s,CITE-VAE,10,10
+C7-obs,harmonic,CF_MAE_s,CRN,10,10
+C7-obs,harmonic,CF_MAE_s,CTVN,10,10
+C7-obs,harmonic,CF_MAE_s,CaTSG,10,10
+C7-obs,harmonic,CF_MAE_s,Causal Transformer,10,10
+C7-obs,harmonic,CF_MAE_s,EDTS,10,10
+C7-obs,harmonic,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,harmonic,CF_MAE_s,GANITE,10,10
+C7-obs,harmonic,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,harmonic,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,harmonic,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,harmonic,CF_MBE_abs_l,CRN,10,10
+C7-obs,harmonic,CF_MBE_abs_l,CTVN,10,10
+C7-obs,harmonic,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,harmonic,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,harmonic,CF_MBE_abs_l,EDTS,10,10
+C7-obs,harmonic,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,harmonic,CF_MBE_abs_l,GANITE,10,10
+C7-obs,harmonic,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,harmonic,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,harmonic,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,harmonic,CF_MBE_abs_s,CRN,10,10
+C7-obs,harmonic,CF_MBE_abs_s,CTVN,10,10
+C7-obs,harmonic,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,harmonic,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,harmonic,CF_MBE_abs_s,EDTS,10,10
+C7-obs,harmonic,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,harmonic,CF_MBE_abs_s,GANITE,10,10
+C7-obs,harmonic,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,harmonic,CF_MBE_l,CEPAE,10,10
+C7-obs,harmonic,CF_MBE_l,CITE-VAE,10,10
+C7-obs,harmonic,CF_MBE_l,CRN,10,10
+C7-obs,harmonic,CF_MBE_l,CTVN,10,10
+C7-obs,harmonic,CF_MBE_l,CaTSG,10,10
+C7-obs,harmonic,CF_MBE_l,Causal Transformer,10,10
+C7-obs,harmonic,CF_MBE_l,EDTS,10,10
+C7-obs,harmonic,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,harmonic,CF_MBE_l,GANITE,10,10
+C7-obs,harmonic,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,harmonic,CF_MBE_s,CEPAE,10,10
+C7-obs,harmonic,CF_MBE_s,CITE-VAE,10,10
+C7-obs,harmonic,CF_MBE_s,CRN,10,10
+C7-obs,harmonic,CF_MBE_s,CTVN,10,10
+C7-obs,harmonic,CF_MBE_s,CaTSG,10,10
+C7-obs,harmonic,CF_MBE_s,Causal Transformer,10,10
+C7-obs,harmonic,CF_MBE_s,EDTS,10,10
+C7-obs,harmonic,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,harmonic,CF_MBE_s,GANITE,10,10
+C7-obs,harmonic,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,harmonic,EATE,CEPAE,10,10
+C7-obs,harmonic,EATE,CITE-VAE,10,10
+C7-obs,harmonic,EATE,CRN,10,10
+C7-obs,harmonic,EATE,CTVN,10,10
+C7-obs,harmonic,EATE,CaTSG,10,10
+C7-obs,harmonic,EATE,Causal Transformer,10,10
+C7-obs,harmonic,EATE,EDTS,10,10
+C7-obs,harmonic,EATE,Fed-CausalDiff,10,10
+C7-obs,harmonic,EATE,GANITE,10,10
+C7-obs,harmonic,EATE,Wu-IPTW,10,10
+C7-obs,harmonic,Effect,CEPAE,10,10
+C7-obs,harmonic,Effect,CITE-VAE,10,10
+C7-obs,harmonic,Effect,CRN,10,10
+C7-obs,harmonic,Effect,CTVN,10,10
+C7-obs,harmonic,Effect,CaTSG,10,10
+C7-obs,harmonic,Effect,Causal Transformer,10,10
+C7-obs,harmonic,Effect,EDTS,10,10
+C7-obs,harmonic,Effect,Fed-CausalDiff,10,10
+C7-obs,harmonic,Effect,GANITE,10,10
+C7-obs,harmonic,Effect,Wu-IPTW,10,10
+C7-obs,harmonic,Effect_ok,CEPAE,10,10
+C7-obs,harmonic,Effect_ok,CITE-VAE,10,10
+C7-obs,harmonic,Effect_ok,CRN,10,10
+C7-obs,harmonic,Effect_ok,CTVN,10,10
+C7-obs,harmonic,Effect_ok,CaTSG,10,10
+C7-obs,harmonic,Effect_ok,Causal Transformer,10,10
+C7-obs,harmonic,Effect_ok,EDTS,10,10
+C7-obs,harmonic,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,harmonic,Effect_ok,GANITE,10,10
+C7-obs,harmonic,Effect_ok,Wu-IPTW,10,10
+C7-obs,harmonic,epsilon_ATE,CEPAE,10,10
+C7-obs,harmonic,epsilon_ATE,CITE-VAE,10,10
+C7-obs,harmonic,epsilon_ATE,CRN,10,10
+C7-obs,harmonic,epsilon_ATE,CTVN,10,10
+C7-obs,harmonic,epsilon_ATE,CaTSG,10,10
+C7-obs,harmonic,epsilon_ATE,Causal Transformer,10,10
+C7-obs,harmonic,epsilon_ATE,EDTS,10,10
+C7-obs,harmonic,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,harmonic,epsilon_ATE,GANITE,10,10
+C7-obs,harmonic,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,harmonic,MMD2_l,CEPAE,10,10
+C7-obs,harmonic,MMD2_l,CITE-VAE,10,10
+C7-obs,harmonic,MMD2_l,CRN,10,10
+C7-obs,harmonic,MMD2_l,CTVN,10,10
+C7-obs,harmonic,MMD2_l,CaTSG,10,10
+C7-obs,harmonic,MMD2_l,Causal Transformer,10,10
+C7-obs,harmonic,MMD2_l,EDTS,10,10
+C7-obs,harmonic,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,harmonic,MMD2_l,GANITE,10,10
+C7-obs,harmonic,MMD2_l,Wu-IPTW,10,10
+C7-obs,harmonic,MMD2_s,CEPAE,10,10
+C7-obs,harmonic,MMD2_s,CITE-VAE,10,10
+C7-obs,harmonic,MMD2_s,CRN,10,10
+C7-obs,harmonic,MMD2_s,CTVN,10,10
+C7-obs,harmonic,MMD2_s,CaTSG,10,10
+C7-obs,harmonic,MMD2_s,Causal Transformer,10,10
+C7-obs,harmonic,MMD2_s,EDTS,10,10
+C7-obs,harmonic,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,harmonic,MMD2_s,GANITE,10,10
+C7-obs,harmonic,MMD2_s,Wu-IPTW,10,10
+C7-obs,harmonic,NRMSE,CEPAE,10,10
+C7-obs,harmonic,NRMSE,CITE-VAE,10,10
+C7-obs,harmonic,NRMSE,CRN,10,10
+C7-obs,harmonic,NRMSE,CTVN,10,10
+C7-obs,harmonic,NRMSE,CaTSG,10,10
+C7-obs,harmonic,NRMSE,Causal Transformer,10,10
+C7-obs,harmonic,NRMSE,EDTS,10,10
+C7-obs,harmonic,NRMSE,Fed-CausalDiff,10,10
+C7-obs,harmonic,NRMSE,GANITE,10,10
+C7-obs,harmonic,NRMSE,Wu-IPTW,10,10
+C7-obs,harmonic,PEHE,CEPAE,10,10
+C7-obs,harmonic,PEHE,CITE-VAE,10,10
+C7-obs,harmonic,PEHE,CRN,10,10
+C7-obs,harmonic,PEHE,CTVN,10,10
+C7-obs,harmonic,PEHE,CaTSG,10,10
+C7-obs,harmonic,PEHE,Causal Transformer,10,10
+C7-obs,harmonic,PEHE,EDTS,10,10
+C7-obs,harmonic,PEHE,Fed-CausalDiff,10,10
+C7-obs,harmonic,PEHE,GANITE,10,10
+C7-obs,harmonic,PEHE,Wu-IPTW,10,10
+C7-obs,harmonic,Rec,CEPAE,10,10
+C7-obs,harmonic,Rec,CITE-VAE,10,10
+C7-obs,harmonic,Rec,CRN,10,10
+C7-obs,harmonic,Rec,CTVN,10,10
+C7-obs,harmonic,Rec,CaTSG,10,10
+C7-obs,harmonic,Rec,Causal Transformer,10,10
+C7-obs,harmonic,Rec,EDTS,10,10
+C7-obs,harmonic,Rec,Fed-CausalDiff,10,10
+C7-obs,harmonic,Rec,GANITE,10,10
+C7-obs,harmonic,Rec,Wu-IPTW,10,10
+C7-obs,harmonic,Rev,CEPAE,10,10
+C7-obs,harmonic,Rev,CITE-VAE,10,10
+C7-obs,harmonic,Rev,CRN,10,10
+C7-obs,harmonic,Rev,CTVN,10,10
+C7-obs,harmonic,Rev,CaTSG,10,10
+C7-obs,harmonic,Rev,Causal Transformer,10,10
+C7-obs,harmonic,Rev,EDTS,10,10
+C7-obs,harmonic,Rev,Fed-CausalDiff,10,10
+C7-obs,harmonic,Rev,GANITE,10,10
+C7-obs,harmonic,Rev,Wu-IPTW,10,10
+C7-obs,harmonic,Skill,CEPAE,10,10
+C7-obs,harmonic,Skill,CITE-VAE,10,10
+C7-obs,harmonic,Skill,CRN,10,10
+C7-obs,harmonic,Skill,CTVN,10,10
+C7-obs,harmonic,Skill,CaTSG,10,10
+C7-obs,harmonic,Skill,Causal Transformer,10,10
+C7-obs,harmonic,Skill,EDTS,10,10
+C7-obs,harmonic,Skill,Fed-CausalDiff,10,10
+C7-obs,harmonic,Skill,GANITE,10,10
+C7-obs,harmonic,Skill,Wu-IPTW,10,10
+C7-obs,linear_SEM,CF_MAE_l,CEPAE,10,10
+C7-obs,linear_SEM,CF_MAE_l,CITE-VAE,10,10
+C7-obs,linear_SEM,CF_MAE_l,CRN,10,10
+C7-obs,linear_SEM,CF_MAE_l,CTVN,10,10
+C7-obs,linear_SEM,CF_MAE_l,CaTSG,10,10
+C7-obs,linear_SEM,CF_MAE_l,Causal Transformer,10,10
+C7-obs,linear_SEM,CF_MAE_l,EDTS,10,10
+C7-obs,linear_SEM,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,CF_MAE_l,GANITE,10,10
+C7-obs,linear_SEM,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,linear_SEM,CF_MAE_s,CEPAE,10,10
+C7-obs,linear_SEM,CF_MAE_s,CITE-VAE,10,10
+C7-obs,linear_SEM,CF_MAE_s,CRN,10,10
+C7-obs,linear_SEM,CF_MAE_s,CTVN,10,10
+C7-obs,linear_SEM,CF_MAE_s,CaTSG,10,10
+C7-obs,linear_SEM,CF_MAE_s,Causal Transformer,10,10
+C7-obs,linear_SEM,CF_MAE_s,EDTS,10,10
+C7-obs,linear_SEM,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,CF_MAE_s,GANITE,10,10
+C7-obs,linear_SEM,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,CRN,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,CTVN,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,EDTS,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,GANITE,10,10
+C7-obs,linear_SEM,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,CRN,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,CTVN,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,EDTS,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,GANITE,10,10
+C7-obs,linear_SEM,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,linear_SEM,CF_MBE_l,CEPAE,10,10
+C7-obs,linear_SEM,CF_MBE_l,CITE-VAE,10,10
+C7-obs,linear_SEM,CF_MBE_l,CRN,10,10
+C7-obs,linear_SEM,CF_MBE_l,CTVN,10,10
+C7-obs,linear_SEM,CF_MBE_l,CaTSG,10,10
+C7-obs,linear_SEM,CF_MBE_l,Causal Transformer,10,10
+C7-obs,linear_SEM,CF_MBE_l,EDTS,10,10
+C7-obs,linear_SEM,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,CF_MBE_l,GANITE,10,10
+C7-obs,linear_SEM,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,linear_SEM,CF_MBE_s,CEPAE,10,10
+C7-obs,linear_SEM,CF_MBE_s,CITE-VAE,10,10
+C7-obs,linear_SEM,CF_MBE_s,CRN,10,10
+C7-obs,linear_SEM,CF_MBE_s,CTVN,10,10
+C7-obs,linear_SEM,CF_MBE_s,CaTSG,10,10
+C7-obs,linear_SEM,CF_MBE_s,Causal Transformer,10,10
+C7-obs,linear_SEM,CF_MBE_s,EDTS,10,10
+C7-obs,linear_SEM,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,CF_MBE_s,GANITE,10,10
+C7-obs,linear_SEM,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,linear_SEM,EATE,CEPAE,10,10
+C7-obs,linear_SEM,EATE,CITE-VAE,10,10
+C7-obs,linear_SEM,EATE,CRN,10,10
+C7-obs,linear_SEM,EATE,CTVN,10,10
+C7-obs,linear_SEM,EATE,CaTSG,10,10
+C7-obs,linear_SEM,EATE,Causal Transformer,10,10
+C7-obs,linear_SEM,EATE,EDTS,10,10
+C7-obs,linear_SEM,EATE,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,EATE,GANITE,10,10
+C7-obs,linear_SEM,EATE,Wu-IPTW,10,10
+C7-obs,linear_SEM,Effect,CEPAE,10,10
+C7-obs,linear_SEM,Effect,CITE-VAE,10,10
+C7-obs,linear_SEM,Effect,CRN,10,10
+C7-obs,linear_SEM,Effect,CTVN,10,10
+C7-obs,linear_SEM,Effect,CaTSG,10,10
+C7-obs,linear_SEM,Effect,Causal Transformer,10,10
+C7-obs,linear_SEM,Effect,EDTS,10,10
+C7-obs,linear_SEM,Effect,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,Effect,GANITE,10,10
+C7-obs,linear_SEM,Effect,Wu-IPTW,10,10
+C7-obs,linear_SEM,Effect_ok,CEPAE,10,10
+C7-obs,linear_SEM,Effect_ok,CITE-VAE,10,10
+C7-obs,linear_SEM,Effect_ok,CRN,10,10
+C7-obs,linear_SEM,Effect_ok,CTVN,10,10
+C7-obs,linear_SEM,Effect_ok,CaTSG,10,10
+C7-obs,linear_SEM,Effect_ok,Causal Transformer,10,10
+C7-obs,linear_SEM,Effect_ok,EDTS,10,10
+C7-obs,linear_SEM,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,Effect_ok,GANITE,10,10
+C7-obs,linear_SEM,Effect_ok,Wu-IPTW,10,10
+C7-obs,linear_SEM,epsilon_ATE,CEPAE,10,10
+C7-obs,linear_SEM,epsilon_ATE,CITE-VAE,10,10
+C7-obs,linear_SEM,epsilon_ATE,CRN,10,10
+C7-obs,linear_SEM,epsilon_ATE,CTVN,10,10
+C7-obs,linear_SEM,epsilon_ATE,CaTSG,10,10
+C7-obs,linear_SEM,epsilon_ATE,Causal Transformer,10,10
+C7-obs,linear_SEM,epsilon_ATE,EDTS,10,10
+C7-obs,linear_SEM,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,epsilon_ATE,GANITE,10,10
+C7-obs,linear_SEM,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,linear_SEM,MMD2_l,CEPAE,10,10
+C7-obs,linear_SEM,MMD2_l,CITE-VAE,10,10
+C7-obs,linear_SEM,MMD2_l,CRN,10,10
+C7-obs,linear_SEM,MMD2_l,CTVN,10,10
+C7-obs,linear_SEM,MMD2_l,CaTSG,10,10
+C7-obs,linear_SEM,MMD2_l,Causal Transformer,10,10
+C7-obs,linear_SEM,MMD2_l,EDTS,10,10
+C7-obs,linear_SEM,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,MMD2_l,GANITE,10,10
+C7-obs,linear_SEM,MMD2_l,Wu-IPTW,10,10
+C7-obs,linear_SEM,MMD2_s,CEPAE,10,10
+C7-obs,linear_SEM,MMD2_s,CITE-VAE,10,10
+C7-obs,linear_SEM,MMD2_s,CRN,10,10
+C7-obs,linear_SEM,MMD2_s,CTVN,10,10
+C7-obs,linear_SEM,MMD2_s,CaTSG,10,10
+C7-obs,linear_SEM,MMD2_s,Causal Transformer,10,10
+C7-obs,linear_SEM,MMD2_s,EDTS,10,10
+C7-obs,linear_SEM,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,MMD2_s,GANITE,10,10
+C7-obs,linear_SEM,MMD2_s,Wu-IPTW,10,10
+C7-obs,linear_SEM,NRMSE,CEPAE,10,10
+C7-obs,linear_SEM,NRMSE,CITE-VAE,10,10
+C7-obs,linear_SEM,NRMSE,CRN,10,10
+C7-obs,linear_SEM,NRMSE,CTVN,10,10
+C7-obs,linear_SEM,NRMSE,CaTSG,10,10
+C7-obs,linear_SEM,NRMSE,Causal Transformer,10,10
+C7-obs,linear_SEM,NRMSE,EDTS,10,10
+C7-obs,linear_SEM,NRMSE,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,NRMSE,GANITE,10,10
+C7-obs,linear_SEM,NRMSE,Wu-IPTW,10,10
+C7-obs,linear_SEM,PEHE,CEPAE,10,10
+C7-obs,linear_SEM,PEHE,CITE-VAE,10,10
+C7-obs,linear_SEM,PEHE,CRN,10,10
+C7-obs,linear_SEM,PEHE,CTVN,10,10
+C7-obs,linear_SEM,PEHE,CaTSG,10,10
+C7-obs,linear_SEM,PEHE,Causal Transformer,10,10
+C7-obs,linear_SEM,PEHE,EDTS,10,10
+C7-obs,linear_SEM,PEHE,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,PEHE,GANITE,10,10
+C7-obs,linear_SEM,PEHE,Wu-IPTW,10,10
+C7-obs,linear_SEM,Rec,CEPAE,10,10
+C7-obs,linear_SEM,Rec,CITE-VAE,10,10
+C7-obs,linear_SEM,Rec,CRN,10,10
+C7-obs,linear_SEM,Rec,CTVN,10,10
+C7-obs,linear_SEM,Rec,CaTSG,10,10
+C7-obs,linear_SEM,Rec,Causal Transformer,10,10
+C7-obs,linear_SEM,Rec,EDTS,10,10
+C7-obs,linear_SEM,Rec,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,Rec,GANITE,10,10
+C7-obs,linear_SEM,Rec,Wu-IPTW,10,10
+C7-obs,linear_SEM,Rev,CEPAE,10,10
+C7-obs,linear_SEM,Rev,CITE-VAE,10,10
+C7-obs,linear_SEM,Rev,CRN,10,10
+C7-obs,linear_SEM,Rev,CTVN,10,10
+C7-obs,linear_SEM,Rev,CaTSG,10,10
+C7-obs,linear_SEM,Rev,Causal Transformer,10,10
+C7-obs,linear_SEM,Rev,EDTS,10,10
+C7-obs,linear_SEM,Rev,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,Rev,GANITE,10,10
+C7-obs,linear_SEM,Rev,Wu-IPTW,10,10
+C7-obs,linear_SEM,Skill,CEPAE,10,10
+C7-obs,linear_SEM,Skill,CITE-VAE,10,10
+C7-obs,linear_SEM,Skill,CRN,10,10
+C7-obs,linear_SEM,Skill,CTVN,10,10
+C7-obs,linear_SEM,Skill,CaTSG,10,10
+C7-obs,linear_SEM,Skill,Causal Transformer,10,10
+C7-obs,linear_SEM,Skill,EDTS,10,10
+C7-obs,linear_SEM,Skill,Fed-CausalDiff,10,10
+C7-obs,linear_SEM,Skill,GANITE,10,10
+C7-obs,linear_SEM,Skill,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,EATE,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,Effect,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,Effect_ok,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_l,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,MMD2_s,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,NRMSE,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,PEHE,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,Rec,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,Rev,Wu-IPTW,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,CEPAE,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,CITE-VAE,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,CRN,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,CTVN,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,CaTSG,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,Causal Transformer,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,EDTS,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,Fed-CausalDiff,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,GANITE,10,10
+C7-obs,nonlinear_coupled_physiological,Skill,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,EATE,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Effect_ok,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_l,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,MMD2_s,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,NRMSE,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,PEHE,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rec,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Rev,Wu-IPTW,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,CEPAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,CITE-VAE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,CRN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,CTVN,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,CaTSG,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,Causal Transformer,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,EDTS,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,Fed-CausalDiff,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,GANITE,10,10
+C7-obs,pfst_dscm_spatiotemporal,Skill,Wu-IPTW,10,10
+C7-obs,tumour_growth,CF_MAE_l,CEPAE,10,10
+C7-obs,tumour_growth,CF_MAE_l,CITE-VAE,10,10
+C7-obs,tumour_growth,CF_MAE_l,CRN,10,10
+C7-obs,tumour_growth,CF_MAE_l,CTVN,10,10
+C7-obs,tumour_growth,CF_MAE_l,CaTSG,10,10
+C7-obs,tumour_growth,CF_MAE_l,Causal Transformer,10,10
+C7-obs,tumour_growth,CF_MAE_l,EDTS,10,10
+C7-obs,tumour_growth,CF_MAE_l,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,CF_MAE_l,GANITE,10,10
+C7-obs,tumour_growth,CF_MAE_l,Wu-IPTW,10,10
+C7-obs,tumour_growth,CF_MAE_s,CEPAE,10,10
+C7-obs,tumour_growth,CF_MAE_s,CITE-VAE,10,10
+C7-obs,tumour_growth,CF_MAE_s,CRN,10,10
+C7-obs,tumour_growth,CF_MAE_s,CTVN,10,10
+C7-obs,tumour_growth,CF_MAE_s,CaTSG,10,10
+C7-obs,tumour_growth,CF_MAE_s,Causal Transformer,10,10
+C7-obs,tumour_growth,CF_MAE_s,EDTS,10,10
+C7-obs,tumour_growth,CF_MAE_s,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,CF_MAE_s,GANITE,10,10
+C7-obs,tumour_growth,CF_MAE_s,Wu-IPTW,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,CEPAE,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,CITE-VAE,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,CRN,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,CTVN,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,CaTSG,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,Causal Transformer,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,EDTS,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,GANITE,10,10
+C7-obs,tumour_growth,CF_MBE_abs_l,Wu-IPTW,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,CEPAE,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,CITE-VAE,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,CRN,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,CTVN,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,CaTSG,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,Causal Transformer,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,EDTS,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,GANITE,10,10
+C7-obs,tumour_growth,CF_MBE_abs_s,Wu-IPTW,10,10
+C7-obs,tumour_growth,CF_MBE_l,CEPAE,10,10
+C7-obs,tumour_growth,CF_MBE_l,CITE-VAE,10,10
+C7-obs,tumour_growth,CF_MBE_l,CRN,10,10
+C7-obs,tumour_growth,CF_MBE_l,CTVN,10,10
+C7-obs,tumour_growth,CF_MBE_l,CaTSG,10,10
+C7-obs,tumour_growth,CF_MBE_l,Causal Transformer,10,10
+C7-obs,tumour_growth,CF_MBE_l,EDTS,10,10
+C7-obs,tumour_growth,CF_MBE_l,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,CF_MBE_l,GANITE,10,10
+C7-obs,tumour_growth,CF_MBE_l,Wu-IPTW,10,10
+C7-obs,tumour_growth,CF_MBE_s,CEPAE,10,10
+C7-obs,tumour_growth,CF_MBE_s,CITE-VAE,10,10
+C7-obs,tumour_growth,CF_MBE_s,CRN,10,10
+C7-obs,tumour_growth,CF_MBE_s,CTVN,10,10
+C7-obs,tumour_growth,CF_MBE_s,CaTSG,10,10
+C7-obs,tumour_growth,CF_MBE_s,Causal Transformer,10,10
+C7-obs,tumour_growth,CF_MBE_s,EDTS,10,10
+C7-obs,tumour_growth,CF_MBE_s,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,CF_MBE_s,GANITE,10,10
+C7-obs,tumour_growth,CF_MBE_s,Wu-IPTW,10,10
+C7-obs,tumour_growth,EATE,CEPAE,10,10
+C7-obs,tumour_growth,EATE,CITE-VAE,10,10
+C7-obs,tumour_growth,EATE,CRN,10,10
+C7-obs,tumour_growth,EATE,CTVN,10,10
+C7-obs,tumour_growth,EATE,CaTSG,10,10
+C7-obs,tumour_growth,EATE,Causal Transformer,10,10
+C7-obs,tumour_growth,EATE,EDTS,10,10
+C7-obs,tumour_growth,EATE,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,EATE,GANITE,10,10
+C7-obs,tumour_growth,EATE,Wu-IPTW,10,10
+C7-obs,tumour_growth,Effect,CEPAE,10,10
+C7-obs,tumour_growth,Effect,CITE-VAE,10,10
+C7-obs,tumour_growth,Effect,CRN,10,10
+C7-obs,tumour_growth,Effect,CTVN,10,10
+C7-obs,tumour_growth,Effect,CaTSG,10,10
+C7-obs,tumour_growth,Effect,Causal Transformer,10,10
+C7-obs,tumour_growth,Effect,EDTS,10,10
+C7-obs,tumour_growth,Effect,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,Effect,GANITE,10,10
+C7-obs,tumour_growth,Effect,Wu-IPTW,10,10
+C7-obs,tumour_growth,Effect_ok,CEPAE,10,10
+C7-obs,tumour_growth,Effect_ok,CITE-VAE,10,10
+C7-obs,tumour_growth,Effect_ok,CRN,10,10
+C7-obs,tumour_growth,Effect_ok,CTVN,10,10
+C7-obs,tumour_growth,Effect_ok,CaTSG,10,10
+C7-obs,tumour_growth,Effect_ok,Causal Transformer,10,10
+C7-obs,tumour_growth,Effect_ok,EDTS,10,10
+C7-obs,tumour_growth,Effect_ok,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,Effect_ok,GANITE,10,10
+C7-obs,tumour_growth,Effect_ok,Wu-IPTW,10,10
+C7-obs,tumour_growth,epsilon_ATE,CEPAE,10,10
+C7-obs,tumour_growth,epsilon_ATE,CITE-VAE,10,10
+C7-obs,tumour_growth,epsilon_ATE,CRN,10,10
+C7-obs,tumour_growth,epsilon_ATE,CTVN,10,10
+C7-obs,tumour_growth,epsilon_ATE,CaTSG,10,10
+C7-obs,tumour_growth,epsilon_ATE,Causal Transformer,10,10
+C7-obs,tumour_growth,epsilon_ATE,EDTS,10,10
+C7-obs,tumour_growth,epsilon_ATE,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,epsilon_ATE,GANITE,10,10
+C7-obs,tumour_growth,epsilon_ATE,Wu-IPTW,10,10
+C7-obs,tumour_growth,MMD2_l,CEPAE,10,10
+C7-obs,tumour_growth,MMD2_l,CITE-VAE,10,10
+C7-obs,tumour_growth,MMD2_l,CRN,10,10
+C7-obs,tumour_growth,MMD2_l,CTVN,10,10
+C7-obs,tumour_growth,MMD2_l,CaTSG,10,10
+C7-obs,tumour_growth,MMD2_l,Causal Transformer,10,10
+C7-obs,tumour_growth,MMD2_l,EDTS,10,10
+C7-obs,tumour_growth,MMD2_l,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,MMD2_l,GANITE,10,10
+C7-obs,tumour_growth,MMD2_l,Wu-IPTW,10,10
+C7-obs,tumour_growth,MMD2_s,CEPAE,10,10
+C7-obs,tumour_growth,MMD2_s,CITE-VAE,10,10
+C7-obs,tumour_growth,MMD2_s,CRN,10,10
+C7-obs,tumour_growth,MMD2_s,CTVN,10,10
+C7-obs,tumour_growth,MMD2_s,CaTSG,10,10
+C7-obs,tumour_growth,MMD2_s,Causal Transformer,10,10
+C7-obs,tumour_growth,MMD2_s,EDTS,10,10
+C7-obs,tumour_growth,MMD2_s,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,MMD2_s,GANITE,10,10
+C7-obs,tumour_growth,MMD2_s,Wu-IPTW,10,10
+C7-obs,tumour_growth,NRMSE,CEPAE,10,10
+C7-obs,tumour_growth,NRMSE,CITE-VAE,10,10
+C7-obs,tumour_growth,NRMSE,CRN,10,10
+C7-obs,tumour_growth,NRMSE,CTVN,10,10
+C7-obs,tumour_growth,NRMSE,CaTSG,10,10
+C7-obs,tumour_growth,NRMSE,Causal Transformer,10,10
+C7-obs,tumour_growth,NRMSE,EDTS,10,10
+C7-obs,tumour_growth,NRMSE,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,NRMSE,GANITE,10,10
+C7-obs,tumour_growth,NRMSE,Wu-IPTW,10,10
+C7-obs,tumour_growth,PEHE,CEPAE,10,10
+C7-obs,tumour_growth,PEHE,CITE-VAE,10,10
+C7-obs,tumour_growth,PEHE,CRN,10,10
+C7-obs,tumour_growth,PEHE,CTVN,10,10
+C7-obs,tumour_growth,PEHE,CaTSG,10,10
+C7-obs,tumour_growth,PEHE,Causal Transformer,10,10
+C7-obs,tumour_growth,PEHE,EDTS,10,10
+C7-obs,tumour_growth,PEHE,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,PEHE,GANITE,10,10
+C7-obs,tumour_growth,PEHE,Wu-IPTW,10,10
+C7-obs,tumour_growth,Rec,CEPAE,10,10
+C7-obs,tumour_growth,Rec,CITE-VAE,10,10
+C7-obs,tumour_growth,Rec,CRN,10,10
+C7-obs,tumour_growth,Rec,CTVN,10,10
+C7-obs,tumour_growth,Rec,CaTSG,10,10
+C7-obs,tumour_growth,Rec,Causal Transformer,10,10
+C7-obs,tumour_growth,Rec,EDTS,10,10
+C7-obs,tumour_growth,Rec,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,Rec,GANITE,10,10
+C7-obs,tumour_growth,Rec,Wu-IPTW,10,10
+C7-obs,tumour_growth,Rev,CEPAE,10,10
+C7-obs,tumour_growth,Rev,CITE-VAE,10,10
+C7-obs,tumour_growth,Rev,CRN,10,10
+C7-obs,tumour_growth,Rev,CTVN,10,10
+C7-obs,tumour_growth,Rev,CaTSG,10,10
+C7-obs,tumour_growth,Rev,Causal Transformer,10,10
+C7-obs,tumour_growth,Rev,EDTS,10,10
+C7-obs,tumour_growth,Rev,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,Rev,GANITE,10,10
+C7-obs,tumour_growth,Rev,Wu-IPTW,10,10
+C7-obs,tumour_growth,Skill,CEPAE,10,10
+C7-obs,tumour_growth,Skill,CITE-VAE,10,10
+C7-obs,tumour_growth,Skill,CRN,10,10
+C7-obs,tumour_growth,Skill,CTVN,10,10
+C7-obs,tumour_growth,Skill,CaTSG,10,10
+C7-obs,tumour_growth,Skill,Causal Transformer,10,10
+C7-obs,tumour_growth,Skill,EDTS,10,10
+C7-obs,tumour_growth,Skill,Fed-CausalDiff,10,10
+C7-obs,tumour_growth,Skill,GANITE,10,10
+C7-obs,tumour_growth,Skill,Wu-IPTW,10,10
+C7-graph,cardiovascular_graph_proxy,CF_MAE_l,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_l,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_l,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_l,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_s,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_s,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_s,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MAE_s,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_l,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_l,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_l,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_l,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_s,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_s,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_s,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_abs_s,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_l,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_l,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_l,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_l,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_s,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_s,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_s,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,CF_MBE_s,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,EATE,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,EATE,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,EATE,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,EATE,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,Effect,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Effect,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Effect,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,Effect,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,Effect_ok,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Effect_ok,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Effect_ok,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,Effect_ok,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,epsilon_ATE,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,epsilon_ATE,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,epsilon_ATE,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,epsilon_ATE,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_l,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_l,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_l,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_l,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_s,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_s,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_s,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,MMD2_s,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,NRMSE,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,NRMSE,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,NRMSE,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,NRMSE,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,PEHE,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,PEHE,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,PEHE,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,PEHE,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,Rec,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Rec,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Rec,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,Rec,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,Rev,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Rev,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Rev,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,Rev,VGAN-CHG,20,20
+C7-graph,cardiovascular_graph_proxy,Skill,CTVN (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Skill,CaTSG (graph-conditioned),20,20
+C7-graph,cardiovascular_graph_proxy,Skill,PFD-BDCM,20,20
+C7-graph,cardiovascular_graph_proxy,Skill,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_l,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_l,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_l,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_l,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_s,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_s,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_s,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MAE_s,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_l,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_l,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_l,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_s,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_s,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_abs_s,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_l,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_l,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_l,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_l,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_s,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_s,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_s,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,CF_MBE_s,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,EATE,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,EATE,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,EATE,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,EATE,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect_ok,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect_ok,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect_ok,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,Effect_ok,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,epsilon_ATE,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,epsilon_ATE,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,epsilon_ATE,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,epsilon_ATE,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_l,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_l,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_l,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_l,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_s,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_s,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_s,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,MMD2_s,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,NRMSE,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,NRMSE,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,NRMSE,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,NRMSE,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,PEHE,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,PEHE,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,PEHE,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,PEHE,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,Rec,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Rec,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Rec,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,Rec,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,Rev,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Rev,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Rev,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,Rev,VGAN-CHG,20,20
+C7-graph,eeg_semi_synthetic_multidose,Skill,CTVN (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Skill,CaTSG (graph-conditioned),20,20
+C7-graph,eeg_semi_synthetic_multidose,Skill,PFD-BDCM,20,20
+C7-graph,eeg_semi_synthetic_multidose,Skill,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_l,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_l,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_l,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_l,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_s,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_s,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_s,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,CF_MAE_s,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_l,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_l,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_l,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_l,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_s,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_s,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_s,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_abs_s,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_l,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_l,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_l,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_l,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_s,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_s,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_s,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,CF_MBE_s,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,EATE,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,EATE,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,EATE,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,EATE,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,Effect,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Effect,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Effect,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,Effect,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,Effect_ok,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Effect_ok,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Effect_ok,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,Effect_ok,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,epsilon_ATE,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,epsilon_ATE,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,epsilon_ATE,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,epsilon_ATE,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,MMD2_l,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,MMD2_l,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,MMD2_l,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,MMD2_l,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,MMD2_s,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,MMD2_s,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,MMD2_s,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,MMD2_s,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,NRMSE,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,NRMSE,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,NRMSE,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,NRMSE,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,PEHE,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,PEHE,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,PEHE,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,PEHE,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,Rec,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Rec,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Rec,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,Rec,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,Rev,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Rev,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Rev,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,Rev,VGAN-CHG,20,20
+C7-graph,metapopulation_sir_graph,Skill,CTVN (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Skill,CaTSG (graph-conditioned),20,20
+C7-graph,metapopulation_sir_graph,Skill,PFD-BDCM,20,20
+C7-graph,metapopulation_sir_graph,Skill,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_l,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_l,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_l,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_l,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_s,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_s,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_s,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MAE_s,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_l,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_l,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_l,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_s,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_s,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_abs_s,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_l,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_l,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_l,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_l,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_s,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_s,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_s,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,CF_MBE_s,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,EATE,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,EATE,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,EATE,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,EATE,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect_ok,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect_ok,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect_ok,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,Effect_ok,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,epsilon_ATE,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,epsilon_ATE,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,epsilon_ATE,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,epsilon_ATE,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_l,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_l,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_l,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_l,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_s,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_s,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_s,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,MMD2_s,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,NRMSE,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,NRMSE,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,NRMSE,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,NRMSE,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,PEHE,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,PEHE,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,PEHE,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,PEHE,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,Rec,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Rec,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Rec,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,Rec,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,Rev,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Rev,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Rev,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,Rev,VGAN-CHG,20,20
+C7-graph,pfst_dscm_spatiotemporal,Skill,CTVN (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Skill,CaTSG (graph-conditioned),20,20
+C7-graph,pfst_dscm_spatiotemporal,Skill,PFD-BDCM,20,20
+C7-graph,pfst_dscm_spatiotemporal,Skill,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,CF_MAE_l,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MAE_l,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MAE_l,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,CF_MAE_l,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,CF_MAE_s,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MAE_s,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MAE_s,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,CF_MAE_s,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_l,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_l,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_l,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_l,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_s,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_s,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_s,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,CF_MBE_abs_s,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,CF_MBE_l,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_l,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_l,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,CF_MBE_l,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,CF_MBE_s,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_s,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,CF_MBE_s,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,CF_MBE_s,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,EATE,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,EATE,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,EATE,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,EATE,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,Effect,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Effect,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Effect,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,Effect,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,Effect_ok,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Effect_ok,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Effect_ok,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,Effect_ok,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,epsilon_ATE,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,epsilon_ATE,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,epsilon_ATE,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,epsilon_ATE,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,MMD2_l,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,MMD2_l,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,MMD2_l,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,MMD2_l,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,MMD2_s,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,MMD2_s,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,MMD2_s,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,MMD2_s,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,NRMSE,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,NRMSE,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,NRMSE,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,NRMSE,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,PEHE,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,PEHE,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,PEHE,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,PEHE,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,Rec,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Rec,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Rec,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,Rec,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,Rev,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Rev,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Rev,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,Rev,VGAN-CHG,20,20
+C7-graph,structural_graph_proxy,Skill,CTVN (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Skill,CaTSG (graph-conditioned),20,20
+C7-graph,structural_graph_proxy,Skill,PFD-BDCM,20,20
+C7-graph,structural_graph_proxy,Skill,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,CF_MAE_l,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MAE_l,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MAE_l,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,CF_MAE_l,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,CF_MAE_s,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MAE_s,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MAE_s,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,CF_MAE_s,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_l,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_l,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_l,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_l,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_s,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_s,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_s,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_abs_s,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_l,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_l,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_l,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_l,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_s,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_s,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,CF_MBE_s,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,CF_MBE_s,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,EATE,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,EATE,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,EATE,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,EATE,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,Effect,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Effect,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Effect,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,Effect,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,Effect_ok,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Effect_ok,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Effect_ok,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,Effect_ok,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,epsilon_ATE,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,epsilon_ATE,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,epsilon_ATE,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,epsilon_ATE,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,MMD2_l,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,MMD2_l,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,MMD2_l,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,MMD2_l,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,MMD2_s,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,MMD2_s,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,MMD2_s,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,MMD2_s,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,NRMSE,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,NRMSE,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,NRMSE,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,NRMSE,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,PEHE,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,PEHE,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,PEHE,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,PEHE,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,Rec,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Rec,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Rec,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,Rec,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,Rev,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Rev,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Rev,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,Rev,VGAN-CHG,20,20
+C7-graph,tumour_graph_proxy,Skill,CTVN (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Skill,CaTSG (graph-conditioned),20,20
+C7-graph,tumour_graph_proxy,Skill,PFD-BDCM,20,20
+C7-graph,tumour_graph_proxy,Skill,VGAN-CHG,20,20
+C8,temporal_AR1_OU_SCM,CF_MAE_l,LCD,20,20
+C8,temporal_AR1_OU_SCM,CF_MAE_l,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,CF_MAE_s,LCD,20,20
+C8,temporal_AR1_OU_SCM,CF_MAE_s,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_abs_l,LCD,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_abs_l,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_abs_s,LCD,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_abs_s,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_l,LCD,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_l,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_s,LCD,20,20
+C8,temporal_AR1_OU_SCM,CF_MBE_s,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,EATE,LCD,20,20
+C8,temporal_AR1_OU_SCM,EATE,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,Effect,LCD,20,20
+C8,temporal_AR1_OU_SCM,Effect,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,Effect_ok,LCD,20,20
+C8,temporal_AR1_OU_SCM,Effect_ok,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,epsilon_ATE,LCD,20,20
+C8,temporal_AR1_OU_SCM,epsilon_ATE,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,MMD2_l,LCD,20,20
+C8,temporal_AR1_OU_SCM,MMD2_l,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,MMD2_s,LCD,20,20
+C8,temporal_AR1_OU_SCM,MMD2_s,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,NRMSE,LCD,20,20
+C8,temporal_AR1_OU_SCM,NRMSE,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,PEHE,LCD,20,20
+C8,temporal_AR1_OU_SCM,PEHE,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,Rec,LCD,20,20
+C8,temporal_AR1_OU_SCM,Rec,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,Rev,LCD,20,20
+C8,temporal_AR1_OU_SCM,Rev,TNCM-VAE,20,20
+C8,temporal_AR1_OU_SCM,Skill,LCD,20,20
+C8,temporal_AR1_OU_SCM,Skill,TNCM-VAE,20,20
+C5,Ball_in_Boxes,DCI,CITRIS,20,20
+C5,Ball_in_Boxes,DCI,CITRIS-NF,20,20
+C5,Ball_in_Boxes,DCI,iCITRIS,20,20
+C5,Ball_in_Boxes,DCI,iSSM,20,20
+C5,Ball_in_Boxes,Isolation,CITRIS,20,20
+C5,Ball_in_Boxes,Isolation,CITRIS-NF,20,20
+C5,Ball_in_Boxes,Isolation,iCITRIS,20,20
+C5,Ball_in_Boxes,Isolation,iSSM,20,20
+C5,Ball_in_Boxes,MCC,CITRIS,20,20
+C5,Ball_in_Boxes,MCC,CITRIS-NF,20,20
+C5,Ball_in_Boxes,MCC,iCITRIS,20,20
+C5,Ball_in_Boxes,MCC,iSSM,20,20
+C5,Ball_in_Boxes,R2_d,CITRIS,20,20
+C5,Ball_in_Boxes,R2_d,CITRIS-NF,20,20
+C5,Ball_in_Boxes,R2_d,iCITRIS,20,20
+C5,Ball_in_Boxes,R2_d,iSSM,20,20
+C5,Ball_in_Boxes,R2_s,CITRIS,20,20
+C5,Ball_in_Boxes,R2_s,CITRIS-NF,20,20
+C5,Ball_in_Boxes,R2_s,iCITRIS,20,20
+C5,Ball_in_Boxes,R2_s,iSSM,20,20
+C5,Causal3DIdent_surrogate,DCI,CITRIS,20,20
+C5,Causal3DIdent_surrogate,DCI,CITRIS-NF,20,20
+C5,Causal3DIdent_surrogate,DCI,iCITRIS,20,20
+C5,Causal3DIdent_surrogate,DCI,iSSM,20,20
+C5,Causal3DIdent_surrogate,Isolation,CITRIS,20,20
+C5,Causal3DIdent_surrogate,Isolation,CITRIS-NF,20,20
+C5,Causal3DIdent_surrogate,Isolation,iCITRIS,20,20
+C5,Causal3DIdent_surrogate,Isolation,iSSM,20,20
+C5,Causal3DIdent_surrogate,MCC,CITRIS,20,20
+C5,Causal3DIdent_surrogate,MCC,CITRIS-NF,20,20
+C5,Causal3DIdent_surrogate,MCC,iCITRIS,20,20
+C5,Causal3DIdent_surrogate,MCC,iSSM,20,20
+C5,Causal3DIdent_surrogate,R2_d,CITRIS,20,20
+C5,Causal3DIdent_surrogate,R2_d,CITRIS-NF,20,20
+C5,Causal3DIdent_surrogate,R2_d,iCITRIS,20,20
+C5,Causal3DIdent_surrogate,R2_d,iSSM,20,20
+C5,Causal3DIdent_surrogate,R2_s,CITRIS,20,20
+C5,Causal3DIdent_surrogate,R2_s,CITRIS-NF,20,20
+C5,Causal3DIdent_surrogate,R2_s,iCITRIS,20,20
+C5,Causal3DIdent_surrogate,R2_s,iSSM,20,20
+C5,Causal3DIdent_video,DCI,CITRIS,20,20
+C5,Causal3DIdent_video,DCI,CITRIS-NF,20,20
+C5,Causal3DIdent_video,DCI,iCITRIS,20,20
+C5,Causal3DIdent_video,DCI,iSSM,20,20
+C5,Causal3DIdent_video,Isolation,CITRIS,20,20
+C5,Causal3DIdent_video,Isolation,CITRIS-NF,20,20
+C5,Causal3DIdent_video,Isolation,iCITRIS,20,20
+C5,Causal3DIdent_video,Isolation,iSSM,20,20
+C5,Causal3DIdent_video,MCC,CITRIS,20,20
+C5,Causal3DIdent_video,MCC,CITRIS-NF,20,20
+C5,Causal3DIdent_video,MCC,iCITRIS,20,20
+C5,Causal3DIdent_video,MCC,iSSM,20,20
+C5,Causal3DIdent_video,R2_d,CITRIS,20,20
+C5,Causal3DIdent_video,R2_d,CITRIS-NF,20,20
+C5,Causal3DIdent_video,R2_d,iCITRIS,20,20
+C5,Causal3DIdent_video,R2_d,iSSM,20,20
+C5,Causal3DIdent_video,R2_s,CITRIS,20,20
+C5,Causal3DIdent_video,R2_s,CITRIS-NF,20,20
+C5,Causal3DIdent_video,R2_s,iCITRIS,20,20
+C5,Causal3DIdent_video,R2_s,iSSM,20,20
+C5,Causal_Pinball,DCI,CITRIS,20,20
+C5,Causal_Pinball,DCI,CITRIS-NF,20,20
+C5,Causal_Pinball,DCI,iCITRIS,20,20
+C5,Causal_Pinball,DCI,iSSM,20,20
+C5,Causal_Pinball,Isolation,CITRIS,20,20
+C5,Causal_Pinball,Isolation,CITRIS-NF,20,20
+C5,Causal_Pinball,Isolation,iCITRIS,20,20
+C5,Causal_Pinball,Isolation,iSSM,20,20
+C5,Causal_Pinball,MCC,CITRIS,20,20
+C5,Causal_Pinball,MCC,CITRIS-NF,20,20
+C5,Causal_Pinball,MCC,iCITRIS,20,20
+C5,Causal_Pinball,MCC,iSSM,20,20
+C5,Causal_Pinball,R2_d,CITRIS,20,20
+C5,Causal_Pinball,R2_d,CITRIS-NF,20,20
+C5,Causal_Pinball,R2_d,iCITRIS,20,20
+C5,Causal_Pinball,R2_d,iSSM,20,20
+C5,Causal_Pinball,R2_s,CITRIS,20,20
+C5,Causal_Pinball,R2_s,CITRIS-NF,20,20
+C5,Causal_Pinball,R2_s,iCITRIS,20,20
+C5,Causal_Pinball,R2_s,iSSM,20,20
+C5,Interventional_Pong,DCI,CITRIS,20,20
+C5,Interventional_Pong,DCI,CITRIS-NF,20,20
+C5,Interventional_Pong,DCI,iCITRIS,20,20
+C5,Interventional_Pong,DCI,iSSM,20,20
+C5,Interventional_Pong,Isolation,CITRIS,20,20
+C5,Interventional_Pong,Isolation,CITRIS-NF,20,20
+C5,Interventional_Pong,Isolation,iCITRIS,20,20
+C5,Interventional_Pong,Isolation,iSSM,20,20
+C5,Interventional_Pong,MCC,CITRIS,20,20
+C5,Interventional_Pong,MCC,CITRIS-NF,20,20
+C5,Interventional_Pong,MCC,iCITRIS,20,20
+C5,Interventional_Pong,MCC,iSSM,20,20
+C5,Interventional_Pong,R2_d,CITRIS,20,20
+C5,Interventional_Pong,R2_d,CITRIS-NF,20,20
+C5,Interventional_Pong,R2_d,iCITRIS,20,20
+C5,Interventional_Pong,R2_d,iSSM,20,20
+C5,Interventional_Pong,R2_s,CITRIS,20,20
+C5,Interventional_Pong,R2_s,CITRIS-NF,20,20
+C5,Interventional_Pong,R2_s,iCITRIS,20,20
+C5,Interventional_Pong,R2_s,iSSM,20,20
+C5,interventional_visual_proxy,DCI,CITRIS,20,20
+C5,interventional_visual_proxy,DCI,CITRIS-NF,20,20
+C5,interventional_visual_proxy,DCI,iCITRIS,20,20
+C5,interventional_visual_proxy,DCI,iSSM,20,20
+C5,interventional_visual_proxy,Isolation,CITRIS,20,20
+C5,interventional_visual_proxy,Isolation,CITRIS-NF,20,20
+C5,interventional_visual_proxy,Isolation,iCITRIS,20,20
+C5,interventional_visual_proxy,Isolation,iSSM,20,20
+C5,interventional_visual_proxy,MCC,CITRIS,20,20
+C5,interventional_visual_proxy,MCC,CITRIS-NF,20,20
+C5,interventional_visual_proxy,MCC,iCITRIS,20,20
+C5,interventional_visual_proxy,MCC,iSSM,20,20
+C5,interventional_visual_proxy,R2_d,CITRIS,20,20
+C5,interventional_visual_proxy,R2_d,CITRIS-NF,20,20
+C5,interventional_visual_proxy,R2_d,iCITRIS,20,20
+C5,interventional_visual_proxy,R2_d,iSSM,20,20
+C5,interventional_visual_proxy,R2_s,CITRIS,20,20
+C5,interventional_visual_proxy,R2_s,CITRIS-NF,20,20
+C5,interventional_visual_proxy,R2_s,iCITRIS,20,20
+C5,interventional_visual_proxy,R2_s,iSSM,20,20
+C6,Ball_in_Boxes,DCI,LEAP,20,20
+C6,Ball_in_Boxes,DCI,NCTRL,20,20
+C6,Ball_in_Boxes,DCI,SlowVAE,20,20
+C6,Ball_in_Boxes,DCI,TDRL,20,20
+C6,Ball_in_Boxes,DCI,iVAE,20,20
+C6,Ball_in_Boxes,MCC,LEAP,20,20
+C6,Ball_in_Boxes,MCC,NCTRL,20,20
+C6,Ball_in_Boxes,MCC,SlowVAE,20,20
+C6,Ball_in_Boxes,MCC,TDRL,20,20
+C6,Ball_in_Boxes,MCC,iVAE,20,20
+C6,Ball_in_Boxes,R2_d,LEAP,20,20
+C6,Ball_in_Boxes,R2_d,NCTRL,20,20
+C6,Ball_in_Boxes,R2_d,SlowVAE,20,20
+C6,Ball_in_Boxes,R2_d,TDRL,20,20
+C6,Ball_in_Boxes,R2_d,iVAE,20,20
+C6,Ball_in_Boxes,R2_s,LEAP,20,20
+C6,Ball_in_Boxes,R2_s,NCTRL,20,20
+C6,Ball_in_Boxes,R2_s,SlowVAE,20,20
+C6,Ball_in_Boxes,R2_s,TDRL,20,20
+C6,Ball_in_Boxes,R2_s,iVAE,20,20
+C6,Causal3DIdent_surrogate,DCI,LEAP,20,20
+C6,Causal3DIdent_surrogate,DCI,NCTRL,20,20
+C6,Causal3DIdent_surrogate,DCI,SlowVAE,20,20
+C6,Causal3DIdent_surrogate,DCI,TDRL,20,20
+C6,Causal3DIdent_surrogate,DCI,iVAE,20,20
+C6,Causal3DIdent_surrogate,MCC,LEAP,20,20
+C6,Causal3DIdent_surrogate,MCC,NCTRL,20,20
+C6,Causal3DIdent_surrogate,MCC,SlowVAE,20,20
+C6,Causal3DIdent_surrogate,MCC,TDRL,20,20
+C6,Causal3DIdent_surrogate,MCC,iVAE,20,20
+C6,Causal3DIdent_surrogate,R2_d,LEAP,20,20
+C6,Causal3DIdent_surrogate,R2_d,NCTRL,20,20
+C6,Causal3DIdent_surrogate,R2_d,SlowVAE,20,20
+C6,Causal3DIdent_surrogate,R2_d,TDRL,20,20
+C6,Causal3DIdent_surrogate,R2_d,iVAE,20,20
+C6,Causal3DIdent_surrogate,R2_s,LEAP,20,20
+C6,Causal3DIdent_surrogate,R2_s,NCTRL,20,20
+C6,Causal3DIdent_surrogate,R2_s,SlowVAE,20,20
+C6,Causal3DIdent_surrogate,R2_s,TDRL,20,20
+C6,Causal3DIdent_surrogate,R2_s,iVAE,20,20
+C6,Causal3DIdent_video,DCI,LEAP,20,20
+C6,Causal3DIdent_video,DCI,NCTRL,20,20
+C6,Causal3DIdent_video,DCI,SlowVAE,20,20
+C6,Causal3DIdent_video,DCI,TDRL,20,20
+C6,Causal3DIdent_video,DCI,iVAE,20,20
+C6,Causal3DIdent_video,MCC,LEAP,20,20
+C6,Causal3DIdent_video,MCC,NCTRL,20,20
+C6,Causal3DIdent_video,MCC,SlowVAE,20,20
+C6,Causal3DIdent_video,MCC,TDRL,20,20
+C6,Causal3DIdent_video,MCC,iVAE,20,20
+C6,Causal3DIdent_video,R2_d,LEAP,20,20
+C6,Causal3DIdent_video,R2_d,NCTRL,20,20
+C6,Causal3DIdent_video,R2_d,SlowVAE,20,20
+C6,Causal3DIdent_video,R2_d,TDRL,20,20
+C6,Causal3DIdent_video,R2_d,iVAE,20,20
+C6,Causal3DIdent_video,R2_s,LEAP,20,20
+C6,Causal3DIdent_video,R2_s,NCTRL,20,20
+C6,Causal3DIdent_video,R2_s,SlowVAE,20,20
+C6,Causal3DIdent_video,R2_s,TDRL,20,20
+C6,Causal3DIdent_video,R2_s,iVAE,20,20
+C6,Causal_Pinball,DCI,LEAP,20,20
+C6,Causal_Pinball,DCI,NCTRL,20,20
+C6,Causal_Pinball,DCI,SlowVAE,20,20
+C6,Causal_Pinball,DCI,TDRL,20,20
+C6,Causal_Pinball,DCI,iVAE,20,20
+C6,Causal_Pinball,MCC,LEAP,20,20
+C6,Causal_Pinball,MCC,NCTRL,20,20
+C6,Causal_Pinball,MCC,SlowVAE,20,20
+C6,Causal_Pinball,MCC,TDRL,20,20
+C6,Causal_Pinball,MCC,iVAE,20,20
+C6,Causal_Pinball,R2_d,LEAP,20,20
+C6,Causal_Pinball,R2_d,NCTRL,20,20
+C6,Causal_Pinball,R2_d,SlowVAE,20,20
+C6,Causal_Pinball,R2_d,TDRL,20,20
+C6,Causal_Pinball,R2_d,iVAE,20,20
+C6,Causal_Pinball,R2_s,LEAP,20,20
+C6,Causal_Pinball,R2_s,NCTRL,20,20
+C6,Causal_Pinball,R2_s,SlowVAE,20,20
+C6,Causal_Pinball,R2_s,TDRL,20,20
+C6,Causal_Pinball,R2_s,iVAE,20,20
+C6,Interventional_Pong,DCI,LEAP,20,20
+C6,Interventional_Pong,DCI,NCTRL,20,20
+C6,Interventional_Pong,DCI,SlowVAE,20,20
+C6,Interventional_Pong,DCI,TDRL,20,20
+C6,Interventional_Pong,DCI,iVAE,20,20
+C6,Interventional_Pong,MCC,LEAP,20,20
+C6,Interventional_Pong,MCC,NCTRL,20,20
+C6,Interventional_Pong,MCC,SlowVAE,20,20
+C6,Interventional_Pong,MCC,TDRL,20,20
+C6,Interventional_Pong,MCC,iVAE,20,20
+C6,Interventional_Pong,R2_d,LEAP,20,20
+C6,Interventional_Pong,R2_d,NCTRL,20,20
+C6,Interventional_Pong,R2_d,SlowVAE,20,20
+C6,Interventional_Pong,R2_d,TDRL,20,20
+C6,Interventional_Pong,R2_d,iVAE,20,20
+C6,Interventional_Pong,R2_s,LEAP,20,20
+C6,Interventional_Pong,R2_s,NCTRL,20,20
+C6,Interventional_Pong,R2_s,SlowVAE,20,20
+C6,Interventional_Pong,R2_s,TDRL,20,20
+C6,Interventional_Pong,R2_s,iVAE,20,20
+C6,interventional_visual_proxy,DCI,LEAP,20,20
+C6,interventional_visual_proxy,DCI,NCTRL,20,20
+C6,interventional_visual_proxy,DCI,SlowVAE,20,20
+C6,interventional_visual_proxy,DCI,TDRL,20,20
+C6,interventional_visual_proxy,DCI,iVAE,20,20
+C6,interventional_visual_proxy,MCC,LEAP,20,20
+C6,interventional_visual_proxy,MCC,NCTRL,20,20
+C6,interventional_visual_proxy,MCC,SlowVAE,20,20
+C6,interventional_visual_proxy,MCC,TDRL,20,20
+C6,interventional_visual_proxy,MCC,iVAE,20,20
+C6,interventional_visual_proxy,R2_d,LEAP,20,20
+C6,interventional_visual_proxy,R2_d,NCTRL,20,20
+C6,interventional_visual_proxy,R2_d,SlowVAE,20,20
+C6,interventional_visual_proxy,R2_d,TDRL,20,20
+C6,interventional_visual_proxy,R2_d,iVAE,20,20
+C6,interventional_visual_proxy,R2_s,LEAP,20,20
+C6,interventional_visual_proxy,R2_s,NCTRL,20,20
+C6,interventional_visual_proxy,R2_s,SlowVAE,20,20
+C6,interventional_visual_proxy,R2_s,TDRL,20,20
+C6,interventional_visual_proxy,R2_s,iVAE,20,20
