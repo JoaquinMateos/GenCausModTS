@@ -80,14 +80,6 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def human_size(num_bytes: int) -> str:
-    if num_bytes < 1024:
-        return f"{num_bytes} B"
-    if num_bytes < 1024 * 1024:
-        return f"{num_bytes / 1024:.1f} KB"
-    return f"{num_bytes / (1024 * 1024):.2f} MB"
-
-
 def verify_manifest(archive_dir: Path) -> dict[str, Any]:
     if not MANIFEST_PATH.is_file():
         raise SystemExit(f"Manifest missing: {MANIFEST_PATH}")
@@ -145,14 +137,6 @@ def build_site() -> int:
         raise SystemExit(f"Supplementary PDF missing: {SUPP_PDF}")
 
     manifest_summary = verify_manifest(ARCHIVE_DIR)
-    pdf_stat = SUPP_PDF.stat()
-    pdf_info = {
-        "filename": SUPP_PDF.name,
-        "size_bytes": pdf_stat.st_size,
-        "size_human": human_size(pdf_stat.st_size),
-        "sha256": sha256_file(SUPP_PDF),
-        "source_label": str(SUPP_PDF.relative_to(REPO_ROOT)),
-    }
 
     paths = {
         "supp_tex_root": SUPP_TEX_ROOT,
@@ -191,8 +175,6 @@ def build_site() -> int:
     protocol_cells = protocol.get("protocol_cells", [])
     post_freeze = protocol.get("post_freeze_audits", {})
     archive_meta = {
-        "manifest": manifest_summary,
-        "pdf": pdf_info,
         "protocol_updated": protocol.get("updated"),
         "protocol_current_state": protocol.get("current_state"),
         "post_freeze": post_freeze,
@@ -214,8 +196,9 @@ def build_site() -> int:
     OUTPUT_DIR.mkdir(parents=True)
     shutil.copytree(ASSETS_DIR, OUTPUT_DIR / "assets")
     shutil.copy2(SUPP_PDF, OUTPUT_DIR / "assets" / "supplementary.pdf")
-    # archive is read-only at source; copy exact tree for browsable/downloadable access
-    shutil.copytree(ARCHIVE_DIR, OUTPUT_DIR / "archive")
+    # archive is read-only at source; copy researcher-facing files for browsing
+    # and download. The internal checksum manifest stays out of the published site.
+    shutil.copytree(ARCHIVE_DIR, OUTPUT_DIR / "archive", ignore=shutil.ignore_patterns("MANIFEST.json"))
     (OUTPUT_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     # HTML-escaped KaTeX macros JS
@@ -265,19 +248,7 @@ def build_site() -> int:
     shutil.copy2(OUTPUT_DIR / "results.html", OUTPUT_DIR / "s6.html")
     print(f"wrote {OUTPUT_DIR / 's6.html'}")
 
-    # Machine-readable build metadata for auditing (not used as a source of truth)
-    meta = {
-        "site_title": SITE_TITLE,
-        "repo_url": REPO_URL,
-        "site_url": SITE_URL,
-        "manifest": {k: v for k, v in manifest_summary.items() if k != "entries"},
-        "pdf": pdf_info,
-        "summary": data["summary"],
-        "contrast_summary": contrast_summary,
-    }
-    (OUTPUT_DIR / "build_meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    print(f"manifest verified: {manifest_summary['verified']}/{manifest_summary['total']} files")
-    print(f"pdf sha256: {pdf_info['sha256']}")
+    print(f"archive verified: {manifest_summary['verified']}/{manifest_summary['total']} files")
     print("site build complete")
     return 0
 

@@ -101,15 +101,13 @@ p { margin: 0 0 .85rem; }
   margin: 1.5rem 0 2.3rem;
 }
 .summary-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.summary-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .stat-card { background: transparent; border: 0; border-left: 1px solid var(--rule); border-radius: 0; padding: .85rem 1.15rem .95rem; }
 .stat-card:first-child { border-left: 0; padding-left: 0; }
 .stat-card:last-child { padding-right: 0; }
 .stat-label { font-size: .7rem; letter-spacing: .01em; color: var(--muted); margin: 0 0 .28rem; font-weight: 600; }
 .stat-value { font-family: var(--serif); font-size: 1.42rem; font-weight: 600; line-height: 1.25; margin: 0 0 .3rem; }
 .stat-note { font-size: .76rem; color: var(--muted); margin: 0; line-height: 1.48; }
-.ok-badge { display: inline; font-family: var(--sans); font-size: .66rem; letter-spacing: .01em; background: none; color: var(--green); border: 0; padding: 0; vertical-align: middle; font-weight: 600; }
-.ok-badge::before { content: "✓ "; }
-.hash-line { display: block; word-break: break-all; white-space: normal; font-size: .66rem; background: var(--surface-2); color: var(--ink-soft); padding: .32rem .42rem; margin-top: .35rem; }
 
 .section-block { margin: 2.5rem 0; }
 .section-heading {

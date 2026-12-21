@@ -10,9 +10,10 @@ Live site: <https://joaquinmateos.github.io/GenCausModTS/>
 Repository: <https://github.com/JoaquinMateos/GenCausModTS>
 
 The GitHub Pages site is the canonical browsable Supplementary Material. The
-former supplementary `.tex` sources and old PDF are retained under
-[`legacy/supplement_tex/`](legacy/supplement_tex/) as structured source inputs
-and historical archive; they are read-only inputs to the site generator.
+structured supplementary `.tex` sources and the rebuilt PDF live under
+[`legacy/supplement_tex/`](legacy/supplement_tex/) as read-only inputs to the
+site generator. In the full paper workspace, rebuild the PDF with
+`bash build_supplement_pdf.sh` (or `cd latex && bash build_supplement.sh`).
 
 ## What is where
 
@@ -61,10 +62,11 @@ cd ..
 python3 -m http.server 8000 --directory _site
 ```
 
-The build verifies `supplementary_archive/MANIFEST.json` (22/22 files currently),
-computes the SHA-256 and size of `legacy/supplement_tex/supplementary.pdf` at
-build time, extracts the LaTeX content, copies the archive read-only to
-`_site/archive/`, writes `.nojekyll` and finishes in a few seconds.
+The build verifies `supplementary_archive/MANIFEST.json` (22/22 files currently)
+internally and fails cleanly on any mismatch. It extracts the LaTeX content,
+copies the archive read-only to `_site/archive/`, writes `.nojekyll` and
+finishes in a few seconds. Checksums, file sizes and build metadata are not
+shown on the public pages.
 
 ## Deploy / redeploy (Git-based, GitHub Pages)
 
@@ -117,10 +119,12 @@ types {
    `supplementary_archive/` (including `MANIFEST.json`, final statistics and
    metadata). The build refuses to publish if any manifest SHA-256 does not
    match; it never modifies the archive.
-3. **PDF changes:** replace `legacy/supplement_tex/supplementary.pdf`. The site
-   computes and displays its SHA-256 and file size at build time, separately
-   from the archive manifest; then commit and push to `main` (or run the
-   workflow manually from the Actions tab) to rebuild and redeploy.
+3. **PDF changes:** edit the supplementary `.tex` sources under
+   `legacy/supplement_tex/` and rebuild with
+   `cd latex && bash build_supplement.sh` (or `bash build.sh` for both PDFs),
+   which writes `legacy/supplement_tex/supplementary.pdf`. Then commit and push
+   to `main` (or run the workflow manually from the Actions tab) to rebuild and
+   redeploy the site with the new PDF.
 
 ## How the taxonomy graph JSON is auto-extracted
 
@@ -162,5 +166,6 @@ map, filters, drawer and S2/S3 reference links.
   in the browser with Tabulator; filters cover Cell, Metric, Method A/B,
   significance (`p_Holm < 0.05`) and underpowered MDE flags, with filtered CSV
   export.
-- The supplementary PDF is historical under `legacy/supplement_tex/`; the
-  website is the canonical supplementary material.
+- The supplementary PDF under `legacy/supplement_tex/` is rebuilt with
+  `latex/build_supplement.sh` (wrapper: `build_supplement_pdf.sh`) from the
+  same `.tex` sources that feed the website.

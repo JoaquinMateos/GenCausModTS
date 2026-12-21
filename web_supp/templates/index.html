@@ -17,18 +17,7 @@
   </div>
 </section>
 
-<section class="summary-grid" aria-label="Archive verification and build summary">
-  <article class="stat-card verified-card">
-    <p class="stat-label">Archive manifest</p>
-    <p class="stat-value">{{ archive.manifest.verified }} / {{ archive.manifest.total }} <span class="ok-badge">SHA-256 verified</span></p>
-    <p class="stat-note">Checked at build time against <a href="archive/MANIFEST.json"><code>supplementary_archive/MANIFEST.json</code></a>; any mismatch fails the build.</p>
-  </article>
-  <article class="stat-card">
-    <p class="stat-label">Supplementary PDF</p>
-    <p class="stat-value">{{ archive.pdf.size_human }}</p>
-    <p class="stat-note">Computed at build time for <a href="assets/supplementary.pdf" download><code>{{ archive.pdf.filename }}</code></a> (not included in MANIFEST.json):</p>
-    <code class="hash-line">{{ archive.pdf.sha256 }}</code>
-  </article>
+<section class="summary-grid two" aria-label="Supplementary material at a glance">
   <article class="stat-card">
     <p class="stat-label">Execution state</p>
     <p class="stat-value">6,240 complete rows</p>
@@ -77,12 +66,11 @@
 
 <section class="section-block two-col">
   <div>
-    <h2>Frozen archive &amp; downloads</h2>
-    <p>The GitHub Pages site is the canonical browsable version of the Supplementary Material. The raw archive stays read-only at <code>supplementary_archive/</code>; copies served here are under <code>archive/</code> (starting with <a href="archive/README.md"><code>archive/README.md</code></a>) and preserve the manifest hashes.</p>
+    <h2>Archive &amp; downloads</h2>
+    <p>The datasets, protocol files and final statistics referenced in the Supplementary Material are available under <code>archive/</code>; the article&rsquo;s supplementary PDF is also available as a single download.</p>
     <ul class="link-list">
       <li><a href="archive/BENCHMARK_PROTOCOL.yaml">BENCHMARK_PROTOCOL.yaml</a> — canonical protocol-cell register and post-freeze audit state</li>
-      <li><a href="archive/PROVENANCE.md">PROVENANCE.md</a> — implementation, calibration, Phase 1 audits and reproduction manifest</li>
-      <li><a href="archive/MANIFEST.json">MANIFEST.json</a> — SHA-256 checksums for every bundled archive file</li>
+      <li><a href="archive/PROVENANCE.md">PROVENANCE.md</a> — implementation provenance, calibration and Phase 1 audits</li>
       <li><a href="archive/outputs/validation_gate.json">validation_gate.json</a> — Stage 1 / Stage 2 validation gate output</li>
       <li><a href="archive/analysis/final_stats/paired_suite_contrasts.json">paired_suite_contrasts.json</a> — complete across-suite paired contrasts</li>
       <li><a href="archive/analysis/final_stats/per_suite_stats.json">per_suite_stats.json</a> — per-suite summaries</li>
@@ -91,7 +79,7 @@
     </ul>
   </div>
   <div>
-    <h2>Archive status</h2>
+    <h2>Current protocol state</h2>
     <p class="muted">Current protocol state ({{ archive.protocol_updated }}):</p>
     <p><code>{{ archive.protocol_current_state }}</code></p>
     {% if archive.post_freeze %}
@@ -101,7 +89,6 @@
       <li><strong>Planned only:</strong> C9 external validity, AB1–AB5, AB7, AB8, anytime budget-response curves and AB6 remaining sub-checks are excluded from active rankings.</li>
     </ul>
     {% endif %}
-    <p class="muted small">Authors and repository are public. This site is generated with <code>web_supp/build_site.py</code> and deployed by GitHub Actions to GitHub Pages.</p>
   </div>
 </section>
 {% endblock %}
