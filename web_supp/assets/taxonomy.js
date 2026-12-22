@@ -103,6 +103,8 @@
 
     var expandedSubs = new Set();
     var collapsedSubs = new Set();
+    var expandedDirectBranches = new Set();
+    var collapsedDirectBranches = new Set();
     var activeMethodId = null;
     var lastFocusedElement = null;
     var savedViewportScrollLeft = 0;
@@ -170,6 +172,23 @@
       if (!hasMethods) return false;
       if (state.narrowFilter) return !collapsedSubs.has(subId);
       return expandedSubs.has(subId);
+    }
+
+    function isDirectBranchExpanded(branchId, state, hasMethods) {
+      if (!hasMethods) return false;
+      if (state.narrowFilter) return !collapsedDirectBranches.has(branchId);
+      return expandedDirectBranches.has(branchId);
+    }
+
+    function setDirectBranchExpanded(branchId, expand, state) {
+      if (state.narrowFilter) {
+        if (expand) collapsedDirectBranches.delete(branchId);
+        else collapsedDirectBranches.add(branchId);
+      } else if (expand) {
+        expandedDirectBranches.add(branchId);
+      } else {
+        expandedDirectBranches.delete(branchId);
+      }
     }
 
     function edgePath(x1, y1, x2, y2) {
@@ -257,6 +276,7 @@
         var pStart = cursor;
         var pCode = paradigmCode(p.paradigm_code);
         var branchBoxes = [];
+        var pDirectToggleIds = [];
 
         paradigmLayout.branches.forEach(function (bLayout, bi) {
           var b = bLayout.node;
@@ -327,9 +347,11 @@
           });
 
           // Branches without sub-families attach their methods directly to the
-          // branch node; those methods are always visible under the current filters.
+          // branch node; they start collapsed and expand on branch selection.
+          var directHasMethods = bLayout.directGraph.length > 0;
+          var directExpanded = isDirectBranchExpanded(b.id, state, directHasMethods);
           var directBoxes = [];
-          if (bLayout.directMatches.length) {
+          if (bLayout.directMatches.length && directExpanded) {
             var shownDirect = bLayout.directMatches.map(function (m) {
               return bLayout.directGraph.find(function (gm) { return gm.method_id === m.id; });
             }).filter(Boolean);
@@ -354,28 +376,40 @@
           var branchHasQuestion = !!(b.question && (subByBranch[b.id] || []).length > 1);
           var branchNodeH = branchHasQuestion ? H.branchWithQuestion : H.branch;
           var branchStackH = cursor - bStart;
-          var branchBoxY = bStart + Math.round((branchStackH - branchNodeH) / 2);
+          var branchBoxY;
+          if (branchStackH < branchNodeH) {
+            branchBoxY = bStart;
+            cursor = bStart + branchNodeH;
+          } else {
+            branchBoxY = bStart + Math.round((branchStackH - branchNodeH) / 2);
+          }
           var branchX = COLS.branch.x;
           var branchBox = { id: b.id, type: "branch", x: branchX, y: branchBoxY, w: COLS.branch.w, h: branchNodeH, paradigmCode: bCode };
           var branchMethodsCount = 0;
           bLayout.subs.forEach(function (sL) { branchMethodsCount += sL.matchingMethods.length; });
           branchMethodsCount += bLayout.directMatches.length;
           var branchToggleIds = bLayout.subs.filter(function (sL) { return sL.allMethods.length > 0; }).map(function (sL) { return sL.node.id; });
-          var branchHasToggle = branchToggleIds.length > 0;
+          var branchHasDirectToggle = directHasMethods && (bLayout.directMatches.length > 0 || !state.filterActive);
+          var branchDirectExpanded = isDirectBranchExpanded(b.id, state, branchHasDirectToggle);
+          var branchHasToggle = branchToggleIds.length > 0 || branchHasDirectToggle;
           var branchHasMethods = branchMethodsCount > 0;
-          var branchAllExpanded = branchHasToggle && branchToggleIds.every(function (id) { return isSubExpanded(id, state, true); });
+          var branchAllExpanded = branchHasToggle &&
+            branchToggleIds.every(function (id) { return isSubExpanded(id, state, true); }) &&
+            (!branchHasDirectToggle || branchDirectExpanded);
           var branchTitle = b.label + (branchHasQuestion ? " — " + b.question : "") + " — " + branchMethodsCount + " matching methods";
           nodesHtml.push(
             '<button type="button" class="tax-node tax-node--branch p-' + bCode + (branchHasQuestion ? " has-question" : "") + (active.nodes.has(b.id) ? " is-path" : "") + '"' +
             ' style="left:' + branchX + 'px;top:' + branchBoxY + 'px;width:' + COLS.branch.w + 'px;height:' + branchNodeH + 'px"' +
             ' data-node-id="' + escAttr(b.id) + '" data-node-type="branch"' +
             ' data-toggle-ids="' + escAttr(branchToggleIds.join("|")) + '"' +
+            (branchHasDirectToggle ? ' data-direct-toggle-id="' + escAttr(b.id) + '"' : '') +
             (branchHasMethods ? ' title="' + escAttr(branchTitle + (branchHasToggle ? "; select to expand or collapse" : "")) + '"' : ' disabled title="' + escAttr(branchTitle + "; no methods") + '"') + '>' +
             '<span class="tax-node-label">' + escHtml(b.label) + '</span>' +
             '<span class="tax-node-meta">' + branchMethodsCount + (branchHasToggle ? (branchAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
             (branchHasQuestion ? '<span class="tax-node-question">' + escHtml(b.question) + '</span>' : '') +
             '</button>'
           );
+          if (branchHasDirectToggle) pDirectToggleIds.push(b.id);
           branchBoxes.push({ node: b, box: branchBox, subs: subBoxes });
 
           // Branch → sub and Branch → direct-method edges.
@@ -422,13 +456,19 @@
           bL.subs.forEach(function (sL) { pMethodsCount += sL.matchingMethods.length; });
           pMethodsCount += bL.directMatches.length;
         });
-        var pHasToggle = pToggleIds.some(function (id) { return visibleSubIds.has(id); });
-        var pAllExpanded = pToggleIds.length > 0 && pToggleIds.every(function (id) { return !visibleSubIds.has(id) || isSubExpanded(id, state, true); });
+        var pVisibleSubToggleIds = pToggleIds.filter(function (id) { return visibleSubIds.has(id); });
+        var pHasSubToggle = pVisibleSubToggleIds.length > 0;
+        var pHasDirectToggle = pDirectToggleIds.length > 0;
+        var pHasToggle = pHasSubToggle || pHasDirectToggle;
+        var pAllExpanded = pHasToggle &&
+          pVisibleSubToggleIds.every(function (id) { return isSubExpanded(id, state, true); }) &&
+          pDirectToggleIds.every(function (id) { return isDirectBranchExpanded(id, state, true); });
         nodesHtml.push(
           '<button type="button" class="tax-node tax-node--paradigm has-question p-' + pCode + (active.nodes.has(p.id) ? " is-path" : "") + '"' +
           ' style="left:' + pX + 'px;top:' + pBoxY + 'px;width:' + COLS.paradigm.w + 'px;height:' + H.paradigm + 'px"' +
           ' data-node-id="' + escAttr(p.id) + '" data-node-type="paradigm"' +
-          ' data-toggle-ids="' + escAttr(visibleSubIds.size ? pToggleIds.filter(function (id) { return visibleSubIds.has(id); }).join("|") : "") + '"' +
+          ' data-toggle-ids="' + escAttr(pVisibleSubToggleIds.join("|")) + '"' +
+          ' data-direct-toggle-ids="' + escAttr(pDirectToggleIds.join("|")) + '"' +
           ' title="' + escAttr(p.label + (p.question ? " — " + p.question : "") + " — " + pMethodsCount + " matching methods") + '">' +
           '<span class="tax-node-label">' + escHtml(p.label) + '</span>' +
           '<span class="tax-node-meta">' + pMethodsCount + (pHasToggle ? (pAllExpanded ? " ▾" : " ▸") : "") + '</span>' +
@@ -618,6 +658,10 @@
         var subId = "sub:" + g.subbranch;
         expandedSubs.add(subId);
         collapsedSubs.delete(subId);
+      } else if (g.branch) {
+        var directBranchId = "branch:" + g.branch;
+        expandedDirectBranches.add(directBranchId);
+        collapsedDirectBranches.delete(directBranchId);
       }
       var already = false;
       mapEl.querySelectorAll(".tax-node--method").forEach(function (el) {
@@ -711,13 +755,23 @@
       if (type === "branch" || type === "paradigm") {
         var raw = btn.getAttribute("data-toggle-ids") || "";
         var ids = raw ? raw.split("|").filter(function (id) { return visibleSubIdsSet().has(id); }) : [];
-        if (!ids.length) return;
-        var allOpen = ids.every(function (id) { return isSubExpanded(id, lastState, true); });
+        var directIds = [];
+        if (type === "branch") {
+          var singleDirect = btn.getAttribute("data-direct-toggle-id") || "";
+          if (singleDirect) directIds = [singleDirect];
+        } else {
+          var rawDirect = btn.getAttribute("data-direct-toggle-ids") || "";
+          if (rawDirect) directIds = rawDirect.split("|").filter(Boolean);
+        }
+        if (!ids.length && !directIds.length) return;
+        var allOpen = ids.every(function (id) { return isSubExpanded(id, lastState, true); }) &&
+          directIds.every(function (id) { return isDirectBranchExpanded(id, lastState, true); });
         ids.forEach(function (id) {
           if (lastState.narrowFilter) {
             if (allOpen) collapsedSubs.add(id); else collapsedSubs.delete(id);
           } else if (allOpen) expandedSubs.delete(id); else expandedSubs.add(id);
         });
+        directIds.forEach(function (id) { setDirectBranchExpanded(id, !allOpen, lastState); });
         applyFilters();
       }
     });
@@ -748,26 +802,34 @@
       document.querySelectorAll(".tax-paradigm").forEach(function (cb) { cb.checked = true; });
       expandedSubs.clear();
       collapsedSubs.clear();
+      expandedDirectBranches.clear();
+      collapsedDirectBranches.clear();
       applyFilters();
     });
     var expandAllBtn = document.getElementById("tax-expand-all");
     if (expandAllBtn) expandAllBtn.addEventListener("click", function () {
       collapsedSubs.clear();
       expandedSubs.clear();
+      collapsedDirectBranches.clear();
+      expandedDirectBranches.clear();
       graphNodes.forEach(function (n) {
         if (n.type === "subbranch" && (graphMethodBySub[n.id] || []).length) expandedSubs.add(n.id);
+        if (n.type === "branch" && (graphDirectMethodsByBranch[n.id] || []).length) expandedDirectBranches.add(n.id);
       });
       applyFilters();
     });
     var collapseAllBtn = document.getElementById("tax-collapse-all");
     if (collapseAllBtn) collapseAllBtn.addEventListener("click", function () {
       expandedSubs.clear();
+      expandedDirectBranches.clear();
       if (lastState.narrowFilter) {
         graphNodes.forEach(function (n) {
           if (n.type === "subbranch" && (graphMethodBySub[n.id] || []).length) collapsedSubs.add(n.id);
+          if (n.type === "branch" && (graphDirectMethodsByBranch[n.id] || []).length) collapsedDirectBranches.add(n.id);
         });
       } else {
         collapsedSubs.clear();
+        collapsedDirectBranches.clear();
       }
       applyFilters();
     });
