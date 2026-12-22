@@ -81,6 +81,7 @@
     </div>
   </div>
 
+  <div class="taxonomy-workspace" id="taxonomy-workspace">
   <div class="graph-panel">
     <div class="graph-header">
       <p class="root-question"><span class="root-question-label">Root question</span>{{ data.taxonomy.graph.questions.top }}</p>
@@ -91,7 +92,9 @@
       </div>
     </div>
     <div class="taxonomy-viewport" id="taxonomy-viewport">
-      <div id="taxonomy-map" class="taxonomy-map" aria-label="Interactive taxonomy graph"></div>
+      <div class="taxonomy-map-frame" id="taxonomy-map-frame">
+        <div id="taxonomy-map" class="taxonomy-map" aria-label="Interactive taxonomy graph"></div>
+      </div>
     </div>
     <div class="graph-legend" aria-label="Legend">
       <span class="legend-item"><span class="legend-swatch sw-paradigm"></span>Paradigm</span>
@@ -111,6 +114,7 @@
     </div>
     <div id="drawer-body" class="drawer-body"></div>
   </aside>
+  </div>
 </section>
 
 <section class="section-block" id="method-table-section">

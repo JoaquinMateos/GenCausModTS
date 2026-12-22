@@ -19,8 +19,10 @@
     var graphData = parseJsonScript("taxonomy-graph-data", { elements: [] });
     var methods = parseJsonScript("methods-data", []);
     var mapEl = document.getElementById("taxonomy-map");
+    var mapFrame = document.getElementById("taxonomy-map-frame");
     var viewport = document.getElementById("taxonomy-viewport");
     var drawer = document.getElementById("method-drawer");
+    var workspace = document.getElementById("taxonomy-workspace");
     if (!mapEl || !drawer) return;
 
     var methodById = {};
@@ -103,6 +105,8 @@
     var collapsedSubs = new Set();
     var activeMethodId = null;
     var lastFocusedElement = null;
+    var savedViewportScrollLeft = 0;
+    var currentMapScale = 1;
     var lastState = { narrowFilter: false };
     var mapGeometry = { edges: [] };
 
@@ -456,6 +460,7 @@
         mapEl.style.height = "";
         mapEl.innerHTML = '<p class="taxonomy-map-empty">No methods match the current filters. Adjust the search or reset the filters to see the taxonomy.</p>';
         mapGeometry = { edges: [] };
+        fitMapToViewport();
         return;
       }
 
@@ -465,6 +470,7 @@
         '<svg class="taxonomy-edges" width="' + MAP_WIDTH + '" height="' + mapHeight + '" viewBox="0 0 ' + MAP_WIDTH + ' ' + mapHeight + '" aria-hidden="true">' +
         edgesHtml.join("") + '</svg>' + nodesHtml.join("");
       mapGeometry = { edges: edgeList };
+      fitMapToViewport();
     }
 
     function applyFilters(opts) {
@@ -484,6 +490,45 @@
         viewport.scrollTop = scrollTop;
         viewport.scrollLeft = scrollLeft;
       }
+    }
+
+    function fitMapToViewport() {
+      if (!viewport || !mapFrame || !mapEl) return;
+      var sideBySide = !!(workspace && workspace.classList.contains("drawer-open") &&
+        window.matchMedia("(min-width: 1241px)").matches);
+      var isEmpty = mapEl.classList.contains("is-empty");
+      if (isEmpty) {
+        currentMapScale = 1;
+        mapEl.style.transform = "";
+        mapFrame.style.width = "";
+        mapFrame.style.height = "";
+        return;
+      }
+      var available = viewport.clientWidth;
+      var scale = 1;
+      if (sideBySide && available > 0 && available < MAP_WIDTH) {
+        scale = Math.max(0.78, available / MAP_WIDTH);
+      }
+      currentMapScale = scale;
+      var naturalHeight = parseFloat(mapEl.style.height) || mapEl.offsetHeight || 0;
+      mapEl.style.transform = scale === 1 ? "" : "scale(" + scale + ")";
+      mapFrame.style.width = Math.round(MAP_WIDTH * scale) + "px";
+      mapFrame.style.height = Math.round(naturalHeight * scale) + "px";
+    }
+
+    function revealActiveMethodNode() {
+      if (!viewport) return;
+      var activeEl = mapEl.querySelector(".tax-node--method.is-active");
+      if (!activeEl) return;
+      var nodeLeft = activeEl.offsetLeft * currentMapScale;
+      var nodeWidth = activeEl.offsetWidth * currentMapScale;
+      var pad = 14;
+      var viewLeft = viewport.scrollLeft;
+      var viewRight = viewLeft + viewport.clientWidth;
+      if (nodeLeft >= viewLeft + pad && nodeLeft + nodeWidth <= viewRight - pad) return;
+      var maxScroll = Math.max(0, MAP_WIDTH * currentMapScale - viewport.clientWidth);
+      var target = nodeLeft + nodeWidth / 2 - viewport.clientWidth / 2;
+      viewport.scrollLeft = Math.max(0, Math.min(maxScroll, target));
     }
 
     function renderDrawer(m) {
@@ -584,6 +629,11 @@
     function openMethod(methodId, opts) {
       var m = methodById[methodId];
       if (!m) return;
+      if (workspace && !workspace.classList.contains("drawer-open")) {
+        savedViewportScrollLeft = viewport ? viewport.scrollLeft : 0;
+        workspace.classList.add("drawer-open");
+        fitMapToViewport();
+      }
       activeMethodId = methodId;
       if (!opts || !opts.fromMap) {
         ensureMethodVisible(m);
@@ -612,6 +662,8 @@
       if (activeEl && opts && opts.scroll) {
         activeEl.scrollIntoView({ block: "nearest", inline: "nearest" });
       }
+      if (window.requestAnimationFrame) window.requestAnimationFrame(revealActiveMethodNode);
+      else revealActiveMethodNode();
     }
 
     function closeDrawer() {
@@ -619,8 +671,11 @@
       var closedId = activeMethodId;
       lastFocusedElement = null;
       drawer.hidden = true;
+      if (workspace) workspace.classList.remove("drawer-open");
       activeMethodId = null;
       applyFilters();
+      fitMapToViewport();
+      if (viewport) viewport.scrollLeft = savedViewportScrollLeft;
       var mapEquivalent = closedId ? Array.from(mapEl.querySelectorAll(".tax-node--method")).find(function (el) {
         return el.getAttribute("data-method-id") === closedId;
       }) : null;
@@ -729,6 +784,14 @@
     if (tableSearch) tableSearch.addEventListener("input", filterMethodTable);
     document.querySelectorAll(".method-open").forEach(function (btn) {
       btn.addEventListener("click", function () { openMethod(btn.getAttribute("data-method-id"), { scroll: false }); });
+    });
+
+    window.addEventListener("resize", function () {
+      fitMapToViewport();
+      if (!drawer.hidden) {
+        if (window.requestAnimationFrame) window.requestAnimationFrame(revealActiveMethodNode);
+        else revealActiveMethodNode();
+      }
     });
 
     // Initial render, optional deep link (?method=<id|name|registry name>).
