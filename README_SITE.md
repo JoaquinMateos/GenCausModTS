@@ -22,6 +22,10 @@ site generator. In the full paper workspace, rebuild the PDF with
 - `web_supp/extract_site_data.py` — build-time LaTeX extractor (tables,
   equations, search strings, taxonomy graph and method metadata). It fails
   loudly with file/line context on missing files/tables/macros.
+- `web_supp/per_suite_tables.py` — renders the complete per-suite result tables
+  for the S6 page (web-only detailed tables) from the frozen archive's
+  `per_suite_stats.json`, `median_ci.json` and archived table captions; the
+  PDF remains lean and points to the S6 section for these tables.
 - `web_supp/templates/` — Jinja2 page templates for Home, S1–S6, the Taxonomy
   Explorer (`taxonomy.html`) and Results Explorer (`results.html` / `s6.html`).
 - `web_supp/assets/` — local styles, site JS, and pinned vendored dependencies:

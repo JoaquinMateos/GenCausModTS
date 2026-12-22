@@ -13,6 +13,10 @@ import re
 from pathlib import Path
 from typing import Any
 
+from per_suite_tables import AUTOREF_TEXT as PS_AUTOREF_TEXT
+from per_suite_tables import SPECS as PER_SUITE_SPECS
+from per_suite_tables import build_per_suite_results
+
 
 class ExtractionError(RuntimeError):
     """Raised when an expected source file/table/macro cannot be parsed."""
@@ -797,6 +801,9 @@ class LatexRenderer:
         i = 0
         while i < len(s):
             ch = s[i]
+            if ch in "{}":
+                # Bare grouping braces are TeX scoping only; literal braces are escaped as \{ \}.
+                i += 1; continue
             if ch != "\\":
                 # TeX typography
                 if s.startswith("---", i):
@@ -834,12 +841,8 @@ class LatexRenderer:
                 i += 2; continue
             # accents like \'e, \"o, \^o, \c{c}, \v{s}, \=a, \.z, \H{o}, \u{g}
             is_accent = nxt in "\"'`^~=." or (
-                nxt in "cv uH" and i + 2 < len(s) and (s[i + 2] == "{" or s[i + 2].isalpha())
+                nxt in "cvuH" and i + 2 < len(s) and (s[i + 2] == "{" or s[i + 2].isspace())
             )
-            if nxt in "vuH" and not is_accent:
-                is_accent = False
-            if nxt in "cv" and not (i + 2 < len(s) and s[i + 2] == "{"):
-                is_accent = False
             if nxt in ACCENTS and is_accent:
                 acc = nxt
                 j = i + 2
@@ -2204,6 +2207,33 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
     for lb in taxonomy_table.get("labels", []):
         table_page_by_label[lb] = "taxonomy"
 
+    # Complete per-suite tables (web-only in S6; archived LaTeX provides captions).
+    per_suite_tex = Path(paths.get("per_suite_tables_tex") or (archive_dir / "tables" / "per_suite_results.tex"))
+    ps_chunk = strip_comments(read_required(per_suite_tex))
+    _ps_blocks, ps_tables = _parse_document_fragment(
+        ps_chunk, path=per_suite_tex, page="ps", input_roots=input_roots,
+        skip_envs={"figure", "figure*", "landscape", "table*", "longtable*"},
+        skip_inputs=set(),
+    )
+    if len(ps_tables) != len(PER_SUITE_SPECS):
+        raise ExtractionError(
+            f"{per_suite_tex}: expected {len(PER_SUITE_SPECS)} per-suite tables, found {len(ps_tables)}"
+        )
+    archive_ps_by_label: dict[str, dict] = {}
+    for tb in ps_tables:
+        labels = tb.get("labels", [])
+        if len(labels) != 1 or not labels[0].startswith("tab:ps_"):
+            raise ExtractionError(f"{per_suite_tex}: per-suite table has unexpected labels {labels!r}")
+        tb["id"] = labels[0]
+        archive_ps_by_label[labels[0]] = tb
+    expected_ps_labels = {spec[1] for spec in PER_SUITE_SPECS}
+    if set(archive_ps_by_label) != expected_ps_labels:
+        raise ExtractionError(
+            f"{per_suite_tex}: per-suite labels mismatch; missing "
+            f"{sorted(expected_ps_labels - set(archive_ps_by_label))}, "
+            f"unexpected {sorted(set(archive_ps_by_label) - expected_ps_labels)}"
+        )
+
     # Validate table labels/order and assign page contexts for label registry
     seen_labels = set()
     for tb in all_tables:
@@ -2252,6 +2282,12 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
         auto = f"Table {text}" if num else "Table"
         for lb in tb.get("labels", []):
             add_label(lb, text=text, autoref_text=auto, url=f"{page}.html#{anchor}", kind="table")
+    for spec in PER_SUITE_SPECS:
+        label = spec[1]
+        anchor = "ps-" + label.removeprefix("tab:ps_").replace("_", "-")
+        add_label(label, text="per-suite table",
+                  autoref_text=PS_AUTOREF_TEXT.get(label, "the per-suite table"),
+                  url=f"results.html#{anchor}", kind="table")
     add_label("tab:cell_paired_contrasts", text=TABLE_NUMBERS["tab:cell_paired_contrasts"],
               autoref_text=f"Table {TABLE_NUMBERS['tab:cell_paired_contrasts']}",
               url="results.html#contrasts", kind="table")
@@ -2435,6 +2471,22 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
     ]:
         s6_support[key] = table_html_by_label(label)
 
+    per_suite_results = build_per_suite_results(
+        per_suite_path=Path(paths.get("per_suite_stats_json") or (archive_dir / "analysis" / "final_stats" / "per_suite_stats.json")),
+        median_ci_path=Path(paths.get("median_ci_json") or (archive_dir / "analysis" / "final_stats" / "median_ci.json")),
+        archive_tables_by_label=archive_ps_by_label,
+        render_caption=lambda tb: renderer.render_inline(
+            tb["caption_raw"], path=Path(tb["source_path"]), line=tb.get("caption_line", 1)
+        ),
+    )
+    for group in per_suite_results["groups"]:
+        if group["id"] == "c8":
+            group["tables"] = [{
+                "label": "tab:exp_ctee_mechanism",
+                "anchor": "tbl-tab-exp-ctee-mechanism",
+                "html": s6_support["c8"],
+            }]
+
     # search query blocks (S1)
     queries = [b for b in raw_docs["s1"] if b.get("type") == "query"]
     if len(queries) != 4:
@@ -2475,6 +2527,7 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
         "s5_tables": s5_tables,
         "nav_matrix": nav_table_html,
         "s6_support": s6_support,
+        "per_suite_results": per_suite_results,
         "queries": [
             {"code": q["code"], "database": q["database"], "query": q["query"]} for q in queries
         ],
@@ -2655,9 +2708,38 @@ def render_table_html(table: dict, renderer: LatexRenderer, *, methods: list[dic
 
 def render_navigation_matrix(table: dict, renderer: LatexRenderer) -> str:
     # render via generic table renderer; cell ids are linked there
-    return render_table_html(table, renderer, methods=None).replace(
+    out = render_table_html(table, renderer, methods=None).replace(
         'class="table-card"', 'class="table-card nav-matrix-card"', 1
     )
+    # On the website the Raw per-suite data column links directly to the
+    # complete per-suite tables in S6 instead of only the archive index.
+    def ps_link(anchor: str, text: str) -> str:
+        return f'<a class="xref" href="results.html#{anchor}">{html.escape(text)}</a>'
+    raw_links = {
+        "C1-obs": ps_link("ps-c1obs", "C1-obs per-suite"),
+        "C1-hid": ps_link("ps-c1hid", "C1-hid per-suite"),
+        "C2": ps_link("ps-c2", "C2 per-suite"),
+        "C3": ps_link("ps-c3-graph", "C3 graph") + ", " + ps_link("ps-c3-rep", "C3 probes"),
+        "C4a": ps_link("ps-c4a", "C4a per-suite"),
+        "C4b": ps_link("ps-c4b", "C4b per-suite"),
+        "C5": ps_link("ps-c5", "C5 per-suite"),
+        "C6": ps_link("ps-c6", "C6 per-suite"),
+        "C7-obs": (ps_link("ps-c7obs-effect", "Effect") + ", " +
+                   ps_link("ps-c7obs-traj", "Trajectory") + ", " +
+                   ps_link("ps-c7obs-axioms", "Axioms")),
+        "C7-graph": (ps_link("ps-c7graph-effect", "Effect") + ", " +
+                     ps_link("ps-c7graph-traj", "Trajectory") + ", " +
+                     ps_link("ps-c7graph-axioms", "Axioms")),
+        "C8": ps_link("ps-c8", "Table S32"),
+    }
+    archive_cell = '<td><a class="xref" href="s6.html#tbl-tab-archive-index" data-label="tab:archive_index">Table S33</a></td></tr>'
+    for cell, replacement in raw_links.items():
+        row_re = re.compile(
+            r'(<tr><td><a class="nav-cell-link"[^>]*>' + re.escape(cell) + r'</a></td>.*?)'
+            + re.escape(archive_cell)
+        )
+        out = row_re.sub(lambda m: m.group(1) + "<td>" + replacement + "</td></tr>", out, count=1)
+    return out
 
 
 def extract_front_matter(main_tex: Path) -> tuple[str, list[dict], list[str]]:

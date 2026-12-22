@@ -50,6 +50,9 @@ REFERENCE_NUMBERS_JSON = WEB_DIR / "reference_numbers.json"
 MANIFEST_PATH = ARCHIVE_DIR / "MANIFEST.json"
 VALIDATION_GATE_JSON = ARCHIVE_DIR / "outputs" / "validation_gate.json"
 RESULTS_JSON = ARCHIVE_DIR / "analysis" / "final_stats" / "paired_suite_contrasts.json"
+PER_SUITE_STATS_JSON = ARCHIVE_DIR / "analysis" / "final_stats" / "per_suite_stats.json"
+MEDIAN_CI_JSON = ARCHIVE_DIR / "analysis" / "final_stats" / "median_ci.json"
+PER_SUITE_TABLES_TEX = ARCHIVE_DIR / "tables" / "per_suite_results.tex"
 # The paper workspace keeps the package under gcmts/; the GenCausModTS
 # repository itself has the package (and analysis/) at its root.
 METHOD_REGISTRY_CSV = (
@@ -151,6 +154,9 @@ def build_site() -> int:
         "method_registry_csv": METHOD_REGISTRY_CSV,
         "validation_gate_json": VALIDATION_GATE_JSON,
         "reference_numbers": REFERENCE_NUMBERS_JSON,
+        "per_suite_stats_json": PER_SUITE_STATS_JSON,
+        "median_ci_json": MEDIAN_CI_JSON,
+        "per_suite_tables_tex": PER_SUITE_TABLES_TEX,
     }
     try:
         data = extract_all(paths)
@@ -244,6 +250,7 @@ def build_site() -> int:
         "contrast_summary": contrast_summary,
         "s6_html": data["pages"]["s6_narrative"],
         "support_tables": data["s6_support"],
+        "per_suite_results": data["per_suite_results"],
         "protocol_yaml": protocol,
     }, "results.html")
 

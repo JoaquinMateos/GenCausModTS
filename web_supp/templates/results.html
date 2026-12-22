@@ -6,6 +6,7 @@
   <h1>Empirical Results</h1>
   <p class="page-lede">Complete all-pairs across-suite paired contrasts from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Filter by cell, metric, method A/B or significance, and export the filtered rows to CSV. Cross-suite summaries use median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
   <p class="result-counts">Multi-suite contrasts: {{ contrast_summary.multi_suite }} · C8 descriptive contrasts: {{ contrast_summary.c8 }} · Holm-significant (all pairs): {{ contrast_summary.significant_all }} / {{ contrast_summary.multi_suite }}</p>
+  <p class="related-links">On this page: <a href="#contrasts">Paired contrasts</a> · <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
 </section>
 
 <section class="section-block explorer-shell" id="contrasts">
@@ -46,24 +47,45 @@
   <p class="muted small methodological-note">Statistical power is limited: many method pairs share only a few suites, so a non-significant adjusted p value does not establish equivalence. The pre-registered MDE audit is archived with the supplementary data.</p>
 </section>
 
+<section class="section-block per-suite-results" id="per-suite-results">
+  <h2>Complete per-suite results by benchmark</h2>
+  <p>These are the complete detailed result tables for every executed protocol cell, presented here in full rather than in the compiled PDF. Each suite is a separate block: every row is a method and every column is a registered metric. Each cell reports the per-seed median [IQR]; bold marks the best median for that metric within the suite, and underline marks other methods whose 95% bootstrap CI overlaps the best method's CI (neither mark is a significance claim). Suites are never pooled, and a dash marks an unavailable method–suite or metric–suite pair. Finite counts appear where some seeds were non-finite.</p>
+  <p class="per-suite-meta">{{ per_suite_results.total_tables }} per-suite tables · {{ per_suite_results.total_suites }} suite blocks · {{ per_suite_results.total_rows }} method rows. C8 is a single-suite diagnostic and is shown as its complete transposed record (Table S32).</p>
+  <nav class="per-suite-nav" aria-label="Jump to per-suite results by benchmark">
+    {% for g in per_suite_results.groups %}
+    <a href="#ps-{{ g.id }}">{{ g.code }}</a>
+    {% endfor %}
+  </nav>
+  {% for g in per_suite_results.groups %}
+  <section class="per-suite-group" id="ps-{{ g.id }}" aria-labelledby="ps-{{ g.id }}-heading">
+    <h3 id="ps-{{ g.id }}-heading">{{ g.code }} <span class="per-suite-group-title">{{ g.title }}</span></h3>
+    {% for table in g.tables %}
+    {{ table.html|safe }}
+    {% endfor %}
+  </section>
+  {% endfor %}
+</section>
+
 <section class="section-block">
   <h2>Data availability</h2>
   <p>The complete filtered contrast table can be exported above. Machine-readable results are available as <a href="archive/analysis/final_stats/paired_suite_contrasts.json">across-suite paired contrasts (JSON)</a>, <a href="archive/analysis/final_stats/per_suite_stats.json">per-suite summaries (JSON)</a>, and <a href="archive/analysis/final_stats/pairwise.csv">within-suite paired contrasts (CSV)</a>. The supplementary PDF is available as a <a href="assets/supplementary.pdf" download>single download</a>.</p>
 </section>
 
-<section class="section-block">
+<section class="section-block" id="supporting-s6">
   <details class="details-card">
-    <summary>Supporting S6 tables (C4 summaries, controls, C8 diagnostic, archive index, ablations, C9)</summary>
+    <summary>Supporting S6 tables (C4 summaries, controls, C7-graph summary, archive index, ablations, C9)</summary>
     <div class="support-tables">
       {% for key, html_table in support_tables.items() %}
+      {% if key != 'c8' %}
       <div class="support-table-block">
         <h3>{{ key.replace('_', ' ')|title }}</h3>
         {{ html_table|safe }}
       </div>
+      {% endif %}
       {% endfor %}
     </div>
   </details>
-  <details class="details-card">
+  <details class="details-card" id="s6-notes">
     <summary>S6 narrative and protocol notes</summary>
     <div class="document-body">{{ s6_html|safe }}</div>
   </details>
