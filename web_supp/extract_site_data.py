@@ -675,6 +675,174 @@ LAYOUT_COMMANDS = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Public-web sanitisation: the website is the self-contained supplementary
+# material, so raw internal file names/paths are replaced with readable names.
+# ---------------------------------------------------------------------------
+WEB_CODE_PHRASES = {
+    "supplementary_archive/PROVENANCE.md": "the supplementary provenance record",
+    "supplementary_archive/outputs/validation_gate.json": "the validation-gate record",
+    "supplementary_archive/BENCHMARK_PROTOCOL.yaml": "the benchmark protocol register",
+    "supplementary_archive/analysis/final_stats/": "the final statistics records",
+    "supplementary_archive/analysis/final_stats/pairwise.csv": "the within-suite paired-contrast records",
+    "supplementary_archive/analysis/final_stats/paired_suite_contrasts.json": "the across-suite paired-contrast results",
+    "supplementary_archive/analysis/final_stats/timing_summary.json": "the timing record",
+    "supplementary_archive/analysis/final_stats/wu_iptw_sensitivity.json": "the Wu-IPTW sensitivity audit",
+    "supplementary_archive/analysis/final_stats/mde_power.json": "the MDE power audit",
+    "supplementary_archive/analysis/final_stats/per_suite_stats.json": "the per-suite summaries",
+    "supplementary_archive/tables/": "the supplementary data archive",
+    "supplementary_archive/tables/per_suite_results.tex": "the archived per-suite tables",
+    "supplementary_archive/": "the supplementary archive",
+    "archive/analysis/final_stats/paired_suite_contrasts.json": "the across-suite paired-contrast results",
+    "per_suite_stats.json": "the per-suite summaries",
+    "paired_suite_contrasts.json": "the across-suite paired-contrast results",
+    "pairwise.csv": "the within-suite paired-contrast records",
+    "median_ci.json": "the bootstrap median-CI records",
+    "tier_a_summary.json": "the separation audit summaries",
+    "reference_baselines.json": "the reference-baseline summaries",
+    "c7_controls_summary.json": "the C7 observation-control summaries",
+    "mde_power.json": "the MDE power audit",
+    "performance_profiles.json": "the performance-profile summaries",
+    "cost_robustness_pareto.json": "the cost–soundness Pareto data",
+    "cost_normalization_pareto.json": "the cost-normalization Pareto data",
+    "h1_soundness_utility_contrasts.json": "the H1 soundness–utility diagnostics",
+    "ab6_rescoring_audit.json": "the AB6 re-scoring audit",
+    "audit.json": "the coverage and consistency audit",
+    "coverage.csv": "the coverage verification record",
+    "per_suite_results.tex": "the archived per-suite tables",
+    "c7obs_aux.tex": "the C7-obs worst-case auxiliary endpoints",
+    "parallel_summary.json": "the parallel-run timing summary",
+    "src/gcmts/benchmark/mde.py": "the pre-registered power calculation",
+    "scripts/make_final_tables.py": "the main-table generator",
+    "scripts/make_lean_appendix.py": "the appendix summary generator",
+    "scripts/make_median_ci.py": "the median-CI audit",
+    "scripts/make_per_suite_final.py": "the per-suite table generator",
+    "scripts/extended_stats.py": "the extended-statistics analysis",
+    "scripts/make_extended_figures.py": "the diagnostic figure generator",
+    "analysis/": "the final statistics records",
+    "final_stats/": "the final statistics records",
+    "tables/": "the supplementary data archive",
+    "simulate_power": "the power simulation",
+    "CELL_FULL_UPDATES": "the implementation",
+    "hpo_design.search_space": "the HPO search-space specification",
+    "hpo_design.update_horizon.full_update_budgets": "the update-horizon specification",
+}
+
+ARCHIVE_INDEX_ROW_LABELS = {
+    "supplementary_archive/tables/per_suite_results.tex": "Complete per-suite tables",
+    "supplementary_archive/tables/c7obs_aux.tex": "C7-obs worst-case auxiliary endpoints",
+    "supplementary_archive/analysis/final_stats/per_suite_stats.json": "Per-suite summaries",
+    "supplementary_archive/analysis/final_stats/pairwise.csv": "Within-suite paired contrasts",
+    "supplementary_archive/analysis/final_stats/paired_suite_contrasts.json": "Across-suite paired contrasts",
+    "supplementary_archive/analysis/final_stats/h1_soundness_utility_contrasts.json": "H1 soundness–utility diagnostics",
+    "supplementary_archive/analysis/final_stats/performance_profiles.json": "Performance profiles",
+    "supplementary_archive/analysis/final_stats/cost_robustness_pareto.json": "Cost–soundness Pareto data",
+    "supplementary_archive/analysis/final_stats/cost_normalization_pareto.json": "Cost-normalization Pareto data",
+    "supplementary_archive/analysis/final_stats/ab6_rescoring_audit.json": "AB6 re-scoring audit",
+    "supplementary_archive/analysis/final_stats/mde_power.json": "MDE power audit",
+    "supplementary_archive/analysis/final_stats/median_ci.json, supplementary_archive/analysis/final_stats/tier_a_summary.json": "Bootstrap median CIs and separation audit",
+    "supplementary_archive/analysis/final_stats/audit.json, supplementary_archive/analysis/final_stats/coverage.csv": "Coverage verification record",
+}
+# The archive index renders each path piece as a separate inline code token; these
+# are the same row keys after token sanitisation has run.
+ARCHIVE_INDEX_ROW_LABELS.update({
+    "the supplementary archivethe supplementary data archivethe archived per-suite tables": "Complete per-suite tables",
+    "the supplementary archivethe supplementary data archivethe C7-obs worst-case auxiliary endpoints": "C7-obs worst-case auxiliary endpoints",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe per-suite summaries": "Per-suite summaries",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe within-suite paired-contrast records": "Within-suite paired contrasts",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe across-suite paired-contrast results": "Across-suite paired contrasts",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe H1 soundness–utility diagnostics": "H1 soundness–utility diagnostics",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe performance-profile summaries": "Performance profiles",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe cost–soundness Pareto data": "Cost–soundness Pareto data",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe cost-normalization Pareto data": "Cost-normalization Pareto data",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe AB6 re-scoring audit": "AB6 re-scoring audit",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe MDE power audit": "MDE power audit",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe bootstrap median-CI records, the supplementary archivethe final statistics recordsthe final statistics recordsthe separation audit summaries": "Bootstrap median CIs and separation audit",
+    "the supplementary archivethe final statistics recordsthe final statistics recordsthe coverage and consistency audit, the supplementary archivethe final statistics recordsthe final statistics recordsthe coverage verification record": "Coverage verification record",
+})
+
+
+def sanitize_web_fragment(fragment: str) -> str:
+    """Replace internal file names/paths in rendered public HTML text."""
+    if not fragment:
+        return fragment
+    # Phrase-level rewrites that would read awkwardly after token replacement.
+    fragment = fragment.replace(
+        "presented in the S6 section of the Supplementary Material website "
+        '(<a href="https://joaquinmateos.github.io/GenCausModTS/results.html">'
+        "https://joaquinmateos.github.io/GenCausModTS/results.html</a>)",
+        "presented in the S6 section of this Supplementary Material website",
+    )
+    fragment = fragment.replace(
+        "and retained in the digital archive under <code>supplementary_archive/tables/</code> "
+        "together with the machine-readable <code>per_suite_stats.json</code> and <code>pairwise.csv</code>",
+        "and retained in the supplementary archive together with machine-readable per-suite summaries "
+        "and within-suite paired-contrast records",
+    )
+    fragment = fragment.replace(
+        "mirrored in <code>hpo_design.search_space</code> of "
+        "<code>supplementary_archive/BENCHMARK_PROTOCOL.yaml</code>",
+        "mirrored in the benchmark protocol register",
+    )
+    fragment = fragment.replace(
+        "mirrored in <code>hpo_design.update_horizon.full_update_budgets</code> of "
+        "<code>supplementary_archive/BENCHMARK_PROTOCOL.yaml</code> and in the runner "
+        "(<code>CELL_FULL_UPDATES</code>)",
+        "mirrored in the benchmark protocol register and in the implementation",
+    )
+    fragment = fragment.replace(
+        "stored under <code>supplementary_archive/analysis/final_stats/</code>",
+        "stored in the final statistics records",
+    )
+    fragment = fragment.replace("supporting JSON/CSV artifacts", "supporting result records")
+    fragment = fragment.replace("the final statistics artifacts", "the final statistics records")
+
+    def replace_code(match: re.Match) -> str:
+        text = html.unescape(re.sub(r"<[^>]+>", "", match.group(1)))
+        key = re.sub(r"\s+", " ", text).strip()
+        return WEB_CODE_PHRASES.get(key, match.group(0))
+
+    fragment = re.sub(r"<code>(.*?)</code>", replace_code, fragment, flags=re.S)
+    # Readable replacements for two dense methods paragraphs.
+    fragment = fragment.replace(
+        "the provenance manifest is the supplementary provenance record and the final statistics "
+        "records are stored in the final statistics records.",
+        "the provenance record and the final statistics are retained with the supplementary data.",
+    )
+    if fragment.startswith("The main result tables, the C5/C6 summary,"):
+        # The dense technical methods paragraph maps to one clean web paragraph.
+        fragment = (
+            "The main result tables, the C5/C6 summary, the C7-obs summaries and control record, and "
+            "the C2/C4 summaries are generated from the final statistics records (the per-suite summaries, "
+            "the separation audit summaries, the within-suite paired-contrast records, the across-suite "
+            "paired-contrast results, the bootstrap median-CI records, the reference-baseline summaries, "
+            "and the C7 observation-control summaries). The C7-graph Skill table, archive index and "
+            "per-suite tables are generated from the per-suite summaries. The paired-contrast table is "
+            "backed by the complete multi-suite contrast results and by the 10,805 within-suite seed-level "
+            "rows with BCa intervals; the extended contrasts, H1 diagnostics, performance profiles, "
+            "cost/Pareto data and power audit are generated by the extended-statistics and diagnostic-figure "
+            "analyses. Protocol and audit records are retained in the benchmark protocol register, the "
+            "coverage and consistency audit and the coverage verification record."
+        )
+    return fragment
+
+
+def sanitize_archive_index_table(table_html: str) -> str:
+    """Replace archive file paths in the rendered archive-index resource column."""
+    def replace_row(match: re.Match) -> str:
+        row = match.group(0)
+        first = re.search(r"<tr><td>(.*?)</td>", row, flags=re.S)
+        if not first:
+            return row
+        key = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", first.group(1)))).strip()
+        label = ARCHIVE_INDEX_ROW_LABELS.get(key)
+        if not label:
+            return row
+        return row[:first.start()] + "<tr><td>" + html.escape(label) + "</td>" + row[first.end():]
+
+    return re.sub(r"<tr><td>.*?</tr>", replace_row, table_html, flags=re.S)
+
+
 class LatexRenderer:
     def __init__(self, *, label_map: dict[str, dict], bib: dict[str, dict], macros: dict[str, str],
                  main_ref_numbers: dict[str, str] | None = None,
@@ -795,7 +963,7 @@ class LatexRenderer:
         s = raw
         protected, tokens = self._protect_math(s)
         out = self._convert_text(protected, path=path, line=line)
-        return self._restore_math(out, tokens)
+        return sanitize_web_fragment(self._restore_math(out, tokens))
 
     def _convert_text(self, s: str, *, path: Path | None = None, line: int | None = None) -> str:
         res: list[str] = []
@@ -2372,6 +2540,8 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
     rendered_tables: dict[str, str] = {}
     for tb in all_tables:
         rendered_tables[tb["id"]] = render_table_html(tb, renderer, methods=methods)
+    if "tab:archive_index" in rendered_tables:
+        rendered_tables["tab:archive_index"] = sanitize_archive_index_table(rendered_tables["tab:archive_index"])
 
     def render_blocks(blocks: list[dict], page_key: str, *, include_tables: bool = True) -> str:
         out: list[str] = []

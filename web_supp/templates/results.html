@@ -4,9 +4,9 @@
 <section class="page-hero">
   <p class="eyebrow">Section S6</p>
   <h1>Empirical Results</h1>
-  <p class="page-lede">Complete per-suite results by benchmark followed by complete all-pairs across-suite paired contrasts from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Both views can be filtered; use the benchmark headings to switch per-suite tables and the filters to narrow suites, methods or metrics. Per-suite cells report median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
+  <p class="page-lede">Complete per-suite results by benchmark followed by statistical tests: complete all-pairs across-suite paired contrasts from the frozen benchmark archive. Both views can be filtered; use the benchmark headings to switch per-suite tables and the filters to narrow suites, methods or metrics. Per-suite cells report median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
   <p class="result-counts">Multi-suite contrasts: {{ contrast_summary.multi_suite }} · C8 descriptive contrasts: {{ contrast_summary.c8 }} · Holm-significant (all pairs): {{ contrast_summary.significant_all }} / {{ contrast_summary.multi_suite }}</p>
-  <p class="related-links">On this page: <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#contrasts">Paired contrasts</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
+  <p class="related-links">On this page: <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#contrasts">Statistical tests: paired contrasts</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
 </section>
 
 <section class="section-block per-suite-results" id="per-suite-results">
@@ -35,7 +35,7 @@
     </div>
     <div class="explorer-actions">
       <button type="button" class="button small" id="ps-filter-reset">Reset filters</button>
-      <button type="button" class="button primary small" id="ps-export-csv">Export filtered CSV</button>
+      <button type="button" class="button primary small" id="ps-export-csv">Export filtered table</button>
       <span class="muted small" id="ps-results-count" aria-live="polite"></span>
     </div>
   </div>
@@ -49,8 +49,12 @@
   </div>
 </section>
 
-<section class="section-block explorer-shell" id="contrasts">
-  <div class="explorer-controls" aria-label="Results filters">
+<section class="section-block explorer-shell stat-tests" id="contrasts">
+  <div class="section-heading stat-tests-heading">
+    <h2>Statistical tests: paired contrasts</h2>
+    <p class="section-lede">Across-suite paired comparisons with Hodges–Lehmann shifts, 95% bootstrap intervals, raw p and Holm-adjusted p.</p>
+  </div>
+  <div class="explorer-controls" aria-label="Statistical-test filters">
     <div class="control-grid">
       <div>
         <label class="field-label" for="filter-cell">Cell</label>
@@ -79,7 +83,7 @@
     </div>
     <div class="explorer-actions">
       <button type="button" class="button small" id="filter-reset">Reset filters</button>
-      <button type="button" class="button primary small" id="export-csv">Export filtered CSV</button>
+      <button type="button" class="button primary small" id="export-csv">Export filtered table</button>
       <span class="muted small" id="results-count" aria-live="polite">Loading contrasts…</span>
     </div>
   </div>
@@ -89,7 +93,7 @@
 
 <section class="section-block">
   <h2>Data availability</h2>
-  <p>Filtered per-suite and contrast tables can be exported above. Machine-readable results are available as <a href="archive/analysis/final_stats/paired_suite_contrasts.json">across-suite paired contrasts (JSON)</a>, <a href="archive/analysis/final_stats/per_suite_stats.json">per-suite summaries (JSON)</a>, and <a href="archive/analysis/final_stats/pairwise.csv">within-suite paired contrasts (CSV)</a>. The supplementary PDF is available as a <a href="assets/supplementary.pdf" download>single download</a>.</p>
+  <p>Filtered per-suite and statistical-test tables can be exported above. All results shown on this page are self-contained in this Supplementary Material; the supplementary PDF is available as a <a href="assets/supplementary.pdf" download>single download</a>.</p>
 </section>
 
 <section class="section-block" id="supporting-s6">
@@ -98,7 +102,7 @@
     <div class="support-tables">
       {% for key, html_table in support_tables.items() %}
       <div class="support-table-block">
-        <h3>{{ key.replace('_', ' ')|title }}</h3>
+        <h3>{% if key == 'archive_index' %}Data and provenance index{% else %}{{ key.replace('_', ' ')|title }}{% endif %}</h3>
         {{ html_table|safe }}
       </div>
       {% endfor %}
