@@ -4,9 +4,49 @@
 <section class="page-hero">
   <p class="eyebrow">Section S6</p>
   <h1>Empirical Results</h1>
-  <p class="page-lede">Complete all-pairs across-suite paired contrasts from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Filter by cell, metric, method A/B or significance, and export the filtered rows to CSV. Cross-suite summaries use median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
+  <p class="page-lede">Complete per-suite results by benchmark followed by complete all-pairs across-suite paired contrasts from the frozen archive (<code>{{ contrast_summary.source_path }}</code>). Both views can be filtered; use the benchmark headings to switch per-suite tables and the filters to narrow suites, methods or metrics. Per-suite cells report median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
   <p class="result-counts">Multi-suite contrasts: {{ contrast_summary.multi_suite }} · C8 descriptive contrasts: {{ contrast_summary.c8 }} · Holm-significant (all pairs): {{ contrast_summary.significant_all }} / {{ contrast_summary.multi_suite }}</p>
-  <p class="related-links">On this page: <a href="#contrasts">Paired contrasts</a> · <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
+  <p class="related-links">On this page: <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#contrasts">Paired contrasts</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
+</section>
+
+<section class="section-block per-suite-results" id="per-suite-results">
+  <h2>Complete per-suite results by benchmark</h2>
+  <p>These are the complete detailed result tables for every executed protocol cell, presented here in full rather than in the compiled PDF. Each suite is a separate block: every row is a method and every column is a registered metric. Each cell reports the per-seed median [IQR]; bold marks the best median for that metric within the suite, and underline marks other methods whose 95% bootstrap CI overlaps the best method's CI (neither mark is a significance claim). Suites are never pooled, and a dash marks an unavailable method–suite or metric–suite pair. Finite counts appear where some seeds were non-finite.</p>
+  <p class="per-suite-meta">{{ per_suite_results.total_tables }} per-suite tables · {{ per_suite_results.total_suites }} suite blocks · {{ per_suite_results.total_rows }} method rows. The C8 diagnostic is included in the same per-suite format; its paired mean differences and descriptive p values are in Table S32 under Supporting S6 tables.</p>
+  <div class="per-suite-tabs" role="tablist" aria-label="Per-suite result tables">
+    {% for t in per_suite_results.tables %}
+    <button type="button" class="per-suite-tab{% if loop.first %} active{% endif %}" id="tab-{{ t.anchor }}" role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}" aria-controls="panel-{{ t.anchor }}" data-ps-tab="{{ t.anchor }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ t.tab_label }}</button>
+    {% endfor %}
+  </div>
+  <div class="per-suite-controls explorer-controls" aria-label="Per-suite result filters">
+    <div class="control-grid per-suite-control-grid">
+      <div>
+        <label class="field-label" for="ps-filter-suite">Suite</label>
+        <select id="ps-filter-suite"><option value="">All suites</option></select>
+      </div>
+      <div>
+        <label class="field-label" for="ps-filter-method">Method</label>
+        <select id="ps-filter-method"><option value="">All methods</option></select>
+      </div>
+      <div>
+        <label class="field-label" for="ps-filter-metric">Metric</label>
+        <select id="ps-filter-metric"><option value="">All metrics</option></select>
+      </div>
+    </div>
+    <div class="explorer-actions">
+      <button type="button" class="button small" id="ps-filter-reset">Reset filters</button>
+      <button type="button" class="button primary small" id="ps-export-csv">Export filtered CSV</button>
+      <span class="muted small" id="ps-results-count" aria-live="polite"></span>
+    </div>
+  </div>
+  <div class="per-suite-panels">
+    {% for t in per_suite_results.tables %}
+    <div class="per-suite-panel" id="panel-{{ t.anchor }}" data-ps-panel="{{ t.anchor }}" role="tabpanel" aria-labelledby="tab-{{ t.anchor }}"{% if not loop.first %} hidden{% endif %}>
+      {{ t.html|safe }}
+      <p class="per-suite-empty" hidden>No method–suite rows match the current filters.</p>
+    </div>
+    {% endfor %}
+  </div>
 </section>
 
 <section class="section-block explorer-shell" id="contrasts">
@@ -47,41 +87,20 @@
   <p class="muted small methodological-note">Statistical power is limited: many method pairs share only a few suites, so a non-significant adjusted p value does not establish equivalence. The pre-registered MDE audit is archived with the supplementary data.</p>
 </section>
 
-<section class="section-block per-suite-results" id="per-suite-results">
-  <h2>Complete per-suite results by benchmark</h2>
-  <p>These are the complete detailed result tables for every executed protocol cell, presented here in full rather than in the compiled PDF. Each suite is a separate block: every row is a method and every column is a registered metric. Each cell reports the per-seed median [IQR]; bold marks the best median for that metric within the suite, and underline marks other methods whose 95% bootstrap CI overlaps the best method's CI (neither mark is a significance claim). Suites are never pooled, and a dash marks an unavailable method–suite or metric–suite pair. Finite counts appear where some seeds were non-finite.</p>
-  <p class="per-suite-meta">{{ per_suite_results.total_tables }} per-suite tables · {{ per_suite_results.total_suites }} suite blocks · {{ per_suite_results.total_rows }} method rows. C8 is a single-suite diagnostic and is shown as its complete transposed record (Table S32).</p>
-  <nav class="per-suite-nav" aria-label="Jump to per-suite results by benchmark">
-    {% for g in per_suite_results.groups %}
-    <a href="#ps-{{ g.id }}">{{ g.code }}</a>
-    {% endfor %}
-  </nav>
-  {% for g in per_suite_results.groups %}
-  <section class="per-suite-group" id="ps-{{ g.id }}" aria-labelledby="ps-{{ g.id }}-heading">
-    <h3 id="ps-{{ g.id }}-heading">{{ g.code }} <span class="per-suite-group-title">{{ g.title }}</span></h3>
-    {% for table in g.tables %}
-    {{ table.html|safe }}
-    {% endfor %}
-  </section>
-  {% endfor %}
-</section>
-
 <section class="section-block">
   <h2>Data availability</h2>
-  <p>The complete filtered contrast table can be exported above. Machine-readable results are available as <a href="archive/analysis/final_stats/paired_suite_contrasts.json">across-suite paired contrasts (JSON)</a>, <a href="archive/analysis/final_stats/per_suite_stats.json">per-suite summaries (JSON)</a>, and <a href="archive/analysis/final_stats/pairwise.csv">within-suite paired contrasts (CSV)</a>. The supplementary PDF is available as a <a href="assets/supplementary.pdf" download>single download</a>.</p>
+  <p>Filtered per-suite and contrast tables can be exported above. Machine-readable results are available as <a href="archive/analysis/final_stats/paired_suite_contrasts.json">across-suite paired contrasts (JSON)</a>, <a href="archive/analysis/final_stats/per_suite_stats.json">per-suite summaries (JSON)</a>, and <a href="archive/analysis/final_stats/pairwise.csv">within-suite paired contrasts (CSV)</a>. The supplementary PDF is available as a <a href="assets/supplementary.pdf" download>single download</a>.</p>
 </section>
 
 <section class="section-block" id="supporting-s6">
   <details class="details-card">
-    <summary>Supporting S6 tables (C4 summaries, controls, C7-graph summary, archive index, ablations, C9)</summary>
+    <summary>Supporting S6 tables (C4 summaries, controls, C8 diagnostic, archive index, ablations, C9)</summary>
     <div class="support-tables">
       {% for key, html_table in support_tables.items() %}
-      {% if key != 'c8' %}
       <div class="support-table-block">
         <h3>{{ key.replace('_', ' ')|title }}</h3>
         {{ html_table|safe }}
       </div>
-      {% endif %}
       {% endfor %}
     </div>
   </details>
@@ -96,4 +115,5 @@
 {% block scripts %}
 <script src="assets/vendor/tabulator/tabulator.min.js"></script>
 <script src="assets/results.js"></script>
+<script src="assets/per_suite.js"></script>
 {% endblock %}

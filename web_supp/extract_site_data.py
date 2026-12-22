@@ -15,6 +15,7 @@ from typing import Any
 
 from per_suite_tables import AUTOREF_TEXT as PS_AUTOREF_TEXT
 from per_suite_tables import SPECS as PER_SUITE_SPECS
+from per_suite_tables import SYNTHETIC_CAPTIONS as PS_SYNTHETIC_CAPTIONS
 from per_suite_tables import build_per_suite_results
 
 
@@ -2215,9 +2216,12 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
         skip_envs={"figure", "figure*", "landscape", "table*", "longtable*"},
         skip_inputs=set(),
     )
-    if len(ps_tables) != len(PER_SUITE_SPECS):
+    expected_archive_ps_labels = {
+        spec[1] for spec in PER_SUITE_SPECS if spec[1] not in PS_SYNTHETIC_CAPTIONS
+    }
+    if len(ps_tables) != len(expected_archive_ps_labels):
         raise ExtractionError(
-            f"{per_suite_tex}: expected {len(PER_SUITE_SPECS)} per-suite tables, found {len(ps_tables)}"
+            f"{per_suite_tex}: expected {len(expected_archive_ps_labels)} per-suite tables, found {len(ps_tables)}"
         )
     archive_ps_by_label: dict[str, dict] = {}
     for tb in ps_tables:
@@ -2226,12 +2230,11 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
             raise ExtractionError(f"{per_suite_tex}: per-suite table has unexpected labels {labels!r}")
         tb["id"] = labels[0]
         archive_ps_by_label[labels[0]] = tb
-    expected_ps_labels = {spec[1] for spec in PER_SUITE_SPECS}
-    if set(archive_ps_by_label) != expected_ps_labels:
+    if set(archive_ps_by_label) != expected_archive_ps_labels:
         raise ExtractionError(
             f"{per_suite_tex}: per-suite labels mismatch; missing "
-            f"{sorted(expected_ps_labels - set(archive_ps_by_label))}, "
-            f"unexpected {sorted(set(archive_ps_by_label) - expected_ps_labels)}"
+            f"{sorted(expected_archive_ps_labels - set(archive_ps_by_label))}, "
+            f"unexpected {sorted(set(archive_ps_by_label) - expected_archive_ps_labels)}"
         )
 
     # Validate table labels/order and assign page contexts for label registry
@@ -2479,14 +2482,6 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
             tb["caption_raw"], path=Path(tb["source_path"]), line=tb.get("caption_line", 1)
         ),
     )
-    for group in per_suite_results["groups"]:
-        if group["id"] == "c8":
-            group["tables"] = [{
-                "label": "tab:exp_ctee_mechanism",
-                "anchor": "tbl-tab-exp-ctee-mechanism",
-                "html": s6_support["c8"],
-            }]
-
     # search query blocks (S1)
     queries = [b for b in raw_docs["s1"] if b.get("type") == "query"]
     if len(queries) != 4:
@@ -2730,7 +2725,7 @@ def render_navigation_matrix(table: dict, renderer: LatexRenderer) -> str:
         "C7-graph": (ps_link("ps-c7graph-effect", "Effect") + ", " +
                      ps_link("ps-c7graph-traj", "Trajectory") + ", " +
                      ps_link("ps-c7graph-axioms", "Axioms")),
-        "C8": ps_link("ps-c8", "Table S32"),
+        "C8": ps_link("ps-c8-effect", "C8 per-suite"),
     }
     archive_cell = '<td><a class="xref" href="s6.html#tbl-tab-archive-index" data-label="tab:archive_index">Table S33</a></td></tr>'
     for cell, replacement in raw_links.items():

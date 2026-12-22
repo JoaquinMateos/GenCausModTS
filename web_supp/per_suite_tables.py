@@ -17,26 +17,38 @@ from pathlib import Path
 from typing import Any, Callable
 
 
-# Grouping / navigation for the complete per-suite results section.
-GROUPS: list[dict[str, Any]] = [
-    {"id": "c1-obs", "code": "C1-obs", "title": "Observed latent confounders", "tables": ["tab:ps_c1obs"]},
-    {"id": "c1-hid", "code": "C1-hid", "title": "Hidden or inferred latent confounders", "tables": ["tab:ps_c1hid"]},
-    {"id": "c2", "code": "C2", "title": "Diagnostic source separation", "tables": ["tab:ps_c2"]},
-    {"id": "c3", "code": "C3", "title": "Structural recovery", "tables": ["tab:ps_c3_graph", "tab:ps_c3_rep"]},
-    {"id": "c4a", "code": "C4a", "title": "Observed continuous-time SDEs", "tables": ["tab:ps_c4a"]},
-    {"id": "c4b", "code": "C4b", "title": "Latent continuous-time SDEs", "tables": ["tab:ps_c4b"]},
-    {"id": "c5", "code": "C5", "title": "Visual releases (target-aware)", "tables": ["tab:ps_c5"]},
-    {"id": "c6", "code": "C6", "title": "Visual releases (target-free)", "tables": ["tab:ps_c6"]},
-    {"id": "c7-obs", "code": "C7-obs", "title": "Observational counterfactual / treatment-effect estimation", "tables": [
-        "tab:ps_c7obs_effect", "tab:ps_c7obs_traj", "tab:ps_c7obs_axioms",
-    ]},
-    {"id": "c7-graph", "code": "C7-graph", "title": "Graph-conditioned counterfactual / treatment-effect estimation", "tables": [
-        "tab:ps_c7graph_effect", "tab:ps_c7graph_traj", "tab:ps_c7graph_axioms",
-    ]},
-    {"id": "c8", "code": "C8", "title": "Diagnostic given-mechanism case study", "tables": []},
-]
+# Clickable headline labels for the per-suite table selector.
+TAB_LABELS = {
+    "tab:ps_c1obs": "C1-obs",
+    "tab:ps_c1hid": "C1-hid",
+    "tab:ps_c2": "C2",
+    "tab:ps_c3_graph": "C3 graph",
+    "tab:ps_c3_rep": "C3 probes",
+    "tab:ps_c4a": "C4a",
+    "tab:ps_c4b": "C4b",
+    "tab:ps_c5": "C5",
+    "tab:ps_c6": "C6",
+    "tab:ps_c7obs_effect": "C7-obs effect",
+    "tab:ps_c7obs_traj": "C7-obs trajectory",
+    "tab:ps_c7obs_axioms": "C7-obs axioms",
+    "tab:ps_c7graph_effect": "C7-graph effect",
+    "tab:ps_c7graph_traj": "C7-graph trajectory",
+    "tab:ps_c7graph_axioms": "C7-graph axioms",
+    "tab:ps_c8_effect": "C8 effect",
+    "tab:ps_c8_traj": "C8 trajectory",
+    "tab:ps_c8_axioms": "C8 axioms",
+}
 
-# Caption cross-reference display text (only three cross-references appear).
+# C8 per-suite tables are generated from the archive JSON; these captions are
+# the web-only counterparts of the archived per-suite table captions.
+SYNTHETIC_CAPTIONS = {
+    "tab:ps_c8_effect": "Per-suite results for C8 temporal AR(1)/OU SCM: effect endpoints (20 paired seeds). TNCM-VAE is the native method; LCD is diagnostic. No cross-suite rank is defined.",
+    "tab:ps_c8_traj": "Per-suite results for C8 temporal AR(1)/OU SCM: trajectory and distributional endpoints (20 paired seeds). Short and long horizons are separate endpoints and are never averaged.",
+    "tab:ps_c8_axioms": "Per-suite results for C8 temporal AR(1)/OU SCM: axioms and secondary endpoints (20 paired seeds). Rec., Rev. and NRMSE are error diagnostics; Sign acc. is the fraction of units whose estimated and true ITE signs agree; ATE bias is the estimated minus true ATE. Derived duplicate columns are omitted.",
+}
+
+# Caption cross-reference display text (only three cross-references appear in
+# the archived per-suite captions).
 AUTOREF_TEXT = {
     "tab:ps_c3_graph": "the C3 graph-metric per-suite table",
     "tab:ps_c3_rep": "the C3 representation-probe per-suite table",
@@ -102,6 +114,12 @@ SPECS = [
      [("cf_mae_short", True), ("cf_mae_long", True), ("cf_mbe_short", True), ("cf_mbe_long", True), ("mmd2_short", True), ("mmd2_long", True)], GRAPH_CTEE_SUITES),
     ("C7-graph", "tab:ps_c7graph_axioms", C7G_METHODS,
      [("reconstruction_fidelity", True), ("effectiveness", True), ("effectiveness_ok", False), ("reversibility", True), ("nrmse", False)], GRAPH_CTEE_SUITES),
+    ("C8", "tab:ps_c8_effect", [("TNCM-VAE", "TNCM-VAE"), ("LCD", "LCD")],
+     [("pehe", True), ("skill", True), ("epsilon_ate", True)], ["temporal_AR1_OU_SCM"]),
+    ("C8", "tab:ps_c8_traj", [("TNCM-VAE", "TNCM-VAE"), ("LCD", "LCD")],
+     [("cf_mae_short", True), ("cf_mae_long", True), ("cf_mbe_short", True), ("cf_mbe_long", True), ("mmd2_short", True), ("mmd2_long", True)], ["temporal_AR1_OU_SCM"]),
+    ("C8", "tab:ps_c8_axioms", [("TNCM-VAE", "TNCM-VAE"), ("LCD", "LCD")],
+     [("reconstruction_fidelity", True), ("effectiveness", True), ("effectiveness_ok", False), ("reversibility", True), ("nrmse", False)], ["temporal_AR1_OU_SCM"]),
 ]
 
 STAT_LABEL = {
@@ -130,6 +148,20 @@ DISPLAY_HTML = {
     "CF_MAE_s": M("\\mathrm{CF\\ MAE}_s"), "CF_MAE_l": M("\\mathrm{CF\\ MAE}_l"),
     "CF_MBE_s": M("\\mathrm{CF\\ MBE}_s"), "CF_MBE_l": M("\\mathrm{CF\\ MBE}_l"),
     "MMD2_s": M("\\mathrm{MMD}^2_s"), "MMD2_l": M("\\mathrm{MMD}^2_l"),
+    "Rec": "Rec.", "Effect": "ATE bias", "Effect_ok": "Sign acc.",
+    "Rev": "Rev.", "NRMSE": "NRMSE",
+}
+
+PLAIN_LABELS = {
+    "MCC": "MCC", "R2_d": "R²_d", "R2_s": "R²_s", "DCI": "DCI-D",
+    "MCC_Sp": "MCC_Sp", "R2_lin": "R²_lin",
+    "SHD": "SHD", "AUPRC": "AUPRC", "F1": "F1", "Support@k": "Support@k",
+    "Support_density": "Sup. dens.", "Coeff_error": "Coeff. Error",
+    "W2": "W₂", "Isolation": "Isolation",
+    "PEHE": "PEHE", "Skill": "Skill", "epsilon_ATE": "ε_ATE",
+    "CF_MAE_s": "CF MAE_s", "CF_MAE_l": "CF MAE_l",
+    "CF_MBE_s": "CF MBE_s", "CF_MBE_l": "CF MBE_l",
+    "MMD2_s": "MMD²_s", "MMD2_l": "MMD²_l",
     "Rec": "Rec.", "Effect": "ATE bias", "Effect_ok": "Sign acc.",
     "Rev": "Rev.", "NRMSE": "NRMSE",
 }
@@ -167,8 +199,8 @@ def _plain_method_label(raw: str) -> str:
     """Convert the six simple method-label LaTeX fragments to HTML/KaTeX."""
     text = raw
     replacements = [
-        (r"$^{\dagger}$", M("\\dagger")),
-        (r"$^{\mathrm{ad}}$", M("\\mathrm{ad}")),
+        (r"$^{\dagger}$", "<sup>†</sup>"),
+        (r"$^{\mathrm{ad}}$", "<sup>ad</sup>"),
         (r"($u$ hidden)", "(" + M("u") + " hidden)"),
     ]
     for old, new in replacements:
@@ -216,11 +248,12 @@ def _best_marks(entries: dict[str, dict], direction: str) -> dict[str, str]:
     return marks
 
 
-def _cell_html(entry: dict | None, mark: str, metric_label: str, annotate_zero: bool, n_total: int | None, cls: str) -> str:
+def _cell_html(entry: dict | None, mark: str, metric_label: str, annotate_zero: bool, n_total: int | None, cls: str, data_key: str) -> str:
+    metric_attr = f' data-metric-key="{html.escape(data_key, quote=True)}"'
     if entry is None:
         if annotate_zero and n_total:
-            return f'<td class="{cls}">— <span class="finite-count">(0/{n_total})</span></td>'
-        return f'<td class="{cls}">—</td>'
+            return f'<td class="{cls}"{metric_attr}>— <span class="finite-count">(0/{n_total})</span></td>'
+        return f'<td class="{cls}"{metric_attr}>—</td>'
     med = fmt_stat(float(entry["median"]), metric_label)
     lo = fmt_stat(float(entry["iqr_low"]), metric_label)
     hi = fmt_stat(float(entry["iqr_high"]), metric_label)
@@ -233,8 +266,15 @@ def _cell_html(entry: dict | None, mark: str, metric_label: str, annotate_zero: 
     suffix = ""
     if entry.get("n_valid") is not None and entry.get("n_total") is not None and entry["n_valid"] < entry["n_total"]:
         suffix = f' <span class="finite-count">({entry["n_valid"]}/{entry["n_total"]})</span>'
+    raw_attrs = (
+        f' data-median="{entry["median"]}"'
+        f' data-iqr-low="{entry["iqr_low"]}"'
+        f' data-iqr-high="{entry["iqr_high"]}"'
+        f' data-n-valid="{entry.get("n_valid", "")}"'
+        f' data-n-total="{entry.get("n_total", "")}"'
+    )
     return (
-        f'<td class="{cls}">{value_html} '
+        f'<td class="{cls}"{metric_attr}{raw_attrs}>{value_html} '
         f'<span class="stat-iqr">[{lo}, {hi}]</span>{suffix}</td>'
     )
 
@@ -252,16 +292,25 @@ def build_per_suite_results(
 ) -> dict[str, Any]:
     per = json.loads(per_suite_path.read_text(encoding="utf-8"))
     ci = json.loads(median_ci_path.read_text(encoding="utf-8"))
-    rendered_by_label: dict[str, dict[str, Any]] = {}
+    rendered_tables: list[dict[str, Any]] = []
     total_rows = 0
     total_suites = 0
     for spec in SPECS:
         cell_key, label, methods, metrics, suites = spec
         meta = archive_tables_by_label.get(label)
-        if meta is None:
-            raise RuntimeError(f"Missing archived per-suite table metadata for {label}")
-        caption_html = render_caption(meta)
-        caption_raw = meta.get("caption_raw", "")
+        if meta is not None:
+            caption_html = render_caption(meta)
+            caption_raw = meta.get("caption_raw", "")
+        else:
+            caption_raw = SYNTHETIC_CAPTIONS.get(label)
+            if caption_raw is None:
+                raise RuntimeError(f"Missing archived per-suite table metadata for {label}")
+            caption_html = render_caption({
+                "caption_raw": caption_raw,
+                "source_path": str(per_suite_path),
+                "caption_line": 1,
+                "labels": [label],
+            })
         native_count = sum(1 for _, native in metrics if native)
         secondary_count = len(metrics) - native_count
         has_rule = 0 < native_count < len(metrics)
@@ -275,12 +324,17 @@ def build_per_suite_results(
             if is_secondary_start:
                 classes += " secondary-start"
             metric_cols.append(classes)
-            header_cells.append(f'<th scope="col" class="{classes}">{DISPLAY_HTML[STAT_LABEL[data_key]]}</th>')
+            plain_label = PLAIN_LABELS[STAT_LABEL[data_key]]
+            header_cells.append(
+                f'<th scope="col" class="{classes}" data-metric-key="{html.escape(data_key, quote=True)}" '
+                f'data-metric-label="{html.escape(plain_label, quote=True)}">{DISPLAY_HTML[STAT_LABEL[data_key]]}</th>'
+            )
         body: list[str] = []
         for suite in suites:
             total_suites += 1
             body.append(
-                f'<tr class="group-row suite-row"><td colspan="{ncols}">Suite: {html.escape(suite)}</td></tr>'
+                f'<tr class="group-row suite-row" data-suite="{html.escape(suite, quote=True)}">'
+                f'<td colspan="{ncols}">Suite: {html.escape(suite)}</td></tr>'
             )
             marks: dict[str, dict[str, str]] = {}
             for data_key, _native in metrics:
@@ -306,9 +360,13 @@ def build_per_suite_results(
                             annotate_zero,
                             n_total,
                             col_cls,
+                            data_key,
                         )
                     )
-                body.append("<tr>" + "".join(row_cells) + "</tr>")
+                body.append(
+                    f'<tr data-suite="{html.escape(suite, quote=True)}" '
+                    f'data-method="{html.escape(method_key, quote=True)}">' + "".join(row_cells) + "</tr>"
+                )
         column_note = ""
         if has_rule and "vertical rule" not in caption_raw:
             column_note = '<p class="per-suite-column-note">Columns to the right of the vertical rule are secondary metrics.</p>'
@@ -317,29 +375,20 @@ def build_per_suite_results(
             f'<div class="table-caption per-suite-caption"><span class="caption-text">{caption_html}</span></div>'
             f'{column_note}'
             f'<div class="table-scroll tall per-suite-scroll">'
-            f'<table class="data-table per-suite-table">'
+            f'<table class="data-table per-suite-table" data-ps-anchor="{_anchor(label)}" data-ps-label="{html.escape(label, quote=True)}">'
             f'<thead><tr>{"".join(header_cells)}</tr></thead>'
             f'<tbody>{"".join(body)}</tbody>'
             f'</table></div></div>'
         )
-        rendered_by_label[label] = {
+        rendered_tables.append({
             "label": label,
             "anchor": _anchor(label),
+            "tab_label": TAB_LABELS.get(label, label),
             "html": table_html,
-        }
-
-    groups: list[dict[str, Any]] = []
-    for g in GROUPS:
-        tables = [rendered_by_label[lb] for lb in g["tables"] if lb in rendered_by_label]
-        groups.append({
-            "id": g["id"],
-            "code": g["code"],
-            "title": g["title"],
-            "tables": tables,
         })
     return {
-        "total_tables": len(rendered_by_label),
+        "total_tables": len(rendered_tables),
         "total_suites": total_suites,
         "total_rows": total_rows,
-        "groups": groups,
+        "tables": rendered_tables,
     }
