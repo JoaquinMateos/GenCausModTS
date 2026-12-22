@@ -28,7 +28,8 @@ site generator. In the full paper workspace, rebuild the PDF with
   PDF remains lean and points to the S6 section for these tables.
 - `web_supp/templates/` — Jinja2 page templates for Home, S1–S6, the Taxonomy
   Explorer (`taxonomy.html`) and Results Explorer (`results.html` / `s6.html`).
-- `web_supp/assets/` — local styles, site JS, and pinned vendored dependencies:
+- `web_supp/assets/` — local styles, site JS, rendered S6 result figure images
+  under `assets/figures/`, and pinned vendored dependencies:
   - Cytoscape.js 3.30.2 (kept available locally; the current map is rendered
     directly as SVG connectors and HTML nodes for crisp typography and
     keyboard-accessible controls)
@@ -36,7 +37,11 @@ site generator. In the full paper workspace, rebuild the PDF with
   - KaTeX 0.16.11 (including `fonts/`)
   - Versions and licenses are in `assets/vendor/`.
 - `legacy/supplement_tex/` — moved `supplementary.tex`, `supplement/S1–S6.tex`
-  and `supplementary.pdf`; parsed at build time from this new location.
+  and `supplementary.pdf`; parsed at build time from this new location. The PDF
+  source `S6_empirical_results.tex` contains only the website pointer and
+  planned specifications; `S6_web_results.tex` is the full S6 source used to
+  build the website's per-suite tables, supporting tables, statistical tests
+  and results figures.
 - `latex/main.tex`, `latex/bibliography.bib` and the required shared LaTeX
   table fragments under `latex/pic/` (taxonomy classification, assumption
   tables, experiment tables) are kept as read-only build inputs; the full

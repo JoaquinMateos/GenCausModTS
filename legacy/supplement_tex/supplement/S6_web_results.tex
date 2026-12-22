@@ -1,0 +1,164 @@
+\clearpage
+\section{Complete Empirical Results and Archival Tables}
+\label{app:full_results}
+
+This section records the executed-cell result set: additional executed-cell summaries and controls, the C7-graph per-suite Skill record, the complete all-pairs paired-contrast table, expanded diagnostic figures, and the planned-protocol specifications. Complete per-suite tables are presented in the S6 section of the Supplementary Material website and retained in the digital archive; \autoref{tab:archive_index} indexes each resource. The freeze status, coverage summary, registers and artifact concordance are in \autoref{app:freeze_status}; the main-text protocol register is \autoref{tab:benchmark_protocol}.
+
+\noindent\textbf{Table conventions for this section.} Main-text Tables~7--12 report the cell-level median [IQR] over suite mean scores, with the IQR in smaller type; bold marks the numerically best median among displayed methods and underline marks other methods whose 95\% bootstrap CI overlaps the best method's 95\% CI; neither mark is a significance claim, and analytic reference rows are excluded from marking. Complete paired contrasts report the Hodges--Lehmann shift with its 95\% interval, raw $p$, and one Holm-adjusted $p$ value. Complete per-suite medians [IQR] are presented in the S6 section of the Supplementary Material website and retained in the digital archive (Table~\ref{tab:archive_index}); they are never pooled at observation level. Columns marked $^{\mathrm{ns}}$ have no Holm-significant separation under either family and carry no winner marking. For all C7-obs tables, Wu-IPTW$^{\dagger}$ includes all 70 complete rows (including nine uncertified rows: five linear-SEM, three PFST and one tumour) in medians and paired tests, with the exclusion sensitivity in \texttt{supplementary\_archive/analysis/final\_stats/wu\_iptw\_sensitivity.json}; Fed-CausalDiff is adapted and GANITE$^{\ddagger}$ is R3-limited by overlapping sliding windows. Practical equivalence in C7-obs, C7-graph and C8 is reported separately from rankability.
+
+\phantomsection
+\subsection*{Cell-to-Table Navigation Matrix}
+\addcontentsline{toc}{subsection}{Cell-to-Table Navigation Matrix}
+\label{app:navigation}
+\input{supplement/S_navigation}
+
+\subsection{Additional executed-cell summaries and control records}
+\label{app:cell_summaries}
+
+\autoref{tab:exp_c4a} and \autoref{tab:exp_c4b} collect the per-suite summaries for the C4a/C4b SDE blocks; the C2 diagnostic table is in the main text (\autoref{tab:exp_c2}). \autoref{tab:exp_ctee_graph} reports the non-rankable C7-graph per-suite Skill medians [IQR]. \autoref{tab:ps_c7obs_controls} reports the per-suite PatchTST observational control for C7-obs.
+
+\FloatBarrier
+\input{pic/experiments/appendix_cell_summaries}
+\FloatBarrier
+\input{pic/experiments/c7graph_summary}
+
+\subsubsection{Observational controls for C7-obs}
+\label{app:c7_controls}
+
+\autoref{tab:exp_c7_observational} reports the Level-1 observational controls for C7-obs.
+
+\FloatBarrier
+\input{pic/experiments/c7_observational_controls}
+
+\subsubsection{Diagnostic given-mechanism case study (C8)}
+\label{app:c8_diagnostic}
+\label{app:c8_full_table}
+
+The complete C8 record is the transposed table \autoref{tab:exp_ctee_mechanism}. C8 is a diagnostic single-suite case study, not a rankable cell; its interpretation is given in the main text (\autoref{sec:exp_ctee_mech}) and is not duplicated here. The true-SCM oracle is an analytic zero reference, not an executed model.
+
+\FloatBarrier
+\input{pic/experiments/ctee_mechanism}
+
+\subsection{Data and per-suite archive index}
+\label{app:per_suite}
+\label{app:big_tables}
+\label{app:c7obs_aux}
+
+Raw per-suite dumps and the C7-obs worst-case auxiliary table (formerly Tables~S49--S64) are not rendered in this compiled PDF. Their complete per-suite tables are presented in the S6 section of the Supplementary Material website (\url{https://joaquinmateos.github.io/GenCausModTS/results.html}) and retained in the digital archive under \texttt{supplementary\_archive/tables/} together with the machine-readable \texttt{per\_suite\_stats.json} and \texttt{pairwise.csv}. All statistical proofs remain in this PDF through the complete all-pairs contrast table (\autoref{app:paired}) and the expanded diagnostic figures. Table~\ref{tab:archive_index} indexes each archive resource and records the key suite-split caveats (C4a disjoint supports; C3's 10 native graph suites versus 13 disjoint probe suites; C7-obs's seven suites and nine uncertified Wu-IPTW rows; C7-graph's six suites including four graph proxies).
+
+\FloatBarrier
+\input{pic/experiments/archive_index}
+
+\subsection{Paired contrasts and paired-difference diagnostics}
+\label{app:paired}
+
+\autoref{tab:cell_paired_contrasts} reports the complete all-pairs across-suite contrast set: every method pair with at least two shared suites in C1-obs, C1-hid, C2, C3, C4b, C5, C6, C7-obs and C7-graph, over every native metric (primary and secondary/utility; derived duplicates omitted). C4a has no shared-suite pair because APPEX and Gradient-flow SDE operate on disjoint suites; C3's Support@$k$ and Support density are single-method metrics. Multi-suite rows use two-sided paired Wilcoxon signed-rank tests on shared suite mean scores, with exact paired sign-flip permutation when $n<10$. Each row reports the Hodges--Lehmann pseudomedian shift with a 95\% percentile bootstrap CI (the exact values plotted in \autoref{fig:paired_forests}), the raw $p$ value and one Holm-adjusted $p$ value (the all-pairs family within each cell--metric). Statistical power is limited: many method pairs share only a few suites, so a non-significant adjusted $p$ value does not establish equivalence; the pre-registered MDE audit is reported in \autoref{app:mde_details}. Eleven contrasts are significant under the primary family but not under the all-pairs family; these primary-only flags are stored explicitly in \texttt{paired\_suite\_contrasts.json}. C8 rows are diagnostic single-suite descriptive contrasts (20 paired seeds; one method pair per metric, so the Holm adjustment is the identity); practical equivalence is flagged separately and never alters rankability. Practical-equivalence checks (95\% BCa CI inside $[-\delta,+\delta]$, with $\delta=0.05$ paired SD for CF MBE and $0.05$ absolute for Rec and Rev) evaluated 180 C7-obs, 24 C7-graph and 4 C8 contrasts; none met the criterion, and the summary is stored separately in \texttt{mde\_power.json}. In C1-obs, LEAP and TDRL are statistically tied at the top; LEAP exceeds iVAE on MCC and $R^2_d$, and TDRL exceeds iVAE on MCC under the primary family. In C1-hid, under the primary family, NCTRL exceeds CtrlNS and UDA on MCC and $R^2_d$ but has significantly worse $R^2_s$; an all-pairs correction leaves these contrasts non-significant. In C3, IDOL exceeds CaDRe on edge-F1 under the primary family, while SHD and AUPRC are not separated; Diff.\ causal discovery is a diagnostic row. C2 and C4b are descriptive diagnostic records. The complete C7-obs and C7-graph all-pairs sets are now shown, not only baseline contrasts. In C8, TNCM-VAE has lower MMD$^2_l$, CF MAE$_l$, PEHE and reconstruction error with unadjusted descriptive $p<0.001$ or $p=0.003$, while signed CF MBE$_l$ and reversibility are not separated; these $p$ values are descriptive.
+
+\input{pic/experiments/paired_contrasts}
+
+\subsubsection{Expanded paired-difference forest plots}
+\label{app:paired_figures}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/forest_expanded_1.pdf}
+  \caption{Expanded Hodges--Lehmann paired-difference forest plots across all native metrics for C1-obs and C1-hid. Points are HL shifts (method minus reference) with 95\% percentile bootstrap CIs from \texttt{paired\_suite\_contrasts.json}, identical to the values in \autoref{tab:cell_paired_contrasts}; filled markers denote $p_{\mathrm{Holm(all)}}<0.05$, open diamonds denote $p_{\mathrm{Holm(primary)}}<0.05$ only, grey denotes not significant, and [ns] marks a metric with no Holm-significant separation.}
+  \label{fig:paired_forests}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/forest_expanded_2.pdf}
+  \caption{Expanded forest plots (continued): C3 and C6.}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/forest_expanded_3.pdf}
+  \caption{Expanded forest plots (continued): C5 (reference soundness leader iCITRIS; no separate canonical baseline is defined) and C2 diagnostic (reference DCL).}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/forest_expanded_4.pdf}
+  \caption{Expanded forest plots (continued): C7-obs (reference EDTS), all native metrics.}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/forest_expanded_5.pdf}
+  \caption{Expanded forest plots (continued): C8 diagnostic (reference TNCM-VAE; 20 paired seeds).}
+\end{figure}
+
+\subsection{Performance profiles and cost--robustness diagnostics}
+\label{app:diagnostic_profiles}
+
+\autoref{fig:performance_profiles} reports the performance-profile curves for the six Tier-A rankable cells, over every native metric; at each metric the curve gives the fraction of suites on which a method is within $\tau\in\{5\%,10\%,20\%\}$ of the per-suite best on the within-suite normalised oriented score, with the profile summary stored in \texttt{performance\_profiles.json}. These curves are profile summaries, explicitly not a rank and never pooled across cells. \autoref{fig:cost_robustness} reports the cost--soundness Pareto scatter of primary soundness against GPU-minutes per method--cell; GPU-minutes, gradient updates, seed SD and failure rates (all zero in the verified final record) are stored in \texttt{cost\_robustness\_pareto.json}, with the 2-D soundness--utility Pareto profiles used in \autoref{fig:paired_forests_main} and the H1 diagnostics in \texttt{h1\_soundness\_utility\_contrasts.json}. \paragraph{Cost-normalization Pareto re-plots.}
+Companion cost-normalization Pareto plots of primary soundness against total FLOPs (FLOPs/step $\times$ total updates) and total gradient updates are shown in \autoref{fig:cost_flops_pareto} and \autoref{fig:cost_updates_pareto}; they plot only methods with complete logged FLOPs and annotate logged coverage; this zero-retraining audit is complete.
+
+\paragraph{Anytime Budget-Response Curves (25\% / 50\% / 100\%).}
+The cross-cell anytime budget-response curves evaluate saved checkpoints at 25\%, 50\% and 100\% of the R4 cap on C1-obs, C1-hid and C3 (240 GPU-minutes) and C7-obs (480 GPU-minutes) to see when high-compute methods pull ahead. They are a named diagnostic block for the cost/robustness section, never pooled into main rankings, and are \textcolor{red}{[Planned]}.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/profile_curves_1.pdf}
+  \caption{Performance-profile curves across all native metrics for C1-obs and C1-hid (profile summary, not a rank). Curves show the fraction of suites within $\tau=5\%,10\%,20\%$ of the per-suite best on the within-suite normalised oriented score; [ns] marks metrics with no Holm-significant separation.}
+  \label{fig:performance_profiles}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/profile_curves_2.pdf}
+  \caption{Performance-profile curves (continued): C3 and C6.}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/profile_curves_3.pdf}
+  \caption{Performance-profile curves (continued): C5.}
+\end{figure}
+
+\addtocounter{figure}{-1}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/profile_curves_4.pdf}
+  \caption{Performance-profile curves (continued): C7-obs.}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/cost_robustness_pareto.pdf}
+  \caption{Cost--soundness Pareto plots: primary soundness median (oriented higher is better) versus logged GPU-minutes per method within each Tier-A rankable cell. Values are never pooled across cells; execution failure rate is zero for every method and the primary-metric non-finite rate is reported in \texttt{cost\_robustness\_pareto.json}. A cost diagnostic, not a rank or dual-axis display.}
+  \label{fig:cost_robustness}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/cost_flops_pareto.pdf}
+  \caption{Cost--soundness Pareto plots using total FLOPs (FLOPs/step $\times$ total updates) for the six Tier-A rankable cells. Only methods with complete logged FLOPs are plotted; the subtitle annotates coverage ($k/M$ methods logged). Values are never pooled across cells and the plot is a cost diagnostic, not a rank.}
+  \label{fig:cost_flops_pareto}
+\end{figure}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{pic/experiments/figures/cost_updates_pareto.pdf}
+  \caption{Cost--soundness Pareto plots using total gradient updates for the six Tier-A rankable cells. Only methods with complete logged updates are plotted; the subtitle annotates coverage ($k/M$ methods logged). Values are never pooled across cells and the plot is a cost diagnostic, not a rank.}
+  \label{fig:cost_updates_pareto}
+\end{figure}
+
+\subsection{Planned / Future-Work Specifications: external validity (C9) and diagnostic ablations}
+\label{app:planned_protocol}
+
+\textbf{Status: Planned / Future-Work Specifications.} The blocks in this subsection are not part of the active empirical benchmark counts, rankings or main tables, and no scores or claims are reported for them. The rankable cells compare methods under one fixed tuple. They do not, by themselves, show which factor produces a difference. We therefore pre-register diagnostic child cells AB1--AB8 that change one factor at a time relative to a parent cell while holding that cell's split, seeds, budget, metric estimator and reference rows fixed. Each ablation is a diagnostic child cell, not a new primary cell. The set covers the counterfactual mechanism (AB1), temporal treatment history (AB2), the given mechanism (AB3), the identifiability boundary (AB4), target information (AB5), the metric estimator (AB6), a backbone-matched diagnostic on C1-hid (AB7) and an observable-only HPO diagnostic on C1-hid (AB8). AB6 is a re-scoring audit that requires no retraining: its logged-estimator pass (Pearson versus Spearman MCC and linear versus nonlinear $R^2$) is complete, while its remaining sub-checks (alternative SHD thresholds and alignment, alternative $R^2$ regressors and CTEE estimators) are \textcolor{red}{[Planned — requires saved prediction artifacts or re-evaluation]}; AB7 and AB8 are \textcolor{red}{[Planned]}. AB4 uses separate diagnostic DGP variants, which are frozen before execution and are not counted among the 35 core instances. The cross-cell anytime budget-response curves evaluate saved checkpoints across C1-obs, C1-hid, C3 and C7-obs at 25\%, 50\% and 100\% of the R4 cap; they are a named diagnostic block reported in \autoref{app:diagnostic_profiles}, not a one-factor child cell, and are \textcolor{red}{[Planned]}. No full ablation result is claimed.
+
+\input{pic/experiments/ablations}
+
+\autoref{tab:exp_external_validity} records the pre-registered C9 external-validity design (scPerturb, ETTh1 and WeatherBench). C9 is \textcolor{red}{[Planned]} and was not executed in this reporting run; no C9 scores, rankings or inferential claims are reported. It has no individual counterfactual ground truth and would never enter a rankable cell or \autoref{tab:benchmark_protocol}.
+
+\input{pic/experiments/external_validity}

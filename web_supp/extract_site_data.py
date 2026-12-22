@@ -865,13 +865,14 @@ class LatexRenderer:
                 text = entry.get("text") or label
             url = entry.get("url") or "#"
             return f'<a class="xref" href="{html.escape(url, quote=True)}" data-label="{html.escape(label)}">{html.escape(text)}</a>'
-        # Supplement figures live in the PDF we serve; link to the PDF with their number.
+        # Supplement figures are rendered on the website results page.
         if label in self.supplement_figures:
             num = self.supplement_figures[label]
+            anchor = "fig-" + label.split(":", 1)[-1].replace("_", "-")
             text = f"Figure {num}"
             return (
-                f'<a class="xref" href="assets/supplementary.pdf" data-label="{html.escape(label, quote=True)}" '
-                f'title="Supplementary PDF, Figure {html.escape(num, quote=True)}">{html.escape(text)}</a>'
+                f'<a class="xref" href="results.html#{anchor}" data-label="{html.escape(label, quote=True)}" '
+                f'title="S6 figure {html.escape(num, quote=True)}">{html.escape(text)}</a>'
             )
         # External references into the main article: include the numbered location.
         prefix = label.split(":", 1)[0]
@@ -2311,6 +2312,69 @@ def extract_division_questions(raw_docs: dict[str, list[dict]], tables_by_id: di
     }
 
 
+def extract_results_figures(
+    s6_web_path: Path,
+    renderer: LatexRenderer,
+    supplement_figures: dict[str, str],
+    assets_dir: Path,
+) -> dict[str, Any]:
+    """Parse the S6 web figure environments and map them to local PNG assets."""
+    text = strip_comments(read_required(s6_web_path))
+    groups: list[dict[str, Any]] = []
+    current: dict[str, Any] | None = None
+    for match in re.finditer(r"\\begin\{figure\}(?:\[[^\]]*\])?(.*?)\\end\{figure\}", text, flags=re.S):
+        block = match.group(1)
+        line = _line_of(text, match.start())
+        caption_raw, _ = _find_caption(block, s6_web_path, line)
+        label_m = re.search(r"\\label\{(fig:[^}]+)\}", block)
+        image_m = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", block)
+        if not image_m:
+            raise ExtractionError(f"{s6_web_path}:{line}: figure has no \\includegraphics")
+        pdf_path = Path(image_m.group(1).strip())
+        png_name = pdf_path.stem + ".png"
+        asset_file = assets_dir / "figures" / png_name
+        if not asset_file.is_file():
+            raise ExtractionError(f"Missing rendered figure asset: {asset_file}")
+        caption_html = renderer.render_inline(caption_raw, path=s6_web_path, line=line)
+        alt_text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", caption_html))).strip()
+        page = {
+            "image": f"assets/figures/{png_name}",
+            "caption_html": caption_html,
+            "alt": alt_text[:240],
+        }
+        if label_m:
+            label = label_m.group(1)
+            if label in supplement_figures:
+                number = supplement_figures[label]
+            else:
+                number = label
+            anchor = "fig-" + label.split(":", 1)[-1].replace("_", "-")
+            current = {
+                "label": label,
+                "anchor": anchor,
+                "number": number,
+                "caption_html": caption_html,
+                "pages": [],
+            }
+            groups.append(current)
+        if current is None:
+            raise ExtractionError(f"{s6_web_path}:{line}: figure continuation before any labelled figure")
+        current["pages"].append(page)
+
+    expected = set(supplement_figures)
+    found = {g["label"] for g in groups}
+    if expected and found != expected:
+        raise ExtractionError(
+            f"{s6_web_path}: S6 figure labels mismatch; missing {sorted(expected - found)}, "
+            f"unexpected {sorted(found - expected)}"
+        )
+    return {
+        "figures": groups,
+        "total": len(groups),
+        "pages": sum(len(g["pages"]) for g in groups),
+    }
+
+
 # ---------------------------------------------------------------------------
 # Main extraction entry point
 # ---------------------------------------------------------------------------
@@ -2513,6 +2577,12 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
     renderer = LatexRenderer(label_map=label_map, bib=bib, macros=macros,
                              main_ref_numbers=main_ref_numbers,
                              supplement_figures=supplement_figures)
+    results_figures = extract_results_figures(
+        Path(doc_files["s6"]),
+        renderer,
+        supplement_figures,
+        Path(paths.get("assets_dir") or (Path(__file__).resolve().parent / "assets")),
+    )
 
     # Parse taxonomy table before rendering method metadata
     taxonomy = _parse_taxonomy_table(taxonomy_table, renderer)
@@ -2693,6 +2763,7 @@ def extract_all(paths: dict[str, Any]) -> dict[str, Any]:
         "nav_matrix": nav_table_html,
         "s6_support": s6_support,
         "per_suite_results": per_suite_results,
+        "results_figures": results_figures,
         "queries": [
             {"code": q["code"], "database": q["database"], "query": q["query"]} for q in queries
         ],

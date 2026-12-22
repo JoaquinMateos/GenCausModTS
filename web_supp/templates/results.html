@@ -4,9 +4,9 @@
 <section class="page-hero">
   <p class="eyebrow">Section S6</p>
   <h1>Empirical Results</h1>
-  <p class="page-lede">Complete per-suite results by benchmark followed by statistical tests: complete all-pairs across-suite paired contrasts from the frozen benchmark archive. Both views can be filtered; use the benchmark headings to switch per-suite tables and the filters to narrow suites, methods or metrics. Per-suite cells report median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
+  <p class="page-lede">Complete per-suite results by benchmark, statistical tests (all-pairs across-suite paired contrasts), and diagnostic figures. The tables can be filtered; use the benchmark headings to switch per-suite tables and the filters to narrow suites, methods or metrics. Per-suite cells report median [IQR]; paired contrasts report the Hodges–Lehmann shift, 95% bootstrap CI, raw p and Holm-adjusted p.</p>
   <p class="result-counts">Multi-suite contrasts: {{ contrast_summary.multi_suite }} · C8 descriptive contrasts: {{ contrast_summary.c8 }} · Holm-significant (all pairs): {{ contrast_summary.significant_all }} / {{ contrast_summary.multi_suite }}</p>
-  <p class="related-links">On this page: <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#contrasts">Statistical tests: paired contrasts</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
+  <p class="related-links">On this page: <a href="#per-suite-results">Complete per-suite results by benchmark</a> · <a href="#contrasts">Statistical tests: paired contrasts</a> · <a href="#results-figures">Results figures</a> · <a href="#supporting-s6">Supporting S6 tables</a> · <a href="#s6-notes">S6 notes</a></p>
 </section>
 
 <section class="section-block per-suite-results" id="per-suite-results">
@@ -91,14 +91,37 @@
   <p class="muted small methodological-note">Statistical power is limited: many method pairs share only a few suites, so a non-significant adjusted p value does not establish equivalence. The pre-registered MDE audit is archived with the supplementary data.</p>
 </section>
 
+<section class="section-block results-figures" id="results-figures">
+  <h2>Results figures</h2>
+  <p>Diagnostic figures for the executed benchmark: expanded paired-difference forest plots, performance-profile curves, and cost–soundness Pareto plots. Select a figure to open it at full resolution.</p>
+  <nav class="figure-nav" aria-label="Jump to results figures">
+    {% for fig in results_figures.figures %}
+    <a href="#{{ fig.anchor }}">Figure {{ fig.number }}</a>
+    {% endfor %}
+  </nav>
+  {% for fig in results_figures.figures %}
+  <figure class="result-figure-group" id="{{ fig.anchor }}">
+    <figcaption class="result-figure-caption"><span class="figure-number">Figure {{ fig.number }}.</span> <span class="caption-text">{{ fig.caption_html|safe }}</span></figcaption>
+    {% for page in fig.pages %}
+    <div class="result-figure-page">
+      <a href="{{ page.image }}" target="_blank" rel="noopener" title="Open figure at full resolution">
+        <img src="{{ page.image }}" alt="{{ page.alt }}" loading="lazy">
+      </a>
+      {% if not loop.first %}<p class="result-figure-subcaption">{{ page.caption_html|safe }}</p>{% endif %}
+    </div>
+    {% endfor %}
+  </figure>
+  {% endfor %}
+</section>
+
 <section class="section-block">
   <h2>Data availability</h2>
   <p>Filtered per-suite and statistical-test tables can be exported above. All results shown on this page are self-contained in this Supplementary Material; the supplementary PDF is available as a <a href="assets/supplementary.pdf" download>single download</a>.</p>
 </section>
 
 <section class="section-block" id="supporting-s6">
-  <details class="details-card">
-    <summary>Supporting S6 tables (C4 summaries, controls, C8 diagnostic, archive index, ablations, C9)</summary>
+  <details class="details-card" open>
+    <summary>Supporting S6 tables (C4 summaries, controls, C8 diagnostic, data and provenance index, ablations, C9)</summary>
     <div class="support-tables">
       {% for key, html_table in support_tables.items() %}
       <div class="support-table-block">

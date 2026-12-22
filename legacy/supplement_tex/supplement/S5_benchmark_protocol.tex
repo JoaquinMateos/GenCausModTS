@@ -9,7 +9,7 @@ This section specifies the benchmark as a pre-registered protocol: the reproduci
 \label{app:protocol_details}
 \label{app:execution_protocol}
 
-This subsection records the pre-registered implementation, the statistical design and the execution plan behind \autoref{sec:comparative}. It defines the protocol as a specification; the executed-cell results and their per-suite records are in \autoref{app:full_results}.
+This subsection records the pre-registered implementation, the statistical design and the execution plan behind \autoref{sec:comparative}. It defines the protocol as a specification; the executed-cell results and their per-suite records are presented in the S6 section of the Supplementary Material website (summarised in \autoref{app:full_results}).
 
 \subsubsection{Reproducible implementation}
 \label{app:software}
@@ -21,7 +21,7 @@ The evaluation is implemented in the open \texttt{gcmts} library, available at \
 
 The final comparison follows the invariant-cell protocol of \autoref{sec:exp_common}: one cell per block, with the same task manifest, split, seed schedule, information regime, budget, checkpoint rule, tuning protocol, metric estimator and reference rows. A result table is generated from one cell record, not from a pool of cells. The design uses one non-parametric framework: within-suite paired Wilcoxon/sign-flip tests with Holm correction across method pairs and BCa 95\% intervals (\texttt{supplementary\_archive/analysis/final\_stats/pairwise.csv}); cross-suite median [IQR] over suite mean scores; and across-suite paired Wilcoxon contrasts with Holm adjustment (\texttt{supplementary\_archive/analysis/final\_stats/paired\_suite\_contrasts.json}). C2 and C8 are diagnostic and not ranked. No mean rank or total leaderboard is formed. Practical equivalence uses one criterion: the 95\% BCa interval must lie inside $[-\delta,+\delta]$ for CF MBE, reconstruction fidelity and reversibility. The realized-MDE power analysis is reported in \autoref{app:mde_details}.
 
-The 18 NP/VAR grid is a fixed factorial design; it is reported separately as a mechanism diagnostic without mean ranks, critical-difference bars or a Nemenyi test. Realised paired Wilcoxon contrasts are stored in \texttt{supplementary\_archive/analysis/final\_stats/pairwise.csv} (10{,}805 contrast rows, 1{,}323 with Holm-adjusted $p<0.05$) and summarised in \autoref{tab:cell_paired_contrasts}.
+The 18 NP/VAR grid is a fixed factorial design; it is reported separately as a mechanism diagnostic without mean ranks, critical-difference bars or a Nemenyi test. Realised paired Wilcoxon contrasts (10{,}805 contrast rows, 1{,}323 with Holm-adjusted $p<0.05$) are summarised in the statistical tests in S6 of the Supplementary Material website.
 
 \subsubsection{Budget, checkpoint schedule and HPO validation objective}
 \label{app:budget}
@@ -160,7 +160,7 @@ C9 is a pre-registered external-validity block listed under Planned / Future-Wor
 \subsection{Reporting views, presentation guidance, and backbone archetypes}
 \label{sec:exp_design}
 
-The final tables use six complementary views. Per-cell result tables report each declared method's median [IQR] on every native metric within one cell. Paired-contrast forest plots show method differences and 95\% intervals on shared suites. Performance-profile curves show how often each method is within a small tolerance of the best suite score. Thematic syntheses combine per-cell evidence for a theme without pooling raw scores. Ablation contrasts compare a parent cell with a diagnostic child cell that changes one factor. Cost--soundness Pareto plots relate primary soundness to compute cost. Raw scores are never pooled across cells because cells differ in the returned object, data-generating process, information set, metric scale and budget. The cell register in \autoref{tab:benchmark_protocol} supplies the cell definitions; \autoref{tab:graphics_guidance} records the presentation conventions that preserve the per-task evidence. The executed cells are populated in \autoref{app:full_results}; their archive-indexed per-suite records are pointed to by \autoref{app:per_suite}, and their paired contrasts are in \autoref{app:paired}.
+The final tables use six complementary views. Per-cell result tables report each declared method's median [IQR] on every native metric within one cell. Paired-contrast forest plots show method differences and 95\% intervals on shared suites. Performance-profile curves show how often each method is within a small tolerance of the best suite score. Thematic syntheses combine per-cell evidence for a theme without pooling raw scores. Ablation contrasts compare a parent cell with a diagnostic child cell that changes one factor. Cost--soundness Pareto plots relate primary soundness to compute cost. Raw scores are never pooled across cells because cells differ in the returned object, data-generating process, information set, metric scale and budget. The cell register in \autoref{tab:benchmark_protocol} supplies the cell definitions; \autoref{tab:graphics_guidance} records the presentation conventions that preserve the per-task evidence. The executed cells are populated in \autoref{app:full_results}; their complete per-suite records and paired contrasts are presented in the S6 section of the Supplementary Material website.
 
 \FloatBarrier
 \input{pic/experiments/analysis_templates}
@@ -189,7 +189,7 @@ This subsection retains the full protocol-cell register and the registers and in
 \subsubsection{Core instance register: 35 benchmark instances}
 \label{app:instance_register}
 
-\autoref{tab:instance_register} is the one-to-one core register. It contains \textbf{35 benchmark instances (all temporal)}: 18 shared temporal CRL suites, 4 visual releases, 5 single-object CRL suites, 7 C7 suites and 1 C8 given-mechanism cell. The 18 NP/VAR grid configurations are a separate $3\times2\times3$ design and are not counted. The 30 Tier-2 expansion suites and the complete per-suite result tables are indexed by \autoref{app:expansion_suites} and \autoref{app:per_suite}, respectively.
+\autoref{tab:instance_register} is the one-to-one core register. It contains \textbf{35 benchmark instances (all temporal)}: 18 shared temporal CRL suites, 4 visual releases, 5 single-object CRL suites, 7 C7 suites and 1 C8 given-mechanism cell. The 18 NP/VAR grid configurations are a separate $3\times2\times3$ design and are not counted. The 30 Tier-2 expansion suites are indexed by \autoref{app:expansion_suites}; the complete per-suite result tables are presented in the S6 section of the Supplementary Material website.
 
 \FloatBarrier
 \input{pic/experiments/instance_register}
@@ -235,14 +235,12 @@ Execution coverage is summarised in \autoref{tab:coverage_summary}.
 
 All detailed result tables and statistical proofs are retained in \autoref{app:full_results} and the registers in \autoref{app:results_summary}, generated from saved final artifacts without manual transcription:
 \begin{itemize}
-  \item the main-text per-cell result tables report median [IQR] across suite scores, and \autoref{tab:exp_ctee_graph} reports the per-suite Skill record for the non-rankable C7-graph block ($M=1$);
-  \item \autoref{tab:exp_c4a} and \autoref{tab:exp_c4b} give the C4a/C4b per-suite summaries (the C2 diagnostic table is \autoref{tab:exp_c2} in the main text), and \autoref{tab:ps_c7obs_controls} the per-suite PatchTST control;
-  \item \autoref{tab:archive_index} indexes the supporting JSON/CSV artifacts and points to the complete per-suite tables (former Tables~S49--S64) presented on the Supplementary Material website's S6 section and retained in the digital archive;
-  \item \autoref{tab:cell_paired_contrasts} reports the complete all-pairs contrasts with HL 95\% intervals, raw $p$ and one Holm-adjusted $p$ column; \autoref{fig:paired_forests} plots the identical HL values;
-  \item \autoref{fig:performance_profiles} gives the performance-profile curves and \autoref{fig:cost_robustness} the cost--soundness Pareto data;
+  \item the main-text per-cell result tables report median [IQR] across suite scores; the S6 website section presents the complete per-suite results by benchmark, including the per-suite Skill record for the non-rankable C7-graph block ($M=1$);
+  \item the S6 website section gives the complete C4a/C4b, C2, C7-obs, C7-graph and C8 executed-cell summaries, the per-suite PatchTST control, and the PatchTST/Chronos observational controls;
+  \item the S6 website section presents the complete all-pairs contrasts with HL 95\% intervals, raw $p$ and one Holm-adjusted $p$ column, together with the paired-difference forest plots of the identical HL values;
+  \item the S6 website section gives the performance-profile curves and the cost--soundness Pareto plots;
   \item \autoref{tab:ablations} and \autoref{tab:exp_external_validity} record the planned or in-progress status of AB1--AB8 and C9;
-  \item \autoref{tab:datasets_inventory} reports the full benchmark dataset inventory;
-  \item \autoref{tab:exp_ctee_mechanism} reports the full transposed C8 diagnostic record and \autoref{tab:exp_c7_observational} the PatchTST/Chronos observational controls.
+  \item \autoref{tab:datasets_inventory} reports the full benchmark dataset inventory.
 \end{itemize}
 
 The main result tables, the C5/C6 summary, the C7-obs summaries and control record, and the C2/C4 summaries are generated by \texttt{scripts/make\_final\_tables.py} and \texttt{scripts/make\_lean\_appendix.py}, with median-CI overlap markings and the separation audit from \texttt{scripts/make\_median\_ci.py}, from \texttt{supplementary\_archive/analysis/final\_stats/} (\texttt{per\_suite\_stats.json}, \texttt{tier\_a\_summary.json}, \texttt{pairwise.csv}, \texttt{paired\_suite\_contrasts.json}, \texttt{median\_ci.json}, \texttt{reference\_baselines.json}, and \texttt{c7\_controls\_summary.json}); the C7-graph Skill table and archive index are generated by \texttt{scripts/make\_lean\_appendix.py} from \texttt{per\_suite\_stats.json}. Raw per-suite tables are generated by \texttt{scripts/make\_per\_suite\_final.py} directly into \texttt{supplementary\_archive/tables/per\_suite\_results.tex}. The paired-contrast table is backed by the complete multi-suite contrast artifact \texttt{paired\_suite\_contrasts.json} and by the 10{,}805 within-suite seed-level rows with BCa intervals in \texttt{pairwise.csv}; the extended contrasts, H1 diagnostics, performance profiles, cost/Pareto data and power audit are generated by \texttt{scripts/extended\_stats.py} and \texttt{scripts/make\_extended\_figures.py}. Protocol and audit records are in \texttt{supplementary\_archive/BENCHMARK\_PROTOCOL.yaml}, \texttt{audit.json} and \texttt{coverage.csv}.

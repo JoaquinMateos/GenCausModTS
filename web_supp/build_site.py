@@ -38,7 +38,7 @@ SECTION_FILES = {
     "s3": SUPP_TEX_ROOT / "supplement" / "S3_method_assumptions.tex",
     "s4": SUPP_TEX_ROOT / "supplement" / "S4_evaluation_metrics.tex",
     "s5": SUPP_TEX_ROOT / "supplement" / "S5_benchmark_protocol.tex",
-    "s6": SUPP_TEX_ROOT / "supplement" / "S6_empirical_results.tex",
+    "s6": SUPP_TEX_ROOT / "supplement" / "S6_web_results.tex",
 }
 # Shared with the main paper, so this remains under latex/.
 TAXONOMY_TABLE_TEX = LATEX_DIR / "pic" / "taxonomy" / "table.tex"
@@ -157,6 +157,7 @@ def build_site() -> int:
         "per_suite_stats_json": PER_SUITE_STATS_JSON,
         "median_ci_json": MEDIAN_CI_JSON,
         "per_suite_tables_tex": PER_SUITE_TABLES_TEX,
+        "assets_dir": ASSETS_DIR,
     }
     try:
         data = extract_all(paths)
@@ -251,6 +252,7 @@ def build_site() -> int:
         "s6_html": data["pages"]["s6_narrative"],
         "support_tables": data["s6_support"],
         "per_suite_results": data["per_suite_results"],
+        "results_figures": data["results_figures"],
         "protocol_yaml": protocol,
     }, "results.html")
 
